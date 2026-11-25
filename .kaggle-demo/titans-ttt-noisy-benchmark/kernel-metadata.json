@@ -1,0 +1,18 @@
+{
+  "id": "nguyenphanthanhan/titans-ttt-noisy-benchmark",
+  "title": "Titans TTT Noisy Benchmark",
+  "code_file": "titans_ttt_noisy_benchmark_kaggle.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "nguyenphanthanhan/ttt-vi-memory-v2-checkpoint"
+  ],
+  "kernel_sources": [
+    "nguyenphanthanhan/titans-vi-memory-demo-run"
+  ],
+  "competition_sources": []
+}

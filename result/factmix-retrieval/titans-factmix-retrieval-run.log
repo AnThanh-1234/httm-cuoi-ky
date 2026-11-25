@@ -1,0 +1,388 @@
+[{"stream_name":"stderr","time":6.43018048,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.430224021,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.430228398,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.430231171,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":6.96952535,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.96955437,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.969559335,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.969562796,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":20.533471495,"data":"device: cuda | DEBUG: False | memory: titans\n"}
+,{"stream_name":"stderr","time":39.88256841,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":39.882600833,"data":"\n"}
+,{"stream_name":"stderr","time":39.882606689,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":56.78444933,"data":"tham số backbone (đóng băng), triệu: 494.0\n"}
+,{"stream_name":"stdout","time":57.287975562,"data":"Dùng dữ liệu đã lưu: /kaggle/input/datasets/nguynphanthnhanswd6/titans-factmix-input/data_vi.pt\n"}
+,{"stream_name":"stdout","time":57.688291692,"data":"train: (6000, 2304) | eval: (24, 2304) | tổng token train (triệu): 13.8\n"}
+,{"stream_name":"stdout","time":61.22012206,"data":"memory: titans | hook ở layer 12/24 | tham số được train (triệu): 1.90\n"}
+,{"stream_name":"stdout","time":61.276658829,"data":"Train v2 từ đầu; không resume checkpoint v1.\n"}
+,{"stream_name":"stdout","time":67.299072169,"data":"bước 1/3000 | loss (seg\u003e=1) 3.1246 | 0.1 phút\n"}
+,{"stream_name":"stdout","time":103.426991085,"data":"bước 10/3000 | loss (seg\u003e=1) 2.9879 | 0.7 phút\n"}
+,{"stream_name":"stdout","time":145.251161403,"data":"bước 20/3000 | loss (seg\u003e=1) 3.1050 | 1.4 phút\n"}
+,{"stream_name":"stdout","time":188.952467047,"data":"bước 30/3000 | loss (seg\u003e=1) 3.1841 | 2.1 phút\n"}
+,{"stream_name":"stdout","time":231.491302878,"data":"bước 40/3000 | loss (seg\u003e=1) 2.9659 | 2.8 phút\n"}
+,{"stream_name":"stdout","time":274.585453368,"data":"bước 50/3000 | loss (seg\u003e=1) 3.0390 | 3.6 phút\n"}
+,{"stream_name":"stdout","time":317.432375604,"data":"bước 60/3000 | loss (seg\u003e=1) 2.6939 | 4.3 phút\n"}
+,{"stream_name":"stdout","time":360.327862728,"data":"bước 70/3000 | loss (seg\u003e=1) 3.0140 | 5.0 phút\n"}
+,{"stream_name":"stdout","time":403.319519326,"data":"bước 80/3000 | loss (seg\u003e=1) 2.9451 | 5.7 phút\n"}
+,{"stream_name":"stdout","time":446.195492115,"data":"bước 90/3000 | loss (seg\u003e=1) 3.1167 | 6.4 phút\n"}
+,{"stream_name":"stdout","time":489.191532597,"data":"bước 100/3000 | loss (seg\u003e=1) 3.0174 | 7.1 phút\n"}
+,{"stream_name":"stdout","time":532.350635099,"data":"bước 110/3000 | loss (seg\u003e=1) 3.0253 | 7.8 phút\n"}
+,{"stream_name":"stdout","time":575.360133844,"data":"bước 120/3000 | loss (seg\u003e=1) 2.9326 | 8.6 phút\n"}
+,{"stream_name":"stdout","time":618.292010533,"data":"bước 130/3000 | loss (seg\u003e=1) 2.9978 | 9.3 phút\n"}
+,{"stream_name":"stdout","time":661.56552827,"data":"bước 140/3000 | loss (seg\u003e=1) 2.8916 | 10.0 phút\n"}
+,{"stream_name":"stdout","time":704.446321095,"data":"bước 150/3000 | loss (seg\u003e=1) 2.9315 | 10.7 phút\n"}
+,{"stream_name":"stdout","time":747.288796399,"data":"bước 160/3000 | loss (seg\u003e=1) 2.8854 | 11.4 phút\n"}
+,{"stream_name":"stdout","time":790.015317842,"data":"bước 170/3000 | loss (seg\u003e=1) 2.9091 | 12.1 phút\n"}
+,{"stream_name":"stdout","time":832.935948443,"data":"bước 180/3000 | loss (seg\u003e=1) 2.8374 | 12.9 phút\n"}
+,{"stream_name":"stdout","time":875.685547796,"data":"bước 190/3000 | loss (seg\u003e=1) 2.8049 | 13.6 phút\n"}
+,{"stream_name":"stdout","time":918.417997791,"data":"bước 200/3000 | loss (seg\u003e=1) 2.7697 | 14.3 phút\n"}
+,{"stream_name":"stdout","time":994.164722244,"data":"  [eval] mem 2.8699 | reset 2.8677 | backbone thuần 2.9007 | lợi ích của quá khứ qua memory (reset-mem): -0.0021\n"}
+,{"stream_name":"stdout","time":1014.391316217,"data":"  [retrieval validation] MRR 0.4635\n"}
+,{"stream_name":"stdout","time":1057.570876313,"data":"bước 210/3000 | loss (seg\u003e=1) 2.9703 | 16.6 phút\n"}
+,{"stream_name":"stdout","time":1100.261859238,"data":"bước 220/3000 | loss (seg\u003e=1) 2.8323 | 17.3 phút\n"}
+,{"stream_name":"stdout","time":1143.610815065,"data":"bước 230/3000 | loss (seg\u003e=1) 2.8783 | 18.0 phút\n"}
+,{"stream_name":"stdout","time":1186.531821953,"data":"bước 240/3000 | loss (seg\u003e=1) 2.9419 | 18.7 phút\n"}
+,{"stream_name":"stdout","time":1229.448419195,"data":"bước 250/3000 | loss (seg\u003e=1) 2.8197 | 19.5 phút\n"}
+,{"stream_name":"stdout","time":1272.279718359,"data":"bước 260/3000 | loss (seg\u003e=1) 2.9115 | 20.2 phút\n"}
+,{"stream_name":"stdout","time":1315.132922357,"data":"bước 270/3000 | loss (seg\u003e=1) 2.8964 | 20.9 phút\n"}
+,{"stream_name":"stdout","time":1357.998037468,"data":"bước 280/3000 | loss (seg\u003e=1) 2.9968 | 21.6 phút\n"}
+,{"stream_name":"stdout","time":1400.903366113,"data":"bước 290/3000 | loss (seg\u003e=1) 2.8677 | 22.3 phút\n"}
+,{"stream_name":"stdout","time":1443.805202406,"data":"bước 300/3000 | loss (seg\u003e=1) 2.9438 | 23.0 phút\n"}
+,{"stream_name":"stdout","time":1486.632611047,"data":"bước 310/3000 | loss (seg\u003e=1) 2.7545 | 23.8 phút\n"}
+,{"stream_name":"stdout","time":1529.436523724,"data":"bước 320/3000 | loss (seg\u003e=1) 2.8553 | 24.5 phút\n"}
+,{"stream_name":"stdout","time":1572.5743667,"data":"bước 330/3000 | loss (seg\u003e=1) 2.9192 | 25.2 phút\n"}
+,{"stream_name":"stdout","time":1615.344996192,"data":"bước 340/3000 | loss (seg\u003e=1) 2.9727 | 25.9 phút\n"}
+,{"stream_name":"stdout","time":1658.085439769,"data":"bước 350/3000 | loss (seg\u003e=1) 2.8362 | 26.6 phút\n"}
+,{"stream_name":"stdout","time":1700.845590086,"data":"bước 360/3000 | loss (seg\u003e=1) 2.8611 | 27.3 phút\n"}
+,{"stream_name":"stdout","time":1743.754175358,"data":"bước 370/3000 | loss (seg\u003e=1) 2.8500 | 28.0 phút\n"}
+,{"stream_name":"stdout","time":1786.682093633,"data":"bước 380/3000 | loss (seg\u003e=1) 2.8179 | 28.8 phút\n"}
+,{"stream_name":"stdout","time":1829.427594822,"data":"bước 390/3000 | loss (seg\u003e=1) 2.9338 | 29.5 phút\n"}
+,{"stream_name":"stdout","time":1872.347899196,"data":"bước 400/3000 | loss (seg\u003e=1) 2.8284 | 30.2 phút\n"}
+,{"stream_name":"stdout","time":1948.258380808,"data":"  [eval] mem 2.8601 | reset 2.8615 | backbone thuần 2.9007 | lợi ích của quá khứ qua memory (reset-mem): +0.0015\n"}
+,{"stream_name":"stdout","time":1967.416508039,"data":"  [retrieval validation] MRR 0.3958\n"}
+,{"stream_name":"stdout","time":2010.43863156,"data":"bước 410/3000 | loss (seg\u003e=1) 2.8530 | 32.5 phút\n"}
+,{"stream_name":"stdout","time":2053.229428413,"data":"bước 420/3000 | loss (seg\u003e=1) 2.8942 | 33.2 phút\n"}
+,{"stream_name":"stdout","time":2096.291607068,"data":"bước 430/3000 | loss (seg\u003e=1) 2.8231 | 33.9 phút\n"}
+,{"stream_name":"stdout","time":2139.188893723,"data":"bước 440/3000 | loss (seg\u003e=1) 2.8210 | 34.6 phút\n"}
+,{"stream_name":"stdout","time":2181.896278536,"data":"bước 450/3000 | loss (seg\u003e=1) 2.7479 | 35.3 phút\n"}
+,{"stream_name":"stdout","time":2224.682859637,"data":"bước 460/3000 | loss (seg\u003e=1) 2.8905 | 36.1 phút\n"}
+,{"stream_name":"stdout","time":2267.428345428,"data":"bước 470/3000 | loss (seg\u003e=1) 2.5848 | 36.8 phút\n"}
+,{"stream_name":"stdout","time":2310.288532501,"data":"bước 480/3000 | loss (seg\u003e=1) 2.9274 | 37.5 phút\n"}
+,{"stream_name":"stdout","time":2353.181354907,"data":"bước 490/3000 | loss (seg\u003e=1) 2.9571 | 38.2 phút\n"}
+,{"stream_name":"stdout","time":2395.955029449,"data":"bước 500/3000 | loss (seg\u003e=1) 2.9678 | 38.9 phút\n"}
+,{"stream_name":"stdout","time":2438.788841781,"data":"bước 510/3000 | loss (seg\u003e=1) 2.9415 | 39.6 phút\n"}
+,{"stream_name":"stdout","time":2481.562256556,"data":"bước 520/3000 | loss (seg\u003e=1) 2.8823 | 40.3 phút\n"}
+,{"stream_name":"stdout","time":2524.899659864,"data":"bước 530/3000 | loss (seg\u003e=1) 2.9842 | 41.1 phút\n"}
+,{"stream_name":"stdout","time":2567.636158347,"data":"bước 540/3000 | loss (seg\u003e=1) 2.8672 | 41.8 phút\n"}
+,{"stream_name":"stdout","time":2610.447156651,"data":"bước 550/3000 | loss (seg\u003e=1) 2.8849 | 42.5 phút\n"}
+,{"stream_name":"stdout","time":2653.194356629,"data":"bước 560/3000 | loss (seg\u003e=1) 2.8231 | 43.2 phút\n"}
+,{"stream_name":"stdout","time":2695.867800482,"data":"bước 570/3000 | loss (seg\u003e=1) 2.8417 | 43.9 phút\n"}
+,{"stream_name":"stdout","time":2738.449354508,"data":"bước 580/3000 | loss (seg\u003e=1) 2.8674 | 44.6 phút\n"}
+,{"stream_name":"stdout","time":2781.237422149,"data":"bước 590/3000 | loss (seg\u003e=1) 2.8452 | 45.3 phút\n"}
+,{"stream_name":"stdout","time":2824.045382989,"data":"bước 600/3000 | loss (seg\u003e=1) 2.7653 | 46.0 phút\n"}
+,{"stream_name":"stdout","time":2899.811418608,"data":"  [eval] mem 2.8572 | reset 2.8596 | backbone thuần 2.9007 | lợi ích của quá khứ qua memory (reset-mem): +0.0024\n"}
+,{"stream_name":"stdout","time":2918.935933058,"data":"  [retrieval validation] MRR 0.4844\n"}
+,{"stream_name":"stdout","time":2961.808650117,"data":"bước 610/3000 | loss (seg\u003e=1) 2.7378 | 48.3 phút\n"}
+,{"stream_name":"stdout","time":3004.792469223,"data":"bước 620/3000 | loss (seg\u003e=1) 2.8390 | 49.1 phút\n"}
+,{"stream_name":"stdout","time":3048.065938594,"data":"bước 630/3000 | loss (seg\u003e=1) 2.8775 | 49.8 phút\n"}
+,{"stream_name":"stdout","time":3091.177184924,"data":"bước 640/3000 | loss (seg\u003e=1) 2.9297 | 50.5 phút\n"}
+,{"stream_name":"stdout","time":3134.202792824,"data":"bước 650/3000 | loss (seg\u003e=1) 2.8186 | 51.2 phút\n"}
+,{"stream_name":"stdout","time":3177.723176025,"data":"bước 660/3000 | loss (seg\u003e=1) 2.8383 | 51.9 phút\n"}
+,{"stream_name":"stdout","time":3221.306658988,"data":"bước 670/3000 | loss (seg\u003e=1) 2.9108 | 52.7 phút\n"}
+,{"stream_name":"stdout","time":3264.6672011,"data":"bước 680/3000 | loss (seg\u003e=1) 2.7038 | 53.4 phút\n"}
+,{"stream_name":"stdout","time":3308.042186102,"data":"bước 690/3000 | loss (seg\u003e=1) 2.8484 | 54.1 phút\n"}
+,{"stream_name":"stdout","time":3351.283748432,"data":"bước 700/3000 | loss (seg\u003e=1) 2.9219 | 54.8 phút\n"}
+,{"stream_name":"stdout","time":3395.135057585,"data":"bước 710/3000 | loss (seg\u003e=1) 2.6507 | 55.6 phút\n"}
+,{"stream_name":"stdout","time":3438.210017716,"data":"bước 720/3000 | loss (seg\u003e=1) 2.8762 | 56.3 phút\n"}
+,{"stream_name":"stdout","time":3481.59560997,"data":"bước 730/3000 | loss (seg\u003e=1) 2.7799 | 57.0 phút\n"}
+,{"stream_name":"stdout","time":3524.678766616,"data":"bước 740/3000 | loss (seg\u003e=1) 2.9342 | 57.7 phút\n"}
+,{"stream_name":"stdout","time":3567.642421172,"data":"bước 750/3000 | loss (seg\u003e=1) 2.9230 | 58.4 phút\n"}
+,{"stream_name":"stdout","time":3610.558926503,"data":"bước 760/3000 | loss (seg\u003e=1) 2.8586 | 59.2 phút\n"}
+,{"stream_name":"stdout","time":3653.562241762,"data":"bước 770/3000 | loss (seg\u003e=1) 2.8244 | 59.9 phút\n"}
+,{"stream_name":"stdout","time":3696.402943153,"data":"bước 780/3000 | loss (seg\u003e=1) 2.8818 | 60.6 phút\n"}
+,{"stream_name":"stdout","time":3739.427110077,"data":"bước 790/3000 | loss (seg\u003e=1) 2.9703 | 61.3 phút\n"}
+,{"stream_name":"stdout","time":3782.244028472,"data":"bước 800/3000 | loss (seg\u003e=1) 2.8797 | 62.0 phút\n"}
+,{"stream_name":"stdout","time":3858.029005645,"data":"  [eval] mem 2.8554 | reset 2.8607 | backbone thuần 2.9007 | lợi ích của quá khứ qua memory (reset-mem): +0.0053\n"}
+,{"stream_name":"stdout","time":3877.124265686,"data":"  [retrieval validation] MRR 0.5781\n"}
+,{"stream_name":"stdout","time":3920.404883389,"data":"bước 810/3000 | loss (seg\u003e=1) 2.8632 | 64.3 phút\n"}
+,{"stream_name":"stdout","time":3963.229722955,"data":"bước 820/3000 | loss (seg\u003e=1) 2.7973 | 65.0 phút\n"}
+,{"stream_name":"stdout","time":4006.560858415,"data":"bước 830/3000 | loss (seg\u003e=1) 2.8647 | 65.8 phút\n"}
+,{"stream_name":"stdout","time":4049.307293515,"data":"bước 840/3000 | loss (seg\u003e=1) 2.7278 | 66.5 phút\n"}
+,{"stream_name":"stdout","time":4092.204551808,"data":"bước 850/3000 | loss (seg\u003e=1) 2.8555 | 67.2 phút\n"}
+,{"stream_name":"stdout","time":4135.017170204,"data":"bước 860/3000 | loss (seg\u003e=1) 2.8389 | 67.9 phút\n"}
+,{"stream_name":"stdout","time":4178.204810894,"data":"bước 870/3000 | loss (seg\u003e=1) 2.7767 | 68.6 phút\n"}
+,{"stream_name":"stdout","time":4221.307612127,"data":"bước 880/3000 | loss (seg\u003e=1) 2.8589 | 69.3 phút\n"}
+,{"stream_name":"stdout","time":4264.326973422,"data":"bước 890/3000 | loss (seg\u003e=1) 2.9056 | 70.0 phút\n"}
+,{"stream_name":"stdout","time":4307.28960032,"data":"bước 900/3000 | loss (seg\u003e=1) 2.9544 | 70.8 phút\n"}
+,{"stream_name":"stdout","time":4350.320655544,"data":"bước 910/3000 | loss (seg\u003e=1) 2.8150 | 71.5 phút\n"}
+,{"stream_name":"stdout","time":4393.26220594,"data":"bước 920/3000 | loss (seg\u003e=1) 2.8666 | 72.2 phút\n"}
+,{"stream_name":"stdout","time":4436.867055277,"data":"bước 930/3000 | loss (seg\u003e=1) 2.8535 | 72.9 phút\n"}
+,{"stream_name":"stdout","time":4480.47746362,"data":"bước 940/3000 | loss (seg\u003e=1) 2.8801 | 73.6 phút\n"}
+,{"stream_name":"stdout","time":4523.98456105,"data":"bước 950/3000 | loss (seg\u003e=1) 2.9945 | 74.4 phút\n"}
+,{"stream_name":"stdout","time":4567.365813843,"data":"bước 960/3000 | loss (seg\u003e=1) 2.8940 | 75.1 phút\n"}
+,{"stream_name":"stdout","time":4610.725345674,"data":"bước 970/3000 | loss (seg\u003e=1) 2.9832 | 75.8 phút\n"}
+,{"stream_name":"stdout","time":4654.080153785,"data":"bước 980/3000 | loss (seg\u003e=1) 2.7401 | 76.5 phút\n"}
+,{"stream_name":"stdout","time":4697.332556597,"data":"bước 990/3000 | loss (seg\u003e=1) 2.8806 | 77.3 phút\n"}
+,{"stream_name":"stdout","time":4740.80476358,"data":"bước 1000/3000 | loss (seg\u003e=1) 2.8076 | 78.0 phút\n"}
+,{"stream_name":"stdout","time":4817.279349697,"data":"  [eval] mem 2.8507 | reset 2.8587 | backbone thuần 2.9007 | lợi ích của quá khứ qua memory (reset-mem): +0.0080\n"}
+,{"stream_name":"stdout","time":4836.869664817,"data":"  [retrieval validation] MRR 0.4375\n"}
+,{"stream_name":"stdout","time":4881.38018764,"data":"bước 1010/3000 | loss (seg\u003e=1) 2.8501 | 80.3 phút\n"}
+,{"stream_name":"stdout","time":4925.742315616,"data":"bước 1020/3000 | loss (seg\u003e=1) 2.7073 | 81.1 phút\n"}
+,{"stream_name":"stdout","time":4969.4365924,"data":"bước 1030/3000 | loss (seg\u003e=1) 2.8227 | 81.8 phút\n"}
+,{"stream_name":"stdout","time":5012.880899876,"data":"bước 1040/3000 | loss (seg\u003e=1) 2.9286 | 82.5 phút\n"}
+,{"stream_name":"stdout","time":5056.160330709,"data":"bước 1050/3000 | loss (seg\u003e=1) 2.7745 | 83.2 phút\n"}
+,{"stream_name":"stdout","time":5099.434852753,"data":"bước 1060/3000 | loss (seg\u003e=1) 2.9814 | 84.0 phút\n"}
+,{"stream_name":"stdout","time":5142.984946027,"data":"bước 1070/3000 | loss (seg\u003e=1) 2.7396 | 84.7 phút\n"}
+,{"stream_name":"stdout","time":5186.639989342,"data":"bước 1080/3000 | loss (seg\u003e=1) 2.8333 | 85.4 phút\n"}
+,{"stream_name":"stdout","time":5230.154283184,"data":"bước 1090/3000 | loss (seg\u003e=1) 2.8300 | 86.1 phút\n"}
+,{"stream_name":"stdout","time":5273.664203537,"data":"bước 1100/3000 | loss (seg\u003e=1) 2.7990 | 86.9 phút\n"}
+,{"stream_name":"stdout","time":5317.035688952,"data":"bước 1110/3000 | loss (seg\u003e=1) 2.9025 | 87.6 phút\n"}
+,{"stream_name":"stdout","time":5359.87062867,"data":"bước 1120/3000 | loss (seg\u003e=1) 2.8598 | 88.3 phút\n"}
+,{"stream_name":"stdout","time":5403.078683862,"data":"bước 1130/3000 | loss (seg\u003e=1) 2.7844 | 89.0 phút\n"}
+,{"stream_name":"stdout","time":5446.249421314,"data":"bước 1140/3000 | loss (seg\u003e=1) 2.8452 | 89.7 phút\n"}
+,{"stream_name":"stdout","time":5489.323019803,"data":"bước 1150/3000 | loss (seg\u003e=1) 2.9095 | 90.5 phút\n"}
+,{"stream_name":"stdout","time":5532.276549634,"data":"bước 1160/3000 | loss (seg\u003e=1) 2.8494 | 91.2 phút\n"}
+,{"stream_name":"stdout","time":5575.374188031,"data":"bước 1170/3000 | loss (seg\u003e=1) 2.9046 | 91.9 phút\n"}
+,{"stream_name":"stdout","time":5618.341216853,"data":"bước 1180/3000 | loss (seg\u003e=1) 2.6823 | 92.6 phút\n"}
+,{"stream_name":"stdout","time":5661.285137417,"data":"bước 1190/3000 | loss (seg\u003e=1) 2.7093 | 93.3 phút\n"}
+,{"stream_name":"stdout","time":5704.284088879,"data":"bước 1200/3000 | loss (seg\u003e=1) 2.6923 | 94.0 phút\n"}
+,{"stream_name":"stdout","time":5780.207436501,"data":"  [eval] mem 2.8421 | reset 2.8543 | backbone thuần 2.9007 | lợi ích của quá khứ qua memory (reset-mem): +0.0122\n"}
+,{"stream_name":"stdout","time":5799.547443988,"data":"  [retrieval validation] MRR 0.4219\n"}
+,{"stream_name":"stdout","time":5842.685347252,"data":"bước 1210/3000 | loss (seg\u003e=1) 2.8020 | 96.4 phút\n"}
+,{"stream_name":"stdout","time":5885.617286569,"data":"bước 1220/3000 | loss (seg\u003e=1) 2.8985 | 97.1 phút\n"}
+,{"stream_name":"stdout","time":5928.523548544,"data":"bước 1230/3000 | loss (seg\u003e=1) 2.7864 | 97.8 phút\n"}
+,{"stream_name":"stdout","time":5971.251661708,"data":"bước 1240/3000 | loss (seg\u003e=1) 2.8096 | 98.5 phút\n"}
+,{"stream_name":"stdout","time":6014.161293151,"data":"bước 1250/3000 | loss (seg\u003e=1) 2.8113 | 99.2 phút\n"}
+,{"stream_name":"stdout","time":6057.086278468,"data":"bước 1260/3000 | loss (seg\u003e=1) 2.7566 | 99.9 phút\n"}
+,{"stream_name":"stdout","time":6100.045065038,"data":"bước 1270/3000 | loss (seg\u003e=1) 2.8165 | 100.6 phút\n"}
+,{"stream_name":"stdout","time":6142.782180578,"data":"bước 1280/3000 | loss (seg\u003e=1) 2.8838 | 101.4 phút\n"}
+,{"stream_name":"stdout","time":6185.694983551,"data":"bước 1290/3000 | loss (seg\u003e=1) 2.8785 | 102.1 phút\n"}
+,{"stream_name":"stdout","time":6228.502771115,"data":"bước 1300/3000 | loss (seg\u003e=1) 2.8806 | 102.8 phút\n"}
+,{"stream_name":"stdout","time":6271.37309402,"data":"bước 1310/3000 | loss (seg\u003e=1) 2.9031 | 103.5 phút\n"}
+,{"stream_name":"stdout","time":6314.182379851,"data":"bước 1320/3000 | loss (seg\u003e=1) 2.7796 | 104.2 phút\n"}
+,{"stream_name":"stdout","time":6357.378442883,"data":"bước 1330/3000 | loss (seg\u003e=1) 2.8875 | 104.9 phút\n"}
+,{"stream_name":"stdout","time":6400.340739165,"data":"bước 1340/3000 | loss (seg\u003e=1) 2.9232 | 105.6 phút\n"}
+,{"stream_name":"stdout","time":6443.215891077,"data":"bước 1350/3000 | loss (seg\u003e=1) 2.8667 | 106.4 phút\n"}
+,{"stream_name":"stdout","time":6486.111034981,"data":"bước 1360/3000 | loss (seg\u003e=1) 2.7559 | 107.1 phút\n"}
+,{"stream_name":"stdout","time":6528.966248132,"data":"bước 1370/3000 | loss (seg\u003e=1) 2.9220 | 107.8 phút\n"}
+,{"stream_name":"stdout","time":6571.725418632,"data":"bước 1380/3000 | loss (seg\u003e=1) 3.0106 | 108.5 phút\n"}
+,{"stream_name":"stdout","time":6614.67235344,"data":"bước 1390/3000 | loss (seg\u003e=1) 2.8126 | 109.2 phút\n"}
+,{"stream_name":"stdout","time":6657.39229033,"data":"bước 1400/3000 | loss (seg\u003e=1) 2.7006 | 109.9 phút\n"}
+,{"stream_name":"stdout","time":6733.350455766,"data":"  [eval] mem 2.8392 | reset 2.8517 | backbone thuần 2.9007 | lợi ích của quá khứ qua memory (reset-mem): +0.0125\n"}
+,{"stream_name":"stdout","time":6752.654311381,"data":"  [retrieval validation] MRR 0.4844\n"}
+,{"stream_name":"stdout","time":6796.112163339,"data":"bước 1410/3000 | loss (seg\u003e=1) 2.8469 | 112.2 phút\n"}
+,{"stream_name":"stdout","time":6839.672380404,"data":"bước 1420/3000 | loss (seg\u003e=1) 2.8136 | 113.0 phút\n"}
+,{"stream_name":"stdout","time":6883.053932592,"data":"bước 1430/3000 | loss (seg\u003e=1) 2.8840 | 113.7 phút\n"}
+,{"stream_name":"stdout","time":6926.329426083,"data":"bước 1440/3000 | loss (seg\u003e=1) 2.7801 | 114.4 phút\n"}
+,{"stream_name":"stdout","time":6969.709902176,"data":"bước 1450/3000 | loss (seg\u003e=1) 2.8454 | 115.1 phút\n"}
+,{"stream_name":"stdout","time":7013.011611396,"data":"bước 1460/3000 | loss (seg\u003e=1) 2.9498 | 115.9 phút\n"}
+,{"stream_name":"stdout","time":7056.257756162,"data":"bước 1470/3000 | loss (seg\u003e=1) 2.9464 | 116.6 phút\n"}
+,{"stream_name":"stdout","time":7099.345982712,"data":"bước 1480/3000 | loss (seg\u003e=1) 2.8807 | 117.3 phút\n"}
+,{"stream_name":"stdout","time":7142.085627524,"data":"bước 1490/3000 | loss (seg\u003e=1) 2.8325 | 118.0 phút\n"}
+,{"stream_name":"stdout","time":7184.69725658,"data":"bước 1500/3000 | loss (seg\u003e=1) 2.7972 | 118.7 phút\n"}
+,{"stream_name":"stdout","time":7227.516959086,"data":"bước 1510/3000 | loss (seg\u003e=1) 2.8643 | 119.4 phút\n"}
+,{"stream_name":"stdout","time":7270.421316344,"data":"bước 1520/3000 | loss (seg\u003e=1) 2.9590 | 120.1 phút\n"}
+,{"stream_name":"stdout","time":7313.591475528,"data":"bước 1530/3000 | loss (seg\u003e=1) 2.7671 | 120.9 phút\n"}
+,{"stream_name":"stdout","time":7356.364979456,"data":"bước 1540/3000 | loss (seg\u003e=1) 2.6949 | 121.6 phút\n"}
+,{"stream_name":"stdout","time":7399.063682348,"data":"bước 1550/3000 | loss (seg\u003e=1) 2.8636 | 122.3 phút\n"}
+,{"stream_name":"stdout","time":7442.144823237,"data":"bước 1560/3000 | loss (seg\u003e=1) 2.7391 | 123.0 phút\n"}
+,{"stream_name":"stdout","time":7485.355940946,"data":"bước 1570/3000 | loss (seg\u003e=1) 2.6810 | 123.7 phút\n"}
+,{"stream_name":"stdout","time":7528.695046919,"data":"bước 1580/3000 | loss (seg\u003e=1) 2.7792 | 124.5 phút\n"}
+,{"stream_name":"stdout","time":7571.888080329,"data":"bước 1590/3000 | loss (seg\u003e=1) 2.8838 | 125.2 phút\n"}
+,{"stream_name":"stdout","time":7614.850972109,"data":"bước 1600/3000 | loss (seg\u003e=1) 2.9039 | 125.9 phút\n"}
+,{"stream_name":"stdout","time":7691.220661245,"data":"  [eval] mem 2.8342 | reset 2.8498 | backbone thuần 2.9007 | lợi ích của quá khứ qua memory (reset-mem): +0.0156\n"}
+,{"stream_name":"stdout","time":7711.047702627,"data":"  [retrieval validation] MRR 0.4688\n"}
+,{"stream_name":"stdout","time":7755.5105233,"data":"bước 1610/3000 | loss (seg\u003e=1) 2.7673 | 128.2 phút\n"}
+,{"stream_name":"stdout","time":7799.350974088,"data":"bước 1620/3000 | loss (seg\u003e=1) 2.8516 | 129.0 phút\n"}
+,{"stream_name":"stdout","time":7843.397731438,"data":"bước 1630/3000 | loss (seg\u003e=1) 2.7493 | 129.7 phút\n"}
+,{"stream_name":"stdout","time":7886.654121248,"data":"bước 1640/3000 | loss (seg\u003e=1) 2.6770 | 130.4 phút\n"}
+,{"stream_name":"stdout","time":7929.992521608,"data":"bước 1650/3000 | loss (seg\u003e=1) 2.8131 | 131.1 phút\n"}
+,{"stream_name":"stdout","time":7973.311110466,"data":"bước 1660/3000 | loss (seg\u003e=1) 2.7736 | 131.9 phút\n"}
+,{"stream_name":"stdout","time":8016.531548122,"data":"bước 1670/3000 | loss (seg\u003e=1) 2.6734 | 132.6 phút\n"}
+,{"stream_name":"stdout","time":8059.881333009,"data":"bước 1680/3000 | loss (seg\u003e=1) 2.8102 | 133.3 phút\n"}
+,{"stream_name":"stdout","time":8102.843205411,"data":"bước 1690/3000 | loss (seg\u003e=1) 2.8096 | 134.0 phút\n"}
+,{"stream_name":"stdout","time":8146.028909635,"data":"bước 1700/3000 | loss (seg\u003e=1) 2.8273 | 134.7 phút\n"}
+,{"stream_name":"stdout","time":8189.122966879,"data":"bước 1710/3000 | loss (seg\u003e=1) 2.7931 | 135.5 phút\n"}
+,{"stream_name":"stdout","time":8232.467735521,"data":"bước 1720/3000 | loss (seg\u003e=1) 2.8349 | 136.2 phút\n"}
+,{"stream_name":"stdout","time":8275.874285065,"data":"bước 1730/3000 | loss (seg\u003e=1) 2.7385 | 136.9 phút\n"}
+,{"stream_name":"stdout","time":8319.009849194,"data":"bước 1740/3000 | loss (seg\u003e=1) 2.8453 | 137.6 phút\n"}
+,{"stream_name":"stdout","time":8362.414251766,"data":"bước 1750/3000 | loss (seg\u003e=1) 3.0014 | 138.3 phút\n"}
+,{"stream_name":"stdout","time":8406.008975593,"data":"bước 1760/3000 | loss (seg\u003e=1) 2.9316 | 139.1 phút\n"}
+,{"stream_name":"stdout","time":8449.504924279,"data":"bước 1770/3000 | loss (seg\u003e=1) 2.4947 | 139.8 phút\n"}
+,{"stream_name":"stdout","time":8492.992132057,"data":"bước 1780/3000 | loss (seg\u003e=1) 2.8114 | 140.5 phút\n"}
+,{"stream_name":"stdout","time":8536.360039709,"data":"bước 1790/3000 | loss (seg\u003e=1) 2.7206 | 141.2 phút\n"}
+,{"stream_name":"stdout","time":8580.014892279,"data":"bước 1800/3000 | loss (seg\u003e=1) 2.8425 | 142.0 phút\n"}
+,{"stream_name":"stdout","time":8656.288329669,"data":"  [eval] mem 2.8299 | reset 2.8474 | backbone thuần 2.9007 | lợi ích của quá khứ qua memory (reset-mem): +0.0176\n"}
+,{"stream_name":"stdout","time":8676.05560544,"data":"  [retrieval validation] MRR 0.4427\n"}
+,{"stream_name":"stdout","time":8719.779898287,"data":"bước 1810/3000 | loss (seg\u003e=1) 2.8483 | 144.3 phút\n"}
+,{"stream_name":"stdout","time":8763.599663634,"data":"bước 1820/3000 | loss (seg\u003e=1) 2.7563 | 145.0 phút\n"}
+,{"stream_name":"stdout","time":8807.258817265,"data":"bước 1830/3000 | loss (seg\u003e=1) 2.8106 | 145.8 phút\n"}
+,{"stream_name":"stdout","time":8850.619789258,"data":"bước 1840/3000 | loss (seg\u003e=1) 2.8819 | 146.5 phút\n"}
+,{"stream_name":"stdout","time":8894.170787796,"data":"bước 1850/3000 | loss (seg\u003e=1) 2.7959 | 147.2 phút\n"}
+,{"stream_name":"stdout","time":8937.287020891,"data":"bước 1860/3000 | loss (seg\u003e=1) 2.8251 | 147.9 phút\n"}
+,{"stream_name":"stdout","time":8980.397329665,"data":"bước 1870/3000 | loss (seg\u003e=1) 2.7612 | 148.6 phút\n"}
+,{"stream_name":"stdout","time":9023.346729149,"data":"bước 1880/3000 | loss (seg\u003e=1) 2.6884 | 149.4 phút\n"}
+,{"stream_name":"stdout","time":9066.527113823,"data":"bước 1890/3000 | loss (seg\u003e=1) 2.6914 | 150.1 phút\n"}
+,{"stream_name":"stdout","time":9109.596361974,"data":"bước 1900/3000 | loss (seg\u003e=1) 2.7566 | 150.8 phút\n"}
+,{"stream_name":"stdout","time":9152.792954645,"data":"bước 1910/3000 | loss (seg\u003e=1) 2.9378 | 151.5 phút\n"}
+,{"stream_name":"stdout","time":9196.227436661,"data":"bước 1920/3000 | loss (seg\u003e=1) 2.7806 | 152.2 phút\n"}
+,{"stream_name":"stdout","time":9239.485415436,"data":"bước 1930/3000 | loss (seg\u003e=1) 2.7770 | 153.0 phút\n"}
+,{"stream_name":"stdout","time":9282.768195597,"data":"bước 1940/3000 | loss (seg\u003e=1) 2.7867 | 153.7 phút\n"}
+,{"stream_name":"stdout","time":9325.772771149,"data":"bước 1950/3000 | loss (seg\u003e=1) 2.9242 | 154.4 phút\n"}
+,{"stream_name":"stdout","time":9368.679406054,"data":"bước 1960/3000 | loss (seg\u003e=1) 2.9753 | 155.1 phút\n"}
+,{"stream_name":"stdout","time":9411.549761171,"data":"bước 1970/3000 | loss (seg\u003e=1) 2.8649 | 155.8 phút\n"}
+,{"stream_name":"stdout","time":9454.533909267,"data":"bước 1980/3000 | loss (seg\u003e=1) 2.9256 | 156.5 phút\n"}
+,{"stream_name":"stdout","time":9497.521680367,"data":"bước 1990/3000 | loss (seg\u003e=1) 2.9155 | 157.3 phút\n"}
+,{"stream_name":"stdout","time":9540.461075957,"data":"bước 2000/3000 | loss (seg\u003e=1) 3.0516 | 158.0 phút\n"}
+,{"stream_name":"stdout","time":9616.148563944,"data":"  [eval] mem 2.8279 | reset 2.8460 | backbone thuần 2.9007 | lợi ích của quá khứ qua memory (reset-mem): +0.0181\n"}
+,{"stream_name":"stdout","time":9635.258332994,"data":"  [retrieval validation] MRR 0.5312\n"}
+,{"stream_name":"stdout","time":9678.359113654,"data":"bước 2010/3000 | loss (seg\u003e=1) 2.8993 | 160.3 phút\n"}
+,{"stream_name":"stdout","time":9721.520295039,"data":"bước 2020/3000 | loss (seg\u003e=1) 2.9160 | 161.0 phút\n"}
+,{"stream_name":"stdout","time":9764.45638016,"data":"bước 2030/3000 | loss (seg\u003e=1) 2.7912 | 161.7 phút\n"}
+,{"stream_name":"stdout","time":9807.358221306,"data":"bước 2040/3000 | loss (seg\u003e=1) 2.6068 | 162.4 phút\n"}
+,{"stream_name":"stdout","time":9850.327721723,"data":"bước 2050/3000 | loss (seg\u003e=1) 2.6728 | 163.1 phút\n"}
+,{"stream_name":"stdout","time":9893.22338966,"data":"bước 2060/3000 | loss (seg\u003e=1) 2.7194 | 163.9 phút\n"}
+,{"stream_name":"stdout","time":9936.121691523,"data":"bước 2070/3000 | loss (seg\u003e=1) 2.6981 | 164.6 phút\n"}
+,{"stream_name":"stdout","time":9978.986641049,"data":"bước 2080/3000 | loss (seg\u003e=1) 2.7772 | 165.3 phút\n"}
+,{"stream_name":"stdout","time":10021.875549986,"data":"bước 2090/3000 | loss (seg\u003e=1) 2.6631 | 166.0 phút\n"}
+,{"stream_name":"stdout","time":10065.677868657,"data":"bước 2100/3000 | loss (seg\u003e=1) 2.7789 | 166.7 phút\n"}
+,{"stream_name":"stdout","time":10109.966786805,"data":"bước 2110/3000 | loss (seg\u003e=1) 2.6234 | 167.5 phút\n"}
+,{"stream_name":"stdout","time":10154.690691463,"data":"bước 2120/3000 | loss (seg\u003e=1) 2.8115 | 168.2 phút\n"}
+,{"stream_name":"stdout","time":10198.731828779,"data":"bước 2130/3000 | loss (seg\u003e=1) 2.8594 | 169.0 phút\n"}
+,{"stream_name":"stdout","time":10242.803596948,"data":"bước 2140/3000 | loss (seg\u003e=1) 2.7932 | 169.7 phút\n"}
+,{"stream_name":"stdout","time":10286.268082818,"data":"bước 2150/3000 | loss (seg\u003e=1) 2.6948 | 170.4 phút\n"}
+,{"stream_name":"stdout","time":10329.190925162,"data":"bước 2160/3000 | loss (seg\u003e=1) 2.8812 | 171.1 phút\n"}
+,{"stream_name":"stdout","time":10371.93630081,"data":"bước 2170/3000 | loss (seg\u003e=1) 2.9539 | 171.8 phút\n"}
+,{"stream_name":"stdout","time":10414.74624187,"data":"bước 2180/3000 | loss (seg\u003e=1) 2.8328 | 172.6 phút\n"}
+,{"stream_name":"stdout","time":10457.576683086,"data":"bước 2190/3000 | loss (seg\u003e=1) 2.7841 | 173.3 phút\n"}
+,{"stream_name":"stdout","time":10500.34968057,"data":"bước 2200/3000 | loss (seg\u003e=1) 2.7472 | 174.0 phút\n"}
+,{"stream_name":"stdout","time":10576.078450842,"data":"  [eval] mem 2.8242 | reset 2.8460 | backbone thuần 2.9007 | lợi ích của quá khứ qua memory (reset-mem): +0.0217\n"}
+,{"stream_name":"stdout","time":10595.263482414,"data":"  [retrieval validation] MRR 0.4167\n"}
+,{"stream_name":"stdout","time":10638.35081817,"data":"bước 2210/3000 | loss (seg\u003e=1) 2.7380 | 176.3 phút\n"}
+,{"stream_name":"stdout","time":10681.303924091,"data":"bước 2220/3000 | loss (seg\u003e=1) 2.7700 | 177.0 phút\n"}
+,{"stream_name":"stdout","time":10724.274125161,"data":"bước 2230/3000 | loss (seg\u003e=1) 2.9194 | 177.7 phút\n"}
+,{"stream_name":"stdout","time":10767.183034444,"data":"bước 2240/3000 | loss (seg\u003e=1) 2.7765 | 178.4 phút\n"}
+,{"stream_name":"stdout","time":10810.100515498,"data":"bước 2250/3000 | loss (seg\u003e=1) 2.9445 | 179.1 phút\n"}
+,{"stream_name":"stdout","time":10854.107569725,"data":"bước 2260/3000 | loss (seg\u003e=1) 2.7520 | 179.9 phút\n"}
+,{"stream_name":"stdout","time":10898.43553502,"data":"bước 2270/3000 | loss (seg\u003e=1) 2.8935 | 180.6 phút\n"}
+,{"stream_name":"stdout","time":10942.703843867,"data":"bước 2280/3000 | loss (seg\u003e=1) 2.7864 | 181.4 phút\n"}
+,{"stream_name":"stdout","time":10986.918455279,"data":"bước 2290/3000 | loss (seg\u003e=1) 2.9611 | 182.1 phút\n"}
+,{"stream_name":"stdout","time":11030.357048023,"data":"bước 2300/3000 | loss (seg\u003e=1) 2.7587 | 182.8 phút\n"}
+,{"stream_name":"stdout","time":11074.234932183,"data":"bước 2310/3000 | loss (seg\u003e=1) 2.9347 | 183.5 phút\n"}
+,{"stream_name":"stdout","time":11117.501629926,"data":"bước 2320/3000 | loss (seg\u003e=1) 2.8518 | 184.3 phút\n"}
+,{"stream_name":"stdout","time":11160.355626678,"data":"bước 2330/3000 | loss (seg\u003e=1) 2.9196 | 185.0 phút\n"}
+,{"stream_name":"stdout","time":11203.280961162,"data":"bước 2340/3000 | loss (seg\u003e=1) 2.8364 | 185.7 phút\n"}
+,{"stream_name":"stdout","time":11246.108298951,"data":"bước 2350/3000 | loss (seg\u003e=1) 2.8870 | 186.4 phút\n"}
+,{"stream_name":"stdout","time":11288.97110017,"data":"bước 2360/3000 | loss (seg\u003e=1) 2.7448 | 187.1 phút\n"}
+,{"stream_name":"stdout","time":11331.829557518,"data":"bước 2370/3000 | loss (seg\u003e=1) 2.7603 | 187.8 phút\n"}
+,{"stream_name":"stdout","time":11374.739409324,"data":"bước 2380/3000 | loss (seg\u003e=1) 2.8208 | 188.6 phút\n"}
+,{"stream_name":"stdout","time":11417.553060995,"data":"bước 2390/3000 | loss (seg\u003e=1) 3.0086 | 189.3 phút\n"}
+,{"stream_name":"stdout","time":11460.289462838,"data":"bước 2400/3000 | loss (seg\u003e=1) 2.9693 | 190.0 phút\n"}
+,{"stream_name":"stdout","time":11535.939333517,"data":"  [eval] mem 2.8208 | reset 2.8434 | backbone thuần 2.9007 | lợi ích của quá khứ qua memory (reset-mem): +0.0225\n"}
+,{"stream_name":"stdout","time":11555.033269043,"data":"  [retrieval validation] MRR 0.4635\n"}
+,{"stream_name":"stdout","time":11598.518166549,"data":"bước 2410/3000 | loss (seg\u003e=1) 2.9060 | 192.3 phút\n"}
+,{"stream_name":"stdout","time":11641.212032326,"data":"bước 2420/3000 | loss (seg\u003e=1) 2.9194 | 193.0 phút\n"}
+,{"stream_name":"stdout","time":11684.364296884,"data":"bước 2430/3000 | loss (seg\u003e=1) 2.8341 | 193.7 phút\n"}
+,{"stream_name":"stdout","time":11727.292415928,"data":"bước 2440/3000 | loss (seg\u003e=1) 2.7253 | 194.4 phút\n"}
+,{"stream_name":"stdout","time":11770.144348876,"data":"bước 2450/3000 | loss (seg\u003e=1) 2.7327 | 195.1 phút\n"}
+,{"stream_name":"stdout","time":11813.189153148,"data":"bước 2460/3000 | loss (seg\u003e=1) 2.7516 | 195.9 phút\n"}
+,{"stream_name":"stdout","time":11856.131951062,"data":"bước 2470/3000 | loss (seg\u003e=1) 2.8315 | 196.6 phút\n"}
+,{"stream_name":"stdout","time":11899.021321036,"data":"bước 2480/3000 | loss (seg\u003e=1) 2.7791 | 197.3 phút\n"}
+,{"stream_name":"stdout","time":11941.978448755,"data":"bước 2490/3000 | loss (seg\u003e=1) 2.7566 | 198.0 phút\n"}
+,{"stream_name":"stdout","time":11984.832623385,"data":"bước 2500/3000 | loss (seg\u003e=1) 2.8897 | 198.7 phút\n"}
+,{"stream_name":"stdout","time":12027.876020439,"data":"bước 2510/3000 | loss (seg\u003e=1) 2.7902 | 199.4 phút\n"}
+,{"stream_name":"stdout","time":12071.097173335,"data":"bước 2520/3000 | loss (seg\u003e=1) 2.8288 | 200.2 phút\n"}
+,{"stream_name":"stdout","time":12114.007121751,"data":"bước 2530/3000 | loss (seg\u003e=1) 2.7352 | 200.9 phút\n"}
+,{"stream_name":"stdout","time":12156.941359743,"data":"bước 2540/3000 | loss (seg\u003e=1) 2.6090 | 201.6 phút\n"}
+,{"stream_name":"stdout","time":12199.773563268,"data":"bước 2550/3000 | loss (seg\u003e=1) 2.7332 | 202.3 phút\n"}
+,{"stream_name":"stdout","time":12242.761542123,"data":"bước 2560/3000 | loss (seg\u003e=1) 2.8307 | 203.0 phút\n"}
+,{"stream_name":"stdout","time":12285.607694356,"data":"bước 2570/3000 | loss (seg\u003e=1) 2.9247 | 203.7 phút\n"}
+,{"stream_name":"stdout","time":12328.51841506,"data":"bước 2580/3000 | loss (seg\u003e=1) 2.7937 | 204.4 phút\n"}
+,{"stream_name":"stdout","time":12371.291572332,"data":"bước 2590/3000 | loss (seg\u003e=1) 2.9625 | 205.2 phút\n"}
+,{"stream_name":"stdout","time":12414.341254918,"data":"bước 2600/3000 | loss (seg\u003e=1) 2.7843 | 205.9 phút\n"}
+,{"stream_name":"stdout","time":12490.146065505,"data":"  [eval] mem 2.8193 | reset 2.8432 | backbone thuần 2.9007 | lợi ích của quá khứ qua memory (reset-mem): +0.0239\n"}
+,{"stream_name":"stdout","time":12509.231842149,"data":"  [retrieval validation] MRR 0.4323\n"}
+,{"stream_name":"stdout","time":12552.902766572,"data":"bước 2610/3000 | loss (seg\u003e=1) 2.7813 | 208.2 phút\n"}
+,{"stream_name":"stdout","time":12595.514566564,"data":"bước 2620/3000 | loss (seg\u003e=1) 2.6435 | 208.9 phút\n"}
+,{"stream_name":"stdout","time":12638.66364188,"data":"bước 2630/3000 | loss (seg\u003e=1) 2.7953 | 209.6 phút\n"}
+,{"stream_name":"stdout","time":12681.493831396,"data":"bước 2640/3000 | loss (seg\u003e=1) 2.7679 | 210.3 phút\n"}
+,{"stream_name":"stdout","time":12724.351303858,"data":"bước 2650/3000 | loss (seg\u003e=1) 2.7289 | 211.0 phút\n"}
+,{"stream_name":"stdout","time":12767.322712657,"data":"bước 2660/3000 | loss (seg\u003e=1) 2.8431 | 211.8 phút\n"}
+,{"stream_name":"stdout","time":12810.132191598,"data":"bước 2670/3000 | loss (seg\u003e=1) 2.8183 | 212.5 phút\n"}
+,{"stream_name":"stdout","time":12852.979533222,"data":"bước 2680/3000 | loss (seg\u003e=1) 2.8259 | 213.2 phút\n"}
+,{"stream_name":"stdout","time":12895.836346684,"data":"bước 2690/3000 | loss (seg\u003e=1) 2.9187 | 213.9 phút\n"}
+,{"stream_name":"stdout","time":12938.890630506,"data":"bước 2700/3000 | loss (seg\u003e=1) 2.6760 | 214.6 phút\n"}
+,{"stream_name":"stdout","time":12981.810285572,"data":"bước 2710/3000 | loss (seg\u003e=1) 2.8053 | 215.3 phút\n"}
+,{"stream_name":"stdout","time":13025.017429724,"data":"bước 2720/3000 | loss (seg\u003e=1) 2.6789 | 216.1 phút\n"}
+,{"stream_name":"stdout","time":13067.872202123,"data":"bước 2730/3000 | loss (seg\u003e=1) 2.7459 | 216.8 phút\n"}
+,{"stream_name":"stdout","time":13110.834299828,"data":"bước 2740/3000 | loss (seg\u003e=1) 2.8178 | 217.5 phút\n"}
+,{"stream_name":"stdout","time":13153.716987089,"data":"bước 2750/3000 | loss (seg\u003e=1) 2.7274 | 218.2 phút\n"}
+,{"stream_name":"stdout","time":13196.571987171,"data":"bước 2760/3000 | loss (seg\u003e=1) 2.7018 | 218.9 phút\n"}
+,{"stream_name":"stdout","time":13239.555560493,"data":"bước 2770/3000 | loss (seg\u003e=1) 2.8360 | 219.6 phút\n"}
+,{"stream_name":"stdout","time":13282.602032444,"data":"bước 2780/3000 | loss (seg\u003e=1) 2.7864 | 220.4 phút\n"}
+,{"stream_name":"stdout","time":13325.586005417,"data":"bước 2790/3000 | loss (seg\u003e=1) 2.5827 | 221.1 phút\n"}
+,{"stream_name":"stdout","time":13368.504943055,"data":"bước 2800/3000 | loss (seg\u003e=1) 3.0227 | 221.8 phút\n"}
+,{"stream_name":"stdout","time":13444.480992271,"data":"  [eval] mem 2.8188 | reset 2.8420 | backbone thuần 2.9007 | lợi ích của quá khứ qua memory (reset-mem): +0.0232\n"}
+,{"stream_name":"stdout","time":13463.767141954,"data":"  [retrieval validation] MRR 0.4010\n"}
+,{"stream_name":"stdout","time":13507.303622361,"data":"bước 2810/3000 | loss (seg\u003e=1) 2.8045 | 224.1 phút\n"}
+,{"stream_name":"stdout","time":13550.271172543,"data":"bước 2820/3000 | loss (seg\u003e=1) 2.9137 | 224.8 phút\n"}
+,{"stream_name":"stdout","time":13593.291755957,"data":"bước 2830/3000 | loss (seg\u003e=1) 2.8583 | 225.5 phút\n"}
+,{"stream_name":"stdout","time":13636.155677699,"data":"bước 2840/3000 | loss (seg\u003e=1) 2.7022 | 226.2 phút\n"}
+,{"stream_name":"stdout","time":13679.153753378,"data":"bước 2850/3000 | loss (seg\u003e=1) 2.8598 | 227.0 phút\n"}
+,{"stream_name":"stdout","time":13722.070457939,"data":"bước 2860/3000 | loss (seg\u003e=1) 2.6920 | 227.7 phút\n"}
+,{"stream_name":"stdout","time":13764.735166778,"data":"bước 2870/3000 | loss (seg\u003e=1) 2.5716 | 228.4 phút\n"}
+,{"stream_name":"stdout","time":13807.689394982,"data":"bước 2880/3000 | loss (seg\u003e=1) 2.6913 | 229.1 phút\n"}
+,{"stream_name":"stdout","time":13850.728570847,"data":"bước 2890/3000 | loss (seg\u003e=1) 2.8086 | 229.8 phút\n"}
+,{"stream_name":"stdout","time":13893.764599039,"data":"bước 2900/3000 | loss (seg\u003e=1) 2.7443 | 230.5 phút\n"}
+,{"stream_name":"stdout","time":13936.966297514,"data":"bước 2910/3000 | loss (seg\u003e=1) 2.8909 | 231.3 phút\n"}
+,{"stream_name":"stdout","time":13979.916768294,"data":"bước 2920/3000 | loss (seg\u003e=1) 2.7617 | 232.0 phút\n"}
+,{"stream_name":"stdout","time":14023.087462345,"data":"bước 2930/3000 | loss (seg\u003e=1) 2.7665 | 232.7 phút\n"}
+,{"stream_name":"stdout","time":14065.954056833,"data":"bước 2940/3000 | loss (seg\u003e=1) 2.8895 | 233.4 phút\n"}
+,{"stream_name":"stdout","time":14108.949221008,"data":"bước 2950/3000 | loss (seg\u003e=1) 2.8516 | 234.1 phút\n"}
+,{"stream_name":"stdout","time":14151.839246764,"data":"bước 2960/3000 | loss (seg\u003e=1) 2.6224 | 234.8 phút\n"}
+,{"stream_name":"stdout","time":14194.748951834,"data":"bước 2970/3000 | loss (seg\u003e=1) 2.7100 | 235.6 phút\n"}
+,{"stream_name":"stdout","time":14237.597833338,"data":"bước 2980/3000 | loss (seg\u003e=1) 2.7949 | 236.3 phút\n"}
+,{"stream_name":"stdout","time":14280.467682213,"data":"bước 2990/3000 | loss (seg\u003e=1) 2.7759 | 237.0 phút\n"}
+,{"stream_name":"stdout","time":14323.329993312,"data":"bước 3000/3000 | loss (seg\u003e=1) 2.8554 | 237.7 phút\n"}
+,{"stream_name":"stdout","time":14399.057623451,"data":"  [eval] mem 2.8175 | reset 2.8425 | backbone thuần 2.9007 | lợi ích của quá khứ qua memory (reset-mem): +0.0250\n"}
+,{"stream_name":"stdout","time":14418.058062128,"data":"  [retrieval validation] MRR 0.4583\n"}
+,{"stream_name":"stdout","time":14418.058114193,"data":"Exported Titans FactMix candidate at validation-selected step 800\n"}
+,{"stream_name":"stdout","time":14418.058122146,"data":"Titans init: {'init_decay_bias': -5.0, 'init_momentum_bias': 2.0, 'init_adaptive_step_bias': 0.0, 'qk_rmsnorm': True, 'max_grad_norm': 1.0} | outer gate: 0.43533802032470703\n"}
+,{"stream_name":"stdout","time":14494.779797231,"data":"{'mem': 2.8554, 'reset': 2.8607, 'base': 2.9007} (trung bình trên các segment từ thứ 2)\n"}
+,{"stream_name":"stdout","time":14497.209573196,"data":"Checksum backbone  trước: 7274291.262040 | sau: 7274291.262040 | đổi: False\n"}
+,{"stream_name":"stdout","time":14497.209616986,"data":"Checksum outer mem trước: 56561.639509 | sau: 56561.639509 | đổi: False\n"}
+,{"stream_name":"stdout","time":14497.209624252,"data":"Fast-weight đã dịch chuyển tới 2.2739 lần chuẩn ban đầu (0 = không đổi).\n"}
+,{"stream_name":"stdout","time":14499.78789694,"data":"loss trung bình (đoạn hiển thị): backbone thuần 3.464 | có memory 3.405\n"}
+,{"stream_name":"stdout","time":14499.915905563,"data":"Chưa nhập DOC_TEXT/PROMPT2/ANSWER2, bỏ qua mục này.\n"}
+,{"stream_name":"stdout","time":14865.69227178,"data":"test distance=0 | top1=0.167 | MRR=0.493 | gold logP=-7.680 | CI95=[0.041666666666666664, 0.3333333333333333]\n"}
+,{"stream_name":"stdout","time":14865.692308848,"data":"test distance=1 | top1=0.250 | MRR=0.531 | gold logP=-7.756 | CI95=[0.08333333333333333, 0.4166666666666667]\n"}
+,{"stream_name":"stdout","time":14865.692315697,"data":"test distance=2 | top1=0.167 | MRR=0.490 | gold logP=-7.729 | CI95=[0.041666666666666664, 0.3333333333333333]\n"}
+,{"stream_name":"stdout","time":14865.692332413,"data":"test distance=4 | top1=0.292 | MRR=0.535 | gold logP=-7.726 | CI95=[0.125, 0.4583333333333333]\n"}
+,{"stream_name":"stdout","time":14865.692337664,"data":"test distance=7 | top1=0.250 | MRR=0.507 | gold logP=-7.810 | CI95=[0.08333333333333333, 0.4583333333333333]\n"}
+,{"stream_name":"stdout","time":14865.692342583,"data":"trained mean alpha=0.033969 | eta=0.005699 | momentum=0.701929 | outer gate=0.435338\n"}
+,{"stream_name":"stderr","time":14865.759087545,"data":"/tmp/ipykernel_24/3938325466.py:36: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":14865.75911646,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n"}
+,{"stream_name":"stderr","time":14865.759123738,"data":"  alpha=float(model.mem.to_decay_factor(chunk_h).sigmoid().mean().cpu())\n"}
+,{"stream_name":"stderr","time":14865.759128905,"data":"\n"}
+,{"stream_name":"stderr","time":14865.759133655,"data":"/tmp/ipykernel_24/3938325466.py:36: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":14865.759145987,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n"}
+,{"stream_name":"stderr","time":14865.759162595,"data":"  alpha=float(model.mem.to_decay_factor(chunk_h).sigmoid().mean().cpu())\n"}
+,{"stream_name":"stdout","time":14940.888034689,"data":"Saved /kaggle/working/eval_factmix_candidate.json and titans_factmix_candidate.log\n"}
+,{"stream_name":"stdout","time":14955.607488563,"data":"Saved web case comparison {'titans_original': 2665, 'titans_factmix': 800}\n"}
+,{"stream_name":"stdout","time":14985.215046369,"data":"Held-out A/B distance 0\n"}
+,{"stream_name":"stdout","time":15031.133410412,"data":"Held-out A/B distance 1\n"}
+,{"stream_name":"stdout","time":15094.947395284,"data":"Held-out A/B distance 2\n"}
+,{"stream_name":"stdout","time":15197.273118247,"data":"Held-out A/B distance 4\n"}
+,{"stream_name":"stdout","time":15363.853565052,"data":"Held-out A/B distance 7\n"}
+,{"stream_name":"stderr","time":15369.44201999,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":15369.442046682,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":15369.574789388,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":15369.574810832,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":15370.29323401,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":15370.43312307,"data":"[NbConvertApp] Writing 506069 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":15372.949521666,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":15373.726060893,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":15373.726105971,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":15373.726470458,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":15373.726775626,"data":"[NbConvertApp] Writing 747102 bytes to __results__.html\n"}
+]

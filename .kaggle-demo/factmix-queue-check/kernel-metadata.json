@@ -1,0 +1,21 @@
+{
+  "id": "nguynphanthnhanswd6/titans-factmix-retrieval-run",
+  "id_no": 147163796,
+  "title": "Titans FactMix Retrieval Run",
+  "code_file": "titans-factmix-retrieval-run.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    "nguynphanthnhanswd6/titans-factmix-input"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "NvidiaTeslaT4"
+}
