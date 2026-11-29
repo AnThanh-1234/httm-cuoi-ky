@@ -260,7 +260,17 @@ def kaggle():
     results = json.loads((ROOT/"docs"/"kaggle_results.json").read_text(encoding="utf-8"))
     v2_path = ROOT / "docs" / "eval_v2.json"
     if v2_path.exists():
-        results["titans_v2_factmix"] = json.loads(v2_path.read_text(encoding="utf-8"))
+        v2 = json.loads(v2_path.read_text(encoding="utf-8"))
+        if "test" not in v2 and isinstance(v2.get("retrieval"), dict):
+            clean = v2["retrieval"].get("id", {}).get("clean", {})
+            v2["test"] = {
+                "by_distance": {
+                    d: {**modes["memory"], "mean_gold_logp": modes["memory"].get("gold_logp")}
+                    for d, modes in clean.items()
+                    if isinstance(modes, dict) and "memory" in modes
+                }
+            }
+        results["titans_v2_factmix"] = v2
     return results
 
 STATIC=ROOT/"backend"/"static"
