@@ -7,20 +7,25 @@
 | Câu hỏi | Trả lời ngắn |
 |---|---|
 | Với cấu hình dự án đã dùng, Titans có hơn TTT không? | **Không.** Titans 0% ở mọi bài truy xuất dài. TTT-Linear đạt 65–100%. |
-| Vì sao Titans thua? | **Lỗi cấu hình:** `max_grad_norm=1.0` của titans-pytorch dùng softclamp, làm mất tác dụng của tốc độ ghi θ. Đã kiểm chứng bằng cách chạy lại: chỉ đổi sang cắt norm cứng, Titans trên S-NIAH văn bản thật **tăng từ 0% lên 59–78%**. |
-| Sau khi sửa, Titans có hơn TTT-Linear trên mô hình đã huấn luyện không? | **Chưa.** Bản tốt nhất (cổng ghi có giám sát + cắt norm cứng) ngang TTT-Linear ở 4/5 độ dài NIAH, thua ở 8K. Đây là lượt 1 seed. |
+| Vì sao Titans thua? | **Lỗi cấu hình:** `max_grad_norm=1.0` của titans-pytorch dùng softclamp, làm mất tác dụng của tốc độ ghi θ. Đã kiểm chứng bằng cách chạy lại: chỉ đổi sang cắt norm cứng, Titans thuần trên S-NIAH văn bản thật **tăng từ 0% lên 50–72%**. |
+| Sau khi sửa, Titans có hơn TTT-Linear trên mô hình đã huấn luyện không? | **Chưa.** Có hai bản đã sửa, đều là lượt 1 seed. **Titans thuần** (chỉ sửa lỗi thư viện) đạt 50–72% NIAH và thua TTT-Linear ở mọi độ dài. Bản có thêm **loss giám sát cổng ghi** (`write_mask_loss`, không có trong paper Titans lẫn TTT) đạt 67–78%: ngang TTT-Linear ở 4/5 độ dài NIAH, thua ở 8K. |
 | Có trường hợp nào Titans hơn TTT không? | **Có, một trường hợp:** với bộ nhớ sâu cùng ngân sách tham số, luật cập nhật của Titans lưu được nhiều sự kiện hơn TTT-MLP, lên tới +25 điểm phần trăm. Kết quả này đứng được sau mọi đối chứng. |
 | Còn ưu thế "quên có chọn lọc" của Titans? | Có ưu thế so với TTT gốc, lên tới +56 điểm. Nhưng **thêm weight decay vào TTT là ngang bằng**, nên đây là ưu thế của việc có cơ chế quên, không riêng Titans. |
 | Ở bộ nhớ tuyến tính thì sao? | TTT-Linear ngang hoặc hơn Titans tuyến tính trong mọi phép thử. |
 
 **Câu kết luận đề xuất cho báo cáo:**
 
-> Ở quy mô nhỏ và với cấu hình mặc định của titans-pytorch (`max_grad_norm=1.0`), Titans không truy xuất được trên S-NIAH và thua TTT-Linear. Nguyên nhân là phép softclamp gradient vô hiệu hoá tốc độ ghi, không phải giới hạn của bộ nhớ MLP: chỉ cần thay bằng cắt norm cứng, Titans trên S-NIAH văn bản thật tăng từ 0% lên 59–78% và tiến sát TTT-Linear (65–88%), nhưng chưa vượt. Khi so cùng ngân sách tham số bộ nhớ, ở mức cơ chế, luật cập nhật của Titans lưu được nhiều sự kiện hơn TTT-MLP; ưu thế lớn nhất là khi sự kiện được nhắc lại. Ưu thế khi phải quên giá trị cũ không riêng của Titans: TTT có thêm weight decay cũng đạt mức tương đương.
+> Ở quy mô nhỏ và với cấu hình mặc định của titans-pytorch (`max_grad_norm=1.0`), Titans không truy xuất được trên S-NIAH và thua TTT-Linear. Nguyên nhân là phép softclamp gradient vô hiệu hoá tốc độ ghi, không phải giới hạn của bộ nhớ MLP: chỉ cần thay bằng cắt norm cứng, Titans thuần trên S-NIAH văn bản thật tăng từ 0% lên 50–72%, nhưng vẫn thua TTT-Linear (65–88%). Bản có thêm tín hiệu giám sát cổng ghi lúc train đạt 67–78%, ngang TTT-Linear ở phần lớn độ dài. Khi so cùng ngân sách tham số bộ nhớ, ở mức cơ chế, luật cập nhật của Titans lưu được nhiều sự kiện hơn TTT-MLP; ưu thế lớn nhất là khi sự kiện được nhắc lại. Ưu thế khi phải quên giá trị cũ không riêng của Titans: TTT có thêm weight decay cũng đạt mức tương đương.
 
 ## 1. Thiết lập chung
 
 - **Titans:** module `NeuralMemory` của titans-pytorch 0.6.0. Bộ nhớ là MLP 2 lớp (expansion 4), học bằng gradient của ‖M(k) − v‖², có momentum, hệ số quên α và tốc độ ghi θ.
 - **TTT:** cài đặt riêng theo paper TTT (`web/reference/ttt_core.py`), gồm TTT-Linear và TTT-MLP, tính bằng dual form theo lô 16 token.
+- **Khung mô hình ở Bước A và A2:** `SWA → bộ nhớ → SWA` xếp nối tiếp. SWA là attention cửa sổ trượt 64 token, có RoPE.
+  - d_model 128, không dùng persistent memory.
+  - Tổng số tham số ở A2: Titans 0,99M, TTT-Linear 0,90M, chỉ SWA 0,82M.
+  - Đây là bản tối giản gần kiểu **MAL** (memory as a layer) trong paper Titans, nhằm cô lập khả năng nhớ của lõi bộ nhớ. Nó chưa phải biến thể MAC hay MAG đầy đủ, nên kết quả không đại diện cho kiến trúc Titans hoàn chỉnh.
+- **Cách cập nhật theo lô ở A2:** TTT cập nhật mỗi 16 token. Titans tính tốc độ ghi, momentum và hệ số quên theo chunk 16 token, nhưng chỉ cập nhật trọng số mỗi 32 token (`MEM_BATCH = 32`). Lý do là `MEM_BATCH = 16` hết bộ nhớ GPU T4 ở độ dài 4K.
 - **Thước đo:**
   - Bài trên mô hình: exact match (đúng toàn bộ đáp án).
   - Bài cơ chế: tỉ lệ đọc ra đúng giá trị trong số mọi ứng viên.
@@ -97,9 +102,16 @@ Cổng ghi có giám sát học được cách ghi chọn lọc mạnh hơn cả
 | Biến thể | MQAR 8 cặp | NIAH 1K | 2K | 4K | 8K | 16K | Ghi đè (mọi ô) | Loss cuối | θ record / θ haystack |
 |---|---|---|---|---|---|---|---|---|---|
 | Titans (softclamp) | 0,7% | 0% | 0% | 0% | 0% | 0% | 0–1% | 1,82 | 1,3 lần |
-| **Titans + cắt norm cứng** | 9,0% | 59% | 61% | 61% | 72% | 50% | 6,5–22% | 0,66 | 29 lần |
-| **Titans + cổng ghi có giám sát + cắt norm cứng** | 8,5% | 73% | 68% | 78% | 67% | **71%** | 5,5–23% | 0,62 | ≈ 19.500 lần |
+| **Titans + cắt norm cứng** (Titans thuần) | 9,0% | 59% | 61% | 61% | 72% | 50% | 6,5–22% | 0,66 | 29 lần |
+| **Titans + cổng ghi có giám sát + cắt norm cứng** (có loss phụ) | 8,5% | 73% | 68% | 78% | 67% | **71%** | 5,5–23% | 0,62 | ≈ 19.500 lần |
 | TTT-Linear | 12,1% | 81% | 78% | 87% | 88% | 65% | 11–22% | 0,57 | 24 lần |
+
+> **Lưu ý về tính công bằng:**
+> - "Titans + cắt norm cứng" là **Titans thuần**: chỉ sửa lỗi thư viện, giữ nguyên mọi thứ khác.
+> - "Titans + cổng ghi có giám sát" có thêm **một loss phụ lúc train** (`write_mask_loss`, trọng số 0,5). Loss này dùng nhãn "token nào thuộc record" để dạy cổng ghi θ mở ở record và đóng ở haystack.
+>   - Cả paper Titans lẫn TTT-Linear đều không có tín hiệu giám sát này, nên bản đó **không phải so sánh ngang hàng** với TTT.
+>   - Khi test không dùng nhãn. Nhưng vì θ ở haystack bị ép về khoảng 5·10⁻⁶, haystack gần như không được ghi. Hệ quả là surprise trung bình ở haystack (2,20) cao hơn ở record (1,61), ngược với hai bản còn lại.
+> - Hai bản đã sửa (0,99M tham số) có nhiều hơn TTT-Linear (0,90M) khoảng 10% tham số.
 
 **So theo cặp với TTT-Linear** (CI 95% bootstrap trên cùng 100 câu hỏi mỗi ô):
 
