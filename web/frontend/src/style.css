@@ -62,3 +62,9 @@
 .source-pill{color:var(--source-text);border-color:var(--source-border);background:var(--source-bg)}
 .kaggle-card>p strong{color:var(--kaggle-highlight)}
 code{color:var(--code)}
+.app{--chart-a1:#c98bb0;--chart-a2:#9fb86a;--chart-a3:#d07a6a}
+.app.light{--chart-a1:#a2557f;--chart-a2:#5f7f2a;--chart-a3:#b04f3d}
+.seg-tabs{display:flex;gap:4px}.seg-tabs button{height:28px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--panel2);color:var(--muted);font:10px 'DM Mono';cursor:pointer}.seg-tabs button.active{color:var(--control-active-text,#e0c18d);border-color:var(--control-active-border,#9b7948);background:var(--control-active-bg,#332e25)}
+.note{font-size:10px;color:var(--muted);line-height:1.6;margin:6px 0 10px}.note b{color:var(--text)}
+.trace-strip{display:flex;align-items:flex-end;gap:1px;height:83px;margin-top:18px}.trace-strip i{flex:1;background:var(--chart-titans);border-radius:1px 1px 0 0;opacity:.7}
+@media(max-width:760px){.panel-title{flex-wrap:wrap}.seg-tabs{flex-wrap:wrap}}

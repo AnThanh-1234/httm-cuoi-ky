@@ -1,0 +1,133 @@
+repeat    {"n": 128, "r": 3}                 TTT-Linear           acc=0.904  hp={'lr': 0.03}  [0s]
+repeat    {"n": 128, "r": 3}                 Titans tuyến tính    acc=0.799  hp={'lr': 0.3, 'mom': None, 'decay': -30.0}  [2s]
+repeat    {"n": 128, "r": 3}                 TTT-MLP h256         acc=0.849  hp={'lr': 0.01}  [3s]
+repeat    {"n": 128, "r": 3}                 Titans MLP e4 (A2)   acc=0.984  hp={'lr': 0.1, 'mom': None, 'decay': -30.0}  [9s]
+repeat    {"n": 128, "r": 3}                 TTT-Linear + decay   acc=0.904  hp={'lr': 0.03}  [9s]
+repeat    {"n": 128, "r": 3}                 TTT-MLP h256 + decay acc=0.849  hp={'lr': 0.01}  [10s]
+repeat    {"n": 256, "r": 3}                 TTT-Linear           acc=0.607  hp={'lr': 0.1}  [11s]
+repeat    {"n": 256, "r": 3}                 Titans tuyến tính    acc=0.525  hp={'lr': 1.0, 'mom': None, 'decay': -30.0}  [18s]
+repeat    {"n": 256, "r": 3}                 TTT-MLP h256         acc=0.628  hp={'lr': 0.1}  [19s]
+repeat    {"n": 256, "r": 3}                 Titans MLP e4 (A2)   acc=0.878  hp={'lr': 0.1, 'mom': None, 'decay': -30.0}  [28s]
+repeat    {"n": 256, "r": 3}                 TTT-Linear + decay   acc=0.607  hp={'lr': 0.1}  [29s]
+repeat    {"n": 256, "r": 3}                 TTT-MLP h256 + decay acc=0.628  hp={'lr': 0.1}  [30s]
+repeat    {"n": 512, "r": 3}                 TTT-Linear           acc=0.288  hp={'lr': 0.01}  [31s]
+repeat    {"n": 512, "r": 3}                 Titans tuyến tính    acc=0.280  hp={'lr': 0.3, 'mom': None, 'decay': -30.0}  [42s]
+repeat    {"n": 512, "r": 3}                 TTT-MLP h256         acc=0.482  hp={'lr': 0.1}  [43s]
+repeat    {"n": 512, "r": 3}                 Titans MLP e4 (A2)   acc=0.697  hp={'lr': 0.3, 'mom': None, 'decay': -30.0}  [90s]
+repeat    {"n": 512, "r": 3}                 TTT-Linear + decay   acc=0.288  hp={'lr': 0.01}  [91s]
+repeat    {"n": 512, "r": 3}                 TTT-MLP h256 + decay acc=0.482  hp={'lr': 0.1}  [93s]
+repeat    {"n": 1024, "r": 3}                TTT-Linear           acc=0.116  hp={'lr': 0.03}  [95s]
+repeat    {"n": 1024, "r": 3}                Titans tuyến tính    acc=0.109  hp={'lr': 0.3, 'mom': None, 'decay': -30.0}  [124s]
+repeat    {"n": 1024, "r": 3}                TTT-MLP h256         acc=0.419  hp={'lr': 0.3}  [129s]
+repeat    {"n": 1024, "r": 3}                Titans MLP e4 (A2)   acc=0.476  hp={'lr': 0.3, 'mom': None, 'decay': -30.0}  [197s]
+repeat    {"n": 1024, "r": 3}                TTT-Linear + decay   acc=0.116  hp={'lr': 0.03}  [199s]
+repeat    {"n": 1024, "r": 3}                TTT-MLP h256 + decay acc=0.419  hp={'lr': 0.3}  [202s]
+repeat    {"n": 512, "r": 1}                 TTT-Linear           acc=0.245  hp={'lr': 0.03}  [202s]
+repeat    {"n": 512, "r": 1}                 Titans tuyến tính    acc=0.135  hp={'lr': 1.0, 'mom': None, 'decay': -30.0}  [207s]
+repeat    {"n": 512, "r": 1}                 TTT-MLP h256         acc=0.182  hp={'lr': 0.03}  [208s]
+repeat    {"n": 512, "r": 1}                 Titans MLP e4 (A2)   acc=0.155  hp={'lr': 0.3, 'mom': None, 'decay': -30.0}  [218s]
+repeat    {"n": 512, "r": 1}                 TTT-Linear + decay   acc=0.245  hp={'lr': 0.03}  [218s]
+repeat    {"n": 512, "r": 1}                 TTT-MLP h256 + decay acc=0.182  hp={'lr': 0.03}  [219s]
+overwrite {"n": 32, "u": 16}                 TTT-Linear           acc=0.250 stale=0.427  hp={'lr': 0.03}  [219s]
+overwrite {"n": 32, "u": 16}                 Titans tuyến tính    acc=0.573 stale=0.260 (tắt quên: 0.260)  hp={'lr': 0.3, 'mom': None, 'decay': -4.0}  [224s]
+overwrite {"n": 32, "u": 16}                 TTT-MLP h256         acc=0.396 stale=0.302  hp={'lr': 0.03}  [225s]
+overwrite {"n": 32, "u": 16}                 Titans MLP e4 (A2)   acc=0.708 stale=0.198 (tắt quên: 0.365)  hp={'lr': 0.1, 'mom': None, 'decay': -4.0}  [232s]
+overwrite {"n": 32, "u": 16}                 TTT-Linear + decay   acc=0.677 stale=0.188  hp={'lr': 3.0, 'decay': 0.11920292202211755}  [233s]
+overwrite {"n": 32, "u": 16}                 TTT-MLP h256 + decay acc=0.479 stale=0.240  hp={'lr': 0.1, 'decay': 0.01798620996209156}  [234s]
+overwrite {"n": 64, "u": 16}                 TTT-Linear           acc=0.250 stale=0.255  hp={'lr': 0.03}  [235s]
+overwrite {"n": 64, "u": 16}                 Titans tuyến tính    acc=0.573 stale=0.083 (tắt quên: 0.052)  hp={'lr': 0.1, 'mom': None, 'decay': -4.0}  [245s]
+overwrite {"n": 64, "u": 16}                 TTT-MLP h256         acc=0.380 stale=0.208  hp={'lr': 0.03}  [246s]
+overwrite {"n": 64, "u": 16}                 Titans MLP e4 (A2)   acc=0.516 stale=0.198 (tắt quên: 0.464)  hp={'lr': 0.3, 'mom': None, 'decay': -6.0}  [265s]
+overwrite {"n": 64, "u": 16}                 TTT-Linear + decay   acc=0.651 stale=0.078  hp={'lr': 0.1, 'decay': 0.01798620996209156}  [266s]
+overwrite {"n": 64, "u": 16}                 TTT-MLP h256 + decay acc=0.406 stale=0.182  hp={'lr': 0.03, 'decay': 0.0003353501304664781}  [268s]
+overwrite {"n": 64, "u": 64}                 TTT-Linear           acc=0.062 stale=0.125  hp={'lr': 0.03}  [271s]
+overwrite {"n": 64, "u": 64}                 Titans tuyến tính    acc=0.620 stale=0.094 (tắt quên: 0.000)  hp={'lr': 0.001, 'mom': None, 'decay': -4.0}  [311s]
+overwrite {"n": 64, "u": 64}                 TTT-MLP h256         acc=0.229 stale=0.198  hp={'lr': 0.1}  [316s]
+overwrite {"n": 64, "u": 64}                 Titans MLP e4 (A2)   acc=0.505 stale=0.156 (tắt quên: 0.276)  hp={'lr': 0.3, 'mom': None, 'decay': -6.0}  [443s]
+overwrite {"n": 64, "u": 64}                 TTT-Linear + decay   acc=0.620 stale=0.078  hp={'lr': 0.001, 'decay': 0.01798620996209156}  [448s]
+overwrite {"n": 64, "u": 64}                 TTT-MLP h256 + decay acc=0.745 stale=0.057  hp={'lr': 3.0, 'decay': 0.01798620996209156}  [457s]
+overwrite {"n": 256, "u": 16}                TTT-Linear           acc=0.091 stale=0.052  hp={'lr': 0.03}  [460s]
+overwrite {"n": 256, "u": 16}                Titans tuyến tính    acc=0.306 stale=0.005 (tắt quên: 0.001)  hp={'lr': 0.001, 'mom': None, 'decay': -4.0}  [502s]
+overwrite {"n": 256, "u": 16}                TTT-MLP h256         acc=0.272 stale=0.052  hp={'lr': 0.1}  [507s]
+overwrite {"n": 256, "u": 16}                Titans MLP e4 (A2)   acc=0.342 stale=0.036 (tắt quên: 0.245)  hp={'lr': 0.1, 'mom': None, 'decay': -6.0}  [640s]
+overwrite {"n": 256, "u": 16}                TTT-Linear + decay   acc=0.305 stale=0.009  hp={'lr': 0.001, 'decay': 0.01798620996209156}  [645s]
+overwrite {"n": 256, "u": 16}                TTT-MLP h256 + decay acc=0.345 stale=0.039  hp={'lr': 0.3, 'decay': 0.0024726231566347743}  [653s]
+cluster   {"n": 64, "sigma": 0.5, "r": 1}    TTT-Linear           acc=0.396  hp={'lr': 0.03}  [653s]
+cluster   {"n": 64, "sigma": 0.5, "r": 1}    Titans tuyến tính    acc=0.245  hp={'lr': 0.3, 'mom': None, 'decay': -30.0}  [654s]
+cluster   {"n": 64, "sigma": 0.5, "r": 1}    TTT-MLP h256         acc=0.250  hp={'lr': 0.01}  [654s]
+cluster   {"n": 64, "sigma": 0.5, "r": 1}    Titans MLP e4 (A2)   acc=0.391  hp={'lr': 0.1, 'mom': None, 'decay': -30.0}  [655s]
+cluster   {"n": 64, "sigma": 0.5, "r": 1}    TTT-Linear + decay   acc=0.396  hp={'lr': 0.03}  [655s]
+cluster   {"n": 64, "sigma": 0.5, "r": 1}    TTT-MLP h256 + decay acc=0.250  hp={'lr': 0.01}  [655s]
+cluster   {"n": 256, "sigma": 0.5, "r": 3}   TTT-Linear           acc=0.159  hp={'lr': 0.03}  [655s]
+cluster   {"n": 256, "sigma": 0.5, "r": 3}   Titans tuyến tính    acc=0.135  hp={'lr': 1.0, 'mom': None, 'decay': -30.0}  [660s]
+cluster   {"n": 256, "sigma": 0.5, "r": 3}   TTT-MLP h256         acc=0.115  hp={'lr': 0.01}  [660s]
+cluster   {"n": 256, "sigma": 0.5, "r": 3}   Titans MLP e4 (A2)   acc=0.172  hp={'lr': 0.1, 'mom': None, 'decay': -30.0}  [670s]
+cluster   {"n": 256, "sigma": 0.5, "r": 3}   TTT-Linear + decay   acc=0.159  hp={'lr': 0.03}  [670s]
+cluster   {"n": 256, "sigma": 0.5, "r": 3}   TTT-MLP h256 + decay acc=0.115  hp={'lr': 0.01}  [671s]
+cluster   {"n": 64, "sigma": 0.25, "r": 1}   TTT-Linear           acc=0.307  hp={'lr': 0.03}  [671s]
+cluster   {"n": 64, "sigma": 0.25, "r": 1}   Titans tuyến tính    acc=0.219  hp={'lr': 0.3, 'mom': None, 'decay': -30.0}  [672s]
+cluster   {"n": 64, "sigma": 0.25, "r": 1}   TTT-MLP h256         acc=0.198  hp={'lr': 0.01}  [672s]
+cluster   {"n": 64, "sigma": 0.25, "r": 1}   Titans MLP e4 (A2)   acc=0.292  hp={'lr': 0.1, 'mom': None, 'decay': -30.0}  [673s]
+cluster   {"n": 64, "sigma": 0.25, "r": 1}   TTT-Linear + decay   acc=0.307  hp={'lr': 0.03}  [673s]
+cluster   {"n": 64, "sigma": 0.25, "r": 1}   TTT-MLP h256 + decay acc=0.198  hp={'lr': 0.01}  [673s]
+cluster   {"n": 256, "sigma": 0.25, "r": 3}  TTT-Linear           acc=0.092  hp={'lr': 0.03}  [674s]
+cluster   {"n": 256, "sigma": 0.25, "r": 3}  Titans tuyến tính    acc=0.085  hp={'lr': 0.3, 'mom': None, 'decay': -30.0}  [678s]
+cluster   {"n": 256, "sigma": 0.25, "r": 3}  TTT-MLP h256         acc=0.065  hp={'lr': 1.0}  [679s]
+cluster   {"n": 256, "sigma": 0.25, "r": 3}  Titans MLP e4 (A2)   acc=0.085  hp={'lr': 0.03, 'mom': None, 'decay': -30.0}  [688s]
+cluster   {"n": 256, "sigma": 0.25, "r": 3}  TTT-Linear + decay   acc=0.092  hp={'lr': 0.03}  [689s]
+cluster   {"n": 256, "sigma": 0.25, "r": 3}  TTT-MLP h256 + decay acc=0.065  hp={'lr': 1.0}  [689s]
+
+Titans − TTT cùng ngân sách (1 = mọi seed Titans cao hơn, -1 = ngược lại, 0 = chồng lấn)
+  cluster   {"n": 256, "r": 3, "sigma": 0.25}  Titans tuyến tính    − TTT-Linear              -0.8 đ%  → 0
+  cluster   {"n": 256, "r": 3, "sigma": 0.25}  Titans MLP e4 (A2)   − TTT-MLP h256            +2.0 đ%  → 0
+  cluster   {"n": 256, "r": 3, "sigma": 0.25}  Titans tuyến tính    − TTT-Linear + decay      -0.8 đ%  → 0
+  cluster   {"n": 256, "r": 3, "sigma": 0.25}  Titans MLP e4 (A2)   − TTT-MLP h256 + decay    +2.0 đ%  → 0
+  cluster   {"n": 256, "r": 3, "sigma": 0.5}   Titans tuyến tính    − TTT-Linear              -2.3 đ%  → 0
+  cluster   {"n": 256, "r": 3, "sigma": 0.5}   Titans MLP e4 (A2)   − TTT-MLP h256            +5.7 đ%  → 1
+  cluster   {"n": 256, "r": 3, "sigma": 0.5}   Titans tuyến tính    − TTT-Linear + decay      -2.3 đ%  → 0
+  cluster   {"n": 256, "r": 3, "sigma": 0.5}   Titans MLP e4 (A2)   − TTT-MLP h256 + decay    +5.7 đ%  → 1
+  cluster   {"n": 64, "r": 1, "sigma": 0.25}   Titans tuyến tính    − TTT-Linear              -8.9 đ%  → -1
+  cluster   {"n": 64, "r": 1, "sigma": 0.25}   Titans MLP e4 (A2)   − TTT-MLP h256            +9.4 đ%  → 1
+  cluster   {"n": 64, "r": 1, "sigma": 0.25}   Titans tuyến tính    − TTT-Linear + decay      -8.9 đ%  → -1
+  cluster   {"n": 64, "r": 1, "sigma": 0.25}   Titans MLP e4 (A2)   − TTT-MLP h256 + decay    +9.4 đ%  → 1
+  cluster   {"n": 64, "r": 1, "sigma": 0.5}    Titans tuyến tính    − TTT-Linear             -15.1 đ%  → -1
+  cluster   {"n": 64, "r": 1, "sigma": 0.5}    Titans MLP e4 (A2)   − TTT-MLP h256           +14.1 đ%  → 1
+  cluster   {"n": 64, "r": 1, "sigma": 0.5}    Titans tuyến tính    − TTT-Linear + decay     -15.1 đ%  → -1
+  cluster   {"n": 64, "r": 1, "sigma": 0.5}    Titans MLP e4 (A2)   − TTT-MLP h256 + decay   +14.1 đ%  → 1
+  overwrite {"n": 256, "u": 16}                Titans tuyến tính    − TTT-Linear             +21.5 đ%  → 1
+  overwrite {"n": 256, "u": 16}                Titans MLP e4 (A2)   − TTT-MLP h256            +7.0 đ%  → 1
+  overwrite {"n": 256, "u": 16}                Titans tuyến tính    − TTT-Linear + decay      +0.1 đ%  → 0
+  overwrite {"n": 256, "u": 16}                Titans MLP e4 (A2)   − TTT-MLP h256 + decay    -0.3 đ%  → 0
+  overwrite {"n": 32, "u": 16}                 Titans tuyến tính    − TTT-Linear             +32.3 đ%  → 1
+  overwrite {"n": 32, "u": 16}                 Titans MLP e4 (A2)   − TTT-MLP h256           +31.3 đ%  → 1
+  overwrite {"n": 32, "u": 16}                 Titans tuyến tính    − TTT-Linear + decay     -10.4 đ%  → 0
+  overwrite {"n": 32, "u": 16}                 Titans MLP e4 (A2)   − TTT-MLP h256 + decay   +22.9 đ%  → 0
+  overwrite {"n": 64, "u": 16}                 Titans tuyến tính    − TTT-Linear             +32.3 đ%  → 1
+  overwrite {"n": 64, "u": 16}                 Titans MLP e4 (A2)   − TTT-MLP h256           +13.5 đ%  → 0
+  overwrite {"n": 64, "u": 16}                 Titans tuyến tính    − TTT-Linear + decay      -7.8 đ%  → 0
+  overwrite {"n": 64, "u": 16}                 Titans MLP e4 (A2)   − TTT-MLP h256 + decay   +10.9 đ%  → 0
+  overwrite {"n": 64, "u": 64}                 Titans tuyến tính    − TTT-Linear             +55.7 đ%  → 1
+  overwrite {"n": 64, "u": 64}                 Titans MLP e4 (A2)   − TTT-MLP h256           +27.6 đ%  → 1
+  overwrite {"n": 64, "u": 64}                 Titans tuyến tính    − TTT-Linear + decay      +0.0 đ%  → 0
+  overwrite {"n": 64, "u": 64}                 Titans MLP e4 (A2)   − TTT-MLP h256 + decay   -24.0 đ%  → -1
+  repeat    {"n": 1024, "r": 3}                Titans tuyến tính    − TTT-Linear              -0.7 đ%  → 0
+  repeat    {"n": 1024, "r": 3}                Titans MLP e4 (A2)   − TTT-MLP h256            +5.7 đ%  → 1
+  repeat    {"n": 1024, "r": 3}                Titans tuyến tính    − TTT-Linear + decay      -0.7 đ%  → 0
+  repeat    {"n": 1024, "r": 3}                Titans MLP e4 (A2)   − TTT-MLP h256 + decay    +5.7 đ%  → 1
+  repeat    {"n": 128, "r": 3}                 Titans tuyến tính    − TTT-Linear             -10.4 đ%  → -1
+  repeat    {"n": 128, "r": 3}                 Titans MLP e4 (A2)   − TTT-MLP h256           +13.5 đ%  → 1
+  repeat    {"n": 128, "r": 3}                 Titans tuyến tính    − TTT-Linear + decay     -10.4 đ%  → -1
+  repeat    {"n": 128, "r": 3}                 Titans MLP e4 (A2)   − TTT-MLP h256 + decay   +13.5 đ%  → 1
+  repeat    {"n": 256, "r": 3}                 Titans tuyến tính    − TTT-Linear              -8.2 đ%  → -1
+  repeat    {"n": 256, "r": 3}                 Titans MLP e4 (A2)   − TTT-MLP h256           +25.0 đ%  → 1
+  repeat    {"n": 256, "r": 3}                 Titans tuyến tính    − TTT-Linear + decay      -8.2 đ%  → -1
+  repeat    {"n": 256, "r": 3}                 Titans MLP e4 (A2)   − TTT-MLP h256 + decay   +25.0 đ%  → 1
+  repeat    {"n": 512, "r": 1}                 Titans tuyến tính    − TTT-Linear             -10.9 đ%  → -1
+  repeat    {"n": 512, "r": 1}                 Titans MLP e4 (A2)   − TTT-MLP h256            -2.7 đ%  → -1
+  repeat    {"n": 512, "r": 1}                 Titans tuyến tính    − TTT-Linear + decay     -10.9 đ%  → -1
+  repeat    {"n": 512, "r": 1}                 Titans MLP e4 (A2)   − TTT-MLP h256 + decay    -2.7 đ%  → -1
+  repeat    {"n": 512, "r": 3}                 Titans tuyến tính    − TTT-Linear              -0.8 đ%  → 0
+  repeat    {"n": 512, "r": 3}                 Titans MLP e4 (A2)   − TTT-MLP h256           +21.5 đ%  → 1
+  repeat    {"n": 512, "r": 3}                 Titans tuyến tính    − TTT-Linear + decay      -0.8 đ%  → 0
+  repeat    {"n": 512, "r": 3}                 Titans MLP e4 (A2)   − TTT-MLP h256 + decay   +21.5 đ%  → 1
+đã ghi scenarios_fair.json (689s)

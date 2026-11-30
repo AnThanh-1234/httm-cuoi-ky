@@ -4,3 +4,12 @@
 *.env.bak
 
 # Kaggle demo artifacts
+/.kaggle-demo/
+
+# Generated / scratch
+notebooks/build/
+.scratch_*/
+__pycache__/
+
+# Checkpoint mới sinh từ Kaggle: không commit (tải lại từ output kernel)
+result/**/*.pt

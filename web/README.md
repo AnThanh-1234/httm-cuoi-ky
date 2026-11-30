@@ -33,8 +33,8 @@ Vite chạy ở <http://localhost:5173>, FastAPI ở <http://localhost:8000>. Vi
 
 Đặt các checkpoint vào `models/` (thư mục đã được giữ khỏi Git), rồi cài thêm phụ thuộc mô hình bằng `pip install -r backend/requirements-models.txt`:
 
-- `titans_vi_memory.pt` hoặc `titans_v2.pt`
-- `ttt_linear_vi_memory.pt` hoặc `ttt_linear_v2.pt`
+- `titans_v3.pt`, `titans_v2.pt` hoặc `titans_vi_memory.pt` (ưu tiên theo thứ tự này)
+- `ttt_linear_v3.pt`, `ttt_linear_v2.pt` hoặc `ttt_linear_vi_memory.pt`
 - tùy chọn `ttt_mlp_v2.pt`
 
 Sau khi cache backbone Qwen, có thể chạy offline:
@@ -44,6 +44,24 @@ MOCK=0 make dev
 ```
 
 Thiết lập `DEVICE=cuda` hoặc `DEVICE=cpu`, `MODELS_DIR`, `BACKBONE` và `OFFLINE=1` nếu cần. Lần khởi tạo đầu có thể tải Qwen từ Hugging Face. API sẽ báo lỗi rõ nếu thiếu gói phụ thuộc, backbone hoặc checkpoint.
+
+## Chạy lại FactMix trên một tài khoản Kaggle khác
+
+1. Tải [notebook train và xuất báo cáo](reference/notebooks/titans_factmix_retrieval_run.ipynb).
+2. Tạo một dataset Kaggle riêng tư bằng hai tệp có sẵn trong repo, [`data_vi.pt`](../result/titans/data_vi.pt) và [`titans_vi_memory.pt`](../result/titans/ckpt_titans/titans_vi_memory.pt). Giữ nguyên tên hai tệp.
+3. Import notebook vào Kaggle, bấm **Add Input** để gắn dataset vừa tạo, bật **Internet**, rồi chọn **Save Version → Save & Run All** với GPU T4 hoặc GPU tương đương có sẵn.
+4. Khi Kaggle báo **Complete**, tải Output. Các tệp chính gồm `titans_factmix_candidate.pt`, `eval_factmix_candidate.json`, `factmix_ab_summary.csv` và `web_case_731.csv`. Báo cáo A/B so sánh với checkpoint Titans gốc ở năm khoảng cách.
+
+Notebook dùng tài khoản và dataset của người chạy. Các tệp QA, tập validation và test được tạo hoặc nạp trong notebook. Lượt train đầy đủ có ngân sách tối đa 3.000 bước.
+
+## Notebook S-NIAH v3 (Bước A, Bước B)
+
+Mã nguồn notebook nằm ở `notebooks/src/`; `python notebooks/build.py` dựng `.ipynb` và chép vào thư mục kernel Kaggle.
+
+1. **Bước A** · `titans_sniah_mechanism`: memory Titans đứng riêng (không Qwen) trên S-NIAH-PK/N/W và MK-NIAH ở 1K–16K token, có ablation như bảng 4 của paper (memory tuyến tính, bỏ momentum, bỏ weight decay, TTT-Linear, chỉ SWA). Output: `sniah_results.json`, `mech_trace.json`.
+2. **Bước B** · `titans_qwen_sniah_v3` và `ttt_qwen_sniah_v3`: adapter v3 trên Qwen đóng băng, train trên mọi khoảng cách 0–7 segment, đánh giá S-NIAH tiếng Việt bằng top-1 và exact match. Output: `titans_v3.pt` / `ttt_linear_v3.pt` và `eval_{kind}_v3.json`.
+3. **Bước A2** · `titans_sniah_a2` (2 kernel, chia 6 biến thể): ba phép thử mà paper dùng để giải thích lợi thế của Titans, gồm quét dung lượng MQAR, haystack văn bản thật và ghi đè giá trị. Ghép output bằng `python notebooks/merge_a2.py <p1.json> <p2.json>` để ra `docs/sniah_a2_results.json`.
+4. Chép các file JSON vào `docs/` và checkpoint vào `models/`, rồi khởi động lại backend. Trang **Bằng chứng S-NIAH** hiển thị kết quả, còn trang **Kiểm tra truy xuất** tự dùng checkpoint v3.
 
 ## Build và kiểm tra
 

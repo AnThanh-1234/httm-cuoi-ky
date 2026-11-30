@@ -176,10 +176,14 @@ class Engine:
 
     def score(self, mode, prompt, candidates, state=None, context_ids=None, mean=False):
         """Xếp hạng ứng viên theo logP (tổng, hoặc trung bình theo token nếu mean=True)."""
+        prompt = prompt.rstrip()
         pi = self.encode(prompt)
         rows = []
         for c in candidates:
-            lp = self.token_logprobs(mode, pi, self.encode(c), state, context_ids)
+            combined = self.encode(prompt + " " + c.lstrip())
+            if combined[:len(pi)] != pi or len(combined) == len(pi):
+                raise ValueError("Không xác định được ranh giới token giữa câu hỏi và đáp án.")
+            lp = self.token_logprobs(mode, pi, combined[len(pi):], state, context_ids)
             rows.append(dict(candidate=c, logp=float(lp.sum()), logp_mean=float(lp.mean()), n_tokens=len(lp)))
         rows.sort(key=lambda r: -(r["logp_mean"] if mean else r["logp"]))
         for i, r in enumerate(rows):
