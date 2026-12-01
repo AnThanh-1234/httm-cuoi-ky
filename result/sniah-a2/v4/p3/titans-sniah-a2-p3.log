@@ -1,0 +1,108 @@
+[{"stream_name":"stderr","time":6.037241969,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.037293618,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":6.813922513,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.813956282,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.813959808,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.813962291,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.374696931,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.374735317,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.374740527,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.37474467,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":19.79210936,"data":"device: cuda | part: p3 | variants: ['titans_lowbias', 'titans_surprise']\n"}
+,{"stream_name":"stdout","time":21.190732387,"data":"văn bản thật: 12,337,152 token | phủ bởi 1023 từ: 83.5%\n"}
+,{"stream_name":"stdout","time":21.190754939,"data":"ví dụ overwrite, 30 token cuối: [856, 492, 471, 89, 145, 1103, 112, 81, 88, 109, 126, 81, 3, 1, 56, 63, 2, 1109, 1111, 1112, 4, 3, 1, 48, 61, 2, 1112, 1110, 1111, 4] | giá trị cũ của khóa hỏi đầu: [[1113, 1111, 1110], [1104, 1112, 1104], [1110, 1109, 1110]]\n"}
+,{"stream_name":"stdout","time":29.705959643,"data":"titans_lowbias tham số: 0.988M | trạng thái memory: 65,664\n"}
+,{"stream_name":"stdout","time":29.706008311,"data":"titans_surprise tham số: 0.988M | trạng thái memory: 65,664\n"}
+,{"stream_name":"stdout","time":35.384982648,"data":"  dò bộ nhớ mem_batch=16, L=4096: OOM\n"}
+,{"stream_name":"stdout","time":38.246807428,"data":"  dò bộ nhớ mem_batch=32, L=4096: vừa\n"}
+,{"stream_name":"stdout","time":38.246846273,"data":"MEM_BATCH = 32 | TRAIN_LENS = [512, 1024, 2048, 4096]\n"}
+,{"stream_name":"stdout","time":38.44744404,"data":"=== titans_lowbias · seed 0 ===\n"}
+,{"stream_name":"stdout","time":39.125351795,"data":"  [titans_lowbias s0] bước     0 mqar      L=  512 loss_đáp_án=7.258 | micro≤16384 token | OOM 0 | 0.0 phút\n"}
+,{"stream_name":"stdout","time":87.06063053,"data":"  [titans_lowbias s0] bước   100 niah      L=  512 loss_đáp_án=2.361 | micro≤16384 token | OOM 0 | 0.8 phút\n"}
+,{"stream_name":"stdout","time":136.013868321,"data":"  [titans_lowbias s0] bước   200 overwrite L=  512 loss_đáp_án=2.312 | micro≤16384 token | OOM 0 | 1.6 phút\n"}
+,{"stream_name":"stdout","time":184.469952511,"data":"  [titans_lowbias s0] bước   300 mqar      L=  512 loss_đáp_án=2.297 | micro≤16384 token | OOM 0 | 2.4 phút\n"}
+,{"stream_name":"stdout","time":242.326607861,"data":"  [titans_lowbias s0] bước   400 niah      L= 1024 loss_đáp_án=2.257 | micro≤16384 token | OOM 0 | 3.4 phút\n"}
+,{"stream_name":"stdout","time":303.006915439,"data":"  [titans_lowbias s0] bước   500 overwrite L= 1024 loss_đáp_án=2.306 | micro≤16384 token | OOM 0 | 4.4 phút\n"}
+,{"stream_name":"stdout","time":362.792847525,"data":"  [titans_lowbias s0] bước   600 mqar      L=  512 loss_đáp_án=2.231 | micro≤16384 token | OOM 0 | 5.4 phút\n"}
+,{"stream_name":"stdout","time":458.409113586,"data":"  [titans_lowbias s0] bước   700 niah      L= 1024 loss_đáp_án=1.992 | micro≤8192 token | OOM 1 | 7.0 phút\n"}
+,{"stream_name":"stdout","time":601.675166163,"data":"  [titans_lowbias s0] bước   800 overwrite L= 1024 loss_đáp_án=2.237 | micro≤8192 token | OOM 1 | 9.4 phút\n"}
+,{"stream_name":"stdout","time":735.947748217,"data":"  [titans_lowbias s0] bước   900 mqar      L= 2048 loss_đáp_án=2.288 | micro≤8192 token | OOM 1 | 11.6 phút\n"}
+,{"stream_name":"stdout","time":902.857472325,"data":"  [titans_lowbias s0] bước  1000 niah      L= 4096 loss_đáp_án=1.934 | micro≤4096 token | OOM 2 | 14.4 phút\n"}
+,{"stream_name":"stdout","time":1357.977495494,"data":"  [titans_lowbias s0] bước  1100 overwrite L= 2048 loss_đáp_án=2.061 | micro≤4096 token | OOM 2 | 22.0 phút\n"}
+,{"stream_name":"stdout","time":1818.227266827,"data":"  [titans_lowbias s0] bước  1200 mqar      L= 2048 loss_đáp_án=2.247 | micro≤4096 token | OOM 2 | 29.7 phút\n"}
+,{"stream_name":"stdout","time":2263.176533066,"data":"  [titans_lowbias s0] bước  1300 niah      L= 1024 loss_đáp_án=1.712 | micro≤4096 token | OOM 2 | 37.1 phút\n"}
+,{"stream_name":"stdout","time":2643.925959092,"data":"  [titans_lowbias s0] bước  1400 overwrite L= 1024 loss_đáp_án=2.187 | micro≤4096 token | OOM 2 | 43.4 phút\n"}
+,{"stream_name":"stdout","time":3101.92692374,"data":"  [titans_lowbias s0] bước  1500 mqar      L= 2048 loss_đáp_án=2.270 | micro≤4096 token | OOM 2 | 51.1 phút\n"}
+,{"stream_name":"stdout","time":3558.006454394,"data":"  [titans_lowbias s0] bước  1600 niah      L=  512 loss_đáp_án=1.650 | micro≤4096 token | OOM 2 | 58.7 phút\n"}
+,{"stream_name":"stdout","time":3957.951695233,"data":"  [titans_lowbias s0] bước  1700 overwrite L=  512 loss_đáp_án=2.128 | micro≤4096 token | OOM 2 | 65.3 phút\n"}
+,{"stream_name":"stdout","time":4404.238640168,"data":"  [titans_lowbias s0] bước  1800 mqar      L= 2048 loss_đáp_án=2.242 | micro≤4096 token | OOM 2 | 72.8 phút\n"}
+,{"stream_name":"stdout","time":4837.208220484,"data":"  [titans_lowbias s0] bước  1900 niah      L=  512 loss_đáp_án=1.544 | micro≤4096 token | OOM 2 | 80.0 phút\n"}
+,{"stream_name":"stdout","time":5260.635640555,"data":"  [titans_lowbias s0] bước  1999 niah      L=  512 loss_đáp_án=1.595 | micro≤4096 token | OOM 2 | 87.0 phút\n"}
+,{"stream_name":"stdout","time":5324.729373126,"data":"  mqar|8192|8            acc=0.005\n"}
+,{"stream_name":"stdout","time":5388.311459617,"data":"  mqar|8192|32           acc=0.001\n"}
+,{"stream_name":"stdout","time":5452.383360056,"data":"  mqar|8192|128          acc=0.001\n"}
+,{"stream_name":"stdout","time":5516.700170993,"data":"  mqar|8192|512          acc=0.001\n"}
+,{"stream_name":"stdout","time":5518.326613639,"data":"  niah|1024|1            acc=0.000\n"}
+,{"stream_name":"stdout","time":5523.29998343,"data":"  niah|2048|1            acc=0.000\n"}
+,{"stream_name":"stdout","time":5540.474473129,"data":"  niah|4096|1            acc=0.000\n"}
+,{"stream_name":"stdout","time":5604.209540653,"data":"  niah|8192|1            acc=0.000\n"}
+,{"stream_name":"stdout","time":5852.771992926,"data":"  niah|16384|1           acc=0.000\n"}
+,{"stream_name":"stdout","time":5857.720868597,"data":"  overwrite|2048|1       acc=0.010 stale=0.000\n"}
+,{"stream_name":"stdout","time":5862.732437076,"data":"  overwrite|2048|4       acc=0.005 stale=0.000\n"}
+,{"stream_name":"stdout","time":5868.002251185,"data":"  overwrite|2048|16      acc=0.000 stale=0.020\n"}
+,{"stream_name":"stdout","time":5931.594168145,"data":"  overwrite|8192|1       acc=0.000 stale=0.000\n"}
+,{"stream_name":"stdout","time":5995.253816986,"data":"  overwrite|8192|4       acc=0.000 stale=0.005\n"}
+,{"stream_name":"stdout","time":6059.161002994,"data":"  overwrite|8192|16      acc=0.000 stale=0.035\n"}
+,{"stream_name":"stdout","time":6059.448950584,"data":"  tổng: 100.3 phút\n"}
+,{"stream_name":"stdout","time":6059.448984591,"data":"=== titans_surprise · seed 0 ===\n"}
+,{"stream_name":"stdout","time":6059.98483145,"data":"  [titans_surprise s0] bước     0 mqar      L=  512 loss_đáp_án=7.260 | micro≤16384 token | OOM 0 | 0.0 phút\n"}
+,{"stream_name":"stdout","time":6108.79362822,"data":"  [titans_surprise s0] bước   100 niah      L=  512 loss_đáp_án=2.366 | micro≤16384 token | OOM 0 | 0.8 phút\n"}
+,{"stream_name":"stdout","time":6157.606613306,"data":"  [titans_surprise s0] bước   200 overwrite L=  512 loss_đáp_án=2.307 | micro≤16384 token | OOM 0 | 1.6 phút\n"}
+,{"stream_name":"stdout","time":6206.36919799,"data":"  [titans_surprise s0] bước   300 mqar      L=  512 loss_đáp_án=2.286 | micro≤16384 token | OOM 0 | 2.4 phút\n"}
+,{"stream_name":"stdout","time":6264.474151037,"data":"  [titans_surprise s0] bước   400 niah      L= 1024 loss_đáp_án=1.753 | micro≤16384 token | OOM 0 | 3.4 phút\n"}
+,{"stream_name":"stdout","time":6325.286406715,"data":"  [titans_surprise s0] bước   500 overwrite L= 1024 loss_đáp_án=2.247 | micro≤16384 token | OOM 0 | 4.4 phút\n"}
+,{"stream_name":"stdout","time":6385.339296284,"data":"  [titans_surprise s0] bước   600 mqar      L=  512 loss_đáp_án=2.127 | micro≤16384 token | OOM 0 | 5.4 phút\n"}
+,{"stream_name":"stdout","time":6482.148749131,"data":"  [titans_surprise s0] bước   700 niah      L= 1024 loss_đáp_án=1.746 | micro≤8192 token | OOM 1 | 7.0 phút\n"}
+,{"stream_name":"stdout","time":6627.986151945,"data":"  [titans_surprise s0] bước   800 overwrite L= 1024 loss_đáp_án=2.212 | micro≤8192 token | OOM 1 | 9.5 phút\n"}
+,{"stream_name":"stdout","time":6765.124603657,"data":"  [titans_surprise s0] bước   900 mqar      L= 2048 loss_đáp_án=2.220 | micro≤8192 token | OOM 1 | 11.8 phút\n"}
+,{"stream_name":"stdout","time":6934.777190981,"data":"  [titans_surprise s0] bước  1000 niah      L= 4096 loss_đáp_án=1.421 | micro≤4096 token | OOM 2 | 14.6 phút\n"}
+,{"stream_name":"stdout","time":7396.427728963,"data":"  [titans_surprise s0] bước  1100 overwrite L= 2048 loss_đáp_án=2.090 | micro≤4096 token | OOM 2 | 22.3 phút\n"}
+,{"stream_name":"stdout","time":7863.276906243,"data":"  [titans_surprise s0] bước  1200 mqar      L= 2048 loss_đáp_án=2.151 | micro≤4096 token | OOM 2 | 30.1 phút\n"}
+,{"stream_name":"stdout","time":8313.069448323,"data":"  [titans_surprise s0] bước  1300 niah      L= 1024 loss_đáp_án=1.318 | micro≤4096 token | OOM 2 | 37.6 phút\n"}
+,{"stream_name":"stdout","time":8700.464656749,"data":"  [titans_surprise s0] bước  1400 overwrite L= 1024 loss_đáp_án=2.055 | micro≤4096 token | OOM 2 | 44.0 phút\n"}
+,{"stream_name":"stdout","time":9164.363635775,"data":"  [titans_surprise s0] bước  1500 mqar      L= 2048 loss_đáp_án=2.099 | micro≤4096 token | OOM 2 | 51.7 phút\n"}
+,{"stream_name":"stdout","time":9628.293288631,"data":"  [titans_surprise s0] bước  1600 niah      L=  512 loss_đáp_án=1.061 | micro≤4096 token | OOM 2 | 59.5 phút\n"}
+,{"stream_name":"stdout","time":10036.38709406,"data":"  [titans_surprise s0] bước  1700 overwrite L=  512 loss_đáp_án=1.873 | micro≤4096 token | OOM 2 | 66.3 phút\n"}
+,{"stream_name":"stdout","time":10494.137734149,"data":"  [titans_surprise s0] bước  1800 mqar      L= 2048 loss_đáp_án=2.127 | micro≤4096 token | OOM 2 | 73.9 phút\n"}
+,{"stream_name":"stdout","time":10936.996907672,"data":"  [titans_surprise s0] bước  1900 niah      L=  512 loss_đáp_án=0.989 | micro≤4096 token | OOM 2 | 81.3 phút\n"}
+,{"stream_name":"stdout","time":11367.764545837,"data":"  [titans_surprise s0] bước  1999 niah      L=  512 loss_đáp_án=1.096 | micro≤4096 token | OOM 2 | 88.5 phút\n"}
+,{"stream_name":"stdout","time":11432.275648557,"data":"  mqar|8192|8            acc=0.018\n"}
+,{"stream_name":"stdout","time":11497.019201606,"data":"  mqar|8192|32           acc=0.004\n"}
+,{"stream_name":"stdout","time":11561.891394719,"data":"  mqar|8192|128          acc=0.001\n"}
+,{"stream_name":"stdout","time":11627.10928951,"data":"  mqar|8192|512          acc=0.000\n"}
+,{"stream_name":"stdout","time":11628.753810429,"data":"  niah|1024|1            acc=0.000\n"}
+,{"stream_name":"stdout","time":11633.77042267,"data":"  niah|2048|1            acc=0.000\n"}
+,{"stream_name":"stdout","time":11651.102789213,"data":"  niah|4096|1            acc=0.020\n"}
+,{"stream_name":"stdout","time":11715.78643053,"data":"  niah|8192|1            acc=0.000\n"}
+,{"stream_name":"stdout","time":11967.510655638,"data":"  niah|16384|1           acc=0.000\n"}
+,{"stream_name":"stdout","time":11972.569533548,"data":"  overwrite|2048|1       acc=0.045 stale=0.000\n"}
+,{"stream_name":"stdout","time":11977.655938787,"data":"  overwrite|2048|4       acc=0.015 stale=0.010\n"}
+,{"stream_name":"stdout","time":11982.979801203,"data":"  overwrite|2048|16      acc=0.000 stale=0.015\n"}
+,{"stream_name":"stdout","time":12047.66969658,"data":"  overwrite|8192|1       acc=0.025 stale=0.000\n"}
+,{"stream_name":"stdout","time":12112.363641554,"data":"  overwrite|8192|4       acc=0.020 stale=0.005\n"}
+,{"stream_name":"stdout","time":12177.024149821,"data":"  overwrite|8192|16      acc=0.005 stale=0.005\n"}
+,{"stream_name":"stdout","time":12177.098447922,"data":"  tổng: 202.3 phút\n"}
+,{"stream_name":"stdout","time":12230.651791575,"data":"titans_lowbias {\"surprise\": {\"record\": 3.3993504845226803, \"haystack\": 0.5652503734950943}, \"lr\": {\"record\": 0.003091308660158474, \"haystack\": 0.002141089236893771}, \"decay\": {\"record\": 0.0059753264698277535, \"haystack\": 0.009843112597961707}} {\"surprise\": {\"record\": 1.4893987933658839, \"haystack\": 0.5775962552892728}, \"lr\": {\"record\": 0.00292216557033953, \"haystack\": 0.002135380967348256}, \"decay\": {\"record\": 0.007173653509501794, \"haystack\": 0.009666905658602525}}\n"}
+,{"stream_name":"stdout","time":12285.138373366,"data":"titans_surprise {\"surprise\": {\"record\": 2.0974764774087413, \"haystack\": 0.1137229585521169}, \"lr\": {\"record\": 0.05122781863529882, \"haystack\": 0.009409671612712172}, \"decay\": {\"record\": 0.0003570386493076209, \"haystack\": 1.37119525168434e-05}} {\"surprise\": {\"record\": 0.9740662918270951, \"haystack\": 0.11886817160317836}, \"lr\": {\"record\": 0.03840901978818086, \"haystack\": 0.009361748128384252}, \"decay\": {\"record\": 7.068653142609331e-05, \"haystack\": 1.534200596634689e-05}}\n"}
+,{"stream_name":"stdout","time":12285.185592443,"data":"titans_lowbias {'mqar|8192|8': 0.005, 'mqar|8192|32': 0.001, 'mqar|8192|128': 0.001, 'mqar|8192|512': 0.001, 'niah|1024|1': 0.0, 'niah|2048|1': 0.0, 'niah|4096|1': 0.0, 'niah|8192|1': 0.0, 'niah|16384|1': 0.0, 'overwrite|2048|1': 0.01, 'overwrite|2048|4': 0.005, 'overwrite|2048|16': 0.0, 'overwrite|8192|1': 0.0, 'overwrite|8192|4': 0.0, 'overwrite|8192|16': 0.0}\n"}
+,{"stream_name":"stdout","time":12285.185622725,"data":"titans_surprise {'mqar|8192|8': 0.018, 'mqar|8192|32': 0.004, 'mqar|8192|128': 0.001, 'mqar|8192|512': 0.0, 'niah|1024|1': 0.0, 'niah|2048|1': 0.0, 'niah|4096|1': 0.02, 'niah|8192|1': 0.0, 'niah|16384|1': 0.0, 'overwrite|2048|1': 0.045, 'overwrite|2048|4': 0.015, 'overwrite|2048|16': 0.0, 'overwrite|8192|1': 0.025, 'overwrite|8192|4': 0.02, 'overwrite|8192|16': 0.005}\n"}
+,{"stream_name":"stdout","time":12285.185640368,"data":"Đã lưu: ['__notebook__.ipynb', 'sniah_a2_p3.json'] | 204.1 phút\n"}
+,{"stream_name":"stderr","time":12290.867969909,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":12290.868000149,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":12291.012621598,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":12291.012653262,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":12291.771083849,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":12291.859568628,"data":"[NbConvertApp] Writing 59372 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":12294.340963791,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":12295.039335473,"data":"[NbConvertApp] Writing 506741 bytes to __results__.html\n"}
+]
