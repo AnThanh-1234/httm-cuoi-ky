@@ -1,0 +1,8 @@
+﻿python : Cannot access kernel 'thanh70kg/titans-memory-sanity-v16c-fwpair-300' (Permission 'kernels.get' was denied). 
+The most likely cause is a wrong kernel slug. Use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG).
+At line:1 char:480
++ ... tans\logs_final.txt' }; python -m kaggle kernels logs $s 2>&1 | Out-F ...
++                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Cannot access k...r/KERNEL-SLUG).:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

@@ -1,0 +1,164 @@
+{
+  "memory": "titans",
+  "backbone": "TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T",
+  "train_steps": 300,
+  "seed": 42,
+  "sanity_only": true,
+  "trainable_params": 22259841,
+  "fast_weight_params": 1050624,
+  "cfg": {
+    "kind": "titans",
+    "model_name": "TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T",
+    "seg_len": 256,
+    "n_segs": 8,
+    "mem_chunk": 16,
+    "mem_heads": 32,
+    "mem_dim_head": 64,
+    "layer": 11,
+    "tbptt": 2,
+    "ans_lambda": 3.0,
+    "answer_words": [
+      "cat",
+      "dog",
+      "hen",
+      "fish",
+      "rose",
+      "book",
+      "table",
+      "chair",
+      "car",
+      "house",
+      "tree",
+      "leaf",
+      "river",
+      "mountain",
+      "ocean",
+      "sky",
+      "rain",
+      "wind",
+      "fire",
+      "stone",
+      "gold",
+      "silver",
+      "iron",
+      "steel",
+      "wood",
+      "paper",
+      "water",
+      "salt",
+      "sugar",
+      "rice",
+      "bread",
+      "tea",
+      "apple",
+      "orange",
+      "corn",
+      "moon",
+      "star",
+      "cloud",
+      "lamp",
+      "mirror",
+      "glass",
+      "pen",
+      "bell",
+      "bridge",
+      "boat",
+      "ship",
+      "key",
+      "lock",
+      "bag",
+      "hat"
+    ],
+    "spec": {
+      "TITANS_INNER_LR_CAP": 0.1,
+      "TITANS_KWARGS": {
+        "init_decay_bias": -5.0,
+        "init_momentum_bias": 2.0,
+        "init_adaptive_step_bias": 2.0,
+        "qk_rmsnorm": true,
+        "max_grad_norm": 1.0
+      }
+    }
+  },
+  "eval_loss": {
+    "mem": 2.3537932265372503,
+    "reset": 2.3554319526468004,
+    "base": 2.351340107974552
+  },
+  "retrieval": {
+    "id": {
+      "clean": {
+        "0": {
+          "window": {
+            "top1": 0.1,
+            "top1_ci95": [
+              0.0,
+              0.25
+            ],
+            "mrr": 0.3958333333333333,
+            "gold_logp": -12.89550051689148,
+            "n": 20
+          },
+          "reset": {
+            "top1": 0.15,
+            "top1_ci95": [
+              0.0,
+              0.3
+            ],
+            "mrr": 0.4875,
+            "gold_logp": -4.323539984226227,
+            "n": 20
+          },
+          "memory": {
+            "top1": 0.25,
+            "top1_ci95": [
+              0.1,
+              0.45
+            ],
+            "mrr": 0.525,
+            "gold_logp": -4.290807569026947,
+            "n": 20
+          },
+          "full": {
+            "top1": 1.0,
+            "top1_ci95": [
+              1.0,
+              1.0
+            ],
+            "mrr": 1.0,
+            "gold_logp": -0.4783177602104843,
+            "n": 20
+          },
+          "memory_minus_window": {
+            "top1": 0.15,
+            "top1_ci95": [
+              -0.1,
+              0.4
+            ],
+            "gold_logp": 8.604692947864532,
+            "gold_logp_ci95": [
+              7.788177033960819,
+              9.387297091782093
+            ]
+          },
+          "memory_minus_reset": {
+            "top1": 0.1,
+            "top1_ci95": [
+              -0.1,
+              0.3
+            ],
+            "gold_logp": 0.03273241519927979,
+            "gold_logp_ci95": [
+              -0.034689397513866425,
+              0.10364268541336054
+            ]
+          }
+        }
+      }
+    }
+  },
+  "retrieval_gate": {
+    "passed": false,
+    "distances_ok": []
+  }
+}

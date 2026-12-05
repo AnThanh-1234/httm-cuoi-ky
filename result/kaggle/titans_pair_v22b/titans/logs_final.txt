@@ -1,0 +1,92 @@
+﻿[{"stream_name":"stderr","time":6.10970477,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.109763537,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":6.881993712,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.882021059,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.882025917,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.88202981,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.461379152,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.461412195,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.461416093,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.461418909,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":19.682013249,"data":"device: cuda | DEBUG: False | SANITY_ONLY: True | memory: titans\n"}
+,{"stream_name":"stderr","time":39.810377072,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":39.810410615,"data":"\n"}
+,{"stream_name":"stderr","time":39.81041467,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":68.45957616,"data":"backbone (─æ├│ng b─âng), triß╗çu tham sß╗æ: 1100.0 | hidden 2048 | heads 32 x 64\n"}
+,{"stream_name":"stdout","time":68.459619898,"data":"tokens cß╗ºa ' cat': ['Γûücat']\n"}
+,{"stream_name":"stdout","time":81.473108916,"data":"500 t├ái liß╗çu (─æ├ú duyß╗çt 17994 b├ái)\n"}
+,{"stream_name":"stdout","time":88.734041338,"data":"1000 t├ái liß╗çu (─æ├ú duyß╗çt 34213 b├ái)\n"}
+,{"stream_name":"stdout","time":96.574473751,"data":"1500 t├ái liß╗çu (─æ├ú duyß╗çt 51068 b├ái)\n"}
+,{"stream_name":"stdout","time":103.949701762,"data":"2000 t├ái liß╗çu (─æ├ú duyß╗çt 66632 b├ái)\n"}
+,{"stream_name":"stdout","time":111.583345418,"data":"2500 t├ái liß╗çu (─æ├ú duyß╗çt 81499 b├ái)\n"}
+,{"stream_name":"stdout","time":119.294552171,"data":"3000 t├ái liß╗çu (─æ├ú duyß╗çt 98535 b├ái)\n"}
+,{"stream_name":"stdout","time":128.356902238,"data":"3500 t├ái liß╗çu (─æ├ú duyß╗çt 115637 b├ái)\n"}
+,{"stream_name":"stdout","time":136.736795243,"data":"4000 t├ái liß╗çu (─æ├ú duyß╗çt 134744 b├ái)\n"}
+,{"stream_name":"stdout","time":146.637787579,"data":"4500 t├ái liß╗çu (─æ├ú duyß╗çt 152510 b├ái)\n"}
+,{"stream_name":"stdout","time":154.280181835,"data":"5000 t├ái liß╗çu (─æ├ú duyß╗çt 166465 b├ái)\n"}
+,{"stream_name":"stdout","time":161.006857566,"data":"5500 t├ái liß╗çu (─æ├ú duyß╗çt 179503 b├ái)\n"}
+,{"stream_name":"stdout","time":167.872670495,"data":"6000 t├ái liß╗çu (─æ├ú duyß╗çt 192223 b├ái)\n"}
+,{"stream_name":"stdout","time":168.269697665,"data":"train: (6000, 2048) | eval: (24, 2048)\n"}
+,{"stream_name":"stdout","time":172.175381833,"data":"memory: titans | hook ß╗ƒ layer 11/22 | tham sß╗æ train (triß╗çu): 22.26 | fast-weight (sß╗æ float / head-gß╗Öp): 1.05M\n"}
+,{"stream_name":"stdout","time":172.237255735,"data":"Sß╗æ tß╗½ ─æ├íp ├ín: 50 | canary: 8 | mß╗⌐c ─æo├ín m├▓ ln K = 4.060 nats/token\n"}
+,{"stream_name":"stdout","time":172.25762444,"data":"Train tß╗½ ─æß║ºu.\n"}
+,{"stream_name":"stderr","time":179.106072685,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":179.106643007,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":179.106656537,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":179.106668601,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":179.106672443,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":179.106675135,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":179.106677524,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":179.106679889,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":179.106682531,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":179.106684822,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":179.106687059,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":179.106689409,"data":"Exception encountered at \"In [10]\":\n"}
+,{"stream_name":"stderr","time":179.106691844,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":179.106694098,"data":"RuntimeError                              Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":179.10669656,"data":"/tmp/ipykernel_23/3896928403.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":179.106700077,"data":"     22     opt.zero_grad(set_to_none=True)\n"}
+,{"stream_name":"stderr","time":179.106703189,"data":"     23     ANS_LOG.clear()\n"}
+,{"stream_name":"stderr","time":179.10670723,"data":"---\u003e 24     per_seg = doc_losses(model, ids, train=True, scaler=scaler, token_weights=token_weights)\n"}
+,{"stream_name":"stderr","time":179.106725194,"data":"     25     scaler.unscale_(opt)\n"}
+,{"stream_name":"stderr","time":179.106728837,"data":"     26     torch.nn.utils.clip_grad_norm_(params, 1.0)\n"}
+,{"stream_name":"stderr","time":179.106732715,"data":"\n"}
+,{"stream_name":"stderr","time":179.106736258,"data":"/tmp/ipykernel_23/1328981627.py in doc_losses(model, ids, train, scaler, reset_each, token_weights)\n"}
+,{"stream_name":"stderr","time":179.10674027,"data":"    176             group_loss = group_loss + seg_loss / N_SEGS\n"}
+,{"stream_name":"stderr","time":179.106756328,"data":"    177         if train:\n"}
+,{"stream_name":"stderr","time":179.10676068,"data":"--\u003e 178             scaler.scale(group_loss).backward()\n"}
+,{"stream_name":"stderr","time":179.106769008,"data":"    179         model.detach_state()\n"}
+,{"stream_name":"stderr","time":179.10677232,"data":"    180     model.write_enabled = True\n"}
+,{"stream_name":"stderr","time":179.10678713,"data":"\n"}
+,{"stream_name":"stderr","time":179.106796813,"data":"/usr/local/lib/python3.13/dist-packages/torch/_tensor.py in backward(self, gradient, retain_graph, create_graph, inputs)\n"}
+,{"stream_name":"stderr","time":179.10679976,"data":"    629                 inputs=inputs,\n"}
+,{"stream_name":"stderr","time":179.106802073,"data":"    630             )\n"}
+,{"stream_name":"stderr","time":179.106804258,"data":"--\u003e 631         torch.autograd.backward(\n"}
+,{"stream_name":"stderr","time":179.106806512,"data":"    632             self, gradient, retain_graph, create_graph, inputs=inputs\n"}
+,{"stream_name":"stderr","time":179.106809538,"data":"    633         )\n"}
+,{"stream_name":"stderr","time":179.106811852,"data":"\n"}
+,{"stream_name":"stderr","time":179.106813965,"data":"/usr/local/lib/python3.13/dist-packages/torch/autograd/__init__.py in backward(tensors, grad_tensors, retain_graph, create_graph, grad_variables, inputs)\n"}
+,{"stream_name":"stderr","time":179.106816445,"data":"    379     # some Python versions print out the first line of a multi-line function\n"}
+,{"stream_name":"stderr","time":179.10681872,"data":"    380     # calls in the traceback and some print out the last line\n"}
+,{"stream_name":"stderr","time":179.106821027,"data":"--\u003e 381     _engine_run_backward(\n"}
+,{"stream_name":"stderr","time":179.106823652,"data":"    382         tensors,\n"}
+,{"stream_name":"stderr","time":179.106857275,"data":"    383         grad_tensors_,\n"}
+,{"stream_name":"stderr","time":179.106861525,"data":"\n"}
+,{"stream_name":"stderr","time":179.106865437,"data":"/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py in _engine_run_backward(t_outputs, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":179.106869882,"data":"    867         unregister_hooks = _register_logging_hooks_on_whole_graph(t_outputs)\n"}
+,{"stream_name":"stderr","time":179.106874167,"data":"    868     try:\n"}
+,{"stream_name":"stderr","time":179.106878266,"data":"--\u003e 869         return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n"}
+,{"stream_name":"stderr","time":179.106882293,"data":"    870             t_outputs, *args, **kwargs\n"}
+,{"stream_name":"stderr","time":179.106886187,"data":"    871         )  # Calls into the C++ engine to run the backward pass\n"}
+,{"stream_name":"stderr","time":179.106889931,"data":"\n"}
+,{"stream_name":"stderr","time":179.106893233,"data":"RuntimeError: element 0 of tensors does not require grad and does not have a grad_fn\n"}
+,{"stream_name":"stderr","time":179.106896795,"data":"\n"}
+,{"stream_name":"stderr","time":181.309777355,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":181.30980271,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":181.44802851,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":181.448052346,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":182.182162707,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":182.281539322,"data":"[NbConvertApp] Writing 208688 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":184.805401773,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":185.534349217,"data":"[NbConvertApp] Writing 633746 bytes to __results__.html\n"}
+]

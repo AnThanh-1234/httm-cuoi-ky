@@ -68,3 +68,20 @@ code{color:var(--code)}
 .note{font-size:10px;color:var(--muted);line-height:1.6;margin:6px 0 10px}.note b{color:var(--text)}
 .trace-strip{display:flex;align-items:flex-end;gap:1px;height:83px;margin-top:18px}.trace-strip i{flex:1;background:var(--chart-titans);border-radius:1px 1px 0 0;opacity:.7}
 @media(max-width:760px){.panel-title{flex-wrap:wrap}.seg-tabs{flex-wrap:wrap}}
+:root,body,.app,button,input,textarea,h1,h2,h3,.page-head h1,.results-head h2,.kaggle-card h2,.brand b,.backbone>b,.limit-row h2{font-family:'Segoe UI',system-ui,-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif}
+code,.eyebrow,.breadcrumbs,.source-pill,.truth-tag,.seg-tabs button,table{font-family:'Cascadia Mono','Consolas','Courier New',monospace}
+.detail-toggle{border:1px solid var(--accent);background:var(--panel2);color:var(--text);border-radius:6px;height:32px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.detail-toggle:hover{filter:brightness(1.06)}
+.detail-box{margin:12px 0 16px;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.detail-item{padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--panel2)}
+.detail-item b{display:block;font-size:12px;color:var(--text);margin-bottom:6px}
+.detail-item p{margin:0;font-size:12px;line-height:1.6;color:var(--muted)}
+.detail-item.full-span{grid-column:1 / -1}
+.step-flow{display:flex;align-items:stretch;gap:8px;margin-top:8px;overflow-x:auto;padding-bottom:2px}
+.step-node{flex:1;min-width:155px;padding:10px 11px;border:1px solid var(--line);border-radius:6px;background:var(--panel);display:flex;flex-direction:column;gap:4px}
+.step-num{font-size:10px;font-weight:700;color:var(--accent);letter-spacing:.4px}
+.step-title{font-size:12px;font-weight:600;color:var(--text)}
+.step-desc{font-size:11px;line-height:1.45;color:var(--muted)}
+.step-arrow{display:flex;align-items:center;color:var(--accent);font-weight:700;font-size:15px;flex-shrink:0}
+@media(max-width:760px){.detail-grid{grid-template-columns:1fr}.step-flow{flex-direction:column}.step-arrow{justify-content:center;transform:rotate(90deg)}}

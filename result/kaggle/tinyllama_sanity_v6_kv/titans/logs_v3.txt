@@ -1,0 +1,101 @@
+﻿[{"stream_name":"stderr","time":6.846167375,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.846215642,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.776100888,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.776127646,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.776130851,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.77613339,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.351584612,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.351612547,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.351618834,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.351626286,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":22.108065222,"data":"device: cuda | DEBUG: False | SANITY_ONLY: True | memory: titans\n"}
+,{"stream_name":"stderr","time":44.858574678,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":44.858619019,"data":"\n"}
+,{"stream_name":"stderr","time":44.858624975,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":74.161226307,"data":"backbone (─æ├│ng b─âng), triß╗çu tham sß╗æ: 1100.0 | hidden 2048 | heads 32 x 64\n"}
+,{"stream_name":"stdout","time":74.161268604,"data":"tokens cß╗ºa ' cat': ['Γûücat']\n"}
+,{"stream_name":"stdout","time":87.893831221,"data":"500 t├ái liß╗çu (─æ├ú duyß╗çt 17994 b├ái)\n"}
+,{"stream_name":"stdout","time":95.046489695,"data":"1000 t├ái liß╗çu (─æ├ú duyß╗çt 34213 b├ái)\n"}
+,{"stream_name":"stdout","time":102.969067622,"data":"1500 t├ái liß╗çu (─æ├ú duyß╗çt 51068 b├ái)\n"}
+,{"stream_name":"stdout","time":110.302769282,"data":"2000 t├ái liß╗çu (─æ├ú duyß╗çt 66632 b├ái)\n"}
+,{"stream_name":"stdout","time":117.952390879,"data":"2500 t├ái liß╗çu (─æ├ú duyß╗çt 81499 b├ái)\n"}
+,{"stream_name":"stdout","time":125.817929134,"data":"3000 t├ái liß╗çu (─æ├ú duyß╗çt 98535 b├ái)\n"}
+,{"stream_name":"stdout","time":135.122911094,"data":"3500 t├ái liß╗çu (─æ├ú duyß╗çt 115637 b├ái)\n"}
+,{"stream_name":"stdout","time":143.662004441,"data":"4000 t├ái liß╗çu (─æ├ú duyß╗çt 134744 b├ái)\n"}
+,{"stream_name":"stdout","time":153.598338808,"data":"4500 t├ái liß╗çu (─æ├ú duyß╗çt 152510 b├ái)\n"}
+,{"stream_name":"stdout","time":161.053748949,"data":"5000 t├ái liß╗çu (─æ├ú duyß╗çt 166465 b├ái)\n"}
+,{"stream_name":"stdout","time":167.869292612,"data":"5500 t├ái liß╗çu (─æ├ú duyß╗çt 179503 b├ái)\n"}
+,{"stream_name":"stdout","time":174.741551161,"data":"6000 t├ái liß╗çu (─æ├ú duyß╗çt 192223 b├ái)\n"}
+,{"stream_name":"stdout","time":175.141545152,"data":"train: (6000, 2048) | eval: (24, 2048)\n"}
+,{"stream_name":"stdout","time":179.02762875,"data":"memory: titans | hook ß╗ƒ layer 11/22 | tham sß╗æ train (triß╗çu): 16.78 | fast-weight (sß╗æ float / head-gß╗Öp): 0.00M\n"}
+,{"stream_name":"stdout","time":179.081003428,"data":"Sß╗æ tß╗½ ─æ├íp ├ín: 50 | mß╗⌐c ─æo├ín m├▓ ln K = 3.912 nats/token\n"}
+,{"stream_name":"stdout","time":179.100626689,"data":"Train tß╗½ ─æß║ºu.\n"}
+,{"stream_name":"stdout","time":182.087161293,"data":"b╞░ß╗¢c 1/300 | loss wiki 2.4748 | loss ─æ├íp ├ín 12.171 (─æo├ín m├▓ 3.91) | 0.0 ph├║t\n"}
+,{"stream_name":"stdout","time":192.623961597,"data":"b╞░ß╗¢c 10/300 | loss wiki 2.4028 | loss ─æ├íp ├ín 10.264 (─æo├ín m├▓ 3.91) | 0.2 ph├║t\n"}
+,{"stream_name":"stdout","time":204.419958477,"data":"b╞░ß╗¢c 20/300 | loss wiki 3.0975 | loss ─æ├íp ├ín 6.179 (─æo├ín m├▓ 3.91) | 0.4 ph├║t\n"}
+,{"stream_name":"stdout","time":216.434848158,"data":"b╞░ß╗¢c 30/300 | loss wiki 3.3987 | loss ─æ├íp ├ín 6.291 (─æo├ín m├▓ 3.91) | 0.6 ph├║t\n"}
+,{"stream_name":"stdout","time":228.739326827,"data":"b╞░ß╗¢c 40/300 | loss wiki 3.3127 | loss ─æ├íp ├ín 6.039 (─æo├ín m├▓ 3.91) | 0.8 ph├║t\n"}
+,{"stream_name":"stdout","time":241.401656111,"data":"b╞░ß╗¢c 50/300 | loss wiki 3.6974 | loss ─æ├íp ├ín 6.274 (─æo├ín m├▓ 3.91) | 1.0 ph├║t\n"}
+,{"stream_name":"stdout","time":254.292542862,"data":"b╞░ß╗¢c 60/300 | loss wiki 3.4274 | loss ─æ├íp ├ín 5.924 (─æo├ín m├▓ 3.91) | 1.3 ph├║t\n"}
+,{"stream_name":"stdout","time":267.686655636,"data":"b╞░ß╗¢c 70/300 | loss wiki 3.3767 | loss ─æ├íp ├ín 5.689 (─æo├ín m├▓ 3.91) | 1.5 ph├║t\n"}
+,{"stream_name":"stdout","time":281.594188031,"data":"b╞░ß╗¢c 80/300 | loss wiki 3.0707 | loss ─æ├íp ├ín 5.727 (─æo├ín m├▓ 3.91) | 1.7 ph├║t\n"}
+,{"stream_name":"stdout","time":295.938489195,"data":"b╞░ß╗¢c 90/300 | loss wiki 3.2405 | loss ─æ├íp ├ín 5.075 (─æo├ín m├▓ 3.91) | 1.9 ph├║t\n"}
+,{"stream_name":"stdout","time":309.728612739,"data":"b╞░ß╗¢c 100/300 | loss wiki 4.0274 | loss ─æ├íp ├ín 5.355 (─æo├ín m├▓ 3.91) | 2.2 ph├║t\n"}
+,{"stream_name":"stdout","time":384.107791869,"data":"  [eval] LM: mem 2.5852 | reset 2.6713 | thuß║ºn 2.3513  ||  val truy xuß║Ñt: top-1 0.54 | logP(─æ├║ng) memory-reset +6.081\n"}
+,{"stream_name":"stdout","time":397.936104714,"data":"b╞░ß╗¢c 110/300 | loss wiki 3.3279 | loss ─æ├íp ├ín 5.028 (─æo├ín m├▓ 3.91) | 3.6 ph├║t\n"}
+,{"stream_name":"stdout","time":411.581948394,"data":"b╞░ß╗¢c 120/300 | loss wiki 3.1976 | loss ─æ├íp ├ín 4.205 (─æo├ín m├▓ 3.91) | 3.9 ph├║t\n"}
+,{"stream_name":"stdout","time":425.164510291,"data":"b╞░ß╗¢c 130/300 | loss wiki 3.1178 | loss ─æ├íp ├ín 2.390 (─æo├ín m├▓ 3.91) | 4.1 ph├║t\n"}
+,{"stream_name":"stdout","time":438.720868591,"data":"b╞░ß╗¢c 140/300 | loss wiki 3.1786 | loss ─æ├íp ├ín 2.193 (─æo├ín m├▓ 3.91) | 4.3 ph├║t\n"}
+,{"stream_name":"stdout","time":452.354943685,"data":"b╞░ß╗¢c 150/300 | loss wiki 3.0426 | loss ─æ├íp ├ín 1.988 (─æo├ín m├▓ 3.91) | 4.6 ph├║t\n"}
+,{"stream_name":"stdout","time":466.003049843,"data":"b╞░ß╗¢c 160/300 | loss wiki 3.1114 | loss ─æ├íp ├ín 3.210 (─æo├ín m├▓ 3.91) | 4.8 ph├║t\n"}
+,{"stream_name":"stdout","time":479.673988633,"data":"b╞░ß╗¢c 170/300 | loss wiki 2.9361 | loss ─æ├íp ├ín 2.072 (─æo├ín m├▓ 3.91) | 5.0 ph├║t\n"}
+,{"stream_name":"stdout","time":493.373924228,"data":"b╞░ß╗¢c 180/300 | loss wiki 2.9569 | loss ─æ├íp ├ín 1.418 (─æo├ín m├▓ 3.91) | 5.2 ph├║t\n"}
+,{"stream_name":"stdout","time":507.082653111,"data":"b╞░ß╗¢c 190/300 | loss wiki 2.5573 | loss ─æ├íp ├ín 1.131 (─æo├ín m├▓ 3.91) | 5.5 ph├║t\n"}
+,{"stream_name":"stdout","time":520.784702299,"data":"b╞░ß╗¢c 200/300 | loss wiki 2.6162 | loss ─æ├íp ├ín 1.195 (─æo├ín m├▓ 3.91) | 5.7 ph├║t\n"}
+,{"stream_name":"stdout","time":595.731008752,"data":"  [eval] LM: mem 2.4606 | reset 2.5063 | thuß║ºn 2.3513  ||  val truy xuß║Ñt: top-1 0.99 | logP(─æ├║ng) memory-reset +11.572\n"}
+,{"stream_name":"stdout","time":609.561706489,"data":"b╞░ß╗¢c 210/300 | loss wiki 2.5303 | loss ─æ├íp ├ín 0.124 (─æo├ín m├▓ 3.91) | 7.2 ph├║t\n"}
+,{"stream_name":"stdout","time":623.151921131,"data":"b╞░ß╗¢c 220/300 | loss wiki 2.4895 | loss ─æ├íp ├ín 0.329 (─æo├ín m├▓ 3.91) | 7.4 ph├║t\n"}
+,{"stream_name":"stdout","time":636.74729721,"data":"b╞░ß╗¢c 230/300 | loss wiki 2.4147 | loss ─æ├íp ├ín 0.799 (─æo├ín m├▓ 3.91) | 7.6 ph├║t\n"}
+,{"stream_name":"stdout","time":650.33095572,"data":"b╞░ß╗¢c 240/300 | loss wiki 2.2866 | loss ─æ├íp ├ín 0.010 (─æo├ín m├▓ 3.91) | 7.9 ph├║t\n"}
+,{"stream_name":"stdout","time":663.934815098,"data":"b╞░ß╗¢c 250/300 | loss wiki 2.2846 | loss ─æ├íp ├ín 0.056 (─æo├ín m├▓ 3.91) | 8.1 ph├║t\n"}
+,{"stream_name":"stdout","time":677.560343205,"data":"b╞░ß╗¢c 260/300 | loss wiki 2.4877 | loss ─æ├íp ├ín 0.079 (─æo├ín m├▓ 3.91) | 8.3 ph├║t\n"}
+,{"stream_name":"stdout","time":691.212503462,"data":"b╞░ß╗¢c 270/300 | loss wiki 2.2776 | loss ─æ├íp ├ín 0.091 (─æo├ín m├▓ 3.91) | 8.5 ph├║t\n"}
+,{"stream_name":"stdout","time":704.884583821,"data":"b╞░ß╗¢c 280/300 | loss wiki 2.3547 | loss ─æ├íp ├ín 0.082 (─æo├ín m├▓ 3.91) | 8.8 ph├║t\n"}
+,{"stream_name":"stdout","time":718.56971311,"data":"b╞░ß╗¢c 290/300 | loss wiki 2.2915 | loss ─æ├íp ├ín 0.003 (─æo├ín m├▓ 3.91) | 9.0 ph├║t\n"}
+,{"stream_name":"stdout","time":732.241005124,"data":"b╞░ß╗¢c 300/300 | loss wiki 2.3771 | loss ─æ├íp ├ín 0.001 (─æo├ín m├▓ 3.91) | 9.2 ph├║t\n"}
+,{"stream_name":"stdout","time":807.347735338,"data":"  [eval] LM: mem 2.3762 | reset 2.4081 | thuß║ºn 2.3513  ||  val truy xuß║Ñt: top-1 1.00 | logP(─æ├║ng) memory-reset +11.913\n"}
+,{"stream_name":"stdout","time":807.864173688,"data":"─É├ú l╞░u checkpoint tß║íi /kaggle/working/ckpt_titans | b╞░ß╗¢c 300\n"}
+,{"stream_name":"stdout","time":807.864209937,"data":"\n"}
+,{"stream_name":"stdout","time":807.86421516,"data":"[SANITY] loss ─æ├íp ├ín: 7.58 (30 b╞░ß╗¢c ─æß║ºu) -\u003e 0.03 (30 b╞░ß╗¢c cuß╗æi); mß╗⌐c ─æo├ín m├▓ = 3.91\n"}
+,{"stream_name":"stdout","time":807.864220629,"data":"[SANITY] val: logP(─æ├║ng) memory-reset = +11.913 nats =\u003e ─Éß║áT\n"}
+,{"stream_name":"stdout","time":807.864226793,"data":"─Éß║ít = loss ─æ├íp ├ín \u003c 0.8 x mß╗⌐c ─æo├ín m├▓ V├Ç memory-reset \u003e 0.5 nats. Chß╗ë khi ─æß║ít mß╗¢i ─æß║╖t SANITY_ONLY=False ─æß╗â train ─æß║ºy ─æß╗º.\n"}
+,{"stream_name":"stdout","time":807.864235724,"data":"Kh├┤ng ─æß║ít: ─æß╗½ng train d├ái; xem h╞░ß╗¢ng dß║½n ß╗ƒ ─æß║ºu notebook (t─âng tß╗æc ─æß╗Ö ghi cß╗ºa memory).\n"}
+,{"stream_name":"stdout","time":929.569590648,"data":"  [id/clean] khoß║úng c├ích 0 xong (100 sß╗▒ kiß╗çn) | 2.0 ph├║t\n"}
+,{"stream_name":"stdout","time":1052.785619704,"data":"  [id/clean] khoß║úng c├ích 1 xong (100 sß╗▒ kiß╗çn) | 4.1 ph├║t\n"}
+,{"stream_name":"stdout","time":1226.885126089,"data":"  [id/clean] khoß║úng c├ích 2 xong (100 sß╗▒ kiß╗çn) | 7.0 ph├║t\n"}
+,{"stream_name":"stdout","time":1227.0790544,"data":"\n"}
+,{"stream_name":"stdout","time":1227.07908655,"data":"== id / clean (ngß║½u nhi├¬n = 0.25) ==\n"}
+,{"stream_name":"stdout","time":1227.079092828,"data":"khoß║úng c├ích |           window |            reset |           memory |             full |       mem-window |        mem-reset\n"}
+,{"stream_name":"stdout","time":1227.079098986,"data":"          0 |    0.18 (-12.78) |    0.18 (-12.78) |    1.00 ( -0.23) |    1.00 ( -0.35) | +0.82 [+0.74,+0.89] | +0.82 [+0.74,+0.89]\n"}
+,{"stream_name":"stdout","time":1227.079107308,"data":"          1 |    0.18 (-12.78) |    0.18 (-12.78) |    1.00 ( -0.35) |    1.00 ( -0.50) | +0.82 [+0.74,+0.89] | +0.82 [+0.74,+0.89]\n"}
+,{"stream_name":"stdout","time":1227.079110533,"data":"          2 |    0.18 (-12.78) |    0.18 (-12.78) |    1.00 ( -0.50) |    1.00 ( -0.63) | +0.82 [+0.74,+0.89] | +0.82 [+0.74,+0.89]\n"}
+,{"stream_name":"stdout","time":1227.07912653,"data":"\n"}
+,{"stream_name":"stdout","time":1227.079128953,"data":"(top-1 v├á trong ngoß║╖c l├á logP trung b├¼nh cß╗ºa ─æ├íp ├ín ─æ├║ng; [..] = CI 95% bootstrap cß╗ºa ch├¬nh lß╗çch gh├⌐p cß║╖p)\n"}
+,{"stream_name":"stdout","time":1227.0791317,"data":"\n"}
+,{"stream_name":"stdout","time":1227.079133933,"data":"Retrieval gate (id/clean, memory \u003e window v├á \u003e reset, CI95 \u003e 0 ß╗ƒ \u003e=2 khoß║úng c├ích trong 2,4,6): ─Éß║áT ['1', '2']\n"}
+,{"stream_name":"stdout","time":1258.45618657,"data":"Loss LM tr├¬n Wikipedia (segment \u003e= 2): {'mem': 2.3762, 'reset': 2.4081, 'base': 2.3513}\n"}
+,{"stream_name":"stdout","time":1258.456222094,"data":"─É├ú l╞░u eval_*.json, eval_*_items.csv, train_*.log.json v├á checkpoint trong /kaggle/working\n"}
+,{"stream_name":"stdout","time":1261.949732975,"data":"chß║┐ ─æß╗Ö   |      red |     blue |    green |     gold\n"}
+,{"stream_name":"stdout","time":1261.949780029,"data":"window   |    -7.20 |    -9.14 |    -9.96 |    -8.39 \u003c- logP; ─æ├íp ├ín ─æ├║ng: red\n"}
+,{"stream_name":"stdout","time":1261.949787923,"data":"reset    |    -7.20 |    -9.14 |    -9.96 |    -8.39 \u003c- logP; ─æ├íp ├ín ─æ├║ng: red\n"}
+,{"stream_name":"stdout","time":1261.949793399,"data":"memory   |    -4.26 |    -4.42 |    -6.11 |    -8.76 \u003c- logP; ─æ├íp ├ín ─æ├║ng: red\n"}
+,{"stream_name":"stdout","time":1261.949798871,"data":"full     |    -0.40 |    -3.16 |    -2.57 |    -5.91 \u003c- logP; ─æ├íp ├ín ─æ├║ng: red\n"}
+,{"stream_name":"stderr","time":1267.714263819,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1267.714296996,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1267.874796083,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1267.874821706,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1268.669237006,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1268.775088595,"data":"[NbConvertApp] Writing 204713 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1271.360783081,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1272.130605541,"data":"[NbConvertApp] Writing 615743 bytes to __results__.html\n"}
+]

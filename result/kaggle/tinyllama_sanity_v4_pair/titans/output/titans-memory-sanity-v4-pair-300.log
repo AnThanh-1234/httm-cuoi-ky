@@ -1,0 +1,101 @@
+[{"stream_name":"stderr","time":6.639259306,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.639299515,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.467523186,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.467561102,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.467565154,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.467567624,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.027716689,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.027747701,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.027753022,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.027756719,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":18.940322859,"data":"device: cuda | DEBUG: False | SANITY_ONLY: True | memory: titans\n"}
+,{"stream_name":"stderr","time":37.66349016,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":37.663520264,"data":"\n"}
+,{"stream_name":"stderr","time":37.663525699,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":65.443841598,"data":"backbone (đóng băng), triệu tham số: 1100.0 | hidden 2048 | heads 32 x 64\n"}
+,{"stream_name":"stdout","time":65.443898898,"data":"tokens của ' cat': ['▁cat']\n"}
+,{"stream_name":"stdout","time":80.67968436,"data":"500 tài liệu (đã duyệt 17994 bài)\n"}
+,{"stream_name":"stdout","time":87.497663109,"data":"1000 tài liệu (đã duyệt 34213 bài)\n"}
+,{"stream_name":"stdout","time":94.968196971,"data":"1500 tài liệu (đã duyệt 51068 bài)\n"}
+,{"stream_name":"stdout","time":101.979333015,"data":"2000 tài liệu (đã duyệt 66632 bài)\n"}
+,{"stream_name":"stdout","time":109.215062275,"data":"2500 tài liệu (đã duyệt 81499 bài)\n"}
+,{"stream_name":"stdout","time":116.627509477,"data":"3000 tài liệu (đã duyệt 98535 bài)\n"}
+,{"stream_name":"stdout","time":125.327775386,"data":"3500 tài liệu (đã duyệt 115637 bài)\n"}
+,{"stream_name":"stdout","time":133.439618226,"data":"4000 tài liệu (đã duyệt 134744 bài)\n"}
+,{"stream_name":"stdout","time":142.794069201,"data":"4500 tài liệu (đã duyệt 152510 bài)\n"}
+,{"stream_name":"stdout","time":149.905690371,"data":"5000 tài liệu (đã duyệt 166465 bài)\n"}
+,{"stream_name":"stdout","time":156.319020343,"data":"5500 tài liệu (đã duyệt 179503 bài)\n"}
+,{"stream_name":"stdout","time":162.902968707,"data":"6000 tài liệu (đã duyệt 192223 bài)\n"}
+,{"stream_name":"stdout","time":163.282129488,"data":"train: (6000, 2048) | eval: (24, 2048)\n"}
+,{"stream_name":"stdout","time":166.945828757,"data":"memory: titans | hook ở layer 11/22 | tham số train (triệu): 22.26 | fast-weight (số float / head-gộp): 1.05M\n"}
+,{"stream_name":"stdout","time":166.995378829,"data":"Số từ đáp án: 50 | mức đoán mò ln K = 3.912 nats/token\n"}
+,{"stream_name":"stdout","time":167.014270788,"data":"Train từ đầu.\n"}
+,{"stream_name":"stdout","time":172.312281967,"data":"bước 1/300 | loss wiki 9.0747 | loss đáp án 10.716 (đoán mò 3.91) | 0.1 phút\n"}
+,{"stream_name":"stdout","time":202.175247494,"data":"bước 10/300 | loss wiki 8.8966 | loss đáp án 9.662 (đoán mò 3.91) | 0.6 phút\n"}
+,{"stream_name":"stdout","time":235.87296981,"data":"bước 20/300 | loss wiki 7.8606 | loss đáp án 7.406 (đoán mò 3.91) | 1.1 phút\n"}
+,{"stream_name":"stdout","time":270.130398868,"data":"bước 30/300 | loss wiki 7.0250 | loss đáp án 6.427 (đoán mò 3.91) | 1.7 phút\n"}
+,{"stream_name":"stdout","time":304.056208529,"data":"bước 40/300 | loss wiki 6.4622 | loss đáp án 6.047 (đoán mò 3.91) | 2.3 phút\n"}
+,{"stream_name":"stdout","time":338.139354373,"data":"bước 50/300 | loss wiki 6.1268 | loss đáp án 6.497 (đoán mò 3.91) | 2.8 phút\n"}
+,{"stream_name":"stdout","time":372.12819297,"data":"bước 60/300 | loss wiki 5.9994 | loss đáp án 5.987 (đoán mò 3.91) | 3.4 phút\n"}
+,{"stream_name":"stdout","time":406.152851618,"data":"bước 70/300 | loss wiki 6.0373 | loss đáp án 5.676 (đoán mò 3.91) | 4.0 phút\n"}
+,{"stream_name":"stdout","time":440.065037697,"data":"bước 80/300 | loss wiki 5.8878 | loss đáp án 6.327 (đoán mò 3.91) | 4.5 phút\n"}
+,{"stream_name":"stdout","time":474.143422921,"data":"bước 90/300 | loss wiki 5.3553 | loss đáp án 5.803 (đoán mò 3.91) | 5.1 phút\n"}
+,{"stream_name":"stdout","time":508.154224202,"data":"bước 100/300 | loss wiki 5.2674 | loss đáp án 5.790 (đoán mò 3.91) | 5.7 phút\n"}
+,{"stream_name":"stdout","time":661.513356841,"data":"  [eval] LM: mem 4.8601 | reset 4.8434 | thuần 2.3513  ||  val truy xuất: top-1 0.31 | logP(đúng) memory-reset -0.071\n"}
+,{"stream_name":"stdout","time":695.713692261,"data":"bước 110/300 | loss wiki 4.3021 | loss đáp án 5.520 (đoán mò 3.91) | 8.8 phút\n"}
+,{"stream_name":"stdout","time":730.049620926,"data":"bước 120/300 | loss wiki 3.2217 | loss đáp án 5.827 (đoán mò 3.91) | 9.4 phút\n"}
+,{"stream_name":"stdout","time":764.164392967,"data":"bước 130/300 | loss wiki 2.8012 | loss đáp án 5.664 (đoán mò 3.91) | 10.0 phút\n"}
+,{"stream_name":"stdout","time":798.192677696,"data":"bước 140/300 | loss wiki 2.6837 | loss đáp án 5.559 (đoán mò 3.91) | 10.5 phút\n"}
+,{"stream_name":"stdout","time":832.262739509,"data":"bước 150/300 | loss wiki 2.4564 | loss đáp án 4.762 (đoán mò 3.91) | 11.1 phút\n"}
+,{"stream_name":"stdout","time":866.33526353,"data":"bước 160/300 | loss wiki 2.5544 | loss đáp án 5.565 (đoán mò 3.91) | 11.7 phút\n"}
+,{"stream_name":"stdout","time":900.288273742,"data":"bước 170/300 | loss wiki 2.3924 | loss đáp án 5.115 (đoán mò 3.91) | 12.2 phút\n"}
+,{"stream_name":"stdout","time":934.380612104,"data":"bước 180/300 | loss wiki 2.5010 | loss đáp án 5.763 (đoán mò 3.91) | 12.8 phút\n"}
+,{"stream_name":"stdout","time":968.390977554,"data":"bước 190/300 | loss wiki 2.2837 | loss đáp án 5.049 (đoán mò 3.91) | 13.4 phút\n"}
+,{"stream_name":"stdout","time":1002.702466315,"data":"bước 200/300 | loss wiki 2.4397 | loss đáp án 5.327 (đoán mò 3.91) | 13.9 phút\n"}
+,{"stream_name":"stdout","time":1156.187961164,"data":"  [eval] LM: mem 2.4156 | reset 2.3951 | thuần 2.3513  ||  val truy xuất: top-1 0.28 | logP(đúng) memory-reset +0.161\n"}
+,{"stream_name":"stdout","time":1190.532584949,"data":"bước 210/300 | loss wiki 2.4537 | loss đáp án 4.695 (đoán mò 3.91) | 17.1 phút\n"}
+,{"stream_name":"stdout","time":1224.590258393,"data":"bước 220/300 | loss wiki 2.6059 | loss đáp án 4.695 (đoán mò 3.91) | 17.6 phút\n"}
+,{"stream_name":"stdout","time":1258.650933522,"data":"bước 230/300 | loss wiki 2.3859 | loss đáp án 4.995 (đoán mò 3.91) | 18.2 phút\n"}
+,{"stream_name":"stdout","time":1292.673175458,"data":"bước 240/300 | loss wiki 2.2552 | loss đáp án 5.165 (đoán mò 3.91) | 18.8 phút\n"}
+,{"stream_name":"stdout","time":1326.704815397,"data":"bước 250/300 | loss wiki 2.2839 | loss đáp án 4.533 (đoán mò 3.91) | 19.3 phút\n"}
+,{"stream_name":"stdout","time":1360.75480984,"data":"bước 260/300 | loss wiki 2.4966 | loss đáp án 4.785 (đoán mò 3.91) | 19.9 phút\n"}
+,{"stream_name":"stdout","time":1394.775389497,"data":"bước 270/300 | loss wiki 2.3412 | loss đáp án 4.078 (đoán mò 3.91) | 20.5 phút\n"}
+,{"stream_name":"stdout","time":1428.807638626,"data":"bước 280/300 | loss wiki 2.4467 | loss đáp án 4.613 (đoán mò 3.91) | 21.0 phút\n"}
+,{"stream_name":"stdout","time":1462.882884524,"data":"bước 290/300 | loss wiki 2.3403 | loss đáp án 4.308 (đoán mò 3.91) | 21.6 phút\n"}
+,{"stream_name":"stdout","time":1496.940930703,"data":"bước 300/300 | loss wiki 2.4267 | loss đáp án 4.498 (đoán mò 3.91) | 22.2 phút\n"}
+,{"stream_name":"stdout","time":1650.363416514,"data":"  [eval] LM: mem 2.3880 | reset 2.3856 | thuần 2.3513  ||  val truy xuất: top-1 0.20 | logP(đúng) memory-reset +0.094\n"}
+,{"stream_name":"stdout","time":1651.044495058,"data":"Đã lưu checkpoint tại /kaggle/working/ckpt_titans | bước 300\n"}
+,{"stream_name":"stdout","time":1651.04452568,"data":"\n"}
+,{"stream_name":"stdout","time":1651.044534622,"data":"[SANITY] loss đáp án: 7.83 (30 bước đầu) -\u003e 4.47 (30 bước cuối); mức đoán mò = 3.91\n"}
+,{"stream_name":"stdout","time":1651.044540342,"data":"[SANITY] val: logP(đúng) memory-reset = +0.094 nats =\u003e KHÔNG ĐẠT\n"}
+,{"stream_name":"stdout","time":1651.044544928,"data":"Đạt = loss đáp án \u003c 0.8 x mức đoán mò VÀ memory-reset \u003e 0.5 nats. Chỉ khi đạt mới đặt SANITY_ONLY=False để train đầy đủ.\n"}
+,{"stream_name":"stdout","time":1651.044550655,"data":"Không đạt: đừng train dài; xem hướng dẫn ở đầu notebook (tăng tốc độ ghi của memory).\n"}
+,{"stream_name":"stdout","time":1861.051338138,"data":"  [id/clean] khoảng cách 0 xong (100 sự kiện) | 3.5 phút\n"}
+,{"stream_name":"stdout","time":2043.140289202,"data":"  [id/clean] khoảng cách 1 xong (100 sự kiện) | 6.5 phút\n"}
+,{"stream_name":"stdout","time":2284.751000453,"data":"  [id/clean] khoảng cách 2 xong (100 sự kiện) | 10.6 phút\n"}
+,{"stream_name":"stdout","time":2284.944304449,"data":"\n"}
+,{"stream_name":"stdout","time":2284.944328989,"data":"== id / clean (ngẫu nhiên = 0.25) ==\n"}
+,{"stream_name":"stdout","time":2284.944335472,"data":"khoảng cách |           window |            reset |           memory |             full |       mem-window |        mem-reset\n"}
+,{"stream_name":"stdout","time":2284.944340199,"data":"          0 |    0.18 (-12.78) |    0.24 ( -4.56) |    0.26 ( -4.45) |    1.00 ( -0.35) | +0.08 [-0.03,+0.19] | +0.02 [-0.03,+0.07]\n"}
+,{"stream_name":"stdout","time":2284.944344884,"data":"          1 |    0.18 (-12.78) |    0.24 ( -4.56) |    0.25 ( -4.49) |    1.00 ( -0.50) | +0.07 [-0.04,+0.18] | +0.01 [-0.03,+0.05]\n"}
+,{"stream_name":"stdout","time":2284.944350176,"data":"          2 |    0.18 (-12.78) |    0.24 ( -4.56) |    0.26 ( -4.51) |    1.00 ( -0.63) | +0.08 [-0.03,+0.19] | +0.02 [-0.02,+0.06]\n"}
+,{"stream_name":"stdout","time":2284.944366274,"data":"\n"}
+,{"stream_name":"stdout","time":2284.944369992,"data":"(top-1 và trong ngoặc là logP trung bình của đáp án đúng; [..] = CI 95% bootstrap của chênh lệch ghép cặp)\n"}
+,{"stream_name":"stdout","time":2284.944373973,"data":"\n"}
+,{"stream_name":"stdout","time":2284.944377079,"data":"Retrieval gate (id/clean, memory \u003e window và \u003e reset, CI95 \u003e 0 ở \u003e=2 khoảng cách trong 2,4,6): CHƯA ĐẠT []\n"}
+,{"stream_name":"stdout","time":2330.263017413,"data":"Loss LM trên Wikipedia (segment \u003e= 2): {'mem': 2.388, 'reset': 2.3856, 'base': 2.3513}\n"}
+,{"stream_name":"stdout","time":2330.263050781,"data":"Đã lưu eval_*.json, eval_*_items.csv, train_*.log.json và checkpoint trong /kaggle/working\n"}
+,{"stream_name":"stdout","time":2335.049300947,"data":"chế độ   |      red |     blue |    green |     gold\n"}
+,{"stream_name":"stdout","time":2335.049335921,"data":"window   |    -7.20 |    -9.14 |    -9.96 |    -8.39 \u003c- logP; đáp án đúng: red\n"}
+,{"stream_name":"stdout","time":2335.049343176,"data":"reset    |    -6.83 |    -6.64 |    -7.21 |    -4.79 \u003c- logP; đáp án đúng: red\n"}
+,{"stream_name":"stdout","time":2335.049348297,"data":"memory   |    -6.71 |    -6.63 |    -7.31 |    -4.92 \u003c- logP; đáp án đúng: red\n"}
+,{"stream_name":"stdout","time":2335.049353586,"data":"full     |    -0.40 |    -3.16 |    -2.57 |    -5.91 \u003c- logP; đáp án đúng: red\n"}
+,{"stream_name":"stderr","time":2340.533448193,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2340.533477492,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2340.66350568,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2340.663528228,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2341.435794985,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":2341.537927871,"data":"[NbConvertApp] Writing 203688 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":2343.98555252,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2344.678828168,"data":"[NbConvertApp] Writing 609563 bytes to __results__.html\n"}
+]
