@@ -25,7 +25,7 @@ _ENGINE = None
 PASSED_RETRIEVAL_GATE = False
 KINDS = ["titans", "ttt_linear", "ttt_mlp"]
 MODES = ["window", "full", "titans", "ttt_linear", "ttt_mlp"]
-DISTANCES = (0, 1, 2, 4, 5)
+DISTANCES = (0, 1, 2, 4, 7)
 FILLER_PARAGRAPHS = (
     "Mây trôi qua đồi và gió nhẹ thổi qua hàng cây ven đường.",
     "Trên bờ biển, sóng nhỏ đều đặn vỗ vào bãi cát.",
@@ -40,7 +40,7 @@ class SessionIn(BaseModel):
 class IngestIn(BaseModel): kinds: list[str] = Field(default_factory=lambda: ["titans", "ttt_linear"]); trace: bool = True
 class ScoreIn(BaseModel): prompt: str; candidates: list[str]; gold_index: int | None = None; modes: list[str] = Field(default_factory=lambda: MODES[:4]); mean: bool = True
 class GenerateIn(BaseModel): prompt: str; modes: list[str] = MODES[:4]; max_new_tokens: int = 32
-class BenchmarkIn(BaseModel): items: list[dict] = Field(default_factory=list); distances: list[int] = Field(default_factory=lambda: [0,1,2,4,5]); modes: list[str] = MODES[:4]; seeds: list[int] = Field(default_factory=lambda: [1,2])
+class BenchmarkIn(BaseModel): items: list[dict] = Field(default_factory=list); distances: list[int] = Field(default_factory=lambda: [0,1,2,4,7]); modes: list[str] = MODES[:4]; seeds: list[int] = Field(default_factory=lambda: [1,2])
 
 def tokens(text: str) -> list[str]: return text.split()
 
@@ -134,7 +134,7 @@ def models():
 @app.post("/api/sessions")
 def create_session(body: SessionIn):
     if not body.doc_text.strip(): raise HTTPException(422,"Tài liệu không được để trống.")
-    if body.distance not in DISTANCES: raise HTTPException(422,"Khoảng cách hợp lệ: 0, 1, 2, 4, 5.")
+    if body.distance not in DISTANCES: raise HTTPException(422,"Khoảng cách hợp lệ: 0, 1, 2, 4, 7.")
     sid=str(uuid.uuid4()); SESSIONS[sid]={"id":sid,"created":time.time(),"doc_text":body.doc_text,"doc_tokens":tokens(body.doc_text),"distance":body.distance,"seed":body.seed,"states":{},"trace":[]}
     return {"id":sid,"n_tokens":len(SESSIONS[sid]["doc_tokens"])}
 
@@ -286,7 +286,7 @@ async def _run_benchmark(jid: str, body: BenchmarkIn):
 @app.post("/api/benchmark")
 async def benchmark(body: BenchmarkIn):
     if not body.items: raise HTTPException(422,"Hãy cung cấp ít nhất một mục benchmark.")
-    if any(d not in DISTANCES for d in body.distances): raise HTTPException(422,"Khoảng cách hợp lệ: 0, 1, 2, 4, 5.")
+    if any(d not in DISTANCES for d in body.distances): raise HTTPException(422,"Khoảng cách hợp lệ: 0, 1, 2, 4, 7.")
     jid=str(uuid.uuid4()); JOBS[jid]={"job_id":jid,"status":"running","mock":MOCK,"results":[],"created":time.time()}
     asyncio.create_task(_run_benchmark(jid,body))
     return {"job_id":jid,"status":"running","mock":MOCK}
