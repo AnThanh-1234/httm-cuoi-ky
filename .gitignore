@@ -13,3 +13,6 @@ __pycache__/
 
 # Checkpoint mới sinh từ Kaggle: không commit (tải lại từ output kernel)
 result/**/*.pt
+
+# Kết quả chạy của lộ trình (smoke và chạy thật); kết quả cần giữ thì chép sang result/
+roadmap/**/out/

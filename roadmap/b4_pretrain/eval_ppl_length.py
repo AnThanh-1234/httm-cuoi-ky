@@ -1,0 +1,97 @@
+"""Bước 4c: perplexity theo độ dài chuỗi. Đối chiếu Hình 3/7 (độ sâu bộ nhớ) và cột perplexity của Bảng 1/6.
+
+Với mỗi độ dài L, lấy --n_windows cửa sổ L token từ các tài liệu val dài (long_val.bin, mỗi cửa sổ nằm trong một tài liệu);
+nếu không đủ tài liệu dài thì lấy từ val.bin nối liền (ghi rõ trong kết quả). Báo:
+  ppl_all   perplexity trên mọi token của cửa sổ
+  ppl_tail  perplexity trên 25% token cuối (phần được hưởng lợi nhiều nhất từ ngữ cảnh dài)
+Mọi mô hình dùng cùng các cửa sổ (seed cố định), nên so sánh được theo cặp.
+
+Chạy:
+  python -m roadmap.b4_pretrain.eval_ppl_length --data data/wiki_vi --ckpts out/run_lmm_d1/ckpt.pt out/run_lmm_d2/ckpt.pt
+  python -m roadmap.b4_pretrain.eval_ppl_length --smoke
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+
+from roadmap.common.env import DEVICE, default_out, dump_json
+from roadmap.common.models import LMCfg, build_model
+
+
+def load_model(path):
+    ck = torch.load(path, map_location=DEVICE, weights_only=False)
+    cfg = LMCfg.from_dict(ck["cfg"])
+    m = build_model(cfg).to(DEVICE)
+    m.load_state_dict(ck["model"])
+    return m.eval(), ck
+
+
+def windows_for(data_dir: Path, L: int, n: int, seed=0):
+    rng = np.random.default_rng(seed + L)
+    idx = json.load(open(data_dir / "long_val.json"))
+    long = np.memmap(data_dir / "long_val.bin", dtype=np.uint16, mode="r") if idx else None
+    cands = [(s, ln) for s, ln in idx if ln >= L + 1]
+    if len(cands) >= max(4, n // 4):
+        picks = [cands[i] for i in rng.integers(0, len(cands), size=n)]
+        out = [long[s + o:s + o + L + 1] for s, ln in picks for o in [int(rng.integers(0, ln - L))]]
+        return np.stack(out).astype(np.int64), "long_docs"
+    val = np.memmap(data_dir / "val.bin", dtype=np.uint16, mode="r")
+    s = rng.integers(0, len(val) - L - 1, size=n)
+    return np.stack([val[i:i + L + 1] for i in s]).astype(np.int64), "concatenated_val"
+
+
+@torch.no_grad()
+def ppl_at(model, x, bs):
+    nll_all, nll_tail, n_all, n_tail = 0.0, 0.0, 0, 0
+    for i in range(0, len(x), bs):
+        b = torch.from_numpy(x[i:i + bs]).to(DEVICE)
+        logits = model(b[:, :-1])
+        nll = F.cross_entropy(logits.float().transpose(1, 2), b[:, 1:], reduction="none")
+        T = nll.shape[1]
+        nll_all += nll.sum().item()
+        n_all += nll.numel()
+        nll_tail += nll[:, int(0.75 * T):].sum().item()
+        n_tail += nll[:, int(0.75 * T):].numel()
+    return math.exp(nll_all / n_all), math.exp(nll_tail / n_tail)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data", default=None)
+    ap.add_argument("--ckpts", nargs="+", default=None)
+    ap.add_argument("--lens", type=int, nargs="+", default=[512, 1024, 2048, 4096, 8192, 16384])
+    ap.add_argument("--n_windows", type=int, default=64)
+    ap.add_argument("--eval_tokens", type=int, default=32768, help="số token mỗi batch đánh giá")
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--smoke", action="store_true")
+    a = ap.parse_args()
+    if a.smoke:
+        root = default_out("b4_pretrain")
+        a.data = a.data or str(root / "data_smoke")
+        a.ckpts = a.ckpts or [str(p) for p in sorted(root.glob("run_*_smoke/ckpt.pt"))]
+        a.lens, a.n_windows, a.eval_tokens = [128, 256], 4, 1024
+    data = Path(a.data)
+    res = {}
+    for path in a.ckpts:
+        model, ck = load_model(path)
+        name = ck["args"]["model"]
+        res[name] = dict(ckpt=str(path), step=ck["step"], done=ck["done"], by_len={})
+        for L in a.lens:
+            x, src = windows_for(data, L, a.n_windows)
+            pa, pt = ppl_at(model, x, max(1, a.eval_tokens // L))
+            res[name]["by_len"][str(L)] = dict(ppl_all=pa, ppl_tail=pt, source=src)
+            print(f"{name:12s} L={L:6d} ppl={pa:8.2f}  ppl_25%_cuối={pt:8.2f}  ({src})", flush=True)
+        del model
+    out = a.out or default_out("b4_pretrain") / ("ppl_length_smoke.json" if a.smoke else "ppl_length.json")
+    dump_json(dict(paper_ref="Hình 3/7, Bảng 1/6 (bản PDF NeurIPS)", lens=a.lens, n_windows=a.n_windows, results=res), out)
+
+
+if __name__ == "__main__":
+    main()
