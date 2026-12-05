@@ -84,4 +84,30 @@ code,.eyebrow,.breadcrumbs,.source-pill,.truth-tag,.seg-tabs button,table{font-f
 .step-title{font-size:12px;font-weight:600;color:var(--text)}
 .step-desc{font-size:11px;line-height:1.45;color:var(--muted)}
 .step-arrow{display:flex;align-items:center;color:var(--accent);font-weight:700;font-size:15px;flex-shrink:0}
+.lab-bar-wrap{height:150px;margin-top:12px}
+.recharts-bar-rectangle path{transition:filter .15s ease,opacity .15s ease;cursor:pointer}
+.recharts-bar-rectangle:hover path{filter:brightness(1.22);opacity:1}
+.delta-logp{font-style:normal;margin-left:5px;font-size:9px;padding:1px 4px;border-radius:3px;background:var(--panel2);color:var(--muted)}
+.delta-logp.pos{color:var(--correct)}
+.delta-logp.neg{color:var(--incorrect)}
+.card-margin{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:10px;color:var(--muted)}
+.card-margin strong{font-family:'Cascadia Mono','Consolas','Courier New',monospace;font-size:11px;display:inline-flex;align-items:center;gap:5px}
+.card-margin strong.pos{color:var(--correct)}
+.card-margin strong.neg{color:var(--incorrect)}
+.margin-tag{font-family:'Segoe UI',system-ui,sans-serif;font-size:9px;font-weight:600;padding:1px 5px;border-radius:3px;border:1px solid var(--incorrect);color:var(--incorrect)}
+.score-line .rank-miss{color:var(--incorrect);border:1px solid rgba(224,187,122,.45);background:rgba(224,187,122,.12);padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700}
+.score-line .correct{border:1px solid rgba(63,155,107,.45);background:rgba(63,155,107,.12);padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700}
+.prob-list{display:grid;gap:7px;margin-top:10px}
+.prob-row{display:grid;grid-template-columns:24px minmax(42px,auto) 1fr 44px;align-items:center;gap:8px;padding:5px 7px;border-radius:5px;border:1px solid var(--rank-border,var(--line));font-size:11px}
+.prob-row.gold-row{background:var(--gold-row)}
+.prob-bar{height:5px;border-radius:99px;background:var(--panel2);overflow:hidden}
+.prob-bar i{display:block;height:100%;border-radius:99px;transition:width .25s ease}
+.prob-val{font-family:'Cascadia Mono','Consolas','Courier New',monospace;font-size:11px;font-weight:600;text-align:right;color:var(--text)}
+.card-tech-wrap{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.card-tech-toggle{width:100%;border:0;background:none;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:5px;font-size:11px;font-weight:600;padding:4px 0;cursor:pointer}
+.card-tech-toggle:hover{color:var(--text)}
+.card-tech-panel{margin-top:8px;padding:8px;border-radius:6px;background:var(--panel2);border:1px solid var(--line)}
+.tech-head{display:flex;justify-content:space-between;font-size:9px;color:var(--faint);text-transform:uppercase;letter-spacing:.4px;padding:0 4px 5px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.tech-row{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px;border-radius:4px;font-size:10px}
+.tech-row.gold-row{background:var(--gold-row)}
 @media(max-width:760px){.detail-grid{grid-template-columns:1fr}.step-flow{flex-direction:column}.step-arrow{justify-content:center;transform:rotate(90deg)}}
