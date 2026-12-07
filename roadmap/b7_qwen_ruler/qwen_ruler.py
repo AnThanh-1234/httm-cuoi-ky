@@ -63,10 +63,14 @@ def load_backbone(a):
 
         def decode(ids):
             return bytes(int(i) % 256 for i in ids).decode("utf-8", errors="replace")
-        return lm.to(DEVICE).eval(), encode, decode, 0
+        return lm.to(DEVICE).eval().requires_grad_(False), encode, decode, 0
     tok = AutoTokenizer.from_pretrained(a.model)
-    dtype = torch.bfloat16 if (DEVICE == "cuda" and torch.cuda.is_bf16_supported()) else torch.float32
+    # Mặc định float32 như Bước B. T4 không có bf16 thật (is_bf16_supported() có thể vẫn trả True nhờ giả lập, rất chậm).
+    # --dtype float16 nhanh hơn trên T4 nhưng gradient đi ngược qua Qwen tới adapter không có loss scaling, dễ underflow:
+    # chỉ dùng sau khi đã so EM của mode full giữa hai dtype.
+    dtype = {"float32": torch.float32, "float16": torch.float16, "bfloat16": torch.bfloat16}[a.dtype]
     lm = AutoModelForCausalLM.from_pretrained(a.model, torch_dtype=dtype).to(DEVICE).eval()
+    lm.requires_grad_(False)  # chỉ train adapter; không đóng băng thì backward tính và giữ .grad cho cả 500M tham số Qwen
 
     def encode(t):
         return tok.encode(t, add_special_tokens=False)
@@ -194,26 +198,43 @@ def train_adapter(lm, eng_factory, gen, encode, pad_id, a, kind, seed, val_set):
 decode_fn = [None]
 
 
+def _crop(cache, n):
+    """Cắt KV cache về n token. Số âm (bỏ |k| token cuối) được cả transformers cũ lẫn mới hỗ trợ; số dương thì bản mới báo lỗi."""
+    extra = cache.get_seq_length() - n
+    if extra > 0:
+        cache.crop(-extra)
+
+
 @torch.no_grad()
 def full_eval(lm, encode, decode, it, a, n_new):
-    """Qwen đọc toàn bộ ngữ cảnh (không bộ nhớ). Trả về (logP trung bình mỗi token của từng ứng viên, chuỗi sinh ra)."""
+    """Qwen đọc toàn bộ ngữ cảnh (không bộ nhớ). Trả về (logP trung bình mỗi token của từng ứng viên, chuỗi sinh ra).
+
+    Ngữ cảnh + câu hỏi chỉ chạy qua mô hình MỘT lần (prefill); các ứng viên và phép sinh tham lam dùng lại KV cache, sau mỗi
+    lần dùng thì cắt cache về độ dài prefill.
+    """
     ctx = it["ctx"][-a.max_full:]
     p = encode(it["prompt"].rstrip())
+    out = lm(input_ids=torch.tensor([ctx + p], device=DEVICE), use_cache=True, logits_to_keep=1)
+    past, n_pre = out.past_key_values, len(ctx) + len(p)
+    first = F.log_softmax(out.logits[0, -1].float(), -1)  # dự đoán token đáp án đầu tiên
+
     scores = []
     for c in it["candidates"]:
         seq, st = query_ids(encode, it["prompt"], c)
-        x = torch.tensor([ctx + seq], device=DEVICE)
-        lp = F.log_softmax(lm(input_ids=x[:, :-1], use_cache=False, logits_to_keep=len(seq) - st + 1).logits.float(), -1)
-        tgt = x[0, len(ctx) + st:]
-        lpa = lp[0, -len(tgt):]
-        scores.append(lpa.gather(-1, tgt[:, None]).mean().item())
-    x = torch.tensor([ctx + p], device=DEVICE)
-    out = lm(input_ids=x, use_cache=True)
-    past, nxt, gen = out.past_key_values, out.logits[0, -1].argmax().item(), []
+        ans = seq[st:]
+        lps = [first[ans[0]].item()]
+        if len(ans) > 1:
+            o = lm(input_ids=torch.tensor([ans[:-1]], device=DEVICE), past_key_values=past, use_cache=True)
+            _crop(past, n_pre)
+            lp = F.log_softmax(o.logits[0].float(), -1)
+            lps += [lp[i, ans[i + 1]].item() for i in range(len(ans) - 1)]
+        scores.append(float(np.mean(lps)))
+    gen, nxt = [], int(first.argmax())
     for _ in range(n_new):
         gen.append(nxt)
-        out = lm(input_ids=torch.tensor([[nxt]], device=DEVICE), past_key_values=past, use_cache=True)
-        past, nxt = out.past_key_values, out.logits[0, -1].argmax().item()
+        o = lm(input_ids=torch.tensor([[nxt]], device=DEVICE), past_key_values=past, use_cache=True)
+        nxt = int(o.logits[0, -1].argmax())
+    _crop(past, n_pre)
     return scores, decode(gen)
 
 
@@ -249,6 +270,8 @@ def build_set(gen, tasks, lens, n, seed, split, n_cands):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="Qwen/Qwen2.5-0.5B")
+    ap.add_argument("--dtype", default="float32", choices=["float32", "float16", "bfloat16"],
+                    help="dtype của Qwen; adapter luôn tính ở float32 (MemAdapterV3 ép h.float())")
     ap.add_argument("--kinds", nargs="+", default=["titans", "ttt_linear"])
     ap.add_argument("--seeds", type=int, nargs="+", default=[0])
     ap.add_argument("--essay_source", default="wikitext", choices=["wikitext", "file", "fallback"])

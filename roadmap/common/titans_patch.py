@@ -40,7 +40,9 @@ class DecayCap(nn.Module):
         self.cap = float(cap)
 
     def forward(self, x):
-        return torch.logit((self.cap * torch.sigmoid(x)).clamp(1e-7, 1 - 1e-7))
+        # tính ở float32: trong fp16, 1 - 1e-7 làm tròn thành 1 và logit thành +inf
+        y = torch.logit((self.cap * torch.sigmoid(x.float())).clamp(1e-7, 1 - 1e-7))
+        return y.to(x.dtype)
 
 
 def fix_memory_params(module: nn.Module) -> None:

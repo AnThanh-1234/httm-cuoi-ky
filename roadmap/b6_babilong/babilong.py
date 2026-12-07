@@ -71,10 +71,18 @@ def load_split(a, length, task, train, rng):
     return [ds[int(i)] for i in idx]
 
 
-def encode(tok, ex, max_len, eos):
+TRUNC = {"train": [0, 0], "eval": [0, 0]}  # [số mẫu bị cắt, tổng số mẫu]
+
+
+def encode(tok, ex, max_len, eos, kind="train"):
+    """Cắt từ bên trái nếu quá dài: phần bị mất là đầu văn bản, có thể chứa sự kiện cần thiết. Tokenizer của Bước 4 chủ yếu
+    tiếng Việt nên văn bản tiếng Anh nở ra nhiều token hơn; số mẫu bị cắt được đếm vào TRUNC và ghi trong output."""
     prompt = tok.encode(f"{ex['input']}\nQuestion: {ex['question']}\nAnswer:").ids
     ans = tok.encode(f" {ex['target']}").ids + [eos]
-    prompt = prompt[-(max_len - len(ans)):]  # cắt bớt từ bên trái nếu quá dài
+    TRUNC[kind][1] += 1
+    if len(prompt) > max_len - len(ans):
+        TRUNC[kind][0] += 1
+        prompt = prompt[-(max_len - len(ans)):]
     return np.array(prompt + ans, dtype=np.int64), len(prompt), len(ans)
 
 
@@ -90,6 +98,9 @@ def answer_nll_and_em(model, seq, P, A):
 def finetune(a, model, tok, eos, rng):
     model.train()
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.0)
+    warm = max(1, a.steps // 20)
+    sched = torch.optim.lr_scheduler.LambdaLR(
+        opt, lambda s: min(1.0, (s + 1) / warm) * (0.1 + 0.9 * 0.5 * (1 + np.cos(np.pi * min(1.0, s / a.steps)))))
     data = []
     for length in a.train_lengths:
         for task in a.tasks:
@@ -104,6 +115,7 @@ def finetune(a, model, tok, eos, rng):
             loss += nll.item() / a.accum
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
+        sched.step()
         opt.zero_grad(set_to_none=True)
         if step % max(1, a.steps // 10) == 0:
             print(f"  fine-tune bước {step}/{a.steps} loss_đáp_án={loss:.3f} | {(time.time() - t0) / 60:.1f} phút", flush=True)
@@ -117,9 +129,15 @@ def evaluate(a, model, tok, eos):
         for task in a.tasks:
             rng = np.random.default_rng(31_000 + a.test_lengths.index(length) * 10 + a.tasks.index(task))
             ems = []
-            for ex in load_split(a, length, task, False, rng):
-                seq, P, A = encode(tok, ex, a.eval_max_len, eos)
-                ems.append(int(answer_nll_and_em(model, seq, P, A)[1]))
+            try:
+                for ex in load_split(a, length, task, False, rng):
+                    seq, P, A = encode(tok, ex, a.eval_max_len, eos, "eval")
+                    ems.append(int(answer_nll_and_em(model, seq, P, A)[1]))
+            except torch.cuda.OutOfMemoryError:
+                torch.cuda.empty_cache()
+                res[f"{task}@{length}"] = "OOM"
+                print(f"    {task}@{length}: OOM", flush=True)
+                continue
             res[f"{task}@{length}"] = ems
             print(f"    {task}@{length}: em={np.mean(ems):.3f}", flush=True)
     return res
@@ -161,7 +179,12 @@ def main():
         print(f"== {name}")
         finetune(a, model, tok, eos, np.random.default_rng(0))
         raw = evaluate(a, model, tok, eos)
-        results[name] = {c: dict(em=float(np.mean(v)), ci=boot_ci(v), raw=v) for c, v in raw.items()}
+        results[name] = {c: v if v == "OOM" else dict(em=float(np.mean(v)), ci=boot_ci(v), raw=v) for c, v in raw.items()}
+        results[name]["truncated"] = {k: dict(n_truncated=n, n=t) for k, (n, t) in TRUNC.items()}
+        print(f"  mẫu bị cắt bên trái: train {TRUNC['train'][0]}/{TRUNC['train'][1]}, "
+              f"eval {TRUNC['eval'][0]}/{TRUNC['eval'][1]}", flush=True)
+        for v in TRUNC.values():
+            v[0] = v[1] = 0
         del model
     out = a.out or default_out("b6_babilong") / ("babilong_smoke.json" if a.smoke else "babilong.json")
     dump_json(dict(paper_ref="Hình 9b (bản PDF NeurIPS)", config=vars(a), results=results), out)

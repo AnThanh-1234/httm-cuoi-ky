@@ -79,7 +79,7 @@ def get_args():
     ap.add_argument("--n_persist", type=int, default=32)
     ap.add_argument("--n_longterm", type=int, default=32)
     ap.add_argument("--mem_batch", type=int, default=16, help="paper: 16; tăng lên 32 nếu hết bộ nhớ GPU")
-    ap.add_argument("--conv", action="store_true", default=True)
+    ap.add_argument("--conv", action=argparse.BooleanOptionalAction, default=True, help="--no-conv để tắt")
     ap.add_argument("--seq_len", type=int, default=2048)
     ap.add_argument("--batch_tokens", type=int, default=65536, help="số token mỗi bước optimizer")
     ap.add_argument("--tokens", type=int, default=200_000_000, help="tổng số token train")
@@ -132,6 +132,9 @@ def main():
         start, log = ck["step"], ck["log"]
         stepper.n_micro = ck.get("n_micro", 1)
         print(f"tiếp tục từ bước {start}/{steps}")
+        if start >= steps:
+            print("checkpoint đã train xong, không làm gì thêm")
+            return
 
     train = Windows(Path(a.data) / "train.bin", a.seq_len, seed=a.seed + start)
     val = Windows(Path(a.data) / "val.bin", a.seq_len, seed=1)

@@ -56,6 +56,17 @@ def noisy_recall(rng, B, T=128, n_kv=8):
     return in_context_recall(rng, B, T, n_kv, noise_p=0.3)
 
 
+def distinct_keys(rng, n, k0, k1, max_len):
+    """n khoá (chuỗi 1–max_len token trong [k0, k1)), phân biệt và không khoá nào là tiền tố của khoá khác, để mỗi khoá
+    chỉ ứng với một giá trị (tránh nhãn mơ hồ)."""
+    keys = []
+    while len(keys) < n:
+        k = tuple(int(t) for t in rng.integers(k0, k1, size=rng.integers(1, max_len + 1)))
+        if all(k[:len(o)] != o and o[:len(k)] != k for o in keys):
+            keys.append(k)
+    return keys
+
+
 def fuzzy_recall(rng, B, T=128, n_kv=8, max_len=3):
     """Khoá và giá trị là chuỗi 1–max_len token; chấm mọi token của giá trị khi khoá đã xuất hiện trước đó."""
     k0, k1, v0, v1 = _kv_vocab(n_kv)
@@ -64,7 +75,7 @@ def fuzzy_recall(rng, B, T=128, n_kv=8, max_len=3):
     mask = np.zeros((B, T), dtype=bool)
     for b in range(B):
         n_pairs = 8
-        keys = [tuple(rng.integers(k0, k1, size=rng.integers(1, max_len + 1))) for _ in range(n_pairs)]
+        keys = distinct_keys(rng, n_pairs, k0, k1, max_len)
         vals = [tuple(rng.integers(v0, v1, size=rng.integers(1, max_len + 1))) for _ in range(n_pairs)]
         seen, t = set(), 0
         while True:

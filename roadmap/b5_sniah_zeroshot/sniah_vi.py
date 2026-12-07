@@ -8,7 +8,8 @@ Câu hỏi đặt cuối chuỗi, dạng "Câu hỏi: … là gì?\nTrả lời:
 
 Hai cách chấm:
   em    exact match: mọi token đáp án đều là argmax khi cho trước tiền tố đúng (tương đương sinh tham lam rồi so khớp, như RULER)
-  rank  xếp hạng --n_cands ứng viên (đáp án đúng + các giá trị ngẫu nhiên cùng dạng) theo tổng log-likelihood; dự phòng khi mô
+  rank  xếp hạng --n_cands ứng viên (đáp án đúng + các giá trị ngẫu nhiên cùng dạng) theo tổng log-likelihood (rank) và theo
+        log-likelihood trung bình mỗi token (rank_mean, không phạt ứng viên nhiều token, cùng cách với Bước 7); dự phòng khi mô
         hình nhỏ chưa biết trả lời theo dạng hỏi–đáp (exact match có thể bằng 0 ở mọi mô hình). Mức đoán mò là 1/n_cands.
 Kim luôn nằm trước --min_gap token cuối (mặc định 1024, lớn hơn cửa sổ SWA 512), nên attention cục bộ không nhìn thấy kim.
 Mọi mô hình dùng cùng các mẫu (seed cố định), nên so được theo cặp với --ref.
@@ -91,23 +92,23 @@ class Builder:
 
 @torch.no_grad()
 def score(model, prefix, cand_ids):
-    """Trả về (em của đáp án đúng, đáp án đúng có log-likelihood cao nhất không)."""
-    seqs = [np.concatenate([prefix, c]) for c in cand_ids]
-    T = max(len(s) for s in seqs)
-    x = torch.zeros(len(seqs), T, dtype=torch.long)
-    for i, s in enumerate(seqs):
-        x[i, :len(s)] = torch.from_numpy(s)
-    x = x.to(DEVICE)
-    lp = F.log_softmax(model(x[:, :-1]).float(), -1)
+    """Trả về (em của đáp án đúng, rank theo tổng logP, rank theo logP trung bình mỗi token).
+
+    Chấm từng ứng viên một (mỗi lần một chuỗi dài L), không gom n_cands chuỗi vào một batch: ở 16K, batch (10, 16K) dễ OOM
+    trên T4. em giữ nguyên cách chấm theo paper/RULER. rank_mean không phạt ứng viên nhiều token hơn (tác vụ w).
+    """
     P = len(prefix)
-    lls, em = [], None
+    sums, means, em = [], [], None
     for i, c in enumerate(cand_ids):
-        tgt = x[i, P:P + len(c)]
-        lpi = lp[i, P - 1:P - 1 + len(c)]
-        lls.append(lpi.gather(-1, tgt[:, None]).sum().item())
+        x = torch.from_numpy(np.concatenate([prefix, c]))[None].to(DEVICE)
+        lp = F.log_softmax(model(x[:, :-1]).float(), -1)[0, P - 1:P - 1 + len(c)]
+        tgt = x[0, P:P + len(c)]
+        ll = lp.gather(-1, tgt[:, None])
+        sums.append(ll.sum().item())
+        means.append(ll.mean().item())
         if i == 0:
-            em = bool((lpi.argmax(-1) == tgt).all().item())
-    return em, int(np.argmax(lls) == 0)
+            em = bool((lp.argmax(-1) == tgt).all().item())
+    return em, int(np.argmax(sums) == 0), int(np.argmax(means) == 0)
 
 
 def main():
@@ -137,26 +138,36 @@ def main():
         for task in a.tasks:
             for L in a.lens:
                 rng = np.random.default_rng(7_000 + 100 * a.tasks.index(task) + L)  # cùng mẫu cho mọi mô hình
-                em, rk, dep = [], [], []
-                for _ in range(a.n_eval):
-                    prefix, cands, d = b.sample(task, L, rng, a.n_cands)
-                    e, r = score(model, prefix, cands)
-                    em.append(int(e))
-                    rk.append(r)
-                    dep.append(d)
-                res[name][f"{task}@{L}"] = dict(em=em, rank=rk, depth=dep)
-                print(f"{name:12s} {task}@{L:6d}  em={np.mean(em):.3f}  rank={np.mean(rk):.3f} (đoán mò {1 / a.n_cands:.2f})",
-                      flush=True)
+                em, rk, rkm, dep = [], [], [], []
+                try:
+                    for _ in range(a.n_eval):
+                        prefix, cands, d = b.sample(task, L, rng, a.n_cands)
+                        e, r, rm = score(model, prefix, cands)
+                        em.append(int(e))
+                        rk.append(r)
+                        rkm.append(rm)
+                        dep.append(d)
+                except torch.cuda.OutOfMemoryError:
+                    torch.cuda.empty_cache()
+                    res[name][f"{task}@{L}"] = "OOM"
+                    print(f"{name:12s} {task}@{L:6d}  OOM", flush=True)
+                    continue
+                res[name][f"{task}@{L}"] = dict(em=em, rank=rk, rank_mean=rkm, depth=dep)
+                print(f"{name:12s} {task}@{L:6d}  em={np.mean(em):.3f}  rank={np.mean(rk):.3f}  rank_mean={np.mean(rkm):.3f} "
+                      f"(đoán mò {1 / a.n_cands:.2f})", flush=True)
         del model
 
     summary = {}
     for name, cells in res.items():
-        summary[name] = {c: dict(em=float(np.mean(v["em"])), em_ci=boot_ci(v["em"]), rank=float(np.mean(v["rank"])),
-                                 rank_ci=boot_ci(v["rank"])) for c, v in cells.items()}
+        summary[name] = {c: v if v == "OOM" else dict(
+            em=float(np.mean(v["em"])), em_ci=boot_ci(v["em"]), rank=float(np.mean(v["rank"])), rank_ci=boot_ci(v["rank"]),
+            rank_mean=float(np.mean(v["rank_mean"])), rank_mean_ci=boot_ci(v["rank_mean"])) for c, v in cells.items()}
         if a.ref and a.ref in res and name != a.ref:
             for c in cells:
-                summary[name][c]["vs_ref_em"] = paired_diff(cells[c]["em"], res[a.ref][c]["em"])
-                summary[name][c]["vs_ref_rank"] = paired_diff(cells[c]["rank"], res[a.ref][c]["rank"])
+                if cells[c] == "OOM" or res[a.ref].get(c) in (None, "OOM"):
+                    continue
+                for m in ("em", "rank", "rank_mean"):
+                    summary[name][c][f"vs_ref_{m}"] = paired_diff(cells[c][m], res[a.ref][c][m])
     out = a.out or default_out("b5_sniah_zeroshot") / ("sniah_vi_smoke.json" if a.smoke else "sniah_vi.json")
     dump_json(dict(paper_ref="Bảng 2 (bản PDF NeurIPS)", config=vars(a), summary=summary, raw=res), out)
 

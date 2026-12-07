@@ -85,7 +85,13 @@ def main():
         res[name] = dict(ckpt=str(path), step=ck["step"], done=ck["done"], by_len={})
         for L in a.lens:
             x, src = windows_for(data, L, a.n_windows)
-            pa, pt = ppl_at(model, x, max(1, a.eval_tokens // L))
+            try:
+                pa, pt = ppl_at(model, x, max(1, a.eval_tokens // L))
+            except torch.cuda.OutOfMemoryError:
+                torch.cuda.empty_cache()
+                res[name]["by_len"][str(L)] = "OOM"
+                print(f"{name:12s} L={L:6d} OOM", flush=True)
+                continue
             res[name]["by_len"][str(L)] = dict(ppl_all=pa, ppl_tail=pt, source=src)
             print(f"{name:12s} L={L:6d} ppl={pa:8.2f}  ppl_25%_cuối={pt:8.2f}  ({src})", flush=True)
         del model

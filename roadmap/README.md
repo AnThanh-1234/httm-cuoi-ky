@@ -54,6 +54,7 @@ Kiến trúc và chỗ tương ứng trong paper:
 | Đối chứng Mamba (Hình 3), Gated DeltaNet (Bảng 10) | Có | Thay bằng TTT-Linear (`mamba-ssm` khó cài trên Kaggle, Gated DeltaNet không có sẵn) |
 | MAD (Bảng 10) | Code chính thức | **Bộ sinh tự cài** theo mô tả; chỉ so thứ hạng, không so số tuyệt đối |
 | Cột "ngữ cảnh dài" của Bảng 4 | BABILong | S-NIAH tổng hợp (Bước 3) |
+| RoPE với persistent memory | Không nói rõ | Token persistent luôn ở vị trí 0…P−1, nên khi test dài hơn lúc train (8K–16K so với 2K), khoảng cách RoPE từ query tới chúng vượt miền đã học. Lưu ý khi đọc kết quả ngoại suy độ dài của SWA, MAL, MAG |
 | Quy mô | 170M–1,3B, 15–100B token, ngữ cảnh 4K | khoảng 1M (Bước 1–3) và 25M (Bước 4), 200–300M token, ngữ cảnh 2K |
 
 ## Cách chạy
@@ -101,10 +102,10 @@ Kết quả ghi vào `roadmap/<bước>/out/` khi chạy trên máy, hoặc `/ka
 
 ## Việc còn lại trước khi chạy thật
 
-1. **Đóng gói cho Kaggle:** chưa có. Cách đơn giản: tải thư mục `roadmap/` cùng `web/reference/ttt_core.py` và `notebooks/src/capacity_fair.py` lên một Kaggle Dataset, rồi notebook chạy `python -m roadmap...`. Có thể đặt `ROADMAP_TTT_DIR` trỏ tới thư mục chứa `ttt_core.py`.
+1. **Đóng gói cho Kaggle:** Bước 7 đã có notebook tự chứa `kaggle/b7_qwen_ruler.ipynb` (tạo bằng `python roadmap/kaggle/build_notebooks.py`; code được ghi ra bằng `%%writefile`, nên sau khi sửa code phải build lại). Các bước khác chưa có. Cách đơn giản: tải thư mục `roadmap/` cùng `web/reference/ttt_core.py` và `notebooks/src/capacity_fair.py` lên một Kaggle Dataset, rồi notebook chạy `python -m roadmap...`. Có thể đặt `ROADMAP_TTT_DIR` trỏ tới thư mục chứa `ttt_core.py`.
 2. **Bước 4:** chạy thử 200–500 bước để đo token/giây thật trên T4, rồi mới chốt số token. Thử `--amp fp16` để tăng tốc, nhưng phải kiểm tra loss bộ nhớ Titans không bị NaN.
 3. **Bước 6:** chạy thử một lần `load_dataset("RMT-team/babilong-train-5k-samples", "4k", split="qa1")`: cách gọi này suy từ bộ xem dữ liệu, trang không có ví dụ.
-4. **Bước 7:** chạy thử 50 bước để đo thời gian mỗi bước khi train tới 2K, và kiểm tra `full` ở 8K không hết bộ nhớ T4.
+4. **Bước 7:** đã chạy thử trên T4 (07/12/2026, `QUICK = True`, 1K và 4K): chạy hết không lỗi trong 8 phút; `full` EM 1,00, `window` EM 0; Titans 40 bước 2,3 phút, TTT 1,3 phút. Chưa kiểm tra `full` ở 8K (bản đầy đủ sẽ chạy tới 8K).
 5. **Bước 3b:** nếu cần số so trực tiếp với Bảng 10, thay `mad_tasks.py` bằng bộ sinh của mad-lab.
 
 ## Kiểm tra đã làm khi viết code
@@ -114,4 +115,11 @@ Kết quả ghi vào `roadmap/<bước>/out/` khi chạy trên máy, hoặc `/ka
 - Mọi biến thể chạy forward và backward; mọi tham số có gradient (trừ bản mẫu bộ nhớ nội bộ của thư viện).
 - Bước 4: dừng giữa chừng rồi `--resume` chạy tiếp đúng bước, log ghi đủ các phiên.
 - Bước 7: điểm của mode `full` tự cài trùng với `Engine.score("full")` của web ở 512 token; bản vá cắt cứng được gọi (`titans_clip_calls.hard` > 0, `soft` = 0); backbone không đổi sau khi train adapter.
+- Sửa theo `REVIEW_COMMIT_697c799.md` (test trong `tests/test_review_fixes.py`):
+  - Bước 7: Qwen đóng băng ngay khi nạp; `full` prefill ngữ cảnh một lần rồi dùng lại KV cache, điểm và chuỗi sinh trùng với cách tính lại toàn chuỗi; thêm `--dtype` (mặc định float32).
+  - Bước 5: chấm từng ứng viên thay vì batch `(n_cands, L)`; thêm `rank_mean`; bắt OOM. `em` giữ nguyên.
+  - Bước 6: đếm mẫu bị cắt bên trái (`truncated` trong output), lịch học cosine, bắt OOM.
+  - Bước 3b: khoá của `fuzzy_recall` phân biệt và không là tiền tố của nhau.
+  - Bước 4: `--no-conv` dùng được; `--resume` checkpoint đã xong thì dừng; tỉ lệ tiếng Anh đúng với mọi `--mix_en_frac`; bắt OOM ở `eval_ppl_length`.
+  - `DecayCap` tính ở float32.
 - Bước 3b: Transformer 2 lớp học được truy xuất trong ngữ cảnh (8 khoá) lên 100% sau khoảng 1.200 bước, nên tác vụ học được. Với 16 khoá thì sau 2.500 bước vẫn ở mức đoán mò, nên mặc định dùng 8 khoá như MAD.

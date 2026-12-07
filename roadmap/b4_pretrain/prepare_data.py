@@ -68,10 +68,11 @@ def mixed_docs(a):
         return
     en = iter_source("synthetic" if a.source == "synthetic" else "fineweb_edu", seed=1)
     r = np.random.default_rng(0)
-    for doc in main:
-        yield doc
-        if r.random() < a.mix_en_frac / (1 - a.mix_en_frac):
-            yield next(en)
+    while True:  # mỗi tài liệu là tiếng Anh với xác suất mix_en_frac; dừng khi hết nguồn chính
+        try:
+            yield next(en) if r.random() < a.mix_en_frac else next(main)
+        except StopIteration:
+            return
 
 
 def is_val(doc: str, frac: float) -> bool:
