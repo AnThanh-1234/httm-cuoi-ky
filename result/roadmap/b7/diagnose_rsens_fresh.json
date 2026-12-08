@@ -1,0 +1,120 @@
+{
+ "config": {
+  "model": "Qwen/Qwen2.5-0.5B",
+  "dtype": "float32",
+  "ckpts": [
+   "titans=result/roadmap/b7/titans_s0_ruler.pt",
+   "ttt_linear=result/roadmap/b7/ttt_linear_s0_ruler.pt"
+  ],
+  "n_read": 12,
+  "read_len": 1024,
+  "overfit_kinds": [
+   "titans",
+   "ttt_linear"
+  ],
+  "overfit_steps": 150,
+  "tests": [
+   "rsens",
+   "fresh"
+  ],
+  "fresh_kinds": [
+   "titans",
+   "ttt_linear"
+  ],
+  "fresh_steps": 300,
+  "fresh_eval": 50,
+  "threads": 10,
+  "out": null,
+  "smoke": false,
+  "seg_len": 256,
+  "mem_chunk": 16,
+  "mem_heads": 4,
+  "mem_dim_head": 64,
+  "mem_depth": 2,
+  "inner_lr_cap": 0.1,
+  "decay_cap": 0.002,
+  "lr": 0.001,
+  "lm_weight": 0.1,
+  "max_full": 32768
+ },
+ "rsens": {
+  "titans": {
+   "rel_change_r": 0.3172422672311465,
+   "rel_change_added_vs_h": 0.16515169168512026
+  },
+  "ttt_linear": {
+   "rel_change_r": 0.6997190117835999,
+   "rel_change_added_vs_h": 0.4129098057746887
+  }
+ },
+ "fresh": {
+  "titans": {
+   "curve": [
+    {
+     "step": 50,
+     "loss_with_context": 2.0177123099565506,
+     "loss_blank_context": 2.012204609811306
+    },
+    {
+     "step": 100,
+     "loss_with_context": 2.0061922892928123,
+     "loss_blank_context": 2.005683973431587
+    },
+    {
+     "step": 150,
+     "loss_with_context": 2.006724275648594,
+     "loss_blank_context": 2.0066384375095367
+    },
+    {
+     "step": 200,
+     "loss_with_context": 1.9819830805063248,
+     "loss_blank_context": 1.9825545698404312
+    },
+    {
+     "step": 250,
+     "loss_with_context": 1.9931803718209267,
+     "loss_blank_context": 1.9949485212564468
+    },
+    {
+     "step": 300,
+     "loss_with_context": 1.9849958345293999,
+     "loss_blank_context": 1.9859925359487534
+    }
+   ]
+  },
+  "ttt_linear": {
+   "curve": [
+    {
+     "step": 50,
+     "loss_with_context": 2.043784976005554,
+     "loss_blank_context": 2.0125510692596436
+    },
+    {
+     "step": 100,
+     "loss_with_context": 1.9865030199289322,
+     "loss_blank_context": 1.9820659160614014
+    },
+    {
+     "step": 150,
+     "loss_with_context": 2.0132798328995705,
+     "loss_blank_context": 2.0151186510920525
+    },
+    {
+     "step": 200,
+     "loss_with_context": 2.0049070194363594,
+     "loss_blank_context": 2.0041273087263107
+    },
+    {
+     "step": 250,
+     "loss_with_context": 1.9879047498106956,
+     "loss_blank_context": 1.9876703321933746
+    },
+    {
+     "step": 300,
+     "loss_with_context": 1.9992750883102417,
+     "loss_blank_context": 1.997506506741047
+    }
+   ]
+  }
+ }
+}

@@ -143,7 +143,15 @@ def eval_cell(a, data, model, task, L):
         b = min(bs, a.n_eval - s)
         ids, mask, _ = data.batch([task] * b, L, rng)
         ids, mask = ids.to(DEVICE), mask.to(DEVICE)
-        pred = model(ids)[:, :-1].argmax(-1)
+        try:
+            pred = model(ids)[:, :-1].argmax(-1)
+        except torch.cuda.OutOfMemoryError:  # thử lại từng chuỗi một; vẫn OOM thì ô này ghi "OOM"
+            torch.cuda.empty_cache()
+            try:
+                pred = torch.cat([model(ids[i:i + 1])[:, :-1].argmax(-1) for i in range(b)])
+            except torch.cuda.OutOfMemoryError:
+                torch.cuda.empty_cache()
+                return "OOM"
         ok = ((pred == ids[:, 1:]) | ~mask[:, 1:]).all(-1)
         res += ok.int().tolist()
     return res
@@ -160,7 +168,7 @@ def run(a):
                 for L in a.eval_lens:
                     r = eval_cell(a, data, model, task, L)
                     cells[f"{task}@{L}"] = r
-                    print(f"    {name} s{seed} {task}@{L}: {np.mean(r):.3f}", flush=True)
+                    print(f"    {name} s{seed} {task}@{L}: " + ("OOM" if r == "OOM" else f"{np.mean(r):.3f}"), flush=True)
             raw.setdefault(name, {})[str(seed)] = cells
             info.setdefault(name, {})[str(seed)] = dict(cfg=cfg.to_dict(), **ti)
             del model
@@ -186,12 +194,16 @@ def merge(paths, out=None):
     train_max = max(meta["train_lens"])
     ood = [c for c in next(iter(next(iter(raw.values())).values())) if int(c.split("@")[1]) > train_max]
 
-    def flat(name, cells=None):
+    def flat(name, cells=None, like=None):
+        """Nối kết quả các ô; bỏ ô "OOM". like: chỉ lấy các ô mà biến thể `like` cũng có số (để so theo cặp)."""
         out = []
         for seed in sorted(raw[name]):
             for c, r in sorted(raw[name][seed].items()):
-                if cells is None or c in cells:
-                    out += r
+                if r == "OOM" or (cells is not None and c not in cells):
+                    continue
+                if like is not None and raw[like].get(seed, {}).get(c) in (None, "OOM"):
+                    continue
+                out += r
         return out
 
     rows = []
@@ -202,7 +214,8 @@ def merge(paths, out=None):
                    final_answer_loss=float(np.mean([i["log"][-1]["answer_loss"] for i in info[name].values()])),
                    steps_done=[i["steps_done"] for i in info[name].values()])
         if BASE in raw and name != BASE and set(raw[name]) == set(raw[BASE]):
-            row["vs_base"] = paired_diff(allv, flat(BASE), seed=1)
+            row["vs_base"] = paired_diff(flat(name, like=BASE), flat(BASE, like=name), seed=1)
+        row["oom_cells"] = sorted({c for sd in raw[name].values() for c, r in sd.items() if r == "OOM"})
         rows.append(row)
     print(f"\n{'biến thể':16s} {'mọi ô':>8s} {'ngoài độ dài train':>20s} {'loss đáp án':>12s}  so với {BASE}")
     for r in rows:

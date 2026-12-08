@@ -1,0 +1,41 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:43,  6.61it/s]Loading weights:   8%|▊         | 23/290 [00:00<00:02, 104.12it/s]Loading weights:  14%|█▍        | 41/290 [00:00<00:02, 113.83it/s]Loading weights:  22%|██▏       | 63/290 [00:00<00:01, 142.35it/s]Loading weights:  30%|███       | 87/290 [00:00<00:01, 167.93it/s]Loading weights:  36%|███▌      | 105/290 [00:00<00:01, 101.84it/s]Loading weights:  41%|████      | 119/290 [00:01<00:01, 102.77it/s]Loading weights:  46%|████▌     | 133/290 [00:01<00:01, 93.49it/s] Loading weights:  50%|████▉     | 144/290 [00:01<00:01, 95.25it/s]Loading weights:  53%|█████▎    | 155/290 [00:01<00:01, 90.43it/s]Loading weights:  59%|█████▉    | 171/290 [00:01<00:01, 104.87it/s]Loading weights:  63%|██████▎   | 183/290 [00:01<00:01, 105.77it/s]Loading weights:  70%|██████▉   | 202/290 [00:01<00:00, 118.17it/s]Loading weights:  74%|███████▍  | 215/290 [00:02<00:00, 109.90it/s]Loading weights:  78%|███████▊  | 227/290 [00:02<00:00, 96.25it/s] Loading weights:  84%|████████▍ | 243/290 [00:02<00:00, 100.93it/s]Loading weights:  88%|████████▊ | 254/290 [00:02<00:00, 93.22it/s] Loading weights:  91%|█████████ | 264/290 [00:02<00:00, 72.09it/s]Loading weights:  94%|█████████▍| 273/290 [00:02<00:00, 66.62it/s]Loading weights:  97%|█████████▋| 281/290 [00:02<00:00, 66.82it/s]Loading weights: 100%|██████████| 290/290 [00:02<00:00, 96.80it/s]
+[read] titans: {'n': 12, 'gold_logp_with_mem': -2.001778612534205, 'gold_logp_empty_mem': -2.0019142727057138, 'top1_with_mem': 0.25, 'top1_empty_mem': 0.08333333333333333, 'mean_max_abs_logp_diff': 0.002540379762649536, 'delta_over_h_norm_on_query': 0.9525642991065979}
+[grad] titans: {'answer_loss': 1.9950473308563232, 'grad_norm': {'gate_proj': 0.021770389806409482, 'mem.combine_heads': 0.013967867009341717, 'mem.k_norm': 0.00044379528844729066, 'mem.memory_model_parameters': 0.009128555944861835, 'mem.q_norm': 0.0012949350057169795, 'mem.retrieve_gate': 0.15766914188861847, 'mem.retrieve_norm': 0.006241698283702135, 'mem.store_norm': 0.0010501533979550004, 'mem.to_adaptive_step': 0.005143360452123089, 'mem.to_decay_factor': 1.4104539601604066e-06, 'mem.to_keys': 0.00841110572218895, 'mem.to_momentum': 0.001949244546322255, 'mem.to_queries': 0.032713163644075394, 'mem.to_values': 0.00979210902005434, 'out': 0.024153076112270355}, 'n_params_without_grad': 3}
+[read] ttt_linear: {'n': 12, 'gold_logp_with_mem': -2.0035360952218375, 'gold_logp_empty_mem': -2.0039278467496238, 'top1_with_mem': 0.08333333333333333, 'top1_empty_mem': 0.0, 'mean_max_abs_logp_diff': 0.0033244788646698, 'delta_over_h_norm_on_query': 0.9574965238571167}
+[grad] ttt_linear: {'answer_loss': 1.995112657546997, 'grad_norm': {'gate_proj': 0.029817193489328563, 'mem.W1': 0.003287835977971554, 'mem.b1': 0.0004036475729662925, 'mem.ln_b': 0.0014455741038545966, 'mem.ln_w': 0.0019642331171780825, 'mem.merge': 0.019404251128435135, 'mem.norm': 0.001592364744283259, 'mem.to_k': 0.011502000503242016, 'mem.to_lr': 0.015586146886456017, 'mem.to_q': 0.03911881521344185, 'mem.to_v': 0.00837888102978468, 'out': 0.0279097817838192}, 'n_params_without_grad': 0}
+[overfit] titans bước 1/150 loss_đáp_án=2.766 (trung bình 10 bước gần nhất 2.766) | 0.2 phút
+[overfit] titans bước 10/150 loss_đáp_án=1.998 (trung bình 10 bước gần nhất 2.107) | 1.1 phút
+[overfit] titans bước 20/150 loss_đáp_án=1.855 (trung bình 10 bước gần nhất 1.694) | 2.1 phút
+[overfit] titans bước 30/150 loss_đáp_án=0.861 (trung bình 10 bước gần nhất 1.028) | 3.1 phút
+[overfit] titans bước 40/150 loss_đáp_án=0.020 (trung bình 10 bước gần nhất 0.436) | 4.2 phút
+[overfit] titans bước 50/150 loss_đáp_án=0.377 (trung bình 10 bước gần nhất 0.566) | 5.3 phút
+[overfit] titans bước 60/150 loss_đáp_án=0.136 (trung bình 10 bước gần nhất 0.354) | 6.6 phút
+[overfit] titans bước 70/150 loss_đáp_án=0.030 (trung bình 10 bước gần nhất 0.249) | 8.0 phút
+[overfit] titans bước 80/150 loss_đáp_án=0.070 (trung bình 10 bước gần nhất 0.217) | 9.1 phút
+[overfit] titans bước 90/150 loss_đáp_án=0.013 (trung bình 10 bước gần nhất 0.207) | 10.3 phút
+[overfit] titans bước 100/150 loss_đáp_án=0.018 (trung bình 10 bước gần nhất 0.010) | 11.5 phút
+[overfit] titans bước 110/150 loss_đáp_án=0.001 (trung bình 10 bước gần nhất 0.001) | 12.8 phút
+[overfit] titans bước 120/150 loss_đáp_án=0.000 (trung bình 10 bước gần nhất 0.002) | 14.0 phút
+[overfit] titans bước 130/150 loss_đáp_án=0.000 (trung bình 10 bước gần nhất 0.000) | 15.1 phút
+[overfit] titans bước 140/150 loss_đáp_án=0.000 (trung bình 10 bước gần nhất 0.000) | 16.2 phút
+[overfit] titans bước 150/150 loss_đáp_án=0.000 (trung bình 10 bước gần nhất 0.000) | 17.3 phút
+[overfit] titans: đầu 2.107 → cuối 0.000; có ngữ cảnh 0.000, ngữ cảnh trống 0.250
+[overfit] ttt_linear bước 1/150 loss_đáp_án=2.748 (trung bình 10 bước gần nhất 2.748) | 0.1 phút
+[overfit] ttt_linear bước 10/150 loss_đáp_án=1.906 (trung bình 10 bước gần nhất 1.988) | 1.1 phút
+[overfit] ttt_linear bước 20/150 loss_đáp_án=1.999 (trung bình 10 bước gần nhất 1.582) | 2.2 phút
+[overfit] ttt_linear bước 30/150 loss_đáp_án=0.683 (trung bình 10 bước gần nhất 1.159) | 3.0 phút
+[overfit] ttt_linear bước 40/150 loss_đáp_án=0.119 (trung bình 10 bước gần nhất 0.725) | 3.8 phút
+[overfit] ttt_linear bước 50/150 loss_đáp_án=0.979 (trung bình 10 bước gần nhất 0.829) | 4.5 phút
+[overfit] ttt_linear bước 60/150 loss_đáp_án=0.501 (trung bình 10 bước gần nhất 0.337) | 5.3 phút
+[overfit] ttt_linear bước 70/150 loss_đáp_án=0.098 (trung bình 10 bước gần nhất 0.448) | 6.0 phút
+[overfit] ttt_linear bước 80/150 loss_đáp_án=0.238 (trung bình 10 bước gần nhất 0.288) | 6.8 phút
+[overfit] ttt_linear bước 90/150 loss_đáp_án=0.146 (trung bình 10 bước gần nhất 0.369) | 7.6 phút
+[overfit] ttt_linear bước 100/150 loss_đáp_án=0.065 (trung bình 10 bước gần nhất 0.094) | 8.3 phút
+[overfit] ttt_linear bước 110/150 loss_đáp_án=0.497 (trung bình 10 bước gần nhất 0.096) | 9.1 phút
+[overfit] ttt_linear bước 120/150 loss_đáp_án=0.039 (trung bình 10 bước gần nhất 0.095) | 9.9 phút
+[overfit] ttt_linear bước 130/150 loss_đáp_án=0.018 (trung bình 10 bước gần nhất 0.047) | 10.6 phút
+[overfit] ttt_linear bước 140/150 loss_đáp_án=0.000 (trung bình 10 bước gần nhất 0.041) | 11.4 phút
+[overfit] ttt_linear bước 150/150 loss_đáp_án=0.000 (trung bình 10 bước gần nhất 0.047) | 12.1 phút
+[overfit] ttt_linear: đầu 1.988 → cuối 0.047; có ngữ cảnh 0.001, ngữ cảnh trống 0.142
+đã ghi D:\cac_mon_hoc\Titans\roadmap\b7_qwen_ruler\out\diagnose.json

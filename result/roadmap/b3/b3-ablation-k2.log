@@ -1,0 +1,217 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+torch 2.11.0+cu130 | GPU: Tesla T4
+Writing /kaggle/working/code/roadmap/__init__.py
+Writing /kaggle/working/code/roadmap/common/__init__.py
+Writing /kaggle/working/code/roadmap/common/env.py
+Writing /kaggle/working/code/roadmap/common/titans_patch.py
+Writing /kaggle/working/code/roadmap/common/stats.py
+Writing /kaggle/working/code/roadmap/common/layers.py
+Writing /kaggle/working/code/roadmap/common/memory.py
+Writing /kaggle/working/code/roadmap/common/models.py
+Writing /kaggle/working/code/roadmap/common/train_utils.py
+Writing /kaggle/working/code/web/reference/ttt_core.py
+Writing /kaggle/working/code/roadmap/common/sniah_synth.py
+Writing /kaggle/working/code/roadmap/b3_ablation/ablation.py
+>>> roadmap.b3_ablation.ablation --smoke --variants lmm_noconv --part k2_smoke
+  [lmm_noconv s0] bước     0 L=  128 loss_đáp_án=6.096 acc_token=0.038 | 0.0 phút
+  [lmm_noconv s0] bước     5 L=  128 loss_đáp_án=6.160 acc_token=0.000 | 0.1 phút
+    lmm_noconv s0 pk@256: 0.000
+    lmm_noconv s0 pk@512: 0.000
+    lmm_noconv s0 n@256: 0.000
+    lmm_noconv s0 n@512: 0.000
+    lmm_noconv s0 w@256: 0.000
+    lmm_noconv s0 w@512: 0.000
+    lmm_noconv s0 mk@256: 0.000
+    lmm_noconv s0 mk@512: 0.000
+đã ghi /kaggle/working/ablation_k2_smoke_smoke.json
+
+biến thể            mọi ô   ngoài độ dài train  loss đáp án  so với lmm
+lmm_noconv          0.000                0.000        6.160  
+đã ghi /kaggle/working/ablation_merged_smoke.json
+mã thoát 0 | 0.2 phút
+
+>>> roadmap.b3_ablation.ablation --variants lmm_noconv --mem_batch 32 --tokens_per_step 8192 --steps 1500 --seeds 0 --max_minutes 200 --part k2_lmm_noconv
+  [lmm_noconv s0] bước     0 L=  256 loss_đáp_án=6.096 acc_token=0.009 | 0.0 phút
+  [lmm_noconv s0] bước    50 L=  256 loss_đáp_án=4.171 acc_token=0.090 | 0.3 phút
+  [lmm_noconv s0] bước   100 L=  256 loss_đáp_án=2.585 acc_token=0.108 | 0.6 phút
+  [lmm_noconv s0] bước   150 L=  256 loss_đáp_án=2.349 acc_token=0.174 | 0.9 phút
+  [lmm_noconv s0] bước   200 L=  256 loss_đáp_án=2.353 acc_token=0.194 | 1.2 phút
+  [lmm_noconv s0] bước   250 L=  256 loss_đáp_án=2.133 acc_token=0.241 | 1.6 phút
+  [lmm_noconv s0] bước   300 L=  256 loss_đáp_án=1.879 acc_token=0.303 | 2.0 phút
+  [lmm_noconv s0] bước   350 L=  256 loss_đáp_án=1.964 acc_token=0.256 | 2.4 phút
+  [lmm_noconv s0] bước   400 L=  512 loss_đáp_án=1.957 acc_token=0.257 | 2.8 phút
+  [lmm_noconv s0] bước   450 L=  512 loss_đáp_án=1.875 acc_token=0.259 | 3.4 phút
+  [lmm_noconv s0] bước   500 L=  256 loss_đáp_án=1.923 acc_token=0.232 | 4.0 phút
+  [lmm_noconv s0] bước   550 L=  256 loss_đáp_án=1.753 acc_token=0.329 | 4.7 phút
+  [lmm_noconv s0] bước   600 L=  512 loss_đáp_án=1.963 acc_token=0.203 | 5.3 phút
+  [lmm_noconv s0] bước   650 L= 2048 loss_đáp_án=2.067 acc_token=0.194 | 6.3 phút
+  [lmm_noconv s0] bước   700 L=  256 loss_đáp_án=1.851 acc_token=0.259 | 7.3 phút
+  [lmm_noconv s0] bước   750 L=  512 loss_đáp_án=1.756 acc_token=0.286 | 8.2 phút
+  [lmm_noconv s0] bước   800 L= 4096 loss_đáp_án=1.849 acc_token=0.250 | 9.3 phút
+  [lmm_noconv s0] bước   850 L= 4096 loss_đáp_án=1.403 acc_token=0.300 | 10.9 phút
+  [lmm_noconv s0] bước   900 L= 4096 loss_đáp_án=2.049 acc_token=0.125 | 12.3 phút
+  [lmm_noconv s0] bước   950 L= 2048 loss_đáp_án=1.784 acc_token=0.240 | 13.9 phút
+  [lmm_noconv s0] bước  1000 L= 4096 loss_đáp_án=1.548 acc_token=0.250 | 15.7 phút
+  [lmm_noconv s0] bước  1050 L=  512 loss_đáp_án=1.800 acc_token=0.283 | 17.2 phút
+  [lmm_noconv s0] bước  1100 L= 2048 loss_đáp_án=1.457 acc_token=0.400 | 18.8 phút
+  [lmm_noconv s0] bước  1150 L= 2048 loss_đáp_án=1.529 acc_token=0.333 | 20.1 phút
+  [lmm_noconv s0] bước  1200 L= 1024 loss_đáp_án=1.792 acc_token=0.309 | 21.8 phút
+  [lmm_noconv s0] bước  1250 L= 1024 loss_đáp_án=1.704 acc_token=0.296 | 23.3 phút
+  [lmm_noconv s0] bước  1300 L= 2048 loss_đáp_án=1.870 acc_token=0.276 | 24.6 phút
+  [lmm_noconv s0] bước  1350 L= 1024 loss_đáp_án=1.796 acc_token=0.214 | 26.4 phút
+  [lmm_noconv s0] bước  1400 L= 2048 loss_đáp_án=1.565 acc_token=0.464 | 28.2 phút
+  [lmm_noconv s0] bước  1450 L= 2048 loss_đáp_án=1.877 acc_token=0.160 | 29.4 phút
+  [lmm_noconv s0] bước  1499 L= 2048 loss_đáp_án=1.551 acc_token=0.308 | 30.8 phút
+    lmm_noconv s0 pk@1024: 0.000
+    lmm_noconv s0 pk@2048: 0.000
+    lmm_noconv s0 pk@4096: 0.000
+    lmm_noconv s0 pk@8192: 0.005
+    lmm_noconv s0 pk@16384: 0.000
+    lmm_noconv s0 n@1024: 0.000
+    lmm_noconv s0 n@2048: 0.000
+    lmm_noconv s0 n@4096: 0.000
+    lmm_noconv s0 n@8192: 0.000
+    lmm_noconv s0 n@16384: 0.000
+    lmm_noconv s0 w@1024: 0.000
+    lmm_noconv s0 w@2048: 0.000
+    lmm_noconv s0 w@4096: 0.000
+    lmm_noconv s0 w@8192: 0.000
+    lmm_noconv s0 w@16384: 0.000
+    lmm_noconv s0 mk@1024: 0.000
+    lmm_noconv s0 mk@2048: 0.000
+    lmm_noconv s0 mk@4096: 0.000
+    lmm_noconv s0 mk@8192: 0.000
+    lmm_noconv s0 mk@16384: 0.000
+đã ghi /kaggle/working/ablation_k2_lmm_noconv.json
+mã thoát 0 | 102.5 phút
+
+>>> roadmap.b3_ablation.ablation --variants lmm_nomom --mem_batch 32 --tokens_per_step 8192 --steps 1500 --seeds 0 --max_minutes 200 --part k2_lmm_nomom
+  [lmm_nomom s0] bước     0 L=  256 loss_đáp_án=6.088 acc_token=0.000 | 0.0 phút
+  [lmm_nomom s0] bước    50 L=  256 loss_đáp_án=4.043 acc_token=0.095 | 0.2 phút
+  [lmm_nomom s0] bước   100 L=  256 loss_đáp_án=2.589 acc_token=0.090 | 0.4 phút
+  [lmm_nomom s0] bước   150 L=  256 loss_đáp_án=2.416 acc_token=0.156 | 0.6 phút
+  [lmm_nomom s0] bước   200 L=  256 loss_đáp_án=2.347 acc_token=0.189 | 0.8 phút
+  [lmm_nomom s0] bước   250 L=  256 loss_đáp_án=2.100 acc_token=0.222 | 1.1 phút
+  [lmm_nomom s0] bước   300 L=  256 loss_đáp_án=1.838 acc_token=0.264 | 1.4 phút
+  [lmm_nomom s0] bước   350 L=  256 loss_đáp_án=1.971 acc_token=0.288 | 1.7 phút
+  [lmm_nomom s0] bước   400 L=  512 loss_đáp_án=1.976 acc_token=0.248 | 2.0 phút
+  [lmm_nomom s0] bước   450 L=  512 loss_đáp_án=1.849 acc_token=0.306 | 2.4 phút
+  [lmm_nomom s0] bước   500 L=  256 loss_đáp_án=1.651 acc_token=0.400 | 2.9 phút
+  [lmm_nomom s0] bước   550 L=  256 loss_đáp_án=1.155 acc_token=0.563 | 3.3 phút
+  [lmm_nomom s0] bước   600 L=  512 loss_đáp_án=1.328 acc_token=0.508 | 3.7 phút
+  [lmm_nomom s0] bước   650 L= 2048 loss_đáp_án=1.415 acc_token=0.419 | 4.4 phút
+  [lmm_nomom s0] bước   700 L=  256 loss_đáp_án=1.022 acc_token=0.642 | 5.2 phút
+  [lmm_nomom s0] bước   750 L=  512 loss_đáp_án=0.588 acc_token=0.795 | 5.8 phút
+  [lmm_nomom s0] bước   800 L= 4096 loss_đáp_án=1.203 acc_token=0.583 | 6.5 phút
+  [lmm_nomom s0] bước   850 L= 4096 loss_đáp_án=0.014 acc_token=1.000 | 7.7 phút
+  [lmm_nomom s0] bước   900 L= 4096 loss_đáp_án=0.307 acc_token=0.938 | 8.6 phút
+  [lmm_nomom s0] bước   950 L= 2048 loss_đáp_án=0.554 acc_token=0.760 | 9.8 phút
+  [lmm_nomom s0] bước  1000 L= 4096 loss_đáp_án=0.034 acc_token=1.000 | 11.1 phút
+  [lmm_nomom s0] bước  1050 L=  512 loss_đáp_án=0.523 acc_token=0.764 | 12.1 phút
+  [lmm_nomom s0] bước  1100 L= 2048 loss_đáp_án=0.104 acc_token=0.960 | 13.2 phút
+  [lmm_nomom s0] bước  1150 L= 2048 loss_đáp_án=0.421 acc_token=0.833 | 14.1 phút
+  [lmm_nomom s0] bước  1200 L= 1024 loss_đáp_án=0.315 acc_token=0.909 | 15.4 phút
+  [lmm_nomom s0] bước  1250 L= 1024 loss_đáp_án=0.444 acc_token=0.852 | 16.4 phút
+  [lmm_nomom s0] bước  1300 L= 2048 loss_đáp_án=0.690 acc_token=0.759 | 17.4 phút
+  [lmm_nomom s0] bước  1350 L= 1024 loss_đáp_án=0.209 acc_token=0.929 | 18.6 phút
+  [lmm_nomom s0] bước  1400 L= 2048 loss_đáp_án=0.201 acc_token=0.929 | 19.9 phút
+  [lmm_nomom s0] bước  1450 L= 2048 loss_đáp_án=0.156 acc_token=0.920 | 20.7 phút
+  [lmm_nomom s0] bước  1499 L= 2048 loss_đáp_án=0.369 acc_token=0.885 | 21.7 phút
+    lmm_nomom s0 pk@1024: 0.980
+    lmm_nomom s0 pk@2048: 1.000
+    lmm_nomom s0 pk@4096: 0.975
+    lmm_nomom s0 pk@8192: 0.950
+    lmm_nomom s0 pk@16384: 0.845
+    lmm_nomom s0 n@1024: 0.785
+    lmm_nomom s0 n@2048: 0.820
+    lmm_nomom s0 n@4096: 0.815
+    lmm_nomom s0 n@8192: 0.700
+    lmm_nomom s0 n@16384: 0.675
+    lmm_nomom s0 w@1024: 0.625
+    lmm_nomom s0 w@2048: 0.645
+    lmm_nomom s0 w@4096: 0.605
+    lmm_nomom s0 w@8192: 0.415
+    lmm_nomom s0 w@16384: 0.050
+    lmm_nomom s0 mk@1024: 0.015
+    lmm_nomom s0 mk@2048: 0.015
+    lmm_nomom s0 mk@4096: 0.030
+    lmm_nomom s0 mk@8192: 0.015
+    lmm_nomom s0 mk@16384: 0.010
+đã ghi /kaggle/working/ablation_k2_lmm_nomom.json
+mã thoát 0 | 76.8 phút
+
+>>> roadmap.b3_ablation.ablation --variants ttt_mal --mem_batch 32 --tokens_per_step 8192 --steps 1500 --seeds 0 --max_minutes 200 --part k2_ttt_mal
+  [ttt_mal s0] bước     0 L=  256 loss_đáp_án=6.034 acc_token=0.000 | 0.0 phút
+  [ttt_mal s0] bước    50 L=  256 loss_đáp_án=3.607 acc_token=0.071 | 0.1 phút
+  [ttt_mal s0] bước   100 L=  256 loss_đáp_án=2.623 acc_token=0.108 | 0.3 phút
+  [ttt_mal s0] bước   150 L=  256 loss_đáp_án=2.466 acc_token=0.087 | 0.4 phút
+  [ttt_mal s0] bước   200 L=  256 loss_đáp_án=2.553 acc_token=0.097 | 0.5 phút
+  [ttt_mal s0] bước   250 L=  256 loss_đáp_án=2.697 acc_token=0.102 | 0.7 phút
+  [ttt_mal s0] bước   300 L=  256 loss_đáp_án=2.419 acc_token=0.080 | 0.9 phút
+  [ttt_mal s0] bước   350 L=  256 loss_đáp_án=2.466 acc_token=0.091 | 1.1 phút
+  [ttt_mal s0] bước   400 L=  512 loss_đáp_án=2.371 acc_token=0.105 | 1.2 phút
+  [ttt_mal s0] bước   450 L=  512 loss_đáp_án=2.342 acc_token=0.185 | 1.5 phút
+  [ttt_mal s0] bước   500 L=  256 loss_đáp_án=2.289 acc_token=0.209 | 1.8 phút
+  [ttt_mal s0] bước   550 L=  256 loss_đáp_án=2.138 acc_token=0.212 | 2.0 phút
+  [ttt_mal s0] bước   600 L=  512 loss_đáp_án=2.493 acc_token=0.127 | 2.3 phút
+  [ttt_mal s0] bước   650 L= 2048 loss_đáp_án=2.851 acc_token=0.032 | 2.7 phút
+  [ttt_mal s0] bước   700 L=  256 loss_đáp_án=2.079 acc_token=0.250 | 3.2 phút
+  [ttt_mal s0] bước   750 L=  512 loss_đáp_án=2.280 acc_token=0.188 | 3.6 phút
+  [ttt_mal s0] bước   800 L= 4096 loss_đáp_án=1.950 acc_token=0.417 | 4.0 phút
+  [ttt_mal s0] bước   850 L= 4096 loss_đáp_án=1.298 acc_token=0.700 | 4.7 phút
+  [ttt_mal s0] bước   900 L= 4096 loss_đáp_án=2.738 acc_token=0.188 | 5.3 phút
+  [ttt_mal s0] bước   950 L= 2048 loss_đáp_án=1.802 acc_token=0.400 | 5.9 phút
+  [ttt_mal s0] bước  1000 L= 4096 loss_đáp_án=1.317 acc_token=0.500 | 6.7 phút
+  [ttt_mal s0] bước  1050 L=  512 loss_đáp_án=1.821 acc_token=0.368 | 7.3 phút
+  [ttt_mal s0] bước  1100 L= 2048 loss_đáp_án=1.777 acc_token=0.360 | 8.0 phút
+  [ttt_mal s0] bước  1150 L= 2048 loss_đáp_án=1.563 acc_token=0.417 | 8.5 phút
+  [ttt_mal s0] bước  1200 L= 1024 loss_đáp_án=2.027 acc_token=0.364 | 9.3 phút
+  [ttt_mal s0] bước  1250 L= 1024 loss_đáp_án=1.788 acc_token=0.370 | 9.9 phút
+  [ttt_mal s0] bước  1300 L= 2048 loss_đáp_án=2.016 acc_token=0.241 | 10.4 phút
+  [ttt_mal s0] bước  1350 L= 1024 loss_đáp_án=1.882 acc_token=0.321 | 11.2 phút
+  [ttt_mal s0] bước  1400 L= 2048 loss_đáp_án=1.950 acc_token=0.393 | 11.9 phút
+  [ttt_mal s0] bước  1450 L= 2048 loss_đáp_án=1.934 acc_token=0.240 | 12.4 phút
+  [ttt_mal s0] bước  1499 L= 2048 loss_đáp_án=1.498 acc_token=0.308 | 13.0 phút
+    ttt_mal s0 pk@1024: 0.095
+    ttt_mal s0 pk@2048: 0.125
+    ttt_mal s0 pk@4096: 0.110
+    ttt_mal s0 pk@8192: 0.045
+    ttt_mal s0 pk@16384: 0.085
+    ttt_mal s0 n@1024: 0.000
+    ttt_mal s0 n@2048: 0.000
+    ttt_mal s0 n@4096: 0.000
+    ttt_mal s0 n@8192: 0.000
+    ttt_mal s0 n@16384: 0.000
+    ttt_mal s0 w@1024: 0.000
+    ttt_mal s0 w@2048: 0.000
+    ttt_mal s0 w@4096: 0.000
+    ttt_mal s0 w@8192: 0.000
+    ttt_mal s0 w@16384: 0.000
+    ttt_mal s0 mk@1024: 0.000
+    ttt_mal s0 mk@2048: 0.000
+    ttt_mal s0 mk@4096: 0.000
+    ttt_mal s0 mk@8192: 0.000
+    ttt_mal s0 mk@16384: 0.000
+đã ghi /kaggle/working/ablation_k2_ttt_mal.json
+mã thoát 0 | 32.4 phút
+
+/kaggle/working/ablation_k2_lmm_noconv.json | clip_calls: {'soft': 0, 'hard': 1944096} | hợp lệ: True
+/kaggle/working/ablation_k2_lmm_nomom.json | clip_calls: {'soft': 0, 'hard': 1944096} | hợp lệ: True
+/kaggle/working/ablation_k2_smoke_smoke.json | clip_calls: {'soft': 0, 'hard': 1572} | hợp lệ: True
+/kaggle/working/ablation_k2_ttt_mal.json | clip_calls: {'soft': 0, 'hard': 0} | hợp lệ: False
+/kaggle/working/ablation_merged_smoke.json | clip_calls: None | hợp lệ: False
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 92243 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 579059 bytes to __results__.html

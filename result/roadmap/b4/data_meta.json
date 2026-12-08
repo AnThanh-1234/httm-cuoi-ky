@@ -1,0 +1,13 @@
+{
+ "source": "wiki_vi",
+ "mix_en_frac": 0.2,
+ "vocab": 16000,
+ "eos": 1,
+ "pad": 0,
+ "docs": 19968,
+ "train_tokens": 40026145,
+ "val_tokens": 786076,
+ "long_val_docs": 45,
+ "long_val_tokens": 469472,
+ "long_min": 4096
+}

@@ -1,0 +1,17 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   8%|▊         | 24/290 [00:00<00:01, 224.79it/s]Loading weights:  18%|█▊        | 52/290 [00:00<00:00, 249.73it/s]Loading weights:  29%|██▊       | 83/290 [00:00<00:00, 236.66it/s]Loading weights:  38%|███▊      | 110/290 [00:00<00:00, 248.06it/s]Loading weights:  47%|████▋     | 136/290 [00:00<00:00, 249.32it/s]Loading weights:  56%|█████▌    | 162/290 [00:00<00:00, 215.44it/s]Loading weights:  68%|██████▊   | 197/290 [00:00<00:00, 243.22it/s]Loading weights:  78%|███████▊  | 227/290 [00:00<00:00, 250.56it/s]Loading weights:  88%|████████▊ | 256/290 [00:01<00:00, 260.17it/s]Loading weights:  98%|█████████▊| 283/290 [00:01<00:00, 260.44it/s]Loading weights: 100%|██████████| 290/290 [00:01<00:00, 254.42it/s]
+[rsens] titans: {'rel_change_r': 0.3172422672311465, 'rel_change_added_vs_h': 0.16515169168512026}
+[rsens] ttt_linear: {'rel_change_r': 0.6997190117835999, 'rel_change_added_vs_h': 0.4129098057746887}
+[fresh] titans bước 50/300: loss có ngữ cảnh 2.018 | ngữ cảnh trống 2.012 | 5.1 phút
+[fresh] titans bước 100/300: loss có ngữ cảnh 2.006 | ngữ cảnh trống 2.006 | 10.4 phút
+[fresh] titans bước 150/300: loss có ngữ cảnh 2.007 | ngữ cảnh trống 2.007 | 15.3 phút
+[fresh] titans bước 200/300: loss có ngữ cảnh 1.982 | ngữ cảnh trống 1.983 | 19.8 phút
+[fresh] titans bước 250/300: loss có ngữ cảnh 1.993 | ngữ cảnh trống 1.995 | 24.4 phút
+[fresh] titans bước 300/300: loss có ngữ cảnh 1.985 | ngữ cảnh trống 1.986 | 29.0 phút
+[fresh] ttt_linear bước 50/300: loss có ngữ cảnh 2.044 | ngữ cảnh trống 2.013 | 4.1 phút
+[fresh] ttt_linear bước 100/300: loss có ngữ cảnh 1.987 | ngữ cảnh trống 1.982 | 8.2 phút
+[fresh] ttt_linear bước 150/300: loss có ngữ cảnh 2.013 | ngữ cảnh trống 2.015 | 12.3 phút
+[fresh] ttt_linear bước 200/300: loss có ngữ cảnh 2.005 | ngữ cảnh trống 2.004 | 16.3 phút
+[fresh] ttt_linear bước 250/300: loss có ngữ cảnh 1.988 | ngữ cảnh trống 1.988 | 20.4 phút
+[fresh] ttt_linear bước 300/300: loss có ngữ cảnh 1.999 | ngữ cảnh trống 1.998 | 24.5 phút
+đã ghi D:\cac_mon_hoc\Titans\roadmap\b7_qwen_ruler\out\diagnose_rsens_fresh.json
