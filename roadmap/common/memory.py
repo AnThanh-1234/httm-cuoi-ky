@@ -16,6 +16,7 @@ from dataclasses import asdict, dataclass
 import torch.nn as nn
 
 from roadmap.common import env  # noqa: F401  (đường dẫn ttt_core và bản vá cắt norm cứng)
+from roadmap.common.fast_memory import FastNeuralMemory
 from roadmap.common.layers import CausalDepthwiseConv
 from roadmap.common.titans_patch import disable_decay, fix_memory_params
 from titans_pytorch import NeuralMemory
@@ -36,6 +37,7 @@ class MemCfg:
     conv_mode: str = "pre"        # "pre" (trước bộ nhớ, tương thích cũ) | "qkv" (sau chiếu q, k, v như mục 3.3 paper)
     inner_lr_cap: float = 0.1     # θ_t = cap·sigmoid(·)
     init_decay_bias: float = -5.0 # α_t ban đầu ≈ 0,0067
+    impl: str = "lib"             # lib: NeuralMemory của titans-pytorch | fast: FastNeuralMemory (song song theo chunk)
 
     def to_dict(self):
         return asdict(self)
@@ -69,9 +71,14 @@ class MemoryMixer(nn.Module):
     def __init__(self, d: int, cfg: MemCfg):
         super().__init__()
         self.cfg = cfg
-        use_pre_conv = cfg.conv and (cfg.kind != "titans" or cfg.conv_mode != "qkv")
+        fast = cfg.kind == "titans" and cfg.impl == "fast"
+        use_pre_conv = cfg.conv and not fast and (cfg.kind != "titans" or cfg.conv_mode != "qkv")
         self.conv = CausalDepthwiseConv(d) if use_pre_conv else None
-        if cfg.kind == "titans":
+        if fast:  # conv luôn đặt sau phép chiếu q, k, v (mục 3.3); batch = chunk như paper
+            self.mem = FastNeuralMemory(d, cfg.heads, depth=cfg.depth, expansion=cfg.expansion, chunk=cfg.chunk,
+                                        momentum=cfg.momentum, decay=cfg.decay, conv=cfg.conv,
+                                        lr_cap=cfg.inner_lr_cap, init_decay_bias=cfg.init_decay_bias)
+        elif cfg.kind == "titans":
             self.mem = make_neural_memory(d, cfg)
         elif cfg.kind in ("ttt_linear", "ttt_mlp"):
             self.mem = TTTMem(d, cfg.heads, d // cfg.heads, block=cfg.chunk, kind=cfg.kind.split("_")[1])
@@ -81,7 +88,9 @@ class MemoryMixer(nn.Module):
     def forward(self, x):
         if self.conv is not None:
             x = self.conv(x)
-        if self.cfg.kind == "titans":
+        if isinstance(self.mem, FastNeuralMemory):
+            r = self.mem(x)
+        elif self.cfg.kind == "titans":
             r, _ = self.mem(x)
         else:
             r, _, _ = self.mem(x)

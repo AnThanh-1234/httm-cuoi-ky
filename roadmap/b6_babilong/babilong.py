@@ -59,14 +59,15 @@ def synthetic_qa1(n, length_chars, rng):
     return out
 
 
-def load_split(a, length, task, train, rng):
+def load_split(a, length, task, train, rng, n=None):
+    """train=True: bộ train chính thức (n_train + n_val mẫu; n_val mẫu cuối được tách làm val); train=False: bộ test."""
+    n = n or ((a.n_train + a.n_val) if train else a.n_eval)
     if a.synthetic:
         chars = {"0k": 0, "1k": 3000, "2k": 6000, "4k": 12000, "8k": 24000, "16k": 48000}.get(length, 3000)
-        return synthetic_qa1(a.n_train if train else a.n_eval, chars, rng)
+        return synthetic_qa1(n, chars, rng)
     from datasets import load_dataset
     name = a.train_dataset if train else a.test_dataset
     ds = load_dataset(name, length, split=task)
-    n = a.n_train if train else a.n_eval
     idx = rng.permutation(len(ds))[:n]
     return [ds[int(i)] for i in idx]
 
@@ -78,7 +79,7 @@ def encode(tok, ex, max_len, eos, kind="train"):
     """Cắt từ bên trái nếu quá dài: phần bị mất là đầu văn bản, có thể chứa sự kiện cần thiết. Tokenizer của Bước 4 chủ yếu
     tiếng Việt nên văn bản tiếng Anh nở ra nhiều token hơn; số mẫu bị cắt được đếm vào TRUNC và ghi trong output."""
     prompt = tok.encode(f"{ex['input']}\nQuestion: {ex['question']}\nAnswer:").ids
-    ans = tok.encode(f" {ex['target']}").ids + [eos]
+    ans = tok.encode(f" {ex['target']}", add_special_tokens=False).ids + [eos]   # không chèn <s> vào giữa chuỗi
     TRUNC[kind][1] += 1
     if len(prompt) > max_len - len(ans):
         TRUNC[kind][0] += 1
@@ -101,10 +102,22 @@ def finetune(a, model, tok, eos, rng):
     warm = max(1, a.steps // 20)
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: min(1.0, (s + 1) / warm) * (0.1 + 0.9 * 0.5 * (1 + np.cos(np.pi * min(1.0, s / a.steps)))))
-    data = []
+    data, val = [], []
     for length in a.train_lengths:
         for task in a.tasks:
-            data += [encode(tok, ex, a.max_len, eos) for ex in load_split(a, length, task, True, rng)]
+            enc = [encode(tok, ex, a.max_len, eos) for ex in load_split(a, length, task, True, rng)]
+            data += enc[:len(enc) - a.n_val]
+            val += enc[len(enc) - a.n_val:]       # tách từ bộ train: không trùng mẫu train, không đụng bộ test
+
+    @torch.no_grad()
+    def val_em():
+        model.eval()
+        em = float(np.mean([answer_nll_and_em(model, *v)[1] for v in val])) if val else 0.0
+        model.train()
+        return em
+
+    best = dict(em=-1.0, step=0, state=None)
+    val_every = max(1, a.steps // a.n_val_checks)
     t0 = time.time()
     for step in range(a.steps):
         loss = 0.0
@@ -119,7 +132,16 @@ def finetune(a, model, tok, eos, rng):
         opt.zero_grad(set_to_none=True)
         if step % max(1, a.steps // 10) == 0:
             print(f"  fine-tune bước {step}/{a.steps} loss_đáp_án={loss:.3f} | {(time.time() - t0) / 60:.1f} phút", flush=True)
+        if (step + 1) % val_every == 0 or step == a.steps - 1:
+            v = val_em()
+            print(f"  [val] bước {step + 1}: em={v:.3f}", flush=True)
+            if v > best["em"]:
+                best = dict(em=v, step=step + 1,
+                            state={k: t.detach().to("cpu", copy=True) for k, t in model.state_dict().items()})
+    model.load_state_dict(best["state"])          # checkpoint chọn theo val
+    print(f"  chọn checkpoint bước {best['step']} (val em {best['em']:.3f}); báo cáo trên bộ test chính thức", flush=True)
     model.eval()
+    return dict(selected_step=best["step"], val_em=best["em"], n_train=len(data), n_val=len(val))
 
 
 @torch.no_grad()
@@ -153,7 +175,9 @@ def main():
     ap.add_argument("--train_dataset", default="RMT-team/babilong-train-5k-samples")
     ap.add_argument("--test_dataset", default="RMT-team/babilong")
     ap.add_argument("--n_train", type=int, default=1000, help="số mẫu train mỗi (độ dài, tác vụ)")
-    ap.add_argument("--n_eval", type=int, default=100)
+    ap.add_argument("--n_val", type=int, default=50, help="số mẫu tách từ bộ train làm val, mỗi (độ dài, tác vụ)")
+    ap.add_argument("--n_val_checks", type=int, default=5)
+    ap.add_argument("--n_eval", type=int, default=100, help="bộ test chính thức có 100 mẫu mỗi (độ dài, tác vụ)")
     ap.add_argument("--steps", type=int, default=2000)
     ap.add_argument("--accum", type=int, default=8)
     ap.add_argument("--lr", type=float, default=3e-4)
@@ -169,17 +193,21 @@ def main():
         a.ckpts = a.ckpts or [str(p) for p in sorted(root.glob("run_*_smoke/ckpt.pt"))][:2]
         a.synthetic, a.tasks, a.train_lengths, a.test_lengths = True, ["qa1"], ["0k", "1k"], ["0k", "1k"]
         a.n_train, a.n_eval, a.steps, a.accum, a.max_len, a.eval_max_len = 8, 3, 3, 2, 1200, 1200
+        a.n_val = 2
     from tokenizers import Tokenizer
     tok = Tokenizer.from_file(str(Path(a.data) / "tokenizer.json"))
     eos = tok.token_to_id("<|eos|>")
+    if eos is None:                                # tokenizer Llama 2 (dữ liệu của paper)
+        eos = tok.token_to_id("</s>")
     results = {}
     for path in a.ckpts:
         model, ck = load_model(path)
         name = ck["args"]["model"]
         print(f"== {name}")
-        finetune(a, model, tok, eos, np.random.default_rng(0))
+        sel = finetune(a, model, tok, eos, np.random.default_rng(0))
         raw = evaluate(a, model, tok, eos)
         results[name] = {c: v if v == "OOM" else dict(em=float(np.mean(v)), ci=boot_ci(v), raw=v) for c, v in raw.items()}
+        results[name]["selection"] = sel
         results[name]["truncated"] = {k: dict(n_truncated=n, n=t) for k, (n, t) in TRUNC.items()}
         print(f"  mẫu bị cắt bên trái: train {TRUNC['train'][0]}/{TRUNC['train'][1]}, "
               f"eval {TRUNC['eval'][0]}/{TRUNC['eval'][1]}", flush=True)

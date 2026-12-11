@@ -1,7 +1,8 @@
 """Bước 4c: perplexity theo độ dài chuỗi. Đối chiếu Hình 3/7 (độ sâu bộ nhớ) và cột perplexity của Bảng 1/6.
 
-Với mỗi độ dài L, lấy --n_windows cửa sổ L token từ các tài liệu val dài (long_val.bin, mỗi cửa sổ nằm trong một tài liệu);
-nếu không đủ tài liệu dài thì lấy từ val.bin nối liền (ghi rõ trong kết quả). Báo:
+Với mỗi độ dài L, lấy --n_windows cửa sổ L token từ các tài liệu dài của tập --split (mặc định test: long_test.bin, mỗi
+cửa sổ nằm trong một tài liệu); nếu không đủ tài liệu dài thì lấy từ test.bin nối liền (ghi rõ trong kết quả). Tập val chỉ
+dùng để chọn checkpoint (pretrain.py lưu ckpt_best.pt theo val). Dữ liệu cũ không có test.bin: chạy với --split val. Báo:
   ppl_all   perplexity trên mọi token của cửa sổ
   ppl_tail  perplexity trên 25% token cuối (phần được hưởng lợi nhiều nhất từ ngữ cảnh dài)
 Mọi mô hình dùng cùng các cửa sổ (seed cố định), nên so sánh được theo cặp.
@@ -34,18 +35,27 @@ def load_model(path):
     return m.eval(), ck
 
 
-def windows_for(data_dir: Path, L: int, n: int, seed=0):
+def has_split(data_dir: Path, split: str) -> bool:
+    return (Path(data_dir) / f"{split}.bin").exists()
+
+
+def windows_for(data_dir: Path, L: int, n: int, seed=0, split: str = "val"):
+    """Cửa sổ L+1 token từ tập `split` (val: để chọn checkpoint; test: để báo cáo)."""
+    data_dir = Path(data_dir)
+    if not has_split(data_dir, split):
+        raise FileNotFoundError(f"{data_dir} không có {split}.bin; tạo lại dữ liệu bằng prepare_data (có --test_frac)")
     rng = np.random.default_rng(seed + L)
-    idx = json.load(open(data_dir / "long_val.json"))
-    long = np.memmap(data_dir / "long_val.bin", dtype=np.uint16, mode="r") if idx else None
+    li = data_dir / f"long_{split}.json"
+    idx = json.load(open(li)) if li.exists() else []
+    long = np.memmap(data_dir / f"long_{split}.bin", dtype=np.uint16, mode="r") if idx else None
     cands = [(s, ln) for s, ln in idx if ln >= L + 1]
     if len(cands) >= max(4, n // 4):
         picks = [cands[i] for i in rng.integers(0, len(cands), size=n)]
         out = [long[s + o:s + o + L + 1] for s, ln in picks for o in [int(rng.integers(0, ln - L))]]
         return np.stack(out).astype(np.int64), "long_docs"
-    val = np.memmap(data_dir / "val.bin", dtype=np.uint16, mode="r")
-    s = rng.integers(0, len(val) - L - 1, size=n)
-    return np.stack([val[i:i + L + 1] for i in s]).astype(np.int64), "concatenated_val"
+    flat = np.memmap(data_dir / f"{split}.bin", dtype=np.uint16, mode="r")
+    s = rng.integers(0, len(flat) - L - 1, size=n)
+    return np.stack([flat[i:i + L + 1] for i in s]).astype(np.int64), f"concatenated_{split}"
 
 
 @torch.no_grad()
@@ -69,6 +79,7 @@ def main():
     ap.add_argument("--ckpts", nargs="+", default=None)
     ap.add_argument("--lens", type=int, nargs="+", default=[512, 1024, 2048, 4096, 8192, 16384])
     ap.add_argument("--n_windows", type=int, default=64)
+    ap.add_argument("--split", default="test", choices=["val", "test"], help="báo cáo trên test; val chỉ để chọn")
     ap.add_argument("--eval_tokens", type=int, default=32768, help="số token mỗi batch đánh giá")
     ap.add_argument("--out", default=None)
     ap.add_argument("--smoke", action="store_true")
@@ -85,7 +96,7 @@ def main():
         name = ck["args"]["model"]
         res[name] = dict(ckpt=str(path), step=ck["step"], done=ck["done"], by_len={})
         for L in a.lens:
-            x, src = windows_for(data, L, a.n_windows)
+            x, src = windows_for(data, L, a.n_windows, split=a.split)
             try:
                 pa, pt = ppl_at(model, x, max(1, a.eval_tokens // L))
             except torch.cuda.OutOfMemoryError:
@@ -99,7 +110,7 @@ def main():
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
     out = a.out or default_out("b4_pretrain") / ("ppl_length_smoke.json" if a.smoke else "ppl_length.json")
-    dump_json(dict(paper_ref="Hình 3/7, Bảng 1/6 (bản PDF NeurIPS)", lens=a.lens, n_windows=a.n_windows,
+    dump_json(dict(paper_ref="Hình 3/7, Bảng 1/6 (bản PDF NeurIPS)", lens=a.lens, n_windows=a.n_windows, split=a.split,
                    clip_calls=dict(CALLS), results=res), out)
 
 

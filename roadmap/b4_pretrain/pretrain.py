@@ -82,6 +82,9 @@ def get_args():
     ap.add_argument("--conv", action=argparse.BooleanOptionalAction, default=True, help="--no-conv để tắt")
     ap.add_argument("--conv_mode", choices=["pre", "qkv"], default="pre", help="vị trí Conv1D: pre (cũ) hoặc qkv (sau chiếu q,k,v như paper)")
     ap.add_argument("--seq_len", type=int, default=2048)
+    ap.add_argument("--mem_impl", choices=["lib", "fast"], default="lib", help="fast: bộ nhớ Titans song song theo chunk")
+    ap.add_argument("--mem_depth", type=int, default=2, help="L_M của bộ nhớ (paper: 2)")
+    ap.add_argument("--micro_bsz", type=int, default=0, help="số chuỗi mỗi micro-batch (0: để MicroStepper tự dò)")
     ap.add_argument("--batch_tokens", type=int, default=65536, help="số token mỗi bước optimizer")
     ap.add_argument("--tokens", type=int, default=200_000_000, help="tổng số token train")
     ap.add_argument("--lr", type=float, default=1e-3)
@@ -109,8 +112,8 @@ def main():
     meta = json.load(open(Path(a.data) / "meta.json"))
     base = LMCfg(vocab=meta["vocab"], arch="mal", d_model=a.d_model, n_layers=a.n_layers, n_heads=a.heads,
                  window=a.window, n_persist=a.n_persist, n_longterm=a.n_longterm,
-                 mem=MemCfg(heads=a.heads, depth=2, expansion=4.0, chunk=16, batch=a.mem_batch, conv=a.conv,
-                            conv_mode=a.conv_mode))
+                 mem=MemCfg(heads=a.heads, depth=a.mem_depth, expansion=4.0, chunk=16, batch=a.mem_batch, conv=a.conv,
+                            conv_mode=a.conv_mode, impl=a.mem_impl))
     cfg = variant_cfg(base, a.model)
     torch.manual_seed(a.seed)
     model = build_model(cfg).to(DEVICE)
@@ -119,7 +122,9 @@ def main():
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=a.wd, betas=(0.9, 0.95))
     sched = torch.optim.lr_scheduler.LambdaLR(opt, cosine_lambda(int(a.warmup_frac * steps), steps, min_ratio=0.1))
     scaler = torch.amp.GradScaler("cuda") if a.amp == "fp16" and DEVICE == "cuda" else None
-    stepper = MicroStepper(model, opt, sched, scaler=scaler)
+    stepper = MicroStepper(model, opt, sched, scaler=scaler, max_micro=256)
+    if a.micro_bsz:
+        stepper.n_micro = max(1, B // a.micro_bsz)
     out = Path(a.out) if a.out else default_out("b4_pretrain") / f"run_{a.model}{'_smoke' if a.smoke else ''}"
     out.mkdir(parents=True, exist_ok=True)
 
@@ -147,6 +152,12 @@ def main():
         with torch.autocast(DEVICE, dtype=dtype, enabled=dtype is not None):
             return lm_loss(model, x)
 
+    def save_best(step, v):
+        """Chọn checkpoint theo val (không bao giờ theo test): lưu trọng số tốt nhất riêng ra ckpt_best.pt."""
+        log["best_val"] = dict(step=step, loss=v, ppl=math.exp(min(20, v)))
+        torch.save(dict(model=model.state_dict(), step=step, val_loss=v, log=log, cfg=cfg.to_dict(), args=vars(a),
+                        done=False, selected_by="val_loss"), out / "ckpt_best.pt")
+
     def save(step, done):
         torch.save(dict(model=model.state_dict(), opt=opt.state_dict(), sched=sched.state_dict(),
                         scaler=scaler.state_dict() if scaler else None, step=step, log=log, cfg=cfg.to_dict(),
@@ -173,6 +184,9 @@ def main():
             v = val_loss(model, val, 2 if a.smoke else 16, max(1, B // 4))
             log["val"].append(dict(step=step + 1, loss=v, ppl=math.exp(min(20, v))))
             print(f"  [val] bước {step + 1}: loss={v:.3f} ppl={math.exp(min(20, v)):.2f}", flush=True)
+            if v < log.get("best_val", {}).get("loss", float("inf")):
+                save_best(step + 1, v)
+                print(f"  [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước {step + 1})", flush=True)
         if (step + 1) % a.ckpt_every == 0:
             save(step + 1, False)
         if (time.time() - t0) / 60 > a.max_minutes:

@@ -156,6 +156,7 @@ def main():
     ap.add_argument("--n_persist", type=int, default=16)
     ap.add_argument("--n_longterm", type=int, default=16)
     ap.add_argument("--mem_batch", type=int, default=16)
+    ap.add_argument("--mem_impl", choices=["lib", "fast"], default="lib")
     ap.add_argument("--conv_mode", choices=["pre", "qkv"], default="qkv")
     ap.add_argument("--seq_len", type=int, default=1024)
     ap.add_argument("--batch_tokens", type=int, default=8192)
@@ -165,6 +166,10 @@ def main():
     ap.add_argument("--wd", type=float, default=0.1)
     ap.add_argument("--eval_lens", type=int, nargs="+", default=[1024, 2048])
     ap.add_argument("--n_windows", type=int, default=48)
+    ap.add_argument("--eval_split", choices=["val", "test"], default="test",
+                    help="tập báo cáo; checkpoint luôn chọn theo val (dữ liệu cũ không có test.bin: dùng val)")
+    ap.add_argument("--val_every", type=int, default=0, help="đo val mỗi bao nhiêu bước để chọn checkpoint (0: 10 lần)")
+    ap.add_argument("--val_windows", type=int, default=16)
     ap.add_argument("--eval_tokens", type=int, default=4096)
     ap.add_argument("--out", default=None)
     ap.add_argument("--merge", nargs="+", default=None, help="gộp nhiều file JSON từ các phiên chạy song song")
@@ -188,13 +193,15 @@ def main():
 
     data_dir = Path(a.data)
     meta = json.load(open(data_dir / "meta.json", encoding="utf-8"))
-    eval_sets = {L: windows_for(data_dir, L, a.n_windows if L <= a.seq_len else max(4, a.n_windows // 2)) for L in a.eval_lens}
+    eval_sets = {L: windows_for(data_dir, L, a.n_windows if L <= a.seq_len else max(4, a.n_windows // 2), split=a.eval_split)
+                 for L in a.eval_lens}
+    val_set = windows_for(data_dir, a.seq_len, a.val_windows, seed=777, split="val")[0]   # chỉ để chọn checkpoint
     out = Path(a.out) if a.out else default_out("b3_ablation") / ("ablation_lm_smoke.json" if a.smoke else "ablation_lm_v2.json")
 
     base = LMCfg(vocab=meta["vocab"], arch="lmm", d_model=a.d_model, n_layers=a.n_layers, n_heads=a.heads,
                  window=a.window, n_persist=a.n_persist, n_longterm=a.n_longterm,
                  mem=MemCfg(heads=a.heads, depth=2, expansion=4.0, chunk=16, batch=a.mem_batch,
-                            conv=True, conv_mode=a.conv_mode))
+                            conv=True, conv_mode=a.conv_mode, impl=a.mem_impl))
 
     steps = max(1, a.tokens // a.batch_tokens)
     B = max(1, a.batch_tokens // a.seq_len)
@@ -215,18 +222,32 @@ def main():
             train = Windows(data_dir / "train.bin", a.seq_len, seed=100 * seed + 7)
 
             t0, tok_seen, log = time.time(), 0, []
+            val_every = a.val_every or max(1, steps // 10)
+            best = dict(loss=float("inf"), step=-1, state=None)
             for step in range(steps):
                 x = train.batch(B).to(DEVICE)
                 st = stepper.step((x,), lambda bx: lm_loss(model, bx), step)
                 tok_seen += B * a.seq_len
                 if st is None:
                     continue
+                if (step + 1) % val_every == 0 or step == steps - 1:
+                    model.eval()
+                    vl = float(np.mean(eval_windows_nll(model, val_set, a.eval_tokens)[0]))
+                    model.train()
+                    if vl < best["loss"]:
+                        best = dict(loss=vl, step=step + 1,
+                                    state={k: v.detach().to("cpu", copy=True) for k, v in model.state_dict().items()})
+                    log.append(dict(step=step + 1, val_loss=vl))
                 if step % max(1, steps // 5) == 0 or step == steps - 1:
                     el = time.time() - t0
                     log.append(dict(step=step, loss=st["loss"], tok_per_s=tok_seen / max(el, 1e-6)))
                     print(f"  [{name:14s} s{seed}] bước {step:4d}/{steps} loss={st['loss']:.3f} "
                           f"ppl={math.exp(min(20.0, st['loss'])):.1f} | {tok_seen / max(el, 1e-6):.0f} tok/s", flush=True)
             el = time.time() - t0
+            if best["state"] is not None:
+                model.load_state_dict(best["state"])       # checkpoint chọn theo val
+            print(f"    [chọn] {name:14s} s{seed}: checkpoint bước {best['step']} (val loss {best['loss']:.4f}); "
+                  f"báo cáo trên {a.eval_split}", flush=True)
             model.eval()
 
             cells = {}
@@ -244,7 +265,8 @@ def main():
 
             raw.setdefault(name, {})[str(seed)] = cells
             info.setdefault(name, {})[str(seed)] = dict(
-                cfg=cfg.to_dict(), params=count_params(model), steps=steps,
+                cfg=cfg.to_dict(), params=count_params(model), steps=steps, selected_step=best["step"],
+                selected_val_loss=best["loss"], eval_split=a.eval_split,
                 minutes=el / 60, tok_per_s=tok_seen / max(el, 1e-6),
                 oom_events=stepper.oom_events, log=log)
 
