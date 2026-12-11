@@ -329,21 +329,25 @@ def build_docx():
             alt, rel = m_img.groups()
             img_path = ROOT / rel
             if img_path.exists():
-                fig_counter += 1
-                m_fnum = re.search(r"fig0?(\d+)", img_path.name)
-                fnum = int(m_fnum.group(1)) if m_fnum else fig_counter
+                is_paper = img_path.name.startswith("paper_")
                 p_img = doc.add_paragraph()
                 p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 p_img.paragraph_format.space_before = Pt(6)
                 p_img.paragraph_format.space_after = Pt(2)
                 p_img.paragraph_format.keep_with_next = True
-                p_img.add_run().add_picture(str(img_path), width=Inches(6.72))
+                p_img.add_run().add_picture(str(img_path), width=Inches(6.25 if is_paper else 6.72))
 
                 p_cap = doc.add_paragraph()
                 p_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 p_cap.paragraph_format.space_before = Pt(0)
                 p_cap.paragraph_format.space_after = Pt(8)
-                add_formatted_runs(p_cap, f"*Hình {fnum}: {alt}*", base_size=9.2, base_color=COLOR_MUTED)
+                if is_paper:
+                    add_formatted_runs(p_cap, f"*[Ảnh gốc từ Paper Titans (NeurIPS 2025)] {alt}*", base_size=9.0, base_color=COLOR_BLUE)
+                else:
+                    fig_counter += 1
+                    m_fnum = re.search(r"fig0?(\d+)", img_path.name)
+                    fnum = int(m_fnum.group(1)) if m_fnum else fig_counter
+                    add_formatted_runs(p_cap, f"*Hình {fnum}: {alt}*", base_size=9.2, base_color=COLOR_MUTED)
             i += 1
             continue
 
