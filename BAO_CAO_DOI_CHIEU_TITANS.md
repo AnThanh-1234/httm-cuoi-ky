@@ -1,14 +1,14 @@
 # Báo cáo tổng hợp & đối chiếu thực nghiệm với Paper Titans (NeurIPS 2025)
 
 *Cập nhật: 11/12/2026 • Paper đối chiếu: **Titans: Learning to Memorize at Test Time** (Ali Behrouz, Peilin Zhong, Vahab Mirrokni — NeurIPS 2025, file `5479_Titans_Learning_to_Memori.pdf`).*  
-*Phạm vi số liệu: **chỉ dùng các thực nghiệm mới nhất chạy ngày 07–11/12/2026** (`result/roadmap/`: Bước 1, 2 v1 & v2 `b2_v2/`, Bước 3 v1 & v2 LM `b3_v2/`, Bước 3b v1 & v2 `b3b_v2/`, Bước 4 đợt 1 `lr=1e-3` & đợt 2 `lr=3e-4` tại `b4_lr/`, Bước 4c + Bước 5 tại `b4c_b5/`, Bước 7 và `probe_b3_b4`, không trộn các thí nghiệm cũ trước lộ trình).*  
+*Phạm vi số liệu: **chỉ dùng các thực nghiệm mới nhất chạy ngày 07–11/12/2026** (`result/roadmap/`: Bước 1, 2 v1 & v2 `b2_v2/`, Bước 3 v1, v2 `b3_v2/` & **v3 `b3_v3/`**, Bước 3b v1 & v2 `b3b_v2/`, Bước 4 đợt 1 `lr=1e-3` & đợt 2 `lr=3e-4` tại `b4_lr/`, Bước 4c + Bước 5 tại `b4c_b5/`, Bước 7 và `probe_b3_b4`, không trộn các thí nghiệm cũ trước lộ trình).*  
 *Mã nguồn sinh toàn bộ 9 biểu đồ: `roadmap/generate_report_charts.py`.*
 
 ---
 
 ## 1. Tóm tắt điều hành: Đã làm được bao nhiêu trên 10 thực nghiệm của paper?
 
-Trong bản PDF NeurIPS 2025, paper Titans trình bày **10 nhóm thực nghiệm chính** (Mục 4.2–4.5 và Phụ lục G.1–G.8). Tính đến ngày **11/12/2026**, dự án đã **hoàn thành đủ số liệu cho 6/10 thực nghiệm** — và sau đợt tối ưu giao thức **v2** (đưa `Conv1D` về đúng sau phép chiếu $q, k, v$, trả `mem_batch = 16` đúng paper, bỏ bóp chiều ẩn ở Bước 2 và đồng bộ `chunk = 4/8` ở Bước 3b), dự án ghi nhận **3 điểm khớp mạnh rõ rệt** (**Bước 3 v2 LM `mem_batch=16`**: `LMM/MAL/MAG` thắng áp đảo `Transformer++/TTT/SWA` khớp Bảng 1; **Bước 3b v2 MAD**: `Titans MAL` đứng #1 tổng thể 86,5% khớp Bảng 10; **Bước 2 v2**: tốc độ theo độ sâu khớp 100% Hình 8 trên T4), cùng **các điểm khớp một phần và các điểm vẫn ngược paper** được phân tích minh bạch (như chiều độ sâu $L_M=1 \to 4$ của Hình 3/7 vẫn ngược ở quy mô 4,5M/3M token, và `MAL/MAG` còn kém `LMM` ở 366 bước LM). Còn **1/10 thực nghiệm** sẵn sàng chạy tiếp (BABILong — Bước 6 từ checkpoint `mal` 318 MB), và **3/10 thực nghiệm** nằm ngoài phạm vi so sánh bộ nhớ ngôn ngữ.
+Trong bản PDF NeurIPS 2025, paper Titans trình bày **10 nhóm thực nghiệm chính** (Mục 4.2–4.5 và Phụ lục G.1–G.8). Tính đến ngày **11/12/2026**, dự án đã **hoàn thành đủ số liệu cho 6/10 thực nghiệm** — và sau các đợt nâng cấp giao thức **v2/v3** (đưa `Conv1D` về đúng sau phép chiếu $q, k, v$, trả `mem_batch = 16`, cài `mac_lm` chuẩn Hình 2 trên cùng khung `LM`, nâng ngân sách Ablation lên **15M token, `window = 256`**, đánh giá tới **8K** và đồng bộ `chunk = 4/8` ở MAD), dự án ghi nhận **4 điểm khớp mạnh rõ rệt** (**Bước 3 v3 LM `15M tok, W=256`**: cả 3 hybrid **`MAC/MAL/MAG`** vượt xa **cả `LMM` lẫn `SWA`, `TTT-Linear` và `Transformer++`** trên mọi độ dài 1K–8K khớp Bảng 1, đồng thời **khớp 6/8 hàng Bảng 4 ở 4K và 7/8 ở `tail@4K`**; **Bước 3b v2 MAD**: `Titans MAL` đứng #1 tổng thể 86,5% khớp Bảng 10; **Bước 2 v2**: tốc độ theo độ sâu khớp 100% Hình 8 trên T4; **Bước 3 v1 S-NIAH**: `MAL` ngoại suy 16K 89% PK / 70% N khớp Bảng 2), cùng **các điểm còn lệch được ghi nhận minh bạch** (chiều độ sâu $L_M=1 \to 4$ của Hình 3/7 vẫn ngược ở quy mô 4,5M/3M token; `w/o Weight Decay` còn lệch nhẹ `+0,55%` ở Bước 3 v3). Còn **1/10 thực nghiệm** sẵn sàng chạy tiếp (BABILong — Bước 6 từ checkpoint `mal` 318 MB), và **3/10 thực nghiệm** nằm ngoài phạm vi so sánh bộ nhớ ngôn ngữ.
 
 ![Bản đồ đối chiếu 10 thực nghiệm của paper Titans](roadmap/report_charts/fig01_overview_10_experiments.png)
 
@@ -16,10 +16,10 @@ Trong bản PDF NeurIPS 2025, paper Titans trình bày **10 nhóm thực nghiệ
 
 | # | Thực nghiệm trong Paper (NeurIPS PDF) | Ánh xạ ở dự án | Trạng thái | Khớp Paper? | Kết luận ngắn gọn |
 |---|---|---|---|---|---|
-| **1** | **LM & suy luận thường thức** (§4.2, §G.2 — **Bảng 1, 6**) | **Bước 3 v2** (`mem_batch=16`, 2 seed) + **Bước 4/4c** (`mem_batch=64`, 15M tok) | **Hoàn thành** | **Khớp B3 v2 & B4c** | **Đột phá Bước 3 v2 (`mem_batch=16`, `conv qkv`):** cả 3 kiến trúc Titans (`LMM 890,6`, `MAL 929,3`, `MAG 943,7`) đều thắng áp đảo `Transformer++` (**975,0**), `TTT-Linear` (**983,2**) & `SWA` (**988,8**) tới **−98 PPL** (khớp Bảng 1). Ở Bước 4 (`mem_batch=64`), `mal` hết phân kỳ (`265,7`) nhưng thua vì cập nhật thưa 4×; **Bước 4c** khớp ngoại suy (`mal +7,6%` vs `TF +34,8%`) |
+| **1** | **LM & suy luận thường thức** (§4.2, §G.2 — **Bảng 1, 6**) | **Bước 3 v3** (`15M tok, mb=16, W=256`) + **Bước 4/4c** (`mb=64`) | **Hoàn thành** | **Khớp B3 v3 & B4c** | **Đột phá Bước 3 v3 (`15M tok`, `W=256`, `mb=16`, `conv qkv`):** cả 3 kiến trúc Titans hybrid (**`MAC 196,3` #1, `MAL 197,0`, `MAG 199,0` @ 4K**) thắng **CẢ `LMM` (`215,3`) LẪN `SWA` (`209,2`), `TTT-Linear` (`226,1`) và `Transformer++` (`228,9`; tại 8K: `234,4` vs `290,4`)** — khớp trọn Bảng 1. Bước 4c khớp ngoại suy (`mal +7,6%` vs `TF +34,8%`) |
 | **2** | **S-NIAH / RULER 2K–128K** (§4.3 — **Bảng 2, 3**) | **Bước 3 v1** (tổng hợp 1K–16K), **Bước 5** (0-shot VI 2K–16K), **Bước 7** (Qwen+adapter) | **Hoàn thành** | **Khớp B3 / ~25% B5 & B7** | **Bước 3 v1 khớp:** `mal` đạt **89%** (PK) & **70%** (N) ở 16K >> `ttt_lmm` & `swa`. **Bước 5 (0-shot đúng Bảng 2):** cả 3 mô hình `EM=0%`, `rank_mean ≈ 27,9–30,0%` (15M tok dưới ngưỡng 0-shot QA). **Bước 7:** adapter 0% EM (lỗi thiết kế) |
 | **3** | **Độ sâu bộ nhớ $L_M = 1..4$** (§4.4, §G.3 — **Hình 3, 7**) | **Bước 2 v1 & v2** (KV cố định độ rộng + **LM Nhóm B `lmm_d1..d4`** 256–4K) | **Hoàn thành** | **Ngược chiều $L_M$ / Khớp vs TTT** | **Ngược Hình 3/7 (về độ sâu):** paper càng sâu càng tốt ($L_4 > L_3 > L_2 > L_1$), còn ở quy mô nhỏ (4,5M / 3M tok) LM cho `d1 > d2 > d3 > d4` và KV cố định độ rộng cho `L=2 ≈ L=3 > L=4`. **Khớp 1 phần:** trên KV, phi tuyến ($L=2..4$) >> tuyến tính ($L=1$, +38đ) & `TTT-MLP`; trên LM cả 4 độ sâu `lmm_d1..d4` thắng `ttt_lmm` tới **−225 PPL** |
-| **4** | **Ablation từng thành phần** (§4.5 — **Bảng 4**) | **Bước 3 v1** (S-NIAH 1 seed) + **Bước 3 v2** (LM 12 biến thể, **2 seed**, `mb=16`) | **Hoàn thành (2 seed)** | **Khớp 1 phần (v2)** | **Khớp:** bỏ `conv` (`+1,72 PPL`) & bỏ `persistent` (`+3,54 PPL`) làm xấu đi tại 1K; `LMM/MAL/MAG >> TF++/TTT/SWA`. **Còn lệch ở 366 bước:** `nomom` (`−17,7`) & `nodecay` (`−2,4`) nhỉnh nhẹ; `mac` (`MACLM`) hội tụ kém (`1.472`) |
+| **4** | **Ablation từng thành phần** (§4.5 — **Bảng 4**) | **Bước 3 v3** (`15M tok, W=256`, `1K/4K/8K`, `mac_lm`) + v2 & v1 | **Hoàn thành (v3)** | **Khớp 6/8 (tail 7/8)** | **Bước 3 v3 đột phá:** sửa dứt điểm `MAC` (`1.472 → 196,3 #1 @4K`); cả 3 hybrid **`+Attn (MAC +8,8% · MAL +8,5% · MAG +7,6%)`** thắng sâu `LMM`; bỏ `Conv` (**−11,2%**), `Linear` (**−3,7% @4K, −7,8% @8K, tail −14,1%**) và `Momentum` (`−0,3%`, **tail@4K −2,6%***) đều giảm đúng chiều Bảng 4. Chỉ `w/o Decay` (+0,55%) & `Persist` (+0,54% ngang; 1K −0,06%) lệch nhẹ |
 | **5** | **Tốc độ huấn luyện theo $L$ & $L_M$** (§G.3, §G.4 — **Hình 8, 10**) | **Bước 1** (T4, d128 & d384) + **Bước 2 v2** (GPU T4, 0 OOM) | **Hoàn thành** | **Khớp H8 / Ngược H10** | **Khớp 100% Hình 8 trên T4:** `d1` **4.500** → `d2` **3.332** → `d3` **1.329** → `d4` **1.127** tok/s (0 OOM). **Ngược H10:** `titans-pytorch` tuần tự nên giảm 1/2 khi $L$ gấp đôi |
 | **6** | **Synthetic Benchmark MAD** (§G.8 — **Bảng 10**) | **Bước 3b v1** & **Bước 3b v2** (5 mô hình, 2 seed, `chunk=4/8`, `conv qkv`) | **Hoàn thành** | **Khớp Bảng 10 (MAL #1)** | **Đột phá v2:** sửa lỗi `chunk=16` làm mù nửa sau `compression` → **`Titans (MAL)` đứng #1 tổng thể (TB 86,5%)**, dẫn đầu hoặc đồng #1 ở **5/6 tác vụ** (`100%` ICR/Noisy, `99,6%` Fuzzy, `98,2%` Copy), vượt `TTT-Linear` (81,2%) & `SWA` (54,5%) |
 | **7** | **BABILong 2K–10M** (§G.1 — **Hình 9**) | **Bước 6** (code sẵn, ≤16K) | **Chưa chạy** | Sẵn sàng chạy | Đã hoàn tất Bước 4c & 5; checkpoint `mal` hợp lệ (`318 MB`) sẵn sàng nếu muốn chạy tiếp Bước 6 |
@@ -33,7 +33,7 @@ Trong bản PDF NeurIPS 2025, paper Titans trình bày **10 nhóm thực nghiệ
 
 Thư viện `titans-pytorch 0.6.0` có lỗi ở hàm `softclamp_grad_norm(g, c)` (khi $\|g\| \to 0$ lại trả về $c/2 = 0{,}5$ thay vì $0$, làm vô hiệu hóa tốc độ ghi $\theta_t$). Do đó, **toàn bộ lộ trình mới (`roadmap/`, chạy ngày 07–11/12/2026)** đều áp dụng bản vá **cắt norm cứng** (`roadmap/common/titans_patch.py`).
 
-- Mọi file kết quả của mô hình Titans (Bước 1, 2 v1 & v2, 3 v1 & v2, 3b v1 & v2, 4 đợt 1 & đợt 2, 4c, 5, 7 và `probe`) đều được xác nhận `clip_calls.soft = 0` và `clip_calls.hard > 0` (ví dụ Bước 2 v2 LM: `hard = 384K` eval + `1,21M` train; Bước 3 v2 LM: `hard = 2,78M`; Bước 3b v2 MAD: `hard = 5,57M`; Bước 4 `mal` `lr=3e-4`: `hard = 557K` probe + `3,85M` resume; Bước 4c: `hard = 285K`; Bước 5: `hard = 2,09M`; Bước 7: `hard = 1,22M`).
+- Mọi file kết quả của mô hình Titans (Bước 1, 2 v1 & v2, 3 v1, v2 & **v3**, 3b v1 & v2, 4 đợt 1 & đợt 2, 4c, 5, 7 và `probe`) đều được xác nhận `clip_calls.soft = 0` và `clip_calls.hard > 0` (ví dụ Bước 2 v2 LM: `hard = 384K` eval + `1,21M` train; Bước 3 v2 LM: `hard = 2,78M`; **Bước 3 v3 LM: `hard = 6,85M`**; Bước 3b v2 MAD: `hard = 5,57M`; Bước 4 `mal` `lr=3e-4`: `hard = 557K` probe + `3,85M` resume; Bước 4c: `hard = 285K`; Bước 5: `hard = 2,09M`; Bước 7: `hard = 1,22M`).
 - Với Bước 7, kiểm tra checksum xác nhận `backbone_unchanged = True` (Qwen2.5-0.5B đóng băng hoàn toàn).
 
 ---
@@ -112,36 +112,47 @@ Thư viện `titans-pytorch 0.6.0` có lỗi ở hàm `softclamp_grad_norm(g, c)
 
 ---
 
-### 3.3. Ablation từng thành phần (Bước 3 v2 LM & v1 S-NIAH vs Paper Bảng 4 & Bảng 1)
+### 3.3. Ablation từng thành phần (Bước 3 v3 LM 15M & đối chiếu tiến trình v1 → v2 → v3 vs Paper Bảng 4 & Bảng 1)
 
-**Tối ưu giao thức v2 (`result/roadmap/b3_v2/ablation_lm_v2.json`):**
-- Bước 3 v1 (08/12) chạy trên S-NIAH tổng hợp (1 seed, `mem_batch=32`, Conv đặt trước bộ nhớ, `MAC` thiếu Conv) khiến `w/o decay` và `w/o momentum` thắng `lmm` (do bài toán 1 cây kim không cần quên).
-- **Bước 3 v2 (10–11/12)** chuyển sang **Language Modeling PPL ↓ + OOD 2K** (khớp trực tiếp **Cột 1 Bảng 4**), đặt **`Conv1D` sau chiếu $q, k, v$** (`conv_mode="qkv"`, đúng Mục 3.3 paper) cho cả **`MAC`**, trả **`mem_batch = 16`** đúng paper, và chạy đủ **12 biến thể × 2 seed** (`d128`, 2 lớp, 3M token, so cặp NLL từng cửa sổ validation, 0 OOM).
+**Tiến trình tối ưu 3 phiên bản để tiệm cận Bảng 4 của paper:**
+- **Bước 3 v1 (08/12, S-NIAH tổng hợp):** 1 seed, `mem_batch=32`, Conv đặt trước bộ nhớ, `MAC` thiếu Conv → `MAL` ngoại suy 16K rất tốt (89% PK / 70% N, xem Hình 5) và `w/o Conv` sụp về 0%, nhưng `w/o Decay` & `w/o Mom` thắng vì bài toán 1 cây kim không cần quên.
+- **Bước 3 v2 (10–11/12, `b3_v2/`, LM 3M tok, 366 bước, `W=64`, 2 seed):** Chuyển sang **Language Modeling PPL ↓** đúng Cột 1 Bảng 4 với `mem_batch=16` và `conv_mode="qkv"`. Cả 3 mô hình Titans (`LMM 890,6 · MAL 929,3 · MAG 943,7`) thắng ngay `TF++ (975,0)`, `TTT (983,2)`, `SWA (988,8)`, nhưng vì mới train **366 bước** (PPL ~900, chưa hình thành attention) và `W=64` quá nhỏ nên `MAL/MAG` vẫn kém `LMM`, `w/o Mom / Linear / Decay` còn nhỉnh nhẹ, còn `MACLM` của thư viện sập (`1.471,9` PPL).
+- **Bước 3 v3 (11/12, `result/roadmap/b3_v3/ablation_lm_v3.json`, LM 15M tok, 1.831 bước, `W=256`, `lr=8e-4`, `1K / 4K / 8K`):** Giải quyết đồng thời cả 4 nút thắt:
+  1. Thay `MACLM` bằng **`mac_lm`** cài trực tiếp trong cùng khung `LM` (`MACAttention` trong `layers.py`, cùng `emb`, `RMSNorm`, `RoPE`, `SwiGLU`, `conv qkv` và cổng đầu ra $y \otimes M(x)$ kiểu Hình 2, đã qua kiểm định nhân quả chặt `max_diff < 1e-4`).
+  2. Tăng ngân sách gấp 5 lần (**15M token = 1.831 bước**, `lr=8e-4`, đưa PPL từ ~900 xuống vùng ngôn ngữ chín muồi **194–290**).
+  3. Mở rộng cửa sổ SWA/MAC gấp 4 lần lên **`window = 256`** (25% chiều dài train `1024`).
+  4. Đánh giá mở rộng tại **`L = 1024, 4096, 8192`** (64 → 256 → 512 lần cập nhật bộ nhớ, `0 OOM`, `clip_calls.soft = 0, hard = 6,85M`), so cặp bootstrap 95% CI trên cùng cửa sổ validation.
 
-![So sánh Ablation Bước 3 v2 trên LM với Paper Bảng 4](roadmap/report_charts/fig04_b3_ablation_vs_paper.png)
+![So sánh Ablation Bước 3 v3 trên LM (15M tok, 4K) với Paper Bảng 4 Cột 1 LM](roadmap/report_charts/fig04_b3_ablation_vs_paper.png)
 
 ![Bảng 4 gốc của Paper Titans (trang 10) — Ablation Study trên Language Modeling (ppl ↓), Reasoning và Long Context](roadmap/report_charts/paper_crops/paper_table4.png)
 
-| Biến thể (Bước 3 v2 LM, 2 seed, `mem_batch=16`) | Tham số | **PPL@1K ↓** | Tail@1K ↓ | **PPL@2K (OOD) ↓** | % cải thiện PPL@1K vs `lmm` | Đối chiếu Paper Bảng 1 & Bảng 4 |
+| Biến thể (Bước 3 v3 LM, `15M tok`, `W=256`, `mb=16`) | Tham số | **PPL@1K ↓** | **PPL@4K ↓** *(Δ% vs LMM)* | **Tail@4K ↓** *(Δ%)* | **PPL@8K ↓** *(Δ% vs LMM)* | Đối chiếu Paper Bảng 4 & Bảng 1 |
 |---|---:|---:|---:|---:|---:|:---:|
-| **`lmm` (Titans đầy đủ — gốc)** | 4,59M | **890,61** | **902,43** | **905,63** | *0,0% (gốc)* | **Khớp Bảng 1 (#1 nhóm kiến trúc)** |
-| `+Attn (mal)` | 4,72M | **929,28** | 940,04 | **934,73** | −4,3% *(hơn TF/TTT/SWA!)* | **Khớp Bảng 1 / Ngược Bảng 4 (kém LMM)** |
-| `+Attn (mag)` | 4,75M | **943,65** | 954,96 | **945,27** | −6,0% *(hơn TF/TTT/SWA!)* | **Khớp Bảng 1 / Ngược Bảng 4 (kém LMM)** |
-| `+Attn (mac*)` | 4,92M | 1.471,88 | 1.502,47 | 1.452,04 | −65,3% *(thua)* | **Ngược*** (`MACLM` thư viện) |
-| `w/o Persistent Memory` | 4,58M | 894,14 | 903,45 | 901,82 | **−0,4%** *(xấu đi @1K)* | **Khớp chiều Bảng 4 @1K** |
-| `w/o Convolution (qkv)` | 4,58M | 892,32 | 903,61 | 900,65 | **−0,2%** *(xấu đi @1K)* | **Khớp chiều Bảng 4 @1K** |
-| `w/o Weight Decay` | 4,59M | 888,18 | 899,65 | 902,38 | +0,3% *(nhỉnh nhẹ)* | Ngược Bảng 4 (ngân sách 366b) |
-| `Linear Memory` ($L_M=1$) | 4,51M | 887,07 | 903,76 | 897,61 | +0,4% *(ngang @1K)* | Ngược Bảng 4 (ngân sách 366b) |
-| `w/o Momentum` | 4,58M | **872,86** | 883,54 | 885,51 | +2,0% *(nhỉnh hơn)* | Ngược Bảng 4 (ngân sách 366b) |
-| `Transformer++` *(đối chứng Bảng 1)* | 4,49M | 975,02 | 991,20 | 981,77 | **−9,5%** *(thua Titans!)* | **KHỚP BẢNG 1** |
-| `TTT-Linear` *(đối chứng Bảng 1)* | 4,51M | 983,23 | 1.000,10 | 989,24 | **−10,4%** *(thua Titans!)* | **KHỚP BẢNG 1** |
-| `SWA (W=64)` *(đối chứng Bảng 1)* | 4,49M | 988,78 | 1.005,33 | 989,54 | **−11,0%** *(thua Titans!)* | **KHỚP BẢNG 1** |
+| **`+Attn (MAC — mac_lm)`** | 4,82M | 197,25 *(+8,2%†)* | **196,32 (#1)** *(**+8,82%†**)* | **213,59 (#1)** *(**+9,03%†**)* | **234,35 (#1)** *(**+9,57%†**)* | **KHỚP HOÀN TOÀN (#1 dài!)** |
+| **`+Attn (MAL)`** | 4,72M | **194,50 (#1)** *(+9,5%†)* | **196,95** *(**+8,52%†**)* | 217,48 *(**+7,37%†**)* | 236,12 *(**+8,89%†**)* | **KHỚP HOÀN TOÀN (#1 @1K!)** |
+| **`+Attn (MAG)`** | 4,75M | 199,99 *(+7,0%†)* | **199,02** *(**+7,56%†**)* | 214,60 *(**+8,60%†**)* | 235,69 *(**+9,05%†**; tail **#1**)* | **KHỚP HOÀN TOÀN** |
+| **`lmm` (Titans đầy đủ — gốc)** | 4,59M | **214,96** | **215,30** *(0,0%)* | **234,79** *(0,0%)* | **259,15** *(0,0%)* | **Gốc tham chiếu Bảng 4** |
+| `w/o Persistent Memory` | 4,58M | 215,10 *(−0,06%)* | 214,14 *(+0,54%, ngang)* | 235,80 *(−0,43%, ngang)* | 255,53 *(+1,40%†)* | Khớp nhẹ @1K & tail@4K / ngang |
+| **`Linear Memory` ($L_M=1$)** | 4,51M | 216,26 *(−0,60%)* | **223,23** *(**−3,68%†**)* | **254,94** *(**−8,58%†**)* | **279,39** *(**−7,81%†**; tail **−14,1%†**)* | **KHỚP MẠNH (CI 95% thua!)** |
+| **`w/o Convolution (qkv)`** | 4,58M | **236,18** *(**−9,87%†**)* | **239,48** *(**−11,23%†**)* | **261,31** *(**−11,30%†**)* | **282,37** *(**−8,96%†**)* | **KHỚP RẤT MẠNH (CI 95% thua!)** |
+| **`w/o Momentum`** | 4,58M | 213,02 *(+0,90%, ngang)* | **216,04** *(−0,34%, ngang)* | **240,83** *(**−2,57%†**)* | 259,04 *(+0,04%, ngang)* | **Khớp @4K (tail CI 95% thua!)** |
+| `w/o Weight Decay` | 4,59M | 214,85 *(+0,05%, ngang)* | 214,11 *(+0,55%†)* | 233,79 *(+0,43%, ngang)* | 256,31 *(+1,10%†)* | Lệch nhẹ (MLP chưa bão hòa) |
+| `SWA (W=256)` *(đối chứng)* | 4,49M | 211,32 *(+1,70%†)* | 209,24 *(+2,81%†)* | 221,16 *(+5,81%†)* | 245,57 *(+5,24%†)* | **Thua sâu cả 3 Titans hybrid!** |
+| `TTT-Linear` *(đối chứng)* | 4,51M | 221,54 *(−3,06%†)* | 226,07 *(**−5,01%†**)* | 248,68 *(**−5,92%†**)* | 273,83 *(**−5,66%†**)* | **KHỚP BẢNG 1 (thua LMM & hybrid)** |
+| `Transformer++` *(đối chứng)* | 4,49M | 215,11 *(−0,07%)* | 228,88 *(**−6,31%†**)* | 270,67 *(**−15,28%†**)* | 290,42 *(**−12,06%†**; tail **−22,6%†**)* | **KHỚP BẢNG 1 (sụp OOD!)** |
 
-**Năm phát hiện cực kỳ quan trọng từ Bước 3 v2 (kết hợp Bước 3 v1):**
-1. **Đột phá khớp Bảng 1 của paper trên Language Modeling:** Khi giữ đúng **`mem_batch = 16`** và **`conv_mode = "qkv"`**, **cả 3 kiến trúc Titans (`LMM 890,6`, `MAL 929,3`, `MAG 943,7`) đều thắng áp đảo `Transformer++ (975,0)`, `TTT-Linear (983,2)` và `SWA (988,8)`** tới **−84 đến −98 PPL** ở 1K (cải thiện **+9,5% đến +11,0%**) và **−76 đến −84 PPL** ở OOD 2K (đồng thời giải thích thẳng nguyên nhân Bước 4 `mem_batch=64` trước đó khiến `mal` thua vì số lần cập nhật bộ nhớ bị giảm 4×!).
-2. **Vì sao `MAL` (929,3) & `MAG` (943,7) thắng `Transformer++` nhưng vẫn KÉM HƠN `LMM` (890,6) — ngược với Bảng 4 của paper?** Trong ảnh gốc **Bảng 4** của paper phía trên, cả 3 biến thể hybrid `+Attn (MAC 26,67 · MAG 25,70 · MAL 25,91)` đều có PPL **thấp hơn (tốt hơn)** `LMM (27,01)` (và tương tự trên Long Context: `96,70–97,95% > 92,68%`). Ở Bước 3 v2 (366 bước LM), `MAL` (−4,3%) và `MAG` (−6,0%) vẫn thua `LMM` vì `LMM` chỉ có **1 lớp trộn duy nhất** (`MemoryMixer → SwiGLU`) nên gradient vòng ngoài đi thẳng vào bộ nhớ và hội tụ nhanh hơn trong vài trăm bước đầu, trong khi `MAL`/`MAG` phải đồng thời huấn luyện thêm nhánh `SWA` + chuẩn hoá / cổng trộn (`RMSNorm`/`gate_out`, tăng số tham số lên 4,72–4,75M). Bằng chứng trực tiếp ngay trong chính dự án: khi tăng số bước huấn luyện lên **1.500 bước** (Bước 3 v1 S-NIAH) và **2.200 bước** (Bước 3b v2 MAD), **`MAL` đều lật ngược vượt xa `LMM`** (`47,6% vs 43,0%` trên S-NIAH và `86,5% vs 76,9%` trên MAD — đúng chiều Bảng 4!).
-3. **Vì sao bỏ `Momentum` (+2,0%), `Linear` (+0,4%) và `Weight Decay` (+0,3%) lại giảm nhẹ PPL ở Bước 3 v2?** Nguyên nhân cùng đến từ **ngân sách train rất ngắn (366 bước / 3M token) và chuỗi 1K**: (i) ở vài trăm bước đầu, phép chiếu $W_K, W_V$ và cổng $\eta_t$ chưa ổn định nên gradient vòng trong nhiều nhiễu — có `momentum` sẽ tích luỹ nhiễu qua các chunk và làm chậm hội tụ; (ii) bộ nhớ tuyến tính $L_M=1$ (lồi) hội tụ nhanh hơn MLP 2 lớp (phi tuyến) ở bước sớm (tương tự Bước 2A ở `E=1` vs `E=4`); (iii) với `L=1024, mem_batch=16` (chỉ 64 lần cập nhật/chuỗi), bộ nhớ chưa đủ dài để bị tràn nên cơ chế quên `weight decay` chưa cần thiết như ở BABILong 4K–128K.
-4. **Xác định giới hạn thư viện của `MACLM`:** Kể cả sau khi đã gắn Conv1D sau $q, k, v$, `MemoryAsContextTransformer` của `titans-pytorch` vẫn hội tụ kém (`1.471,9` PPL, tương tự việc sụp về `0,4%` OOD ở Bước 3 v1) → xác nhận vấn đề nằm ở cấu trúc nội bộ của `MACLM` trong thư viện cộng đồng.
+*(Dấu † đánh dấu khác biệt có ý nghĩa thống kê với khoảng tin cậy bootstrap 95% không chứa 0 khi so theo cặp từng cửa sổ với `lmm`.)*
+
+**Năm phát hiện nổi bật từ Bước 3 v3 (khớp sát cả Bảng 1 lẫn Bảng 4 của paper):**
+1. **Cộng hưởng chuẩn mực của Titans (`LMM + SWA` thắng cả hai nhánh đơn lẻ — khớp Bảng 1 & Bảng 4):** Khi bước vào vùng hội tụ ngôn ngữ chín muồi (15M tok, `W=256`), `LMM` một mình đạt `215,3` @ 4K, `SWA` một mình đạt `209,2` @ 4K, còn **cả 3 kiến trúc Titans hybrid kết hợp bộ nhớ dài hạn + attention (`MAC 196,3` · `MAL 197,0` · `MAG 199,0`) giảm tiếp −10 đến −19 PPL**, đánh bại đồng thời `LMM`, `SWA`, `TTT-Linear` (`226,1`) và `Transformer++` (`228,9`, vọt lên `290,4` / tail `366,2` tại 8K).
+2. **Chữa dứt điểm `MAC` và tái hiện thế mạnh long-context của MAC:** Thay `MACLM` của thư viện (v2 sập `1.471,9` PPL) bằng `mac_lm` cài chuẩn Hình 2 trên cùng khung `LM` đã đưa `MAC` lên thẳng **#1 toàn bảng ở cả 4K (`196,32`, `+8,82%`) lẫn 8K (`234,35`, `+9,57%`)** — trùng khớp hoàn toàn với kết quả Long Context trong Bảng 4 gốc của paper (`MAC` dẫn đầu).
+3. **Khớp 6/8 hàng Bảng 4 ở 4K (`tail@4K`: 7/8 hàng đúng chiều, 5–6 hàng có ý nghĩa thống kê CI 95%):**
+   - **`+Attn (MAC, MAL, MAG)`:** đều vượt `LMM` `+7,6%..+8,8%` (`CI 95% hơn`).
+   - **`w/o Convolution (qkv)`:** làm xấu đi mạnh nhất (**−9,9% @ 1K, −11,2% @ 4K, −9,0% @ 8K**, `CI 95% thua`), khẳng định vai trò cốt lõi của Conv1D sau $q, k, v$ (Mục 3.3 paper).
+   - **`Linear Memory (L_M = 1)`:** càng dài càng tụt sâu so với bộ nhớ MLP 2 lớp (**−0,6% @ 1K → −3,7% @ 4K → −7,8% @ 8K**, và trên `ppl_tail`: **−1,6% → −8,6% → −14,1%**, `CI 95% thua`) — chứng minh trực tiếp năng lực nén của bộ nhớ sâu $L_M=2$ khi ngữ cảnh mở rộng!
+   - **`w/o Momentum`:** từ ngược `+2,0%` ở v2 (366 bước) nay chuyển về **ngang ở 1K/8K và xấu đi đúng chiều ở 4K (`−0,34%` toàn chuỗi, `−2,57%` ở `tail@4K` có ý nghĩa thống kê `thua`)**.
+4. **Điểm còn lệch nhẹ được ghi nhận trung thực (`w/o Weight Decay` & `w/o Persistent`):** `w/o Weight Decay` nhỉnh nhẹ `+0,05%` (ngang @ 1K) đến `+0,55% @ 4K` / `+1,10% @ 8K` vì với `init_decay_bias = -5,0` ($\alpha_t \approx 0{,}0067$) và MLP 2 lớp (`expansion=4`), 256–512 lần cập nhật bộ nhớ trên 4K–8K vẫn chưa làm bộ nhớ bão hòa tới mức việc quên vượt trội việc giữ thông tin (paper thấy tác dụng mạnh của decay ở quy mô 400M/15B và BABILong 16K–128K). `w/o Persistent` đúng chiều nhẹ ở 1K (`−0,06%`, `tail −0,98%`) và `tail@4K` (`−0,43%`, ngang thống kê), nhưng đảo nhẹ `+1,40%` ở 8K OOD do 16 token tiền tố học trên 1K nhỏ hơn nhiều so với 128 token ở paper.
 5. **Giá trị bổ trợ của Bước 3 v1 (S-NIAH 1K–16K, xem Hình 5):** Trên bài toán truy hồi S-NIAH tổng hợp (1.500 bước), `MAL` (`47,6%` mọi ô, `89%` PK & `70%` N tại 16K) vượt `LMM` (`43,0%`, khớp chiều Bảng 4) và bỏ xa `TTT-Linear` (`18,1%`) lẫn `SWA` (`0,0%`), đồng thời chứng minh vai trò sống còn của `Conv1D` (`w/o Conv` sụp về `0,0%`).
 
 ---
@@ -237,7 +248,7 @@ Thư viện `titans-pytorch 0.6.0` có lỗi ở hàm `softclamp_grad_norm(g, c)
 | `mal` (Titans) | 27,9M | 2.046,9 | **1.920,1 (phân kỳ)** | 575 phút *(9,6h)* | ~430 tok/s | Vọt loss 10,32 tại bước 60 |
 
 - **Thành công kỹ thuật (chữa phân kỳ):** Hạ `lr` xuống `3e-4` và kéo dài warmup lên 10% đã **chữa dứt điểm phân kỳ** cho Titans `mal` (val PPL cải thiện từ **1.920,1 → 265,73**, loss giảm liên tục từ `9,82 → 7,41 (b100) → 6,73 (b250) → 5,86 (b500) → 5,64 (b750) → 5,58 (b915)`, `clip_calls.soft = 0`). Đã thu được **checkpoint `mal` hợp lệ (`ckpt.pt`, 318 MB)** để chạy tiếp Bước 4c, 5 và 6.
-- **Đối chiếu Bảng 1 — Giải thích trọn vẹn nhờ kết hợp Bước 3 v2:** Ở Bước 4 (`d384`, `mem_batch = 64`), khi so cùng `lr = 3e-4` trên 15M token, `mal` (27,9M, **PPL 265,7**) vẫn **kém** `swa` (22,9M, **PPL 190,2**) và `transformer` (22,9M, **PPL 197,0**). Tuy nhiên, kết hợp với **Bước 3 v2 (`d128`, `mem_batch = 16`, `conv_mode = "qkv"`, 2 seed)** — nơi **`LMM` (890,6), `MAL` (929,3) và `MAG` (943,7) thắng áp đảo `Transformer++` (975,0), `TTT-Linear` (983,2) và `SWA` (988,8)** — cho thấy nguyên nhân trực tiếp ở Bước 4 là việc buộc phải tăng `mem_batch` lên `64` (giảm 4× tần suất cập nhật bộ nhớ để vừa VRAM 16 GB của T4) kết hợp với ngân sách quá ngắn 915 bước.
+- **Đối chiếu Bảng 1 — Giải thích trọn vẹn nhờ kết hợp Bước 3 v3:** Ở Bước 4 (`d384`, `mem_batch = 64`), khi so cùng `lr = 3e-4` trên 15M token, `mal` (27,9M, **PPL 265,7**) vẫn **kém** `swa` (22,9M, **PPL 190,2**) và `transformer` (22,9M, **PPL 197,0**). Tuy nhiên, kết hợp với **Bước 3 v3 (`d128`, `mem_batch = 16`, `W=256`, `conv_mode = "qkv"`, cùng 15M token)** — nơi **cả 3 kiến trúc Titans hybrid (`MAC 196,3 · MAL 197,0 · MAG 199,0` @ 4K) thắng áp đảo `SWA` (`209,2`), `TTT-Linear` (`226,1`) và `Transformer++` (`228,9`; tại 8K `234,4` vs `290,4`)** — cho thấy nguyên nhân trực tiếp ở Bước 4 là việc buộc phải tăng `mem_batch` lên `64` (giảm 4× tần suất cập nhật bộ nhớ để vừa VRAM 16 GB của T4) kết hợp với chỉ 915 bước cập nhật.
 
 ---
 
@@ -290,15 +301,15 @@ Thiết lập: 3 tác vụ `pk` (passkey), `n` (số trong Wikipedia), `w` (từ
 
 | Hạng mục demo | Mức sẵn sàng | Cách trình bày / điểm nhấn mạnh nhất |
 |---|:---:|---|
-| **Báo cáo, slide & tab biểu đồ đối chiếu (Web)** | **Sẵn sàng ngay** | Kể mạch 3 ý sắc nét từ đợt chạy 07–11/12: **(1)** Kỷ luật kỹ thuật sạch (vá lỗi `softclamp_grad_norm` → `clip_calls.soft = 0` ở 100% file; sửa `Conv1D` sau chiếu $q, k, v$, `mem_batch = 16`, `chunk = 4/8` và `lr = 3e-4` chữa phân kỳ); **(2)** **5/6 nhóm thực nghiệm khớp cốt lõi / thứ hạng của paper**: **Bước 3 v2 LM (`mem_batch=16`, 2 seed)** `LMM 891 / MAL 929 / MAG 944 >> TF++ 975 / TTT 983 / SWA 989` (khớp Bảng 1); **Bước 3b v2 MAD** `Titans MAL` #1 tổng thể `86,5%` (khớp Bảng 10); **Bước 2 v2** bộ nhớ sâu $L=2..4$ vượt tuyến tính `+38đ` KV, 4 độ sâu `lmm_d1..d4` thắng TTT tới `−225 PPL` & khớp 100% Hình 8; **Bước 3 v1 S-NIAH** `MAL` ngoại suy 16K `89% PK / 70% N` >> `TTT / SWA`; **Bước 4c** `MAL` ổn định ngoại suy `2K→16K` (`+7,6%` vs `TF +34,8%`); **(3)** Minh bạch các giới hạn phần cứng/quy mô (`titans-pytorch` tuần tự ở Bước 1, `mem_batch=64` ở Bước 4, ngưỡng zero-shot 15M tok ở Bước 5, `MACLM` của thư viện và adapter đóng băng ở Bước 7). |
+| **Báo cáo, slide & tab biểu đồ đối chiếu (Web)** | **Sẵn sàng ngay** | Kể mạch 3 ý sắc nét từ đợt chạy 07–11/12: **(1)** Kỷ luật kỹ thuật sạch (vá lỗi `softclamp_grad_norm` → `clip_calls.soft = 0` ở 100% file; sửa `Conv1D` sau chiếu $q, k, v$, `mem_batch = 16`, cài `mac_lm` chuẩn Hình 2, `chunk = 4/8` và `lr = 3e-4` chữa phân kỳ); **(2)** **5/6 nhóm thực nghiệm khớp cốt lõi / phần lớn paper**: **Bước 3 v3 LM (`15M tok, W=256, mb=16`)** cả 3 hybrid **`MAC 196 / MAL 197 / MAG 199`** thắng cả `LMM (215)` lẫn `SWA (209)`, `TTT (226)`, `TF++ (229; 8K: 290)` (khớp Bảng 1) và **khớp 6/8 hàng Bảng 4 ở 4K (tail 7/8)**; **Bước 3b v2 MAD** `Titans MAL` #1 tổng thể `86,5%` (khớp Bảng 10); **Bước 2 v2** bộ nhớ sâu $L=2..4$ vượt tuyến tính `+38đ` KV, 4 độ sâu `lmm_d1..d4` thắng TTT tới `−225 PPL` & khớp 100% Hình 8; **Bước 3 v1 S-NIAH** `MAL` ngoại suy 16K `89% PK / 70% N` >> `TTT / SWA`; **Bước 4c** `MAL` ổn định ngoại suy `2K→16K` (`+7,6%` vs `TF +34,8%`); **(3)** Minh bạch các giới hạn phần cứng/quy mô (`titans-pytorch` tuần tự ở Bước 1, chiều $L_M=1..4$ ngược ở Bước 2 quy mô nhỏ, `w/o Decay` lệch nhẹ `+0,6%` ở Bước 3 v3, `mem_batch=64` ở Bước 4, ngưỡng zero-shot 15M tok ở Bước 5 và adapter đóng băng ở Bước 7). |
 | **Chạy tiếp Bước 6 (BABILong) nếu cần** | **Tùy chọn mở rộng** | Đã hoàn tất toàn bộ chuỗi Bước 4 → 4c → 5 trên checkpoint `result/roadmap/b4_lr/run_mal/ckpt.pt` (318 MB). Có thể dừng ở đây cho báo cáo cuối kỳ (đủ 9 biểu đồ đối chiếu sạch) hoặc chạy thêm Bước 6 fine-tune BABILong ≤16K nếu muốn phủ thêm thực nghiệm #7. |
 
 ### 4.2. Các giới hạn cần nêu minh bạch khi bảo vệ
 
 1. **Chênh lệch quy mô:** Mô hình trong dự án nhỏ hơn paper hàng chục đến hàng trăm lần (0,75M–28M so với 170M–1,3B; 15M token so với 15B–100B token). Chính Bước 5 đã chứng minh trực tiếp điều này: ở 15M token, ngay cả `Transformer++` full attention cũng chỉ đạt 0% EM và 27,9% xếp hạng zero-shot.
 2. **Thư viện cài đặt:** Dùng `titans-pytorch 0.6.0` (mã nguồn cộng đồng bằng PyTorch thuần, phải vá lỗi softclamp), không phải kernel song song tối ưu của tác giả Google Research.
-3. **Điều chỉnh cấu hình để vừa GPU T4 (16 GB):** `mem_batch` tăng từ 16 lên 32 (Bước 3) và 64 (Bước 4); vị trí `conv` đặt trước bộ nhớ thay vì sau chiếu $q, k, v$; `MACLM` không có `conv`.
-4. **Số seed:** Bước 2 v1/v2 (2A) và Bước 3b v1 chạy **3 seed**; Bước 3 v2 (LM) và Bước 3b v2 (MAD) chạy **2 seed**; Bước 3 v1 (S-NIAH) và Bước 4 chạy **1 seed**.
+3. **Điều chỉnh cấu hình để vừa GPU T4 (16 GB):** `mem_batch` tăng từ 16 lên 32 (Bước 3 v1) và 64 (Bước 4); riêng Bước 2 v2, Bước 3 v2/v3 đã khôi phục đúng `mem_batch = 16`, `conv_mode = "qkv"` và `mac_lm` trên cùng khung `LM`.
+4. **Số seed:** Bước 2 v1/v2 (2A) và Bước 3b v1 chạy **3 seed**; Bước 3 v2 (LM) và Bước 3b v2 (MAD) chạy **2 seed**; Bước 3 v1 (S-NIAH), Bước 3 v3 (15M tok, 12 biến thể so cặp trên cùng cửa sổ 1K/4K/8K) và Bước 4 chạy **1 seed**.
 
 ---
 
@@ -314,7 +325,7 @@ Danh sách tệp hình đầu ra:
 - `roadmap/report_charts/fig01_overview_10_experiments.png` — Tổng quan độ phủ 10 thực nghiệm trong paper
 - `roadmap/report_charts/fig02_b1_throughput_vs_paper.png` — Bước 1 vs Paper Hình 10 & Hình 8
 - `roadmap/report_charts/fig03_b2_depth_capacity_vs_paper.png` — Bước 2 v2 vs Paper Hình 3/7 & Hình 8
-- `roadmap/report_charts/fig04_b3_ablation_vs_paper.png` — Bước 3 v2 vs Paper Bảng 4 (cùng chiều % cải thiện)
+- `roadmap/report_charts/fig04_b3_ablation_vs_paper.png` — Bước 3 v3 (15M tok, 4K) vs Paper Bảng 4 Cột 1 LM (cùng chiều % cải thiện)
 - `roadmap/report_charts/fig05_sniah_extrapolation_vs_paper.png` — S-NIAH 1K–16K: Paper Bảng 2 vs Bước 3 v1 (`S-NIAH-PK` & `S-NIAH-N`)
 - `roadmap/report_charts/fig06_b3b_mad_vs_paper.png` — Bước 3b v2 vs Paper Bảng 10
 - `roadmap/report_charts/fig07_b4_pretrain_vs_paper.png` — Bước 4 (đường cong train loss) vs Paper Bảng 1

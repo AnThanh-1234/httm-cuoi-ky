@@ -49,6 +49,8 @@ def clean_inline_math(text: str) -> str:
         (r"\ln 10", "ln 10"),
         (r"\to", "→"),
         (r"\times", "×"),
+        (r"\otimes", "⊗"),
+        (r"\approx", "≈"),
         (r"\in", "∈"),
         (r"\{", "{"),
         (r"\}", "}"),

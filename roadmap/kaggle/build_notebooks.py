@@ -600,6 +600,54 @@ def build_b3_lm_v2():
     build_generic("b3_ablation_lm_v2", B3_LM_V2_INTRO, files, runs, pre=("Tìm dữ liệu", B4_FIND_DATA))
 
 
+B3_LM_V3_INTRO = """
+# Bước 3 v3 (Phần {part}): Ablation Bảng 4 trên Language Modeling (15M tok, window=256, MAC chuẩn LM, đánh giá 1K/4K/8K)
+
+Nâng cấp từ Bước 3 v2 để đưa 12 biến thể vào vùng hội tụ ngôn ngữ chín muồi (PPL ~150–300 thay vì ~900 ở 366 bước) và xử lý 4 lệch còn lại so với Bảng 4 của paper:
+1. **Thay `MACLM` (titans-pytorch bị sập PPL 1.472) bằng `mac_lm`** cài trực tiếp trong khung `LM` (cùng `emb`, `RMSNorm`, `RoPE`, `SwiGLU`, `head` và `conv qkv` với `LMM/MAL/MAG`), thực hiện đúng Hình 2 paper + kiểm tra tính nhân quả chặt trong smoke test.
+2. **Tăng ngân sách lên 15M token (~1.831 bước × 8.192 tok, `lr=8e-4`, `warmup=10%`)** và mở rộng cửa sổ SWA/MAC lên **`window=256`** (25% chiều dài train `1024`, gấp 4 lần v2).
+3. **Đánh giá dài 1K → 4K → 8K** (64 → 256 → 512 lần cập nhật bộ nhớ) để đo đúng vai trò của **Weight Decay** (quên chủ đề cũ khi vượt ngữ cảnh train) và **Momentum** / **Deep MLP ($L_M=2$)**.
+4. Biến thể phần {part}: `{variants}`.
+
+**Cài đặt:** GPU T4, bật Internet, thêm dataset `titans-b4-wiki-vi-en`. Ước tính {hours}.
+"""
+
+
+def build_b3_lm_v3():
+    files = [
+        "roadmap/b4_pretrain/prepare_data.py",
+        "roadmap/b4_pretrain/pretrain.py",
+        "roadmap/b4_pretrain/eval_ppl_length.py",
+        "roadmap/b3_ablation/ablation_lm.py",
+    ]
+    common = [
+        "--data", "/tmp/data", "--seeds", "0",
+        "--d_model", "128", "--n_layers", "2", "--heads", "4",
+        "--window", "256", "--n_persist", "16", "--n_longterm", "16", "--mem_batch", "16",
+        "--conv_mode", "qkv", "--seq_len", "1024", "--batch_tokens", "8192", "--tokens", "15000000",
+        "--lr", "8e-4", "--warmup_frac", "0.1",
+        "--eval_lens", "1024", "4096", "8192", "--n_windows", "32", "--eval_tokens", "4096",
+    ]
+    parts = {
+        "p1": (["lmm", "lmm_linear", "lmm_noconv", "lmm_nomom", "lmm_nodecay", "lmm_nopersist"], "khoảng 5,5–6,5 giờ"),
+        "p2": (["mac_lm", "mag", "mal", "ttt_lmm", "swa", "transformer"], "khoảng 4–5 giờ"),
+    }
+    for part, (variants, hours) in parts.items():
+        runs = [
+            ("Tạo dữ liệu giả cho smoke", ["roadmap.b4_pretrain.prepare_data", "--smoke"]),
+            (f"Chạy thử Bước 3 v3 ({part} + kiểm tra nhân quả chặt)",
+             ["roadmap.b3_ablation.ablation_lm", "--smoke", "--variants", *variants]),
+            (f"Bước 3 v3 ({part}): {len(variants)} biến thể × 15M token (window=256, eval 1K/4K/8K)",
+             ["roadmap.b3_ablation.ablation_lm", *common, "--variants", *variants,
+              "--out", f"/kaggle/working/ablation_lm_v3_{part}.json"]),
+        ]
+        build_generic(
+            f"b3_ablation_lm_v3_{part}",
+            B3_LM_V3_INTRO.format(part=part.upper(), variants=", ".join(variants), hours=hours),
+            files, runs, pre=("Tìm dữ liệu", B4_FIND_DATA),
+        )
+
+
 B3B_V2_INTRO = """
 # Bước 3b v2: Benchmark MAD (Bảng 10) — Sửa độ mịn chunk, Conv q/k/v, độ hội tụ & bổ sung Titans MAL
 
@@ -640,4 +688,5 @@ if __name__ == "__main__":
     build_b4c_b5()
     build_b2_v2()
     build_b3_lm_v2()
+    build_b3_lm_v3()
     build_b3b_v2()

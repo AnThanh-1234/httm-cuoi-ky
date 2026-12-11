@@ -95,9 +95,53 @@ def summarize(raw, info, eval_lens):
                     # Đảo dấu: diff_nll_gain = nll(base) - nll(variant) > 0 nghĩa là variant TỐT HƠN base (PPL thấp hơn)
                     cell["vs_base_nll_gain"] = paired_diff(b_all, m_all, seed=1)
                     cell["delta_ppl_all"] = cell["ppl_all"] - math.exp(min(20.0, float(np.mean(b_all))))
+                b_tail = [v for sd in sorted(raw[name])
+                          if sd in raw[BASE] and raw[name][sd].get(k) != "OOM" and raw[BASE][sd].get(k) != "OOM"
+                          for v in raw[BASE][sd][k]["nll_tail"]]
+                m_tail = [v for sd in sorted(raw[name])
+                          if sd in raw[BASE] and raw[name][sd].get(k) != "OOM" and raw[BASE][sd].get(k) != "OOM"
+                          for v in raw[name][sd][k]["nll_tail"]]
+                if b_tail and len(b_tail) == len(m_tail):
+                    cell["vs_base_tail_gain"] = paired_diff(b_tail, m_tail, seed=1)
+                    cell["delta_ppl_tail"] = cell["ppl_tail"] - math.exp(min(20.0, float(np.mean(b_tail))))
             row["by_len"][k] = cell
         rows.append(row)
     return rows
+
+
+@torch.no_grad()
+def check_causality(model, vocab: int, seq_len: int = 48):
+    """Kiểm tra tính nhân quả chặt: đổi nửa sau chuỗi không làm thay đổi logits nửa đầu."""
+    model.eval()
+    cut = seq_len // 2
+    g = torch.Generator().manual_seed(0)
+    x1 = torch.randint(0, vocab, (1, seq_len), generator=g).to(DEVICE)
+    x2 = x1.clone()
+    x2[:, cut:] = (x2[:, cut:] + 1) % vocab
+    y1, y2 = model(x1), model(x2)
+    diff = (y1[:, :cut] - y2[:, :cut]).abs().max().item()
+    assert diff < 1e-4, f"Rò rỉ tương lai! max_diff={diff:.3e}"
+    return diff
+
+
+def merge_files(paths: list[str], out: Path):
+    raw, info, calls, cfg0, eval_lens = {}, {}, {"soft": 0, "hard": 0}, None, None
+    for p in paths:
+        d = json.load(open(p, encoding="utf-8"))
+        cfg0 = cfg0 or d.get("config")
+        eval_lens = eval_lens or d["config"]["eval_lens"]
+        for k, v in d.get("clip_calls", {}).items():
+            calls[k] = calls.get(k, 0) + v
+        for name, seeds in d["raw"].items():
+            raw.setdefault(name, {}).update(seeds)
+        for name, seeds in d["train_info"].items():
+            info.setdefault(name, {}).update(seeds)
+    summary = summarize(raw, info, eval_lens)
+    dump_json(dict(paper_ref="Bảng 4 Cột 1 — Language Modeling PPL ↓ (bản PDF NeurIPS)",
+                   config=cfg0, merged_from=paths, clip_calls=calls,
+                   summary=summary, raw=raw, train_info=info), out)
+    print(f"Đã gộp {len(paths)} file → {out} ({len(summary)} biến thể)")
+    return summary, eval_lens
 
 
 def main():
@@ -123,8 +167,14 @@ def main():
     ap.add_argument("--n_windows", type=int, default=48)
     ap.add_argument("--eval_tokens", type=int, default=4096)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--merge", nargs="+", default=None, help="gộp nhiều file JSON từ các phiên chạy song song")
     ap.add_argument("--smoke", action="store_true")
     a = ap.parse_args()
+
+    if a.merge:
+        out = Path(a.out) if a.out else default_out("b3_ablation") / "ablation_lm_merged.json"
+        merge_files(a.merge, out)
+        return
 
     if a.smoke:
         root = default_out("b4_pretrain")
@@ -134,7 +184,7 @@ def main():
         a.eval_lens, a.n_windows, a.eval_tokens = [128, 256], 4, 1024
         a.seeds = [0]
         if a.variants == ALL_VARIANTS:
-            a.variants = ["lmm", "lmm_noconv", "mac", "mag", "mal", "ttt_lmm", "swa"]
+            a.variants = ["lmm", "lmm_noconv", "mac_lm", "mag", "mal", "ttt_lmm", "swa"]
 
     data_dir = Path(a.data)
     meta = json.load(open(data_dir / "meta.json", encoding="utf-8"))
@@ -155,6 +205,10 @@ def main():
             torch.manual_seed(seed)
             cfg = variant_cfg(base, name)
             model = build_model(cfg).to(DEVICE)
+            if a.smoke:
+                cdiff = check_causality(model, meta["vocab"], seq_len=48)
+                print(f"  [causal OK] {name:14s} max_diff={cdiff:.2e}", flush=True)
+                model.train()
             opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=a.wd, betas=(0.9, 0.95))
             sched = torch.optim.lr_scheduler.LambdaLR(opt, cosine_lambda(int(a.warmup_frac * steps), steps, min_ratio=0.1))
             stepper = MicroStepper(model, opt, sched)
