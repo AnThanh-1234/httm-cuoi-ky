@@ -141,7 +141,8 @@ def main():
             summary = {t: {m: 100 * float(np.mean(v)) for m, v in d.items()} for t, d in summary.items()}
             dump_json(dict(paper_ref="Bảng 10 (bản PDF NeurIPS), dữ liệu mad-lab chính thức", config=vars(a),
                            selection="epoch và (lr, wd) chọn theo val; summary là độ chính xác test",
-                           madlab_commit="0f49a452b84ca0d13f8eb9c1ffa649032376fb1b", summary=summary, runs=rows), out)
+                           madlab_commit="0f49a452b84ca0d13f8eb9c1ffa649032376fb1b", eval_split="test",
+                           summary=summary, runs=rows), out)
     print(f"\n{'tác vụ':18s} " + " ".join(f"{m:>12s}" for m in a.models))
     for t, d in summary.items():
         print(f"{t:18s} " + " ".join(f"{d.get(m, float('nan')):12.1f}" for m in a.models))
