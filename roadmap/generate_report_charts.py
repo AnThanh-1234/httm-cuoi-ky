@@ -115,6 +115,19 @@ class Canvas:
         f = load_font(size, style)
         self.d.text((self.s(x), self.s(y)), txt, font=f, fill=fill, anchor=anchor)
 
+    def vtext(self, cx, cy, txt, size=11.5, style="semibold", fill=MUTED):
+        """Vẽ nhãn trục tung Oy xoay 90° ngược chiều kim đồng hồ, căn giữa tại (cx, cy)."""
+        f = load_font(size, style)
+        bbox = self.d.textbbox((0, 0), txt, font=f)
+        tw, th = bbox[2] - bbox[0] + 12, bbox[3] - bbox[1] + 12
+        tmp = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
+        td = ImageDraw.Draw(tmp)
+        td.text((6 - bbox[0], 6 - bbox[1]), txt, font=f, fill=fill)
+        rot = tmp.rotate(90, expand=True)
+        px = self.s(cx) - rot.width // 2
+        py = self.s(cy) - rot.height // 2
+        self.img.paste(rot, (px, py), rot)
+
     def text_w(self, txt, size=14, style="regular") -> float:
         f = load_font(size, style)
         bbox = self.d.textbbox((0, 0), txt, font=f)
@@ -260,8 +273,8 @@ def make_fig02():
         px = lx0 + 55 + i * (lx1 - lx0 - 110) / 3
         c.line(px, ly0, px, ly1, fill=GRID, width=1, dashed=True)
         c.text(px, ly1 + 16, lbl, size=12, style="semibold", fill=INK, anchor="mt")
-    c.text((lx0 + lx1) / 2, ly1 + 42, "Độ dài chuỗi (Sequence Length)", size=12, style="semibold", fill=MUTED, anchor="mt")
-    c.text(36, (ly0 + ly1) / 2, "tok/s", size=12, style="semibold", fill=MUTED, anchor="lm")
+    c.text((lx0 + lx1) / 2, ly1 + 42, "Độ dài chuỗi L (token)", size=12, style="semibold", fill=MUTED, anchor="mt")
+    c.vtext(26, (ly0 + ly1) / 2, "Thông lượng (×10³ token/giây)", size=11.5, style="semibold", fill=MUTED)
 
     paper_series = [
         ("Transformer++", [51.0, 41.5, 34.5, 24.0], VIOLET, "triangle", True),
@@ -310,7 +323,8 @@ def make_fig02():
         px = rx0 + 50 + i * (rx1 - rx0 - 100) / 4
         c.line(px, ry0, px, ry1, fill=GRID, width=1, dashed=True)
         c.text(px, ry1 + 16, lbl, size=12, style="semibold", fill=INK, anchor="mt")
-    c.text((rx0 + rx1) / 2, ry1 + 42, "Độ dài chuỗi (Sequence Length)", size=12, style="semibold", fill=MUTED, anchor="mt")
+    c.text((rx0 + rx1) / 2, ry1 + 42, "Độ dài chuỗi L (token)", size=12, style="semibold", fill=MUTED, anchor="mt")
+    c.vtext(782, (ry0 + ry1) / 2, "Thông lượng (token/giây, thang log)", size=11.5, style="semibold", fill=MUTED)
 
     our_series = [
         ("SWA", [437154, 437478, 434806, 434194, 429801], SLATE, "square", False),
@@ -372,10 +386,11 @@ def make_fig03():
     )
 
     # Panel A: 2A Fixed-width KV Capacity (E=4, h=128)
-    ax0, ay0, ax1, ay1 = 84, 145, 550, 535
+    ax0, ay0, ax1, ay1 = 92, 145, 546, 526
     c.rect(ax0, ay0, ax1, ay1, fill=PANEL_BG, outline=BORDER, width=1.2)
     c.text((ax0 + ax1) / 2, 110, "A. Bước 2A — KV cố định độ rộng (h=128, E=4)", size=14, style="bold", fill=INK, anchor="mm")
     c.text((ax0 + ax1) / 2, 130, "Tỉ lệ đọc đúng (%), TB 3 seed • Không bóp cổ chai như v1", size=11, style="italic", fill=MUTED, anchor="mm")
+    c.vtext(24, (ay0 + ay1) / 2, "Tỉ lệ đọc đúng (%)", size=11.5, style="semibold", fill=MUTED)
 
     Ns = [64, 128, 256, 512, 1024]
     xs_a = [ax0 + 34 + i * (ax1 - ax0 - 68) / 4 for i in range(5)]
@@ -386,7 +401,7 @@ def make_fig03():
     for x, n in zip(xs_a, Ns):
         c.line(x, ay0, x, ay1, fill=GRID, width=1, dashed=True)
         c.text(x, ay1 + 14, str(n), size=11.5, style="semibold", fill=INK, anchor="mt")
-    c.text((ax0 + ax1) / 2, ay1 + 38, "Số cặp khoá–giá trị N", size=11.5, style="semibold", fill=MUTED, anchor="mt")
+    c.text((ax0 + ax1) / 2, ay1 + 38, "Số cặp khoá–giá trị N (cặp)", size=11.5, style="semibold", fill=MUTED, anchor="mt")
 
     kv_series = [
         ("Titans L=2 (h=128)", [99.5, 98.7, 97.1, 72.1, 36.7], BLUE, "circle", False),
@@ -407,10 +422,11 @@ def make_fig03():
     c.text(xs_a[3] - 10, ay1 - 0.306 * (ay1 - ay0) + 6, "31–34% (L=1)", size=10, style="bold", fill=SLATE, anchor="rm")
 
     # Panel B: 2B LM Depth PPL vs Length (256 -> 4K, ppl_tail ↓)
-    bx0, by0, bx1, by1 = 622, 145, 1100, 535
+    bx0, by0, bx1, by1 = 638, 145, 1096, 526
     c.rect(bx0, by0, bx1, by1, fill=PANEL_BG, outline=BORDER, width=1.2)
     c.text((bx0 + bx1) / 2, 110, "B. Bước 2B — LM Nhóm B: ppl_tail ↓ theo L (Hình 3/7)", size=14, style="bold", fill=INK, anchor="mm")
     c.text((bx0 + bx1) / 2, 130, "d128, 2 lớp, mem_batch=16, conv qkv, 3M tok (train L=1K)", size=11, style="italic", fill=MUTED, anchor="mm")
+    c.vtext(574, (by0 + by1) / 2, "Perplexity 25% cuối (PPL ↓)", size=11, style="semibold", fill=MUTED)
 
     xlabs_b = ["256", "512", "1K", "2K", "4K"]
     xs_b = [bx0 + 34 + i * (bx1 - bx0 - 115) / 4 for i in range(5)]
@@ -425,7 +441,7 @@ def make_fig03():
     for x, lbl in zip(xs_b, xlabs_b):
         c.line(x, by0, x, by1, fill=GRID, width=1, dashed=True)
         c.text(x, by1 + 14, lbl, size=11.5, style="semibold", fill=INK, anchor="mt")
-    c.text((bx0 + bx1) / 2, by1 + 38, "Độ dài chuỗi đánh giá (2K–4K là OOD)", size=11.5, style="semibold", fill=MUTED, anchor="mt")
+    c.text((bx0 + bx1) / 2, by1 + 38, "Độ dài chuỗi đánh giá L (token)", size=11.5, style="semibold", fill=MUTED, anchor="mt")
 
     lm_series = [
         ("TTT-Linear", [899.8, 996.0, 1020.6, 1108.8, 1252.7], ORANGE, "diamond", True),
@@ -464,10 +480,11 @@ def make_fig03():
     c.text(ax0 + 18, 660, "• Lưu ý quy mô ngắn (3M tok / 366 bước): d1 (1.028) vẫn nhỉnh hơn nhẹ d2..d4 (1.036–1.071) vì MLP sâu hội tụ chậm hơn.", size=11, style="italic", fill=MUTED)
 
     # Panel C: 2B Training Throughput on GPU T4 (Paper Fig 8 — 100% match!)
-    cx0, cy0, cx1, cy1 = 1165, 145, 1524, 535
+    cx0, cy0, cx1, cy1 = 1178, 145, 1524, 526
     c.rect(cx0, cy0, cx1, cy1, fill=PANEL_BG, outline=BORDER, width=1.2)
     c.text((cx0 + cx1) / 2, 110, "C. Throughput GPU T4 (Hình 8)", size=14, style="bold", fill=INK, anchor="mm")
     c.text((cx0 + cx1) / 2, 130, "tok/s khi train LM Nhóm B • 0 OOM!", size=11, style="italic", fill=GREEN, anchor="mm")
+    c.vtext(1126, (cy0 + cy1) / 2, "Thông lượng train (token/giây)", size=11, style="semibold", fill=MUTED)
 
     t_bars = [
         ("L_M=1\n(d1)", 4500, TEAL),
@@ -488,8 +505,9 @@ def make_fig03():
         c.rect(bx, cy1 - bh, bx + bw, cy1, fill=col, radius=5)
         c.text(bx + bw / 2, cy1 - bh - 6, f"{val:,}".replace(",", "."), size=10.8, style="bold", fill=col, anchor="mb")
         lines = lbl.split("\n")
-        c.text(bx + bw / 2, cy1 + 10, lines[0], size=10.5, style="bold", fill=INK, anchor="mt")
-        c.text(bx + bw / 2, cy1 + 26, lines[1], size=9.5, fill=MUTED, anchor="mt")
+        c.text(bx + bw / 2, cy1 + 8, lines[0], size=10.5, style="bold", fill=INK, anchor="mt")
+        c.text(bx + bw / 2, cy1 + 22, lines[1], size=9.5, fill=MUTED, anchor="mt")
+    c.text((cx0 + cx1) / 2, cy1 + 40, "Độ sâu bộ nhớ L_M (số lớp MLP)", size=11, style="semibold", fill=MUTED, anchor="mt")
 
     c.rect(cx0, 590, cx1, 692, fill="#ECFDF5", outline=GREEN, width=1.2, radius=8)
     c.text(cx0 + 14, 604, "KHỚP 100% HÌNH 8 (GPU T4):", size=11.5, style="bold", fill="#166534")
@@ -530,11 +548,12 @@ def make_fig04():
 
     px0, px1 = 270, 795     # Paper delta axis: [-10, +8]
     ox0, ox1 = 845, 1510    # Ours % gain axis: [-16, +6] (right = better, left = worse!)
-    y_top, y_bot = 162, 706
+    y_top, y_bot = 162, 686
     rh = (y_bot - y_top) / len(items)
 
     c.rect(px0, y_top, px1, y_bot, fill=PANEL_BG, outline=BORDER, width=1.2)
     c.rect(ox0, y_top, ox1, y_bot, fill=PANEL_BG, outline=BORDER, width=1.2)
+    c.text(px0 - 12, y_top - 6, "Biến thể mô hình (trục Oy)", size=10.2, style="bold", fill=MUTED, anchor="rb")
 
     c.text((px0 + px1) / 2, 106, "A. Paper Bảng 4 — Long Context (% Δ so với LMM)", size=14.5, style="bold", fill=INK, anchor="mm")
     c.text((px0 + px1) / 2, 127, "Gốc LMM = 92,68% • ← Kém hơn LMM  |  Tốt hơn LMM →", size=11.2, style="italic", fill=MUTED, anchor="mm")
@@ -558,12 +577,14 @@ def make_fig04():
     for v in [-8, -6, -4, -2, 0, 2, 4, 6]:
         xx = p_x(v)
         c.line(xx, y_top, xx, y_bot, fill=INK if v == 0 else GRID, width=1.8 if v == 0 else 1)
-        c.text(xx, y_bot + 14, f"{v:+d}%" if v != 0 else "0%", size=10.5, style="semibold" if v == 0 else "regular", fill=INK if v == 0 else MUTED, anchor="mt")
+        c.text(xx, y_bot + 10, f"{v:+d}%" if v != 0 else "0%", size=10.5, style="semibold" if v == 0 else "regular", fill=INK if v == 0 else MUTED, anchor="mt")
+    c.text((px0 + px1) / 2, y_bot + 28, "Chênh lệch độ chính xác so với LMM (% điểm)", size=11, style="semibold", fill=MUTED, anchor="mt")
 
     for v in [-15, -10, -5, 0, 5]:
         xx = o_x(v)
         c.line(xx, y_top, xx, y_bot, fill=INK if v == 0 else GRID, width=1.8 if v == 0 else 1)
-        c.text(xx, y_bot + 14, f"{v:+d}%" if v != 0 else "0% (LMM)", size=10.5, style="semibold" if v == 0 else "regular", fill=INK if v == 0 else MUTED, anchor="mt")
+        c.text(xx, y_bot + 10, f"{v:+d}%" if v != 0 else "0% (LMM)", size=10.5, style="semibold" if v == 0 else "regular", fill=INK if v == 0 else MUTED, anchor="mt")
+    c.text((ox0 + ox1) / 2, y_bot + 28, "Mức cải thiện PPL@1K so với LMM (%)", size=11, style="semibold", fill=MUTED, anchor="mt")
 
     col_map = {
         "mac": RED,
@@ -637,15 +658,15 @@ def make_fig05():
     )
 
     panels = [
-        (76, 150, 515, 530, "A. Paper Bảng 2 (RULER, zero-shot)", "S-NIAH-N (văn bản thật, số) • 2K–16K", ["2K", "4K", "8K", "16K"],
+        (88, 150, 514, 520, "A. Paper Bảng 2 (RULER, zero-shot)", "S-NIAH-N (văn bản thật, số) • 2K–16K", ["2K", "4K", "8K", "16K"],
          [
              ("Titans (MAC)", [99.6, 98.2, 97.6, 97.4], INDIGO, "triangle", False),
              ("Titans (MAL)", [99.8, 98.1, 96.8, 96.4], TEAL, "circle", False),
              ("Titans (LMM)", [100.0, 99.8, 93.4, 80.2], BLUE, "square", False),
              ("TTT", [60.2, 36.6, 10.2, 4.4], ORANGE, "diamond", True),
              ("Mamba2", [98.4, 55.8, 14.2, 0.0], SLATE, "square", True),
-         ], None),
-        (580, 150, 1019, 530, "B. Bước 3 — S-NIAH-PK (passkey, 08/12)", "Train ≤4K, 8K–16K là ngoài độ dài train", ["1K", "2K", "4K", "8K", "16K"],
+         ], None, 24),
+        (596, 150, 1022, 520, "B. Bước 3 — S-NIAH-PK (passkey, 08/12)", "Train ≤4K, 8K–16K là ngoài độ dài train", ["1K", "2K", "4K", "8K", "16K"],
          [
              ("Titans (MAL)", [100.0, 100.0, 99.0, 96.0, 89.0], TEAL, "circle", False),
              ("Titans (LMM)", [96.0, 96.0, 94.0, 83.0, 60.0], BLUE, "square", False),
@@ -653,8 +674,8 @@ def make_fig05():
              ("Titans (MAC*)", [83.5, 76.5, 59.5, 3.0, 0.0], INDIGO, "triangle", True),
              ("TTT-Linear", [75.5, 75.5, 65.5, 52.0, 41.0], ORANGE, "diamond", True),
              ("SWA (win 64)", [0.0, 0.0, 0.0, 0.0, 0.0], SLATE, "square", True),
-         ], 2),
-        (1084, 150, 1524, 530, "C. Bước 3 — S-NIAH-N (số trong nhiễu, 08/12)", "Train ≤4K, 8K–16K là ngoài độ dài train", ["1K", "2K", "4K", "8K", "16K"],
+         ], 2, 536),
+        (1100, 150, 1524, 520, "C. Bước 3 — S-NIAH-N (số trong nhiễu, 08/12)", "Train ≤4K, 8K–16K là ngoài độ dài train", ["1K", "2K", "4K", "8K", "16K"],
          [
              ("Titans (MAL)", [94.5, 95.5, 90.5, 86.5, 70.0], TEAL, "circle", False),
              ("Titans (LMM)", [71.0, 73.0, 68.5, 55.0, 39.0], BLUE, "square", False),
@@ -662,13 +683,14 @@ def make_fig05():
              ("Titans (MAC*)", [45.5, 34.5, 11.5, 0.5, 0.0], INDIGO, "triangle", True),
              ("TTT-Linear", [21.0, 19.5, 11.5, 0.5, 0.0], ORANGE, "diamond", True),
              ("SWA (win 64)", [0.0, 0.0, 0.0, 0.0, 0.0], SLATE, "square", True),
-         ], 2),
+         ], 2, 1044),
     ]
 
-    for x0, y0, x1, y1, title, sub, xlabs, series, ood_idx in panels:
+    for x0, y0, x1, y1, title, sub, xlabs, series, ood_idx, vy_x in panels:
         c.rect(x0, y0, x1, y1, fill=PANEL_BG, outline=BORDER, width=1.2)
         c.text((x0 + x1) / 2, 110, title, size=14, style="bold", fill=INK, anchor="mm")
         c.text((x0 + x1) / 2, 130, sub, size=11, style="italic", fill=MUTED, anchor="mm")
+        c.vtext(vy_x, (y0 + y1) / 2, "Độ chính xác Exact Match (%)", size=11, style="semibold", fill=MUTED)
 
         # OOD shading for panels B & C
         if ood_idx is not None:
@@ -684,7 +706,8 @@ def make_fig05():
         for i, lbl in enumerate(xlabs):
             px = x0 + 30 + i * (x1 - x0 - 60) / (len(xlabs) - 1)
             c.line(px, y0, px, y1, fill=GRID, width=1, dashed=True)
-            c.text(px, y1 + 14, lbl, size=11.5, style="semibold", fill=INK, anchor="mt")
+            c.text(px, y1 + 12, lbl, size=11.5, style="semibold", fill=INK, anchor="mt")
+        c.text((x0 + x1) / 2, y1 + 34, "Độ dài ngữ cảnh L (token)", size=11, style="semibold", fill=MUTED, anchor="mt")
 
         for name, vals, col, mk, dsh in series:
             pts = [(x0 + 30 + i * (x1 - x0 - 60) / (len(xlabs) - 1), y1 - (v / 100) * (y1 - y0)) for i, v in enumerate(vals)]
@@ -703,17 +726,17 @@ def make_fig05():
             c.text(lx + 26, ly, name, size=11, style="semibold", fill=INK, anchor="lm")
 
     # End labels
-    c.text(508, 530 - 0.974 * 380 - 12, "97%", size=10.5, style="bold", fill=INDIGO, anchor="rm")
-    c.text(508, 530 - 0.802 * 380 + 12, "80%", size=10.5, style="bold", fill=BLUE, anchor="rm")
-    c.text(508, 530 - 0.044 * 380 - 12, "4,4%", size=10.5, style="bold", fill=ORANGE, anchor="rm")
+    c.text(508, 520 - 0.974 * 370 - 12, "97%", size=10.5, style="bold", fill=INDIGO, anchor="rm")
+    c.text(508, 520 - 0.802 * 370 + 12, "80%", size=10.5, style="bold", fill=BLUE, anchor="rm")
+    c.text(508, 520 - 0.044 * 370 - 12, "4,4%", size=10.5, style="bold", fill=ORANGE, anchor="rm")
 
-    c.text(1012, 530 - 0.89 * 380 - 10, "89%", size=10.5, style="bold", fill=TEAL, anchor="rm")
-    c.text(1012, 530 - 0.60 * 380 + 14, "60%", size=10.5, style="bold", fill=BLUE, anchor="rm")
-    c.text(1012, 530 - 0.41 * 380 - 10, "41%", size=10.5, style="bold", fill=ORANGE, anchor="rm")
+    c.text(1014, 520 - 0.89 * 370 - 10, "89%", size=10.5, style="bold", fill=TEAL, anchor="rm")
+    c.text(1014, 520 - 0.60 * 370 + 14, "60%", size=10.5, style="bold", fill=BLUE, anchor="rm")
+    c.text(1014, 520 - 0.41 * 370 - 10, "41%", size=10.5, style="bold", fill=ORANGE, anchor="rm")
 
-    c.text(1516, 530 - 0.70 * 380 - 10, "70%", size=10.5, style="bold", fill=TEAL, anchor="rm")
-    c.text(1516, 530 - 0.39 * 380 - 10, "39%", size=10.5, style="bold", fill=BLUE, anchor="rm")
-    c.text(1516, 530 - 0.00 * 380 - 12, "0%", size=10.5, style="bold", fill=ORANGE, anchor="rm")
+    c.text(1516, 520 - 0.70 * 370 - 10, "70%", size=10.5, style="bold", fill=TEAL, anchor="rm")
+    c.text(1516, 520 - 0.39 * 370 - 10, "39%", size=10.5, style="bold", fill=BLUE, anchor="rm")
+    c.text(1516, 520 - 0.00 * 370 - 12, "0%", size=10.5, style="bold", fill=ORANGE, anchor="rm")
 
     c.footer("Nguồn: Paper Bảng 2 (trang 8) & thực nghiệm Bước 3 ngày 08/12/2026 (result/roadmap/b3/b3-ablation-k*.log; *MACLM không có lớp Conv).")
     c.save("fig05_sniah_extrapolation_vs_paper.png")
@@ -730,10 +753,11 @@ def make_fig06():
     )
 
     # Panel A: Paper Table 10 (5 columns)
-    ax0, ay0, ax1, ay1 = 80, 155, 650, 540
+    ax0, ay0, ax1, ay1 = 88, 155, 646, 526
     c.rect(ax0, ay0, ax1, ay1, fill=PANEL_BG, outline=BORDER, width=1.2)
     c.text((ax0 + ax1) / 2, 112, "A. Paper Bảng 10 — MAD Benchmark (%)", size=15, style="bold", fill=INK, anchor="mm")
     c.text((ax0 + ax1) / 2, 133, "Titans dẫn đầu hầu hết các tác vụ (kể cả Transformer)", size=11.5, style="italic", fill=MUTED, anchor="mm")
+    c.vtext(26, (ay0 + ay1) / 2, "Độ chính xác (%)", size=11.5, style="semibold", fill=MUTED)
 
     p_tasks = ["Compression", "(Noisy) ICR", "Fuzzy ICR", "Selective\nCopy", "Memoriz."]
     p_models = [
@@ -760,13 +784,15 @@ def make_fig06():
             c.text(bx + bw / 2, ay1 - bh - 5, f"{v:.0f}" if v >= 99.5 else f"{v:.1f}", size=9.2, style="bold", fill=col, anchor="mb")
         lines = tname.split("\n")
         for li, line in enumerate(lines):
-            c.text(gx + gw / 2, ay1 + 12 + li * 14, line, size=10.8, style="semibold", fill=INK, anchor="mt")
+            c.text(gx + gw / 2, ay1 + 8 + li * 13, line, size=10.8, style="semibold", fill=INK, anchor="mt")
+    c.text((ax0 + ax1) / 2, ay1 + 40, "Tác vụ MAD (Paper)", size=11, style="semibold", fill=MUTED, anchor="mt")
 
     # Panel B: Our Step 3b v2 (6 tasks, 5 models)
-    bx0, by0, bx1, by1 = 716, 155, 1524, 540
+    bx0, by0, bx1, by1 = 724, 155, 1524, 526
     c.rect(bx0, by0, bx1, by1, fill=PANEL_BG, outline=BORDER, width=1.2)
     c.text((bx0 + bx1) / 2, 112, "B. Thực nghiệm Bước 3b v2 — MAD (d128, 2 lớp, chunk=4/8, conv qkv, 2 seed)", size=14.5, style="bold", fill=INK, anchor="mm")
     c.text((bx0 + bx1) / 2, 133, "Titans (MAL) TB 86,5% (#1) > TTT-Linear 81,2% > Titans (LMM) 76,9% > Transformer* 62,2% > SWA 54,5%", size=11.2, style="italic", fill="#166534", anchor="mm")
+    c.vtext(668, (by0 + by1) / 2, "Độ chính xác (%)", size=11.5, style="semibold", fill=MUTED)
 
     o_tasks = ["Compression", "In-Context\nRecall", "Noisy\nRecall", "Fuzzy\nRecall", "Selective\nCopy", "Memoriz."]
     o_models = [
@@ -796,7 +822,8 @@ def make_fig06():
             c.text(bx + bw2 / 2, by1 - bh - 4, v_lbl, size=8.0, style="bold", fill=col, anchor="mb")
         lines = tname.split("\n")
         for li, line in enumerate(lines):
-            c.text(gx + gw2 / 2, by1 + 12 + li * 14, line, size=10.8, style="semibold", fill=INK, anchor="mt")
+            c.text(gx + gw2 / 2, by1 + 8 + li * 13, line, size=10.8, style="semibold", fill=INK, anchor="mt")
+    c.text((bx0 + bx1) / 2, by1 + 40, "Tác vụ MAD (Bước 3b v2)", size=11, style="semibold", fill=MUTED, anchor="mt")
 
     # Legends & summary box
     c.rect(80, 592, 1524, 692, fill="#ECFDF5", outline=GREEN, width=1.2, radius=8)
@@ -852,10 +879,11 @@ def make_fig07():
     }
 
     # Panel A: Training Loss Curve
-    ax0, ay0, ax1, ay1 = 84, 150, 930, 530
+    ax0, ay0, ax1, ay1 = 92, 150, 930, 530
     c.rect(ax0, ay0, ax1, ay1, fill=PANEL_BG, outline=BORDER, width=1.2)
     c.text((ax0 + ax1) / 2, 110, "A. Đường cong Train Loss — Bước 4 (d384, 6 lớp, 15M token)", size=15, style="bold", fill=INK, anchor="mm")
     c.text((ax0 + ax1) / 2, 131, "Nét liền: đợt 2 (lr=3e-4, warmup 10%) • Nét đứt: đợt 1 (lr=1e-3, warmup 2%) • mem_batch=64", size=11.5, style="italic", fill=MUTED, anchor="mm")
+    c.vtext(28, (ay0 + ay1) / 2, "Cross-Entropy Loss (nats ↓)", size=11.5, style="semibold", fill=MUTED)
 
     ymin, ymax = 3.8, 10.8
     for yv in [4, 5, 6, 7, 8, 9, 10]:
@@ -961,10 +989,11 @@ def make_fig08():
 
     lens = ["1K", "2K", "4K", "8K"]
     # Panel A: Top-1 & EM across 1K-8K
-    ax0, ay0, ax1, ay1 = 86, 150, 760, 535
+    ax0, ay0, ax1, ay1 = 92, 150, 756, 520
     c.rect(ax0, ay0, ax1, ay1, fill=PANEL_BG, outline=BORDER, width=1.2)
     c.text((ax0 + ax1) / 2, 110, "A. Độ chính xác trên RULER s1–s3 (600 mẫu test)", size=15, style="bold", fill=INK, anchor="mm")
     c.text((ax0 + ax1) / 2, 131, "Exact Match (nét liền) và Top-1 trong 4 ứng viên (nét đứt)", size=11.5, style="italic", fill=MUTED, anchor="mm")
+    c.vtext(26, (ay0 + ay1) / 2, "Độ chính xác EM / Top-1 (%)", size=11.5, style="semibold", fill=MUTED)
 
     for yv in [0, 25, 50, 75, 100]:
         py = ay1 - (yv / 100) * (ay1 - ay0)
@@ -975,7 +1004,8 @@ def make_fig08():
     for i, lbl in enumerate(lens):
         px = ax0 + 60 + i * (ax1 - ax0 - 120) / 3
         c.line(px, ay0, px, ay1, fill=GRID, width=1, dashed=True)
-        c.text(px, ay1 + 14, lbl, size=12, style="semibold", fill=INK, anchor="mt")
+        c.text(px, ay1 + 12, lbl, size=12, style="semibold", fill=INK, anchor="mt")
+    c.text((ax0 + ax1) / 2, ay1 + 36, "Độ dài ngữ cảnh L (token)", size=11.5, style="semibold", fill=MUTED, anchor="mt")
 
     b7_series = [
         ("Qwen full — EM (cận trên)", [100, 100, 99, 99], GREEN, "circle", False),
@@ -1000,10 +1030,11 @@ def make_fig08():
         c.text(lx + 30, ly, name, size=11.5, style="semibold", fill=INK, anchor="lm")
 
     # Panel B: Diagnostic breakdown (diagnose.py)
-    bx0, by0, bx1, by1 = 830, 150, 1524, 535
+    bx0, by0, bx1, by1 = 838, 150, 1524, 520
     c.rect(bx0, by0, bx1, by1, fill=PANEL_BG, outline=BORDER, width=1.2)
     c.text((bx0 + bx1) / 2, 110, "B. Chẩn đoán kỹ thuật (diagnose.py trên CPU)", size=15, style="bold", fill=INK, anchor="mm")
     c.text((bx0 + bx1) / 2, 131, "Bộ nhớ CÓ ghi & đọc (Δr = 32–70%), nhưng thông tin đó KHÔNG ảnh hưởng logP đáp án", size=11.5, style="italic", fill=MUTED, anchor="mm")
+    c.vtext(784, (by0 + by1) / 2, "Tỉ lệ tương đối (%)", size=11.5, style="semibold", fill=MUTED)
 
     diag_metrics = [
         ("‖gate·out(r)‖ / ‖h‖\n(độ lớn cộng vào h)", 95.3, 95.7, "%"),
@@ -1028,7 +1059,8 @@ def make_fig08():
             vtxt = f"{v:.1f}%" if unit == "%" else f"{v/100:.4f}".replace(".", ",")
             c.text(bx + bw / 2, by1 - bh - 6, vtxt, size=10, style="bold", fill=col, anchor="mb")
         for li, line in enumerate(lbl.split("\n")):
-            c.text(gx + gw / 2, by1 + 10 + li * 14, line, size=10.5, style="semibold" if li == 0 else "regular", fill=INK if li == 0 else MUTED, anchor="mt")
+            c.text(gx + gw / 2, by1 + 8 + li * 13, line, size=10.2, style="semibold" if li == 0 else "regular", fill=INK if li == 0 else MUTED, anchor="mt")
+    c.text((bx0 + bx1) / 2, by1 + 40, "Chỉ số chẩn đoán kỹ thuật", size=11, style="semibold", fill=MUTED, anchor="mt")
 
     # Legend & conclusion box below Panel B
     c.rect(bx0, 586, bx1, 692, fill="#EFF6FF", outline=BLUE, width=1.2, radius=8)
@@ -1055,10 +1087,11 @@ def make_fig09():
     )
 
     # Panel A: Bước 4c PPL vs Length (512..16K)
-    ax0, ay0, ax1, ay1 = 86, 150, 760, 530
+    ax0, ay0, ax1, ay1 = 92, 150, 756, 518
     c.rect(ax0, ay0, ax1, ay1, fill=PANEL_BG, outline=BORDER, width=1.2)
     c.text((ax0 + ax1) / 2, 110, "A. Bước 4c — Perplexity theo độ dài 512 → 16K (32 cửa sổ/L)", size=14.5, style="bold", fill=INK, anchor="mm")
     c.text((ax0 + ax1) / 2, 131, "Nét liền: ppl_tail (25% cuối) • Nét đứt: ppl_all • Train ở L=2K (4K–16K là OOD)", size=11.2, style="italic", fill=MUTED, anchor="mm")
+    c.vtext(26, (ay0 + ay1) / 2, "Perplexity (PPL ↓)", size=11.5, style="semibold", fill=MUTED)
 
     xlabs_4c = ["512", "1K", "2K", "4K", "8K", "16K"]
     xs_4c = [ax0 + 36 + i * (ax1 - ax0 - 155) / 5 for i in range(6)]
@@ -1078,7 +1111,8 @@ def make_fig09():
         c.text(ax0 - 8, py, str(yv), size=11, fill=MUTED, anchor="rm")
     for x, lbl in zip(xs_4c, xlabs_4c):
         c.line(x, ay0, x, ay1, fill=GRID, width=1, dashed=True)
-        c.text(x, ay1 + 14, lbl, size=11.5, style="semibold", fill=INK, anchor="mt")
+        c.text(x, ay1 + 12, lbl, size=11.5, style="semibold", fill=INK, anchor="mt")
+    c.text((ax0 + ax1) / 2, ay1 + 34, "Độ dài chuỗi đánh giá L (token)", size=11.2, style="semibold", fill=MUTED, anchor="mt")
 
     ppl_data = [
         ("Titans MAL (27,9M)", [239.77, 248.51, 267.49, 277.57, 289.96, 287.80],
@@ -1114,10 +1148,11 @@ def make_fig09():
     c.text(ax0 + 16, 664, "• Ngược Bảng 1 / Hình 3: PPL MAL vẫn cao nhất ở mọi L và chưa giảm khi L tăng (15M tok).", size=11, style="semibold", fill="#991B1B")
 
     # Panel B: Bước 5 S-NIAH Zero-shot Vietnamese (2K..16K) vs Paper Table 2
-    bx0, by0, bx1, by1 = 830, 150, 1524, 530
+    bx0, by0, bx1, by1 = 838, 150, 1524, 518
     c.rect(bx0, by0, bx1, by1, fill=PANEL_BG, outline=BORDER, width=1.2)
     c.text((bx0 + bx1) / 2, 110, "B. Bước 5 — S-NIAH zero-shot tiếng Việt (2K–16K) vs Paper Bảng 2", size=14.5, style="bold", fill=INK, anchor="mm")
     c.text((bx0 + bx1) / 2, 131, "Gộp 3 tác vụ pk/n/w (60 mẫu/L, 240 mẫu/mô hình, 4 ứng viên) • min_gap=1024 (> SWA 512)", size=11.2, style="italic", fill=MUTED, anchor="mm")
+    c.vtext(784, (by0 + by1) / 2, "Độ chính xác rank_mean / EM (%)", size=11.2, style="semibold", fill=MUTED)
 
     xlabs_5 = ["2K", "4K", "8K", "16K"]
     xs_5 = [bx0 + 56 + i * (bx1 - bx0 - 150) / 3 for i in range(4)]
@@ -1130,7 +1165,8 @@ def make_fig09():
 
     for x, lbl in zip(xs_5, xlabs_5):
         c.line(x, by0, x, by1, fill=GRID, width=1, dashed=True)
-        c.text(x, by1 + 14, lbl, size=11.5, style="semibold", fill=INK, anchor="mt")
+        c.text(x, by1 + 12, lbl, size=11.5, style="semibold", fill=INK, anchor="mt")
+    c.text((bx0 + bx1) / 2, by1 + 34, "Độ dài ngữ cảnh L (token)", size=11.2, style="semibold", fill=MUTED, anchor="mt")
 
     b5_series = [
         ("Paper Bảng 2: Titans MAL (S-NIAH-N, EM)", [99.8, 98.1, 96.8, 96.4], GREEN, "diamond", True),
