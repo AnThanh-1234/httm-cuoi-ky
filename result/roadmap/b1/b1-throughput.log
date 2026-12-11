@@ -1,0 +1,200 @@
+[{"stream_name":"stderr","time":7.859219056,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.859268389,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.859284863,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.859289593,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.50890157,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.508933152,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.50893896,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.508944234,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":31.131170656,"data":"torch 2.11.0+cu130 | GPU: Tesla T4\n"}
+,{"stream_name":"stdout","time":31.164786354,"data":"Writing /kaggle/working/code/roadmap/__init__.py\n"}
+,{"stream_name":"stdout","time":31.177417497,"data":"Writing /kaggle/working/code/roadmap/common/__init__.py\n"}
+,{"stream_name":"stdout","time":31.190323326,"data":"Writing /kaggle/working/code/roadmap/common/env.py\n"}
+,{"stream_name":"stdout","time":31.203455064,"data":"Writing /kaggle/working/code/roadmap/common/titans_patch.py\n"}
+,{"stream_name":"stdout","time":31.216193413,"data":"Writing /kaggle/working/code/roadmap/common/stats.py\n"}
+,{"stream_name":"stdout","time":31.231896529,"data":"Writing /kaggle/working/code/roadmap/common/layers.py\n"}
+,{"stream_name":"stdout","time":31.247119077,"data":"Writing /kaggle/working/code/roadmap/common/memory.py\n"}
+,{"stream_name":"stdout","time":31.263269609,"data":"Writing /kaggle/working/code/roadmap/common/models.py\n"}
+,{"stream_name":"stdout","time":31.276856925,"data":"Writing /kaggle/working/code/roadmap/common/train_utils.py\n"}
+,{"stream_name":"stdout","time":31.292755607,"data":"Writing /kaggle/working/code/web/reference/ttt_core.py\n"}
+,{"stream_name":"stdout","time":31.308102713,"data":"Writing /kaggle/working/code/roadmap/b1_throughput/throughput_bench.py\n"}
+,{"stream_name":"stdout","time":31.443291892,"data":"\u003e\u003e\u003e roadmap.b1_throughput.throughput_bench --smoke\n"}
+,{"stream_name":"stdout","time":37.504416574,"data":"transformer  L=    64 B=   4      49144 tok/s  0.02 GB\n"}
+,{"stream_name":"stdout","time":37.518712754,"data":"transformer  L=   128 B=   2      61608 tok/s  0.02 GB\n"}
+,{"stream_name":"stdout","time":37.670034719,"data":"swa          L=    64 B=   4      39080 tok/s  0.02 GB\n"}
+,{"stream_name":"stdout","time":37.687006608,"data":"swa          L=   128 B=   2      42931 tok/s  0.02 GB\n"}
+,{"stream_name":"stdout","time":38.285502458,"data":"lmm          L=    64 B=   4       4499 tok/s  0.03 GB\n"}
+,{"stream_name":"stdout","time":38.541769377,"data":"lmm          L=   128 B=   2       2054 tok/s  0.03 GB\n"}
+,{"stream_name":"stdout","time":38.674899196,"data":"mal          L=    64 B=   4       4157 tok/s  0.03 GB\n"}
+,{"stream_name":"stdout","time":38.923311183,"data":"mal          L=   128 B=   2       2148 tok/s  0.03 GB\n"}
+,{"stream_name":"stdout","time":39.049459634,"data":"mag          L=    64 B=   4       4437 tok/s  0.03 GB\n"}
+,{"stream_name":"stdout","time":39.300405439,"data":"mag          L=   128 B=   2       2119 tok/s  0.03 GB\n"}
+,{"stream_name":"stdout","time":39.599723638,"data":"mac          L=    64 B=   4       2275 tok/s  0.03 GB\n"}
+,{"stream_name":"stdout","time":40.110688825,"data":"mac          L=   128 B=   2       1037 tok/s  0.03 GB\n"}
+,{"stream_name":"stdout","time":40.161732093,"data":"ttt_lmm      L=    64 B=   4      13876 tok/s  0.02 GB\n"}
+,{"stream_name":"stdout","time":40.236673847,"data":"ttt_lmm      L=   128 B=   2       7408 tok/s  0.02 GB\n"}
+,{"stream_name":"stdout","time":40.289820783,"data":"ttt_mal      L=    64 B=   4      11160 tok/s  0.02 GB\n"}
+,{"stream_name":"stdout","time":40.371168311,"data":"ttt_mal      L=   128 B=   2       6878 tok/s  0.02 GB\n"}
+,{"stream_name":"stdout","time":40.43039977,"data":"tttmlp_lmm   L=    64 B=   4       9907 tok/s  0.02 GB\n"}
+,{"stream_name":"stdout","time":40.537566958,"data":"tttmlp_lmm   L=   128 B=   2       4989 tok/s  0.02 GB\n"}
+,{"stream_name":"stdout","time":40.647078036,"data":"lmm_d1       L=    64 B=   4       4888 tok/s  0.02 GB\n"}
+,{"stream_name":"stdout","time":40.84740266,"data":"lmm_d1       L=   128 B=   2       2897 tok/s  0.02 GB\n"}
+,{"stream_name":"stdout","time":40.988203023,"data":"lmm_d2       L=    64 B=   4       3494 tok/s  0.03 GB\n"}
+,{"stream_name":"stdout","time":41.2750499,"data":"lmm_d2       L=   128 B=   2       1982 tok/s  0.03 GB\n"}
+,{"stream_name":"stdout","time":41.422324331,"data":"lmm_d3       L=    64 B=   4       3685 tok/s  0.03 GB\n"}
+,{"stream_name":"stdout","time":41.735188628,"data":"lmm_d3       L=   128 B=   2       1700 tok/s  0.03 GB\n"}
+,{"stream_name":"stdout","time":41.920338145,"data":"lmm_d4       L=    64 B=   4       3006 tok/s  0.04 GB\n"}
+,{"stream_name":"stdout","time":42.295351583,"data":"lmm_d4       L=   128 B=   2       1487 tok/s  0.04 GB\n"}
+,{"stream_name":"stdout","time":42.296492628,"data":"đã ghi /kaggle/working/throughput_smoke.json\n"}
+,{"stream_name":"stdout","time":45.299609104,"data":"mã thoát 0 | 0.2 phút\n"}
+,{"stream_name":"stdout","time":45.2997151,"data":"\n"}
+,{"stream_name":"stdout","time":45.323772286,"data":"\u003e\u003e\u003e roadmap.b1_throughput.throughput_bench\n"}
+,{"stream_name":"stdout","time":50.583050077,"data":"transformer  L=  1024 B=  16     338974 tok/s  0.62 GB\n"}
+,{"stream_name":"stdout","time":51.432875569,"data":"transformer  L=  2048 B=   8     259867 tok/s  0.62 GB\n"}
+,{"stream_name":"stdout","time":52.745025673,"data":"transformer  L=  4096 B=   4     166412 tok/s  0.62 GB\n"}
+,{"stream_name":"stdout","time":54.965222167,"data":"transformer  L=  8192 B=   2      97182 tok/s  0.62 GB\n"}
+,{"stream_name":"stdout","time":59.020617623,"data":"transformer  L= 16384 B=   1      52862 tok/s  0.62 GB\n"}
+,{"stream_name":"stdout","time":59.595728655,"data":"swa          L=  1024 B=  16     437154 tok/s  0.68 GB\n"}
+,{"stream_name":"stdout","time":60.118224336,"data":"swa          L=  2048 B=   8     437478 tok/s  0.68 GB\n"}
+,{"stream_name":"stdout","time":60.643582701,"data":"swa          L=  4096 B=   4     434806 tok/s  0.68 GB\n"}
+,{"stream_name":"stdout","time":61.170733652,"data":"swa          L=  8192 B=   2     434194 tok/s  0.68 GB\n"}
+,{"stream_name":"stdout","time":61.700398823,"data":"swa          L= 16384 B=   1     429801 tok/s  0.68 GB\n"}
+,{"stream_name":"stdout","time":92.322498865,"data":"lmm          L=  1024 B=  16       7119 tok/s  11.29 GB\n"}
+,{"stream_name":"stdout","time":95.603215851,"data":"lmm          L=  2048 B=   8  OOM\n"}
+,{"stream_name":"stdout","time":101.320820358,"data":"lmm          L=  4096 B=   4  OOM\n"}
+,{"stream_name":"stdout","time":112.03657865,"data":"lmm          L=  8192 B=   2  OOM\n"}
+,{"stream_name":"stdout","time":132.106298981,"data":"lmm          L= 16384 B=   1  OOM\n"}
+,{"stream_name":"stdout","time":162.577543969,"data":"mal          L=  1024 B=  16       7082 tok/s  11.39 GB\n"}
+,{"stream_name":"stdout","time":165.680703525,"data":"mal          L=  2048 B=   8  OOM\n"}
+,{"stream_name":"stdout","time":171.322312964,"data":"mal          L=  4096 B=   4  OOM\n"}
+,{"stream_name":"stdout","time":181.2647195,"data":"mal          L=  8192 B=   2  OOM\n"}
+,{"stream_name":"stdout","time":200.810613191,"data":"mal          L= 16384 B=   1  OOM\n"}
+,{"stream_name":"stdout","time":230.91603771,"data":"mag          L=  1024 B=  16       7196 tok/s  11.58 GB\n"}
+,{"stream_name":"stdout","time":234.074155163,"data":"mag          L=  2048 B=   8  OOM\n"}
+,{"stream_name":"stdout","time":239.560596417,"data":"mag          L=  4096 B=   4  OOM\n"}
+,{"stream_name":"stdout","time":249.796461961,"data":"mag          L=  8192 B=   2  OOM\n"}
+,{"stream_name":"stdout","time":269.411071203,"data":"mag          L= 16384 B=   1  OOM\n"}
+,{"stream_name":"stdout","time":271.722438921,"data":"mac          L=  1024 B=  16  OOM\n"}
+,{"stream_name":"stdout","time":275.60509829,"data":"mac          L=  2048 B=   8  OOM\n"}
+,{"stream_name":"stdout","time":282.44516773,"data":"mac          L=  4096 B=   4  OOM\n"}
+,{"stream_name":"stdout","time":295.259103728,"data":"mac          L=  8192 B=   2  OOM\n"}
+,{"stream_name":"stdout","time":320.160107907,"data":"mac          L= 16384 B=   1  OOM\n"}
+,{"stream_name":"stdout","time":326.712454486,"data":"ttt_lmm      L=  1024 B=  16      33161 tok/s  0.88 GB\n"}
+,{"stream_name":"stdout","time":339.667746295,"data":"ttt_lmm      L=  2048 B=   8      16522 tok/s  0.88 GB\n"}
+,{"stream_name":"stdout","time":365.444444583,"data":"ttt_lmm      L=  4096 B=   4       8348 tok/s  0.88 GB\n"}
+,{"stream_name":"stdout","time":416.675044244,"data":"ttt_lmm      L=  8192 B=   2       4170 tok/s  0.88 GB\n"}
+,{"stream_name":"stdout","time":514.373036382,"data":"ttt_lmm      L= 16384 B=   1       2187 tok/s  0.83 GB\n"}
+,{"stream_name":"stdout","time":520.872544972,"data":"ttt_mal      L=  1024 B=  16      33065 tok/s  1.07 GB\n"}
+,{"stream_name":"stdout","time":533.992367381,"data":"ttt_mal      L=  2048 B=   8      16307 tok/s  1.07 GB\n"}
+,{"stream_name":"stdout","time":559.639920937,"data":"ttt_mal      L=  4096 B=   4       8398 tok/s  1.07 GB\n"}
+,{"stream_name":"stdout","time":610.790919175,"data":"ttt_mal      L=  8192 B=   2       4179 tok/s  1.07 GB\n"}
+,{"stream_name":"stdout","time":708.236725291,"data":"ttt_mal      L= 16384 B=   1       2189 tok/s  1.03 GB\n"}
+,{"stream_name":"stdout","time":718.647046136,"data":"tttmlp_lmm   L=  1024 B=  16      20897 tok/s  1.80 GB\n"}
+,{"stream_name":"stdout","time":739.038329726,"data":"tttmlp_lmm   L=  2048 B=   8      10548 tok/s  1.80 GB\n"}
+,{"stream_name":"stdout","time":779.60159831,"data":"tttmlp_lmm   L=  4096 B=   4       5330 tok/s  1.80 GB\n"}
+,{"stream_name":"stdout","time":860.592274292,"data":"tttmlp_lmm   L=  8192 B=   2       2644 tok/s  1.80 GB\n"}
+,{"stream_name":"stdout","time":1017.290970907,"data":"tttmlp_lmm   L= 16384 B=   1       1361 tok/s  1.75 GB\n"}
+,{"stream_name":"stdout","time":1037.448313004,"data":"lmm_d1       L=  1024 B=  16      10663 tok/s  1.83 GB\n"}
+,{"stream_name":"stdout","time":1078.022742451,"data":"lmm_d1       L=  2048 B=   8       5282 tok/s  2.89 GB\n"}
+,{"stream_name":"stdout","time":1159.850385072,"data":"lmm_d1       L=  4096 B=   4       2619 tok/s  4.99 GB\n"}
+,{"stream_name":"stdout","time":1323.679397182,"data":"lmm_d1       L=  8192 B=   2       1305 tok/s  9.17 GB\n"}
+,{"stream_name":"stdout","time":1338.090144465,"data":"lmm_d1       L= 16384 B=   1  OOM\n"}
+,{"stream_name":"stdout","time":1367.521874691,"data":"lmm_d2       L=  1024 B=  16       7374 tok/s  11.30 GB\n"}
+,{"stream_name":"stdout","time":1370.845713434,"data":"lmm_d2       L=  2048 B=   8  OOM\n"}
+,{"stream_name":"stdout","time":1376.251655574,"data":"lmm_d2       L=  4096 B=   4  OOM\n"}
+,{"stream_name":"stdout","time":1386.131545425,"data":"lmm_d2       L=  8192 B=   2  OOM\n"}
+,{"stream_name":"stdout","time":1405.109012711,"data":"lmm_d2       L= 16384 B=   1  OOM\n"}
+,{"stream_name":"stdout","time":1407.240855137,"data":"lmm_d3       L=  1024 B=  16  OOM\n"}
+,{"stream_name":"stdout","time":1411.302327372,"data":"lmm_d3       L=  2048 B=   8  OOM\n"}
+,{"stream_name":"stdout","time":1418.527212334,"data":"lmm_d3       L=  4096 B=   4  OOM\n"}
+,{"stream_name":"stdout","time":1431.669355232,"data":"lmm_d3       L=  8192 B=   2  OOM\n"}
+,{"stream_name":"stdout","time":1456.160433801,"data":"lmm_d3       L= 16384 B=   1  OOM\n"}
+,{"stream_name":"stdout","time":1458.945456285,"data":"lmm_d4       L=  1024 B=  16  OOM\n"}
+,{"stream_name":"stdout","time":1464.320559186,"data":"lmm_d4       L=  2048 B=   8  OOM\n"}
+,{"stream_name":"stdout","time":1471.999630481,"data":"lmm_d4       L=  4096 B=   4  OOM\n"}
+,{"stream_name":"stdout","time":1486.944054683,"data":"lmm_d4       L=  8192 B=   2  OOM\n"}
+,{"stream_name":"stdout","time":1513.418677873,"data":"lmm_d4       L= 16384 B=   1  OOM\n"}
+,{"stream_name":"stdout","time":1513.420484128,"data":"đã ghi /kaggle/working/throughput_d128.json\n"}
+,{"stream_name":"stdout","time":1514.59085198,"data":"mã thoát 0 | 24.5 phút\n"}
+,{"stream_name":"stdout","time":1514.59089176,"data":"\n"}
+,{"stream_name":"stdout","time":1514.622996031,"data":"\u003e\u003e\u003e roadmap.b1_throughput.throughput_bench --d_model 384 --n_layers 6 --heads 6\n"}
+,{"stream_name":"stdout","time":1525.870758978,"data":"transformer  L=  1024 B=  16      31543 tok/s  3.35 GB\n"}
+,{"stream_name":"stdout","time":1534.25111638,"data":"transformer  L=  2048 B=   8      26009 tok/s  3.36 GB\n"}
+,{"stream_name":"stdout","time":1545.768153841,"data":"transformer  L=  4096 B=   4      18789 tok/s  3.36 GB\n"}
+,{"stream_name":"stdout","time":1563.381387458,"data":"transformer  L=  8192 B=   2      12215 tok/s  3.38 GB\n"}
+,{"stream_name":"stdout","time":1594.498899056,"data":"transformer  L= 16384 B=   1       6870 tok/s  3.40 GB\n"}
+,{"stream_name":"stdout","time":1600.483760027,"data":"swa          L=  1024 B=  16      37033 tok/s  3.63 GB\n"}
+,{"stream_name":"stdout","time":1606.413142691,"data":"swa          L=  2048 B=   8      37168 tok/s  3.64 GB\n"}
+,{"stream_name":"stdout","time":1612.343775938,"data":"swa          L=  4096 B=   4      37168 tok/s  3.64 GB\n"}
+,{"stream_name":"stdout","time":1618.3088737,"data":"swa          L=  8192 B=   2      37007 tok/s  3.65 GB\n"}
+,{"stream_name":"stdout","time":1624.271035231,"data":"swa          L= 16384 B=   1      36946 tok/s  3.68 GB\n"}
+,{"stream_name":"stdout","time":1626.748934543,"data":"lmm          L=  1024 B=  16  OOM\n"}
+,{"stream_name":"stdout","time":1631.360041743,"data":"lmm          L=  2048 B=   8  OOM\n"}
+,{"stream_name":"stdout","time":1634.924680087,"data":"lmm          L=  4096 B=   4  OOM\n"}
+,{"stream_name":"stdout","time":1638.646897173,"data":"lmm          L=  8192 B=   2  OOM\n"}
+,{"stream_name":"stdout","time":1659.877843294,"data":"lmm          L= 16384 B=   1  OOM\n"}
+,{"stream_name":"stdout","time":1662.251747373,"data":"mal          L=  1024 B=  16  OOM\n"}
+,{"stream_name":"stdout","time":1667.177553259,"data":"mal          L=  2048 B=   8  OOM\n"}
+,{"stream_name":"stdout","time":1670.713034619,"data":"mal          L=  4096 B=   4  OOM\n"}
+,{"stream_name":"stdout","time":1674.254431408,"data":"mal          L=  8192 B=   2  OOM\n"}
+,{"stream_name":"stdout","time":1694.273502652,"data":"mal          L= 16384 B=   1  OOM\n"}
+,{"stream_name":"stdout","time":1696.845822337,"data":"mag          L=  1024 B=  16  OOM\n"}
+,{"stream_name":"stdout","time":1701.665904737,"data":"mag          L=  2048 B=   8  OOM\n"}
+,{"stream_name":"stdout","time":1705.263561433,"data":"mag          L=  4096 B=   4  OOM\n"}
+,{"stream_name":"stdout","time":1708.705772612,"data":"mag          L=  8192 B=   2  OOM\n"}
+,{"stream_name":"stdout","time":1728.781255122,"data":"mag          L= 16384 B=   1  OOM\n"}
+,{"stream_name":"stdout","time":1732.117635673,"data":"mac          L=  1024 B=  16  OOM\n"}
+,{"stream_name":"stdout","time":1738.301426242,"data":"mac          L=  2048 B=   8  OOM\n"}
+,{"stream_name":"stdout","time":1741.92773747,"data":"mac          L=  4096 B=   4  OOM\n"}
+,{"stream_name":"stdout","time":1745.509043693,"data":"mac          L=  8192 B=   2  OOM\n"}
+,{"stream_name":"stdout","time":1770.557142876,"data":"mac          L= 16384 B=   1  OOM\n"}
+,{"stream_name":"stdout","time":1791.074240563,"data":"ttt_lmm      L=  1024 B=  16      10684 tok/s  5.89 GB\n"}
+,{"stream_name":"stdout","time":1830.413244834,"data":"ttt_lmm      L=  2048 B=   8       5498 tok/s  5.88 GB\n"}
+,{"stream_name":"stdout","time":1908.642707751,"data":"ttt_lmm      L=  4096 B=   4       2746 tok/s  5.86 GB\n"}
+,{"stream_name":"stdout","time":2063.097067615,"data":"ttt_lmm      L=  8192 B=   2       1387 tok/s  5.86 GB\n"}
+,{"stream_name":"stdout","time":2358.588362396,"data":"ttt_lmm      L= 16384 B=   1        722 tok/s  5.44 GB\n"}
+,{"stream_name":"stdout","time":2381.657531464,"data":"ttt_mal      L=  1024 B=  16       9492 tok/s  7.31 GB\n"}
+,{"stream_name":"stdout","time":2423.293363219,"data":"ttt_mal      L=  2048 B=   8       5226 tok/s  7.31 GB\n"}
+,{"stream_name":"stdout","time":2502.788780305,"data":"ttt_mal      L=  4096 B=   4       2700 tok/s  7.32 GB\n"}
+,{"stream_name":"stdout","time":2658.93044443,"data":"ttt_mal      L=  8192 B=   2       1372 tok/s  7.33 GB\n"}
+,{"stream_name":"stdout","time":2954.15567977,"data":"ttt_mal      L= 16384 B=   1        723 tok/s  6.94 GB\n"}
+,{"stream_name":"stdout","time":2955.797052958,"data":"tttmlp_lmm   L=  1024 B=  16  OOM\n"}
+,{"stream_name":"stdout","time":2958.724844018,"data":"tttmlp_lmm   L=  2048 B=   8  OOM\n"}
+,{"stream_name":"stdout","time":2963.371815759,"data":"tttmlp_lmm   L=  4096 B=   4  OOM\n"}
+,{"stream_name":"stdout","time":2971.746791463,"data":"tttmlp_lmm   L=  8192 B=   2  OOM\n"}
+,{"stream_name":"stdout","time":2985.99982598,"data":"tttmlp_lmm   L= 16384 B=   1  OOM\n"}
+,{"stream_name":"stdout","time":2989.245770907,"data":"lmm_d1       L=  1024 B=  16  OOM\n"}
+,{"stream_name":"stdout","time":2995.431248808,"data":"lmm_d1       L=  2048 B=   8  OOM\n"}
+,{"stream_name":"stdout","time":3007.520472949,"data":"lmm_d1       L=  4096 B=   4  OOM\n"}
+,{"stream_name":"stdout","time":3030.602831585,"data":"lmm_d1       L=  8192 B=   2  OOM\n"}
+,{"stream_name":"stdout","time":3075.147408871,"data":"lmm_d1       L= 16384 B=   1  OOM\n"}
+,{"stream_name":"stdout","time":3077.378283128,"data":"lmm_d2       L=  1024 B=  16  OOM\n"}
+,{"stream_name":"stdout","time":3082.396541836,"data":"lmm_d2       L=  2048 B=   8  OOM\n"}
+,{"stream_name":"stdout","time":3086.088536733,"data":"lmm_d2       L=  4096 B=   4  OOM\n"}
+,{"stream_name":"stdout","time":3089.590614055,"data":"lmm_d2       L=  8192 B=   2  OOM\n"}
+,{"stream_name":"stdout","time":3110.306627907,"data":"lmm_d2       L= 16384 B=   1  OOM\n"}
+,{"stream_name":"stdout","time":3111.702332077,"data":"lmm_d3       L=  1024 B=  16  OOM\n"}
+,{"stream_name":"stdout","time":3114.3237724,"data":"lmm_d3       L=  2048 B=   8  OOM\n"}
+,{"stream_name":"stdout","time":3118.70858495,"data":"lmm_d3       L=  4096 B=   4  OOM\n"}
+,{"stream_name":"stdout","time":3126.734547962,"data":"lmm_d3       L=  8192 B=   2  OOM\n"}
+,{"stream_name":"stdout","time":3131.163829409,"data":"lmm_d3       L= 16384 B=   1  OOM\n"}
+,{"stream_name":"stdout","time":3132.275834335,"data":"lmm_d4       L=  1024 B=  16  OOM\n"}
+,{"stream_name":"stdout","time":3134.15701333,"data":"lmm_d4       L=  2048 B=   8  OOM\n"}
+,{"stream_name":"stdout","time":3137.403894611,"data":"lmm_d4       L=  4096 B=   4  OOM\n"}
+,{"stream_name":"stdout","time":3143.737187518,"data":"lmm_d4       L=  8192 B=   2  OOM\n"}
+,{"stream_name":"stdout","time":3147.713506192,"data":"lmm_d4       L= 16384 B=   1  OOM\n"}
+,{"stream_name":"stdout","time":3147.715368762,"data":"đã ghi /kaggle/working/throughput_d384.json\n"}
+,{"stream_name":"stdout","time":3148.866420262,"data":"mã thoát 0 | 27.2 phút\n"}
+,{"stream_name":"stdout","time":3148.866455853,"data":"\n"}
+,{"stream_name":"stdout","time":3148.907681911,"data":"/kaggle/working/throughput_d128.json | clip_calls: {'soft': 0, 'hard': 168646} | hợp lệ: True\n"}
+,{"stream_name":"stdout","time":3148.907706938,"data":"/kaggle/working/throughput_d384.json | clip_calls: {'soft': 0, 'hard': 61120} | hợp lệ: True\n"}
+,{"stream_name":"stdout","time":3148.907712215,"data":"/kaggle/working/throughput_smoke.json | clip_calls: {'soft': 0, 'hard': 684} | hợp lệ: True\n"}
+,{"stream_name":"stderr","time":3152.671189502,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3152.671216157,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3152.839659527,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3152.839692403,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3153.618792116,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":3153.724779279,"data":"[NbConvertApp] Writing 72956 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":3156.320763002,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3156.973450172,"data":"[NbConvertApp] Writing 504585 bytes to __results__.html\n"}
+]

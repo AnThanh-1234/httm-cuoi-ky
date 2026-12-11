@@ -33,11 +33,23 @@ class MemCfg:
     momentum: bool = True
     decay: bool = True
     conv: bool = False
+    conv_mode: str = "pre"        # "pre" (trước bộ nhớ, tương thích cũ) | "qkv" (sau chiếu q, k, v như mục 3.3 paper)
     inner_lr_cap: float = 0.1     # θ_t = cap·sigmoid(·)
     init_decay_bias: float = -5.0 # α_t ban đầu ≈ 0,0067
 
     def to_dict(self):
         return asdict(self)
+
+
+def add_qkv_conv(mem: NeuralMemory, k: int = 4) -> None:
+    """Chèn CausalDepthwiseConv sau mỗi phép chiếu to_queries, to_keys, to_values (đúng mục 3.3 của paper)."""
+    for attr in ("to_queries", "to_keys", "to_values"):
+        proj = getattr(mem, attr, None)
+        if proj is None:
+            continue
+        lin = next((m for m in proj.modules() if isinstance(m, nn.Linear)), None)
+        if lin is not None:
+            setattr(mem, attr, nn.Sequential(proj, CausalDepthwiseConv(lin.out_features, k=k)))
 
 
 def make_neural_memory(d: int, cfg: MemCfg, **extra) -> NeuralMemory:
@@ -46,6 +58,8 @@ def make_neural_memory(d: int, cfg: MemCfg, **extra) -> NeuralMemory:
                        default_model_kwargs=dict(depth=cfg.depth, expansion_factor=cfg.expansion),
                        qk_rmsnorm=True, max_grad_norm=1.0, init_decay_bias=cfg.init_decay_bias, **extra)
     fix_memory_params(mem)
+    if cfg.conv and cfg.conv_mode == "qkv":
+        add_qkv_conv(mem, k=4)
     if not cfg.decay:
         disable_decay(mem)
     return mem
@@ -55,7 +69,8 @@ class MemoryMixer(nn.Module):
     def __init__(self, d: int, cfg: MemCfg):
         super().__init__()
         self.cfg = cfg
-        self.conv = CausalDepthwiseConv(d) if cfg.conv else None
+        use_pre_conv = cfg.conv and (cfg.kind != "titans" or cfg.conv_mode != "qkv")
+        self.conv = CausalDepthwiseConv(d) if use_pre_conv else None
         if cfg.kind == "titans":
             self.mem = make_neural_memory(d, cfg)
         elif cfg.kind in ("ttt_linear", "ttt_mlp"):

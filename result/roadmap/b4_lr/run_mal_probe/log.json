@@ -1,0 +1,134 @@
+{
+ "paper_ref": "Bảng 1/6, Hình 3, Hình 8 (bản PDF NeurIPS)",
+ "model": "mal",
+ "cfg": {
+  "vocab": 16000,
+  "arch": "mal",
+  "d_model": 384,
+  "n_layers": 6,
+  "n_heads": 6,
+  "window": 512,
+  "n_persist": 32,
+  "n_longterm": 32,
+  "mem": {
+   "kind": "titans",
+   "heads": 6,
+   "depth": 2,
+   "expansion": 4.0,
+   "chunk": 16,
+   "batch": 64,
+   "momentum": true,
+   "decay": true,
+   "conv": true,
+   "inner_lr_cap": 0.1,
+   "init_decay_bias": -5.0
+  }
+ },
+ "args": {
+  "data": "/tmp/data",
+  "model": "mal",
+  "d_model": 384,
+  "n_layers": 6,
+  "heads": 6,
+  "window": 512,
+  "n_persist": 32,
+  "n_longterm": 32,
+  "mem_batch": 64,
+  "conv": true,
+  "seq_len": 2048,
+  "batch_tokens": 16384,
+  "tokens": 15000000,
+  "lr": 0.0003,
+  "warmup_frac": 0.1,
+  "wd": 0.1,
+  "amp": "none",
+  "eval_every": 50,
+  "ckpt_every": 500,
+  "max_minutes": 70.0,
+  "resume": null,
+  "seed": 0,
+  "out": "/kaggle/working/run_mal",
+  "smoke": false
+ },
+ "params": 27918444,
+ "step": 113,
+ "steps": 915,
+ "done": false,
+ "clip_calls": {
+  "soft": 0,
+  "hard": 556968
+ },
+ "log": {
+  "train": [
+   {
+    "step": 0,
+    "loss": 9.824110627174377,
+    "lr": 6.593389105029595e-06,
+    "tok_per_s": 365.76862441803917
+   },
+   {
+    "step": 20,
+    "loss": 9.350312232971191,
+    "lr": 7.244267307423217e-05,
+    "tok_per_s": 431.7690618088653
+   },
+   {
+    "step": 40,
+    "loss": 8.615821719169617,
+    "lr": 0.0001378451994708133,
+    "tok_per_s": 436.82992587993283
+   },
+   {
+    "step": 60,
+    "loss": 7.777041256427765,
+    "lr": 0.00020238566393562585,
+    "tok_per_s": 434.48830153096327
+   },
+   {
+    "step": 80,
+    "loss": 7.477843344211578,
+    "lr": 0.0002656555182073322,
+    "tok_per_s": 438.85392002387806
+   },
+   {
+    "step": 100,
+    "loss": 7.186393678188324,
+    "lr": 0.0002919638587289958,
+    "tok_per_s": 437.27613205490684
+   }
+  ],
+  "val": [
+   {
+    "step": 50,
+    "loss": 8.166350781917572,
+    "ppl": 3520.473518752088
+   },
+   {
+    "step": 100,
+    "loss": 7.406519502401352,
+    "ppl": 1646.685077964333
+   }
+  ],
+  "oom": [
+   {
+    "step": 0,
+    "n_micro": 2
+   },
+   {
+    "step": 0,
+    "n_micro": 4
+   },
+   {
+    "step": 0,
+    "n_micro": 8
+   }
+  ],
+  "sessions": [
+   {
+    "start_step": 0,
+    "end_step": 113,
+    "minutes": 70.46023342609405
+   }
+  ]
+ }
+}

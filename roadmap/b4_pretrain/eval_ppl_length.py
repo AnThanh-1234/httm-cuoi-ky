@@ -23,6 +23,7 @@ import torch.nn.functional as F
 
 from roadmap.common.env import DEVICE, default_out, dump_json
 from roadmap.common.models import LMCfg, build_model
+from roadmap.common.titans_patch import CALLS
 
 
 def load_model(path):
@@ -95,8 +96,11 @@ def main():
             res[name]["by_len"][str(L)] = dict(ppl_all=pa, ppl_tail=pt, source=src)
             print(f"{name:12s} L={L:6d} ppl={pa:8.2f}  ppl_25%_cuối={pt:8.2f}  ({src})", flush=True)
         del model
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
     out = a.out or default_out("b4_pretrain") / ("ppl_length_smoke.json" if a.smoke else "ppl_length.json")
-    dump_json(dict(paper_ref="Hình 3/7, Bảng 1/6 (bản PDF NeurIPS)", lens=a.lens, n_windows=a.n_windows, results=res), out)
+    dump_json(dict(paper_ref="Hình 3/7, Bảng 1/6 (bản PDF NeurIPS)", lens=a.lens, n_windows=a.n_windows,
+                   clip_calls=dict(CALLS), results=res), out)
 
 
 if __name__ == "__main__":

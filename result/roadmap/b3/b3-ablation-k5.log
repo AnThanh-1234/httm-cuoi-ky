@@ -1,0 +1,105 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+torch 2.11.0+cu130 | GPU: Tesla T4
+Writing /kaggle/working/code/roadmap/__init__.py
+Writing /kaggle/working/code/roadmap/common/__init__.py
+Writing /kaggle/working/code/roadmap/common/env.py
+Writing /kaggle/working/code/roadmap/common/titans_patch.py
+Writing /kaggle/working/code/roadmap/common/stats.py
+Writing /kaggle/working/code/roadmap/common/layers.py
+Writing /kaggle/working/code/roadmap/common/memory.py
+Writing /kaggle/working/code/roadmap/common/models.py
+Writing /kaggle/working/code/roadmap/common/train_utils.py
+Writing /kaggle/working/code/web/reference/ttt_core.py
+Writing /kaggle/working/code/roadmap/common/sniah_synth.py
+Writing /kaggle/working/code/roadmap/b3_ablation/ablation.py
+>>> roadmap.b3_ablation.ablation --smoke --variants mag --part k5_smoke
+  [mag s0] bước     0 L=  128 loss_đáp_án=6.158 acc_token=0.000 | 0.0 phút
+  [mag s0] bước     5 L=  128 loss_đáp_án=5.778 acc_token=0.077 | 0.1 phút
+    mag s0 pk@256: 0.000
+    mag s0 pk@512: 0.000
+    mag s0 n@256: 0.000
+    mag s0 n@512: 0.000
+    mag s0 w@256: 0.000
+    mag s0 w@512: 0.000
+    mag s0 mk@256: 0.000
+    mag s0 mk@512: 0.000
+đã ghi /kaggle/working/ablation_k5_smoke_smoke.json
+
+biến thể            mọi ô   ngoài độ dài train  loss đáp án  so với lmm
+mag                 0.000                0.000        5.778  
+đã ghi /kaggle/working/ablation_merged_smoke.json
+mã thoát 0 | 0.2 phút
+
+>>> roadmap.b3_ablation.ablation --variants mag --mem_batch 32 --tokens_per_step 8192 --steps 1500 --seeds 0 --max_minutes 200 --part k5_mag
+  [mag s0] bước     0 L=  256 loss_đáp_án=6.088 acc_token=0.000 | 0.0 phút
+  [mag s0] bước    50 L=  256 loss_đáp_án=3.827 acc_token=0.067 | 0.3 phút
+  [mag s0] bước   100 L=  256 loss_đáp_án=2.617 acc_token=0.113 | 0.6 phút
+  [mag s0] bước   150 L=  256 loss_đáp_án=2.474 acc_token=0.060 | 0.9 phút
+  [mag s0] bước   200 L=  256 loss_đáp_án=2.511 acc_token=0.163 | 1.2 phút
+  [mag s0] bước   250 L=  256 loss_đáp_án=2.337 acc_token=0.181 | 1.7 phút
+  [mag s0] bước   300 L=  256 loss_đáp_án=2.035 acc_token=0.259 | 2.1 phút
+  [mag s0] bước   350 L=  256 loss_đáp_án=2.177 acc_token=0.210 | 2.5 phút
+  [mag s0] bước   400 L=  512 loss_đáp_án=2.014 acc_token=0.238 | 2.9 phút
+  [mag s0] bước   450 L=  512 loss_đáp_án=2.008 acc_token=0.241 | 3.6 phút
+  [mag s0] bước   500 L=  256 loss_đáp_án=1.969 acc_token=0.273 | 4.2 phút
+  [mag s0] bước   550 L=  256 loss_đáp_án=1.773 acc_token=0.387 | 4.9 phút
+  [mag s0] bước   600 L=  512 loss_đáp_án=2.233 acc_token=0.220 | 5.5 phút
+  [mag s0] bước   650 L= 2048 loss_đáp_án=2.856 acc_token=0.032 | 6.6 phút
+  [mag s0] bước   700 L=  256 loss_đáp_án=1.566 acc_token=0.448 | 7.7 phút
+  [mag s0] bước   750 L=  512 loss_đáp_án=1.778 acc_token=0.393 | 8.6 phút
+  [mag s0] bước   800 L= 4096 loss_đáp_án=1.225 acc_token=0.500 | 9.7 phút
+  [mag s0] bước   850 L= 4096 loss_đáp_án=0.193 acc_token=1.000 | 11.4 phút
+  [mag s0] bước   900 L= 4096 loss_đáp_án=2.783 acc_token=0.125 | 12.8 phút
+  [mag s0] bước   950 L= 2048 loss_đáp_án=1.362 acc_token=0.600 | 14.6 phút
+  [mag s0] bước  1000 L= 4096 loss_đáp_án=0.199 acc_token=0.917 | 16.4 phút
+  [mag s0] bước  1050 L=  512 loss_đáp_án=0.977 acc_token=0.632 | 17.9 phút
+  [mag s0] bước  1100 L= 2048 loss_đáp_án=1.071 acc_token=0.640 | 19.6 phút
+  [mag s0] bước  1150 L= 2048 loss_đáp_án=0.353 acc_token=0.833 | 21.0 phút
+  [mag s0] bước  1200 L= 1024 loss_đáp_án=1.671 acc_token=0.400 | 22.7 phút
+  [mag s0] bước  1250 L= 1024 loss_đáp_án=1.456 acc_token=0.481 | 24.3 phút
+  [mag s0] bước  1300 L= 2048 loss_đáp_án=1.592 acc_token=0.483 | 25.7 phút
+  [mag s0] bước  1350 L= 1024 loss_đáp_án=1.164 acc_token=0.607 | 27.5 phút
+  [mag s0] bước  1400 L= 2048 loss_đáp_án=1.702 acc_token=0.464 | 29.4 phút
+  [mag s0] bước  1450 L= 2048 loss_đáp_án=1.378 acc_token=0.560 | 30.7 phút
+  [mag s0] bước  1499 L= 2048 loss_đáp_án=0.533 acc_token=0.808 | 32.1 phút
+    mag s0 pk@1024: 0.930
+    mag s0 pk@2048: 0.890
+    mag s0 pk@4096: 0.880
+    mag s0 pk@8192: 0.855
+    mag s0 pk@16384: 0.610
+    mag s0 n@1024: 0.600
+    mag s0 n@2048: 0.560
+    mag s0 n@4096: 0.530
+    mag s0 n@8192: 0.330
+    mag s0 n@16384: 0.065
+    mag s0 w@1024: 0.000
+    mag s0 w@2048: 0.000
+    mag s0 w@4096: 0.000
+    mag s0 w@8192: 0.000
+    mag s0 w@16384: 0.000
+    mag s0 mk@1024: 0.005
+    mag s0 mk@2048: 0.005
+    mag s0 mk@4096: 0.010
+    mag s0 mk@8192: 0.025
+    mag s0 mk@16384: 0.000
+đã ghi /kaggle/working/ablation_k5_mag.json
+mã thoát 0 | 107.5 phút
+
+/kaggle/working/ablation_k5_mag.json | clip_calls: {'soft': 0, 'hard': 1944096} | hợp lệ: True
+/kaggle/working/ablation_k5_smoke_smoke.json | clip_calls: {'soft': 0, 'hard': 1572} | hợp lệ: True
+/kaggle/working/ablation_merged_smoke.json | clip_calls: None | hợp lệ: False
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 81030 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 567797 bytes to __results__.html

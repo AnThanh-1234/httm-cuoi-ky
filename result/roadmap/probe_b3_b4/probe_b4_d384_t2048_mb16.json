@@ -1,0 +1,97 @@
+{
+ "paper_ref": "Hình 10, Hình 8 (bản PDF NeurIPS)",
+ "device": "cuda",
+ "gpu": "Tesla T4",
+ "config": {
+  "d_model": 384,
+  "n_layers": 6,
+  "heads": 6,
+  "window": 512,
+  "mem_batch": 16,
+  "lens": [
+   2048
+  ],
+  "tokens": 2048,
+  "models": [
+   "mal",
+   "lmm",
+   "mac",
+   "ttt_mal",
+   "swa"
+  ],
+  "warmup": 2,
+  "iters": 5,
+  "out": "/kaggle/working/probe_b4_d384_t2048_mb16.json",
+  "smoke": false
+ },
+ "base_cfg": {
+  "vocab": 1024,
+  "arch": "lmm",
+  "d_model": 384,
+  "n_layers": 6,
+  "n_heads": 6,
+  "window": 512,
+  "n_persist": 0,
+  "n_longterm": 16,
+  "mem": {
+   "kind": "titans",
+   "heads": 6,
+   "depth": 2,
+   "expansion": 4.0,
+   "chunk": 16,
+   "batch": 16,
+   "momentum": true,
+   "decay": true,
+   "conv": false,
+   "inner_lr_cap": 0.1,
+   "init_decay_bias": -5.0
+  }
+ },
+ "clip_calls": {
+  "soft": 0,
+  "hard": 6966
+ },
+ "results": [
+  {
+   "status": "OOM",
+   "batch": 1,
+   "params": 16393068,
+   "model": "mal",
+   "L": 2048
+  },
+  {
+   "status": "OOM",
+   "batch": 1,
+   "params": 12851820,
+   "model": "lmm",
+   "L": 2048
+  },
+  {
+   "status": "OOM",
+   "batch": 1,
+   "params": 18198090,
+   "model": "mac",
+   "L": 2048
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 689.7306732560935,
+   "sec_per_step": 2.96927493500001,
+   "batch": 1,
+   "peak_gb": 1.3814539909362793,
+   "params": 15120036,
+   "model": "ttt_mal",
+   "L": 2048
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 22196.522858769677,
+   "sec_per_step": 0.0922667037999986,
+   "batch": 1,
+   "peak_gb": 0.9372968673706055,
+   "params": 11408256,
+   "model": "swa",
+   "L": 2048
+  }
+ ]
+}

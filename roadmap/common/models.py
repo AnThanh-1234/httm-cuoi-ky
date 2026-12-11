@@ -7,7 +7,8 @@
 | lmm           | bộ nhớ → SwiGLU                                  | Titans (LMM), chỉ có bộ nhớ               |
 | mal           | bộ nhớ → SWA → SwiGLU                            | Titans (MAL), Hình 6 (kiểu Samba)         |
 | mag           | (SWA ‖ bộ nhớ) → trộn bằng cổng → SwiGLU         | Titans (MAG), Hình 5, công thức (11)–(13) |
-| mac           | MemoryAsContextTransformer của titans-pytorch    | Titans (MAC), Hình 2                      |
+| mac           | MemoryAsContextTransformer của titans-pytorch    | Titans (MAC), Hình 2 (thư viện ngoài)     |
+| mac_lm        | MAC chuẩn Hình 2 trên cùng khung LM (RoPE/SwiGLU)| Titans (MAC), Hình 2 (đồng khung LMM/MAL) |
 
 Loại bộ nhớ chọn bằng MemCfg.kind: "titans", "ttt_linear", "ttt_mlp". Ví dụ arch="lmm" + kind="ttt_linear" là mô hình chỉ có
 bộ nhớ TTT-Linear. Persistent memory (`n_persist` token học được, mục 2.3) được nối vào đầu chuỗi và bị bỏ khỏi đầu ra; SWA
@@ -20,11 +21,11 @@ from dataclasses import asdict, dataclass, field
 import torch
 import torch.nn as nn
 
-from roadmap.common.layers import SWA, FullAttention, SwiGLU
-from roadmap.common.memory import MemCfg, MemoryMixer, make_neural_memory  # noqa: F401
+from roadmap.common.layers import MACAttention, SWA, FullAttention, SwiGLU
+from roadmap.common.memory import MemCfg, MemoryMixer, add_qkv_conv, make_neural_memory  # noqa: F401
 from roadmap.common.titans_patch import disable_decay, fix_memory_params
 
-ARCHS = ("transformer", "swa", "lmm", "mal", "mag", "mac")
+ARCHS = ("transformer", "swa", "lmm", "mal", "mag", "mac", "mac_lm")
 
 
 @dataclass
@@ -63,11 +64,17 @@ class Block(nn.Module):
             self.attn = FullAttention(d, cfg.n_heads)
         elif a in ("swa", "mal", "mag"):
             self.attn = SWA(d, cfg.n_heads, cfg.window)
-        if a in ("lmm", "mal", "mag"):
+        elif a == "mac_lm":
+            self.attn = MACAttention(d, cfg.n_heads, cfg.window)
+        if a in ("lmm", "mal", "mag", "mac_lm"):
             self.mem = MemoryMixer(d, cfg.mem)
         if a == "mag":  # chuẩn hoá hai nhánh bằng trọng số vector học được rồi trộn phi tuyến (mục 3.2)
             self.gy, self.gm = nn.RMSNorm(d), nn.RMSNorm(d)
             self.gate_out = nn.Linear(d, d, bias=False)
+        elif a == "mac_lm":  # cổng đầu ra y ⊗ M(x) kiểu Hình 2, khởi tạo gần đồng nhất để hội tụ mượt
+            self.gm = nn.RMSNorm(d)
+            self.gate_out = nn.Linear(d, d, bias=False)
+            nn.init.zeros_(self.gate_out.weight)
         self.ff = SwiGLU(d)
 
     def forward(self, x, n_prefix):
@@ -76,6 +83,10 @@ class Block(nn.Module):
             y = self.attn(h, n_prefix)
             m = self.mem(h)
             x = x + self.gate_out(self.gy(y) * torch.sigmoid(self.gm(m)))
+        elif self.arch == "mac_lm":
+            m = self.mem(h)
+            y = self.attn(h, m, n_prefix)
+            x = x + y * (1.0 + torch.tanh(self.gate_out(self.gm(m))))
         else:
             if self.mem is not None:
                 x = x + self.mem(h)
@@ -133,11 +144,14 @@ class MACLM(nn.Module):
             heads=cfg.n_heads, dim_head=cfg.d_model // cfg.n_heads, num_residual_streams=1,
             sliding_window_attn=True, use_flex_attn=False)
         fix_memory_params(self.net)
-        if not m.decay:
+        if (m.conv and m.conv_mode == "qkv") or not m.decay:
             from titans_pytorch import NeuralMemory
             for mod in self.net.modules():
                 if isinstance(mod, NeuralMemory):
-                    disable_decay(mod)
+                    if m.conv and m.conv_mode == "qkv":
+                        add_qkv_conv(mod, k=4)
+                    if not m.decay:
+                        disable_decay(mod)
 
     def forward(self, ids):
         return self.net(ids)
@@ -163,9 +177,14 @@ def variant_cfg(base: LMCfg, name: str) -> LMCfg:
     if parts[0] in ("ttt", "tttmlp"):
         cfg.mem.kind = "ttt_linear" if parts[0] == "ttt" else "ttt_mlp"
         parts = parts[1:]
-    cfg.arch = parts[0]
+    if len(parts) >= 2 and f"{parts[0]}_{parts[1]}" in ARCHS:
+        cfg.arch = f"{parts[0]}_{parts[1]}"
+        parts = parts[2:]
+    else:
+        cfg.arch = parts[0]
+        parts = parts[1:]
     assert cfg.arch in ARCHS, name
-    for p in parts[1:]:
+    for p in parts:
         if p == "linear":
             cfg.mem.depth = 1
         elif p.startswith("d") and p[1:].isdigit():

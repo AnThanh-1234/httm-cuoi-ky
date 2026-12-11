@@ -1,0 +1,106 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+torch 2.11.0+cu130 | GPU: Tesla T4
+Writing /kaggle/working/code/roadmap/__init__.py
+Writing /kaggle/working/code/roadmap/common/__init__.py
+Writing /kaggle/working/code/roadmap/common/env.py
+Writing /kaggle/working/code/roadmap/common/titans_patch.py
+Writing /kaggle/working/code/roadmap/common/stats.py
+Writing /kaggle/working/code/roadmap/common/layers.py
+Writing /kaggle/working/code/roadmap/common/memory.py
+Writing /kaggle/working/code/roadmap/common/models.py
+Writing /kaggle/working/code/roadmap/common/train_utils.py
+Writing /kaggle/working/code/web/reference/ttt_core.py
+Writing /kaggle/working/code/roadmap/b4_pretrain/prepare_data.py
+Writing /kaggle/working/code/roadmap/b4_pretrain/pretrain.py
+Writing /kaggle/working/code/roadmap/b4_pretrain/eval_ppl_length.py
+dữ liệu: /kaggle/input/datasets/thanh70kg/titans-b4-wiki-vi-en ['long_val.bin', 'long_val.json', 'meta.json', 'tokenizer.json', 'train.bin', 'val.bin']
+>>> roadmap.b4_pretrain.prepare_data --smoke
+train tokenizer trên 200 tài liệu đầu…
+
+
+
+{"source": "synthetic", "mix_en_frac": 0.0, "vocab": 340, "eos": 1, "pad": 0, "docs": 512, "train_tokens": 718343, "val_tokens": 79459, "long_val_docs": 32, "long_val_tokens": 68178, "long_min": 1024}
+mã thoát 0 | 0.1 phút
+
+>>> roadmap.b4_pretrain.pretrain --smoke --model swa
+swa: 0.05M tham số, 6 bước × 4×128 token
+  bước      0/6 loss=5.994 ppl=400.9 | 284 tok/s | 0.0 phút
+  [val] bước 3: loss=6.005 ppl=405.45
+đã ghi /kaggle/working/run_swa_smoke/log.json
+  [val] bước 6: loss=5.978 ppl=394.73
+đã ghi /kaggle/working/run_swa_smoke/log.json
+mã thoát 0 | 0.1 phút
+
+>>> roadmap.b4_pretrain.pretrain --data /tmp/data --model swa --mem_batch 64 --tokens 15000000 --batch_tokens 16384 --max_minutes 690 --out /kaggle/working/run_swa
+swa: 22.92M tham số, 915 bước × 8×2048 token
+  bước      0/915 loss=9.864 ppl=19216.6 | 4010 tok/s | 0.1 phút
+  bước     20/915 loss=7.666 ppl=2134.1 | 8172 tok/s | 0.7 phút
+  bước     40/915 loss=7.703 ppl=2215.6 | 9228 tok/s | 1.2 phút
+  bước     60/915 loss=6.559 ppl=705.4 | 10225 tok/s | 1.6 phút
+  bước     80/915 loss=6.292 ppl=540.3 | 11099 tok/s | 2.0 phút
+  bước    100/915 loss=5.811 ppl=334.1 | 11862 tok/s | 2.3 phút
+  bước    120/915 loss=5.946 ppl=382.2 | 12397 tok/s | 2.7 phút
+  bước    140/915 loss=5.778 ppl=323.0 | 12956 tok/s | 3.0 phút
+  bước    160/915 loss=5.861 ppl=351.1 | 13396 tok/s | 3.3 phút
+  bước    180/915 loss=5.609 ppl=272.8 | 13735 tok/s | 3.6 phút
+  bước    200/915 loss=5.739 ppl=310.9 | 14049 tok/s | 3.9 phút
+  bước    220/915 loss=5.684 ppl=294.1 | 14335 tok/s | 4.2 phút
+  bước    240/915 loss=5.643 ppl=282.4 | 14580 tok/s | 4.5 phút
+  [val] bước 250: loss=5.342 ppl=208.92
+  bước    260/915 loss=5.570 ppl=262.4 | 14713 tok/s | 4.8 phút
+  bước    280/915 loss=5.060 ppl=157.6 | 14903 tok/s | 5.1 phút
+  bước    300/915 loss=5.423 ppl=226.5 | 15074 tok/s | 5.5 phút
+  bước    320/915 loss=5.231 ppl=186.9 | 15228 tok/s | 5.8 phút
+  bước    340/915 loss=5.240 ppl=188.7 | 15365 tok/s | 6.1 phút
+  bước    360/915 loss=5.243 ppl=189.2 | 15489 tok/s | 6.4 phút
+  bước    380/915 loss=5.048 ppl=155.8 | 15602 tok/s | 6.7 phút
+  bước    400/915 loss=5.327 ppl=205.8 | 15706 tok/s | 7.0 phút
+  bước    420/915 loss=4.872 ppl=130.6 | 15801 tok/s | 7.3 phút
+  bước    440/915 loss=4.902 ppl=134.5 | 15887 tok/s | 7.6 phút
+  bước    460/915 loss=4.914 ppl=136.2 | 15968 tok/s | 7.9 phút
+  bước    480/915 loss=5.248 ppl=190.3 | 16041 tok/s | 8.2 phút
+  [val] bước 500: loss=4.876 ppl=131.10
+đã ghi /kaggle/working/run_swa/log.json
+  bước    500/915 loss=5.006 ppl=149.2 | 16053 tok/s | 8.5 phút
+  bước    520/915 loss=4.989 ppl=146.8 | 16119 tok/s | 8.8 phút
+  bước    540/915 loss=4.704 ppl=110.4 | 16181 tok/s | 9.1 phút
+  bước    560/915 loss=4.900 ppl=134.3 | 16239 tok/s | 9.4 phút
+  bước    580/915 loss=4.744 ppl=114.9 | 16292 tok/s | 9.7 phút
+  bước    600/915 loss=4.546 ppl=94.2 | 16343 tok/s | 10.0 phút
+  bước    620/915 loss=4.849 ppl=127.6 | 16391 tok/s | 10.3 phút
+  bước    640/915 loss=4.994 ppl=147.5 | 16435 tok/s | 10.6 phút
+  bước    660/915 loss=4.919 ppl=136.8 | 16478 tok/s | 11.0 phút
+  bước    680/915 loss=4.542 ppl=93.9 | 16518 tok/s | 11.3 phút
+  bước    700/915 loss=4.656 ppl=105.2 | 16557 tok/s | 11.6 phút
+  bước    720/915 loss=4.882 ppl=131.9 | 16592 tok/s | 11.9 phút
+  bước    740/915 loss=4.533 ppl=93.1 | 16627 tok/s | 12.2 phút
+  [val] bước 750: loss=4.660 ppl=105.63
+  bước    760/915 loss=4.868 ppl=130.1 | 16627 tok/s | 12.5 phút
+  bước    780/915 loss=4.212 ppl=67.5 | 16659 tok/s | 12.8 phút
+  bước    800/915 loss=4.631 ppl=102.7 | 16689 tok/s | 13.1 phút
+  bước    820/915 loss=4.714 ppl=111.5 | 16718 tok/s | 13.4 phút
+  bước    840/915 loss=4.452 ppl=85.8 | 16746 tok/s | 13.7 phút
+  bước    860/915 loss=4.491 ppl=89.2 | 16772 tok/s | 14.0 phút
+  bước    880/915 loss=4.550 ppl=94.6 | 16797 tok/s | 14.3 phút
+  bước    900/915 loss=4.549 ppl=94.6 | 16822 tok/s | 14.6 phút
+  [val] bước 915: loss=4.606 ppl=100.09
+đã ghi /kaggle/working/run_swa/log.json
+mã thoát 0 | 15.0 phút
+
+/kaggle/working/run_swa/log.json | clip_calls: {'soft': 0, 'hard': 0} | hợp lệ: False
+/kaggle/working/run_swa_smoke/log.json | clip_calls: {'soft': 0, 'hard': 0} | hợp lệ: False
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 91475 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 598733 bytes to __results__.html

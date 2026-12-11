@@ -30,6 +30,7 @@ import torch.nn.functional as F
 from roadmap.b4_pretrain.eval_ppl_length import load_model
 from roadmap.common.env import DEVICE, default_out, dump_json
 from roadmap.common.stats import boot_ci, paired_diff
+from roadmap.common.titans_patch import CALLS
 
 KEYS = ["dòng sông", "ngọn núi", "chiếc thuyền", "khu vườn", "thành phố", "cánh đồng", "ngôi chùa", "con đường",
         "hòn đảo", "cây cầu", "bến cảng", "khu rừng", "ngôi làng", "dãy phố", "quả đồi", "hồ nước"]
@@ -116,7 +117,7 @@ def main():
     ap.add_argument("--data", default=None)
     ap.add_argument("--ckpts", nargs="+", default=None)
     ap.add_argument("--tasks", nargs="+", default=["pk", "n", "w"])
-    ap.add_argument("--lens", type=int, nargs="+", default=[1024, 2048, 4096, 8192, 16384])
+    ap.add_argument("--lens", type=int, nargs="+", default=[2048, 4096, 8192, 16384])
     ap.add_argument("--n_eval", type=int, default=100)
     ap.add_argument("--n_cands", type=int, default=10)
     ap.add_argument("--min_gap", type=int, default=1024)
@@ -156,6 +157,8 @@ def main():
                 print(f"{name:12s} {task}@{L:6d}  em={np.mean(em):.3f}  rank={np.mean(rk):.3f}  rank_mean={np.mean(rkm):.3f} "
                       f"(đoán mò {1 / a.n_cands:.2f})", flush=True)
         del model
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
 
     summary = {}
     for name, cells in res.items():
@@ -169,7 +172,7 @@ def main():
                 for m in ("em", "rank", "rank_mean"):
                     summary[name][c][f"vs_ref_{m}"] = paired_diff(cells[c][m], res[a.ref][c][m])
     out = a.out or default_out("b5_sniah_zeroshot") / ("sniah_vi_smoke.json" if a.smoke else "sniah_vi.json")
-    dump_json(dict(paper_ref="Bảng 2 (bản PDF NeurIPS)", config=vars(a), summary=summary, raw=res), out)
+    dump_json(dict(paper_ref="Bảng 2 (bản PDF NeurIPS)", config=vars(a), clip_calls=dict(CALLS), summary=summary, raw=res), out)
 
 
 if __name__ == "__main__":

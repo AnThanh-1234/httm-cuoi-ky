@@ -80,6 +80,7 @@ def get_args():
     ap.add_argument("--n_longterm", type=int, default=32)
     ap.add_argument("--mem_batch", type=int, default=16, help="paper: 16; tăng lên 32 nếu hết bộ nhớ GPU")
     ap.add_argument("--conv", action=argparse.BooleanOptionalAction, default=True, help="--no-conv để tắt")
+    ap.add_argument("--conv_mode", choices=["pre", "qkv"], default="pre", help="vị trí Conv1D: pre (cũ) hoặc qkv (sau chiếu q,k,v như paper)")
     ap.add_argument("--seq_len", type=int, default=2048)
     ap.add_argument("--batch_tokens", type=int, default=65536, help="số token mỗi bước optimizer")
     ap.add_argument("--tokens", type=int, default=200_000_000, help="tổng số token train")
@@ -108,7 +109,8 @@ def main():
     meta = json.load(open(Path(a.data) / "meta.json"))
     base = LMCfg(vocab=meta["vocab"], arch="mal", d_model=a.d_model, n_layers=a.n_layers, n_heads=a.heads,
                  window=a.window, n_persist=a.n_persist, n_longterm=a.n_longterm,
-                 mem=MemCfg(heads=a.heads, depth=2, expansion=4.0, chunk=16, batch=a.mem_batch, conv=a.conv))
+                 mem=MemCfg(heads=a.heads, depth=2, expansion=4.0, chunk=16, batch=a.mem_batch, conv=a.conv,
+                            conv_mode=a.conv_mode))
     cfg = variant_cfg(base, a.model)
     torch.manual_seed(a.seed)
     model = build_model(cfg).to(DEVICE)

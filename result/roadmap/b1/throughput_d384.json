@@ -1,0 +1,583 @@
+{
+ "paper_ref": "Hình 10, Hình 8 (bản PDF NeurIPS)",
+ "device": "cuda",
+ "gpu": "Tesla T4",
+ "config": {
+  "d_model": 384,
+  "n_layers": 6,
+  "heads": 6,
+  "window": 64,
+  "mem_batch": 16,
+  "lens": [
+   1024,
+   2048,
+   4096,
+   8192,
+   16384
+  ],
+  "tokens": 16384,
+  "models": [
+   "transformer",
+   "swa",
+   "lmm",
+   "mal",
+   "mag",
+   "mac",
+   "ttt_lmm",
+   "ttt_mal",
+   "tttmlp_lmm",
+   "lmm_d1",
+   "lmm_d2",
+   "lmm_d3",
+   "lmm_d4"
+  ],
+  "warmup": 3,
+  "iters": 10,
+  "out": null,
+  "smoke": false
+ },
+ "base_cfg": {
+  "vocab": 1024,
+  "arch": "lmm",
+  "d_model": 384,
+  "n_layers": 6,
+  "n_heads": 6,
+  "window": 64,
+  "n_persist": 0,
+  "n_longterm": 16,
+  "mem": {
+   "kind": "titans",
+   "heads": 6,
+   "depth": 2,
+   "expansion": 4.0,
+   "chunk": 16,
+   "batch": 16,
+   "momentum": true,
+   "decay": true,
+   "conv": false,
+   "inner_lr_cap": 0.1,
+   "init_decay_bias": -5.0
+  }
+ },
+ "clip_calls": {
+  "soft": 0,
+  "hard": 61120
+ },
+ "results": [
+  {
+   "status": "ok",
+   "tok_per_s": 31542.956896754516,
+   "sec_per_step": 0.5194186471999955,
+   "batch": 16,
+   "peak_gb": 3.354640483856201,
+   "params": 11408256,
+   "model": "transformer",
+   "L": 1024
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 26008.56398832136,
+   "sec_per_step": 0.6299463518000039,
+   "batch": 8,
+   "peak_gb": 3.3582262992858887,
+   "params": 11408256,
+   "model": "transformer",
+   "L": 2048
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 18788.52224597619,
+   "sec_per_step": 0.8720217474000037,
+   "batch": 4,
+   "peak_gb": 3.3641085624694824,
+   "params": 11408256,
+   "model": "transformer",
+   "L": 4096
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 12214.664639115508,
+   "sec_per_step": 1.3413385044999813,
+   "batch": 2,
+   "peak_gb": 3.3758387565612793,
+   "params": 11408256,
+   "model": "transformer",
+   "L": 8192
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 6869.576350446612,
+   "sec_per_step": 2.3850087929999972,
+   "batch": 1,
+   "peak_gb": 3.4000144004821777,
+   "params": 11408256,
+   "model": "transformer",
+   "L": 16384
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 37033.14903691564,
+   "sec_per_step": 0.442414442900008,
+   "batch": 16,
+   "peak_gb": 3.6332507133483887,
+   "params": 11408256,
+   "model": "swa",
+   "L": 1024
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 37167.54650488491,
+   "sec_per_step": 0.44081467680000513,
+   "batch": 8,
+   "peak_gb": 3.6363253593444824,
+   "params": 11408256,
+   "model": "swa",
+   "L": 2048
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 37168.44543192068,
+   "sec_per_step": 0.440804015599997,
+   "batch": 4,
+   "peak_gb": 3.641627788543701,
+   "params": 11408256,
+   "model": "swa",
+   "L": 4096
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 37006.540262488845,
+   "sec_per_step": 0.4427325516999872,
+   "batch": 2,
+   "peak_gb": 3.6533923149108887,
+   "params": 11408256,
+   "model": "swa",
+   "L": 8192
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 36945.66469261971,
+   "sec_per_step": 0.44346204449998367,
+   "batch": 1,
+   "peak_gb": 3.6795339584350586,
+   "params": 11408256,
+   "model": "swa",
+   "L": 16384
+  },
+  {
+   "status": "OOM",
+   "batch": 16,
+   "params": 12851820,
+   "model": "lmm",
+   "L": 1024
+  },
+  {
+   "status": "OOM",
+   "batch": 8,
+   "params": 12851820,
+   "model": "lmm",
+   "L": 2048
+  },
+  {
+   "status": "OOM",
+   "batch": 4,
+   "params": 12851820,
+   "model": "lmm",
+   "L": 4096
+  },
+  {
+   "status": "OOM",
+   "batch": 2,
+   "params": 12851820,
+   "model": "lmm",
+   "L": 8192
+  },
+  {
+   "status": "OOM",
+   "batch": 1,
+   "params": 12851820,
+   "model": "lmm",
+   "L": 16384
+  },
+  {
+   "status": "OOM",
+   "batch": 16,
+   "params": 16393068,
+   "model": "mal",
+   "L": 1024
+  },
+  {
+   "status": "OOM",
+   "batch": 8,
+   "params": 16393068,
+   "model": "mal",
+   "L": 2048
+  },
+  {
+   "status": "OOM",
+   "batch": 4,
+   "params": 16393068,
+   "model": "mal",
+   "L": 4096
+  },
+  {
+   "status": "OOM",
+   "batch": 2,
+   "params": 16393068,
+   "model": "mal",
+   "L": 8192
+  },
+  {
+   "status": "OOM",
+   "batch": 1,
+   "params": 16393068,
+   "model": "mal",
+   "L": 16384
+  },
+  {
+   "status": "OOM",
+   "batch": 16,
+   "params": 17280108,
+   "model": "mag",
+   "L": 1024
+  },
+  {
+   "status": "OOM",
+   "batch": 8,
+   "params": 17280108,
+   "model": "mag",
+   "L": 2048
+  },
+  {
+   "status": "OOM",
+   "batch": 4,
+   "params": 17280108,
+   "model": "mag",
+   "L": 4096
+  },
+  {
+   "status": "OOM",
+   "batch": 2,
+   "params": 17280108,
+   "model": "mag",
+   "L": 8192
+  },
+  {
+   "status": "OOM",
+   "batch": 1,
+   "params": 17280108,
+   "model": "mag",
+   "L": 16384
+  },
+  {
+   "status": "OOM",
+   "batch": 16,
+   "params": 18198090,
+   "model": "mac",
+   "L": 1024
+  },
+  {
+   "status": "OOM",
+   "batch": 8,
+   "params": 18198090,
+   "model": "mac",
+   "L": 2048
+  },
+  {
+   "status": "OOM",
+   "batch": 4,
+   "params": 18198090,
+   "model": "mac",
+   "L": 4096
+  },
+  {
+   "status": "OOM",
+   "batch": 2,
+   "params": 18198090,
+   "model": "mac",
+   "L": 8192
+  },
+  {
+   "status": "OOM",
+   "batch": 1,
+   "params": 18198090,
+   "model": "mac",
+   "L": 16384
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 10684.202214411109,
+   "sec_per_step": 1.5334790254999917,
+   "batch": 16,
+   "peak_gb": 5.890120983123779,
+   "params": 11578788,
+   "model": "ttt_lmm",
+   "L": 1024
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 5497.615153689357,
+   "sec_per_step": 2.980201331299986,
+   "batch": 8,
+   "peak_gb": 5.877181529998779,
+   "params": 11578788,
+   "model": "ttt_lmm",
+   "L": 2048
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 2745.5559377332866,
+   "sec_per_step": 5.967461735100005,
+   "batch": 4,
+   "peak_gb": 5.859706401824951,
+   "params": 11578788,
+   "model": "ttt_lmm",
+   "L": 4096
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 1386.6715212068552,
+   "sec_per_step": 11.815343251400009,
+   "batch": 2,
+   "peak_gb": 5.863185405731201,
+   "params": 11578788,
+   "model": "ttt_lmm",
+   "L": 8192
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 721.5164033341144,
+   "sec_per_step": 22.707730446999996,
+   "batch": 1,
+   "peak_gb": 5.441613674163818,
+   "params": 11578788,
+   "model": "ttt_lmm",
+   "L": 16384
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 9492.116676421174,
+   "sec_per_step": 1.7260639073999755,
+   "batch": 16,
+   "peak_gb": 7.313696384429932,
+   "params": 15120036,
+   "model": "ttt_mal",
+   "L": 1024
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 5225.6305509009835,
+   "sec_per_step": 3.1353154113000072,
+   "batch": 8,
+   "peak_gb": 7.31157922744751,
+   "params": 15120036,
+   "model": "ttt_mal",
+   "L": 2048
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 2699.5154696445197,
+   "sec_per_step": 6.0692373073,
+   "batch": 4,
+   "peak_gb": 7.319544315338135,
+   "params": 15120036,
+   "model": "ttt_mal",
+   "L": 4096
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 1371.5649912778981,
+   "sec_per_step": 11.945478416400011,
+   "batch": 2,
+   "peak_gb": 7.334798336029053,
+   "params": 15120036,
+   "model": "ttt_mal",
+   "L": 8192
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 722.6232718148324,
+   "sec_per_step": 22.67294818619998,
+   "batch": 1,
+   "peak_gb": 6.936919689178467,
+   "params": 15120036,
+   "model": "ttt_mal",
+   "L": 16384
+  },
+  {
+   "status": "OOM",
+   "batch": 16,
+   "params": 12620196,
+   "model": "tttmlp_lmm",
+   "L": 1024
+  },
+  {
+   "status": "OOM",
+   "batch": 8,
+   "params": 12620196,
+   "model": "tttmlp_lmm",
+   "L": 2048
+  },
+  {
+   "status": "OOM",
+   "batch": 4,
+   "params": 12620196,
+   "model": "tttmlp_lmm",
+   "L": 4096
+  },
+  {
+   "status": "OOM",
+   "batch": 2,
+   "params": 12620196,
+   "model": "tttmlp_lmm",
+   "L": 8192
+  },
+  {
+   "status": "OOM",
+   "batch": 1,
+   "params": 12620196,
+   "model": "tttmlp_lmm",
+   "L": 16384
+  },
+  {
+   "status": "OOM",
+   "batch": 16,
+   "params": 11647596,
+   "model": "lmm_d1",
+   "L": 1024
+  },
+  {
+   "status": "OOM",
+   "batch": 8,
+   "params": 11647596,
+   "model": "lmm_d1",
+   "L": 2048
+  },
+  {
+   "status": "OOM",
+   "batch": 4,
+   "params": 11647596,
+   "model": "lmm_d1",
+   "L": 4096
+  },
+  {
+   "status": "OOM",
+   "batch": 2,
+   "params": 11647596,
+   "model": "lmm_d1",
+   "L": 8192
+  },
+  {
+   "status": "OOM",
+   "batch": 1,
+   "params": 11647596,
+   "model": "lmm_d1",
+   "L": 16384
+  },
+  {
+   "status": "OOM",
+   "batch": 16,
+   "params": 12851820,
+   "model": "lmm_d2",
+   "L": 1024
+  },
+  {
+   "status": "OOM",
+   "batch": 8,
+   "params": 12851820,
+   "model": "lmm_d2",
+   "L": 2048
+  },
+  {
+   "status": "OOM",
+   "batch": 4,
+   "params": 12851820,
+   "model": "lmm_d2",
+   "L": 4096
+  },
+  {
+   "status": "OOM",
+   "batch": 2,
+   "params": 12851820,
+   "model": "lmm_d2",
+   "L": 8192
+  },
+  {
+   "status": "OOM",
+   "batch": 1,
+   "params": 12851820,
+   "model": "lmm_d2",
+   "L": 16384
+  },
+  {
+   "status": "OOM",
+   "batch": 16,
+   "params": 15604332,
+   "model": "lmm_d3",
+   "L": 1024
+  },
+  {
+   "status": "OOM",
+   "batch": 8,
+   "params": 15604332,
+   "model": "lmm_d3",
+   "L": 2048
+  },
+  {
+   "status": "OOM",
+   "batch": 4,
+   "params": 15604332,
+   "model": "lmm_d3",
+   "L": 4096
+  },
+  {
+   "status": "OOM",
+   "batch": 2,
+   "params": 15604332,
+   "model": "lmm_d3",
+   "L": 8192
+  },
+  {
+   "status": "OOM",
+   "batch": 1,
+   "params": 15604332,
+   "model": "lmm_d3",
+   "L": 16384
+  },
+  {
+   "status": "OOM",
+   "batch": 16,
+   "params": 18356844,
+   "model": "lmm_d4",
+   "L": 1024
+  },
+  {
+   "status": "OOM",
+   "batch": 8,
+   "params": 18356844,
+   "model": "lmm_d4",
+   "L": 2048
+  },
+  {
+   "status": "OOM",
+   "batch": 4,
+   "params": 18356844,
+   "model": "lmm_d4",
+   "L": 4096
+  },
+  {
+   "status": "OOM",
+   "batch": 2,
+   "params": 18356844,
+   "model": "lmm_d4",
+   "L": 8192
+  },
+  {
+   "status": "OOM",
+   "batch": 1,
+   "params": 18356844,
+   "model": "lmm_d4",
+   "L": 16384
+  }
+ ]
+}

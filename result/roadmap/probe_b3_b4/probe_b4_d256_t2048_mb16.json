@@ -1,0 +1,106 @@
+{
+ "paper_ref": "Hình 10, Hình 8 (bản PDF NeurIPS)",
+ "device": "cuda",
+ "gpu": "Tesla T4",
+ "config": {
+  "d_model": 256,
+  "n_layers": 6,
+  "heads": 4,
+  "window": 512,
+  "mem_batch": 16,
+  "lens": [
+   2048
+  ],
+  "tokens": 2048,
+  "models": [
+   "mal",
+   "lmm",
+   "mac",
+   "ttt_mal",
+   "swa"
+  ],
+  "warmup": 2,
+  "iters": 5,
+  "out": "/kaggle/working/probe_b4_d256_t2048_mb16.json",
+  "smoke": false
+ },
+ "base_cfg": {
+  "vocab": 1024,
+  "arch": "lmm",
+  "d_model": 256,
+  "n_layers": 6,
+  "n_heads": 4,
+  "window": 512,
+  "n_persist": 0,
+  "n_longterm": 16,
+  "mem": {
+   "kind": "titans",
+   "heads": 4,
+   "depth": 2,
+   "expansion": 4.0,
+   "chunk": 16,
+   "batch": 16,
+   "momentum": true,
+   "decay": true,
+   "conv": false,
+   "inner_lr_cap": 0.1,
+   "init_decay_bias": -5.0
+  }
+ },
+ "clip_calls": {
+  "soft": 0,
+  "hard": 48762
+ },
+ "results": [
+  {
+   "status": "ok",
+   "tok_per_s": 139.75105761456715,
+   "sec_per_step": 14.654629703399996,
+   "batch": 1,
+   "peak_gb": 13.039084434509277,
+   "params": 7860936,
+   "model": "mal",
+   "L": 2048
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 141.20518961416104,
+   "sec_per_step": 14.503716227399991,
+   "batch": 1,
+   "peak_gb": 12.781147956848145,
+   "params": 6286536,
+   "model": "lmm",
+   "L": 2048
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 137.1549235854438,
+   "sec_per_step": 14.9320195474,
+   "batch": 1,
+   "peak_gb": 13.639955043792725,
+   "params": 8640916,
+   "model": "mac",
+   "L": 2048
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 680.4936509637654,
+   "sec_per_step": 3.0095798794000075,
+   "batch": 1,
+   "peak_gb": 0.8888249397277832,
+   "params": 6955800,
+   "model": "ttt_mal",
+   "L": 2048
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 33047.0419252306,
+   "sec_per_step": 0.06197226379999847,
+   "batch": 1,
+   "peak_gb": 0.6027464866638184,
+   "params": 5270784,
+   "model": "swa",
+   "L": 2048
+  }
+ ]
+}
