@@ -1,0 +1,136 @@
+[{"stream_name":"stderr","time":7.238009142,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.238064377,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.23807182,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.238076181,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.8482363490000004,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.8482884649999995,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.848295318,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.848300434,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":28.212481395,"data":"torch 2.11.0+cu130 | GPU: Tesla T4\n"}
+,{"stream_name":"stdout","time":28.338072004,"data":"Writing /kaggle/working/code/roadmap/__init__.py\n"}
+,{"stream_name":"stdout","time":28.351164595,"data":"Writing /kaggle/working/code/roadmap/common/__init__.py\n"}
+,{"stream_name":"stdout","time":28.366482123,"data":"Writing /kaggle/working/code/roadmap/common/env.py\n"}
+,{"stream_name":"stdout","time":28.381533037,"data":"Writing /kaggle/working/code/roadmap/common/titans_patch.py\n"}
+,{"stream_name":"stdout","time":28.395994223,"data":"Writing /kaggle/working/code/roadmap/common/stats.py\n"}
+,{"stream_name":"stdout","time":28.413233238,"data":"Writing /kaggle/working/code/roadmap/common/layers.py\n"}
+,{"stream_name":"stdout","time":28.428835235,"data":"Writing /kaggle/working/code/roadmap/common/memory.py\n"}
+,{"stream_name":"stdout","time":28.448914157,"data":"Writing /kaggle/working/code/roadmap/common/models.py\n"}
+,{"stream_name":"stdout","time":28.466955389,"data":"Writing /kaggle/working/code/roadmap/common/train_utils.py\n"}
+,{"stream_name":"stdout","time":28.48710883,"data":"Writing /kaggle/working/code/web/reference/ttt_core.py\n"}
+,{"stream_name":"stdout","time":28.506114627,"data":"Writing /kaggle/working/code/roadmap/b4_pretrain/prepare_data.py\n"}
+,{"stream_name":"stdout","time":28.52680207,"data":"Writing /kaggle/working/code/roadmap/b4_pretrain/pretrain.py\n"}
+,{"stream_name":"stdout","time":28.545696218,"data":"Writing /kaggle/working/code/roadmap/b4_pretrain/eval_ppl_length.py\n"}
+,{"stream_name":"stdout","time":28.566756362,"data":"Writing /kaggle/working/code/roadmap/b5_sniah_zeroshot/sniah_vi.py\n"}
+,{"stream_name":"stdout","time":31.962929125,"data":"dữ liệu: /kaggle/input/datasets/thanh70kg/titans-b4-wiki-vi-en ['long_val.bin', 'long_val.json', 'meta.json', 'tokenizer.json', 'train.bin', 'val.bin']\n"}
+,{"stream_name":"stdout","time":33.814613572,"data":"ckpt swa: /kaggle/input/notebooks/thanh70kg/b4-lr3e-4-swa/run_swa/ckpt.pt\n"}
+,{"stream_name":"stdout","time":35.482608861,"data":"ckpt transformer: /kaggle/input/notebooks/thanh70kg/b4-lr-transformer/run_transformer/ckpt.pt\n"}
+,{"stream_name":"stdout","time":36.876567639,"data":"ckpt mal: /kaggle/input/notebooks/thanh70kg/b4-lr-mal-resume/run_mal/ckpt.pt\n"}
+,{"stream_name":"stdout","time":36.902552611,"data":"\u003e\u003e\u003e roadmap.b4_pretrain.prepare_data --smoke\n"}
+,{"stream_name":"stdout","time":40.950820321,"data":"train tokenizer trên 200 tài liệu đầu…\n"}
+,{"stream_name":"stdout","time":41.378985096,"data":"\n"}
+,{"stream_name":"stdout","time":41.380755078,"data":"\n"}
+,{"stream_name":"stdout","time":41.382452091,"data":"\n"}
+,{"stream_name":"stdout","time":42.434557184,"data":"{\"source\": \"synthetic\", \"mix_en_frac\": 0.0, \"vocab\": 340, \"eos\": 1, \"pad\": 0, \"docs\": 512, \"train_tokens\": 718343, \"val_tokens\": 79459, \"long_val_docs\": 32, \"long_val_tokens\": 68178, \"long_min\": 1024}\n"}
+,{"stream_name":"stdout","time":45.121000704,"data":"mã thoát 0 | 0.1 phút\n"}
+,{"stream_name":"stdout","time":45.121037486,"data":"\n"}
+,{"stream_name":"stdout","time":45.145906461,"data":"\u003e\u003e\u003e roadmap.b4_pretrain.pretrain --smoke --model mal\n"}
+,{"stream_name":"stdout","time":49.410051472,"data":"mal: 0.07M tham số, 6 bước × 4×128 token\n"}
+,{"stream_name":"stdout","time":51.428087588,"data":"  bước      0/6 loss=6.022 ppl=412.6 | 254 tok/s | 0.0 phút\n"}
+,{"stream_name":"stdout","time":52.25568045,"data":"  [val] bước 3: loss=5.850 ppl=347.13\n"}
+,{"stream_name":"stdout","time":52.568711614,"data":"đã ghi /kaggle/working/run_mal_smoke/log.json\n"}
+,{"stream_name":"stdout","time":53.384922198,"data":"  [val] bước 6: loss=5.794 ppl=328.33\n"}
+,{"stream_name":"stdout","time":53.401636261,"data":"đã ghi /kaggle/working/run_mal_smoke/log.json\n"}
+,{"stream_name":"stdout","time":54.355444603,"data":"mã thoát 0 | 0.2 phút\n"}
+,{"stream_name":"stdout","time":54.355480587,"data":"\n"}
+,{"stream_name":"stdout","time":54.38245511,"data":"\u003e\u003e\u003e roadmap.b4_pretrain.eval_ppl_length --smoke\n"}
+,{"stream_name":"stdout","time":59.106511315,"data":"mal          L=   128 ppl=  336.81  ppl_25%_cuối=  350.77  (long_docs)\n"}
+,{"stream_name":"stdout","time":59.342208463,"data":"mal          L=   256 ppl=  343.41  ppl_25%_cuối=  350.15  (long_docs)\n"}
+,{"stream_name":"stdout","time":59.343560271,"data":"đã ghi /kaggle/working/ppl_length_smoke.json\n"}
+,{"stream_name":"stdout","time":60.275928919,"data":"mã thoát 0 | 0.1 phút\n"}
+,{"stream_name":"stdout","time":60.275964928,"data":"\n"}
+,{"stream_name":"stdout","time":60.304361252,"data":"\u003e\u003e\u003e roadmap.b5_sniah_zeroshot.sniah_vi --smoke\n"}
+,{"stream_name":"stdout","time":68.004173481,"data":"mal          pk@   256  em=0.000  rank=0.000  rank_mean=0.000 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":73.68943969,"data":"mal          pk@   512  em=0.000  rank=0.333  rank_mean=0.333 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":76.586559971,"data":"mal          n@   256  em=0.000  rank=0.667  rank_mean=0.667 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":82.208655338,"data":"mal          n@   512  em=0.000  rank=0.667  rank_mean=0.667 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":85.085797615,"data":"mal          w@   256  em=0.000  rank=0.667  rank_mean=0.333 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":90.635182779,"data":"mal          w@   512  em=0.000  rank=0.333  rank_mean=0.000 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":90.644502087,"data":"đã ghi /kaggle/working/sniah_vi_smoke.json\n"}
+,{"stream_name":"stdout","time":91.63459434,"data":"mã thoát 0 | 0.5 phút\n"}
+,{"stream_name":"stdout","time":91.634628552,"data":"\n"}
+,{"stream_name":"stdout","time":91.663781287,"data":"\u003e\u003e\u003e roadmap.b4_pretrain.eval_ppl_length --data /tmp/data --ckpts /tmp/ckpts/swa.pt /tmp/ckpts/transformer.pt /tmp/ckpts/mal.pt --lens 512 1024 2048 4096 8192 16384 --n_windows 32 --eval_tokens 2048 --out /kaggle/working/ppl_length.json\n"}
+,{"stream_name":"stdout","time":99.626694626,"data":"swa          L=   512 ppl=  178.81  ppl_25%_cuối=  171.44  (long_docs)\n"}
+,{"stream_name":"stdout","time":100.748679739,"data":"swa          L=  1024 ppl=  176.53  ppl_25%_cuối=  176.97  (long_docs)\n"}
+,{"stream_name":"stdout","time":102.790178898,"data":"swa          L=  2048 ppl=  152.53  ppl_25%_cuối=  185.56  (long_docs)\n"}
+,{"stream_name":"stdout","time":106.333386264,"data":"swa          L=  4096 ppl=  176.36  ppl_25%_cuối=  193.31  (long_docs)\n"}
+,{"stream_name":"stdout","time":112.758277307,"data":"swa          L=  8192 ppl=  187.68  ppl_25%_cuối=  198.83  (long_docs)\n"}
+,{"stream_name":"stdout","time":125.345791658,"data":"swa          L= 16384 ppl=  184.71  ppl_25%_cuối=  192.39  (concatenated_val)\n"}
+,{"stream_name":"stdout","time":127.647063689,"data":"transformer  L=   512 ppl=  185.15  ppl_25%_cuối=  177.97  (long_docs)\n"}
+,{"stream_name":"stdout","time":128.424910686,"data":"transformer  L=  1024 ppl=  182.71  ppl_25%_cuối=  182.67  (long_docs)\n"}
+,{"stream_name":"stdout","time":130.095884127,"data":"transformer  L=  2048 ppl=  159.77  ppl_25%_cuối=  193.08  (long_docs)\n"}
+,{"stream_name":"stdout","time":133.347574855,"data":"transformer  L=  4096 ppl=  185.23  ppl_25%_cuối=  207.11  (long_docs)\n"}
+,{"stream_name":"stdout","time":141.128358395,"data":"transformer  L=  8192 ppl=  202.63  ppl_25%_cuối=  225.82  (long_docs)\n"}
+,{"stream_name":"stdout","time":165.565210623,"data":"transformer  L= 16384 ppl=  220.46  ppl_25%_cuối=  260.22  (concatenated_val)\n"}
+,{"stream_name":"stdout","time":172.2019114,"data":"mal          L=   512 ppl=  256.80  ppl_25%_cuối=  239.77  (long_docs)\n"}
+,{"stream_name":"stdout","time":187.965370892,"data":"mal          L=  1024 ppl=  246.37  ppl_25%_cuối=  248.51  (long_docs)\n"}
+,{"stream_name":"stdout","time":246.622128573,"data":"mal          L=  2048 ppl=  221.47  ppl_25%_cuối=  267.49  (long_docs)\n"}
+,{"stream_name":"stdout","time":360.663197909,"data":"mal          L=  4096 ppl=  251.58  ppl_25%_cuối=  277.57  (long_docs)\n"}
+,{"stream_name":"stdout","time":592.271009269,"data":"mal          L=  8192 ppl=  267.36  ppl_25%_cuối=  289.96  (long_docs)\n"}
+,{"stream_name":"stdout","time":1230.807091348,"data":"mal          L= 16384 ppl=  268.90  ppl_25%_cuối=  287.80  (concatenated_val)\n"}
+,{"stream_name":"stdout","time":1230.848025708,"data":"đã ghi /kaggle/working/ppl_length.json\n"}
+,{"stream_name":"stdout","time":1231.883712656,"data":"mã thoát 0 | 19.0 phút\n"}
+,{"stream_name":"stdout","time":1231.883758772,"data":"\n"}
+,{"stream_name":"stdout","time":1231.917119399,"data":"\u003e\u003e\u003e roadmap.b5_sniah_zeroshot.sniah_vi --data /tmp/data --ckpts /tmp/ckpts/swa.pt /tmp/ckpts/transformer.pt /tmp/ckpts/mal.pt --lens 2048 4096 8192 16384 --n_eval 20 --n_cands 4 --min_gap 1024 --ref swa --out /kaggle/working/sniah_vi.json\n"}
+,{"stream_name":"stdout","time":1241.195333168,"data":"swa          pk@  2048  em=0.000  rank=0.250  rank_mean=0.400 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":1249.138546074,"data":"swa          pk@  4096  em=0.000  rank=0.300  rank_mean=0.250 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":1265.271152062,"data":"swa          pk@  8192  em=0.000  rank=0.400  rank_mean=0.450 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":1296.6205229,"data":"swa          pk@ 16384  em=0.000  rank=0.400  rank_mean=0.300 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":1300.567204276,"data":"swa          n@  2048  em=0.000  rank=0.350  rank_mean=0.200 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":1308.696182114,"data":"swa          n@  4096  em=0.000  rank=0.100  rank_mean=0.150 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":1324.334562267,"data":"swa          n@  8192  em=0.000  rank=0.250  rank_mean=0.300 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":1355.953095855,"data":"swa          n@ 16384  em=0.000  rank=0.300  rank_mean=0.300 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":1359.969398443,"data":"swa          w@  2048  em=0.000  rank=0.300  rank_mean=0.300 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":1367.944292155,"data":"swa          w@  4096  em=0.000  rank=0.250  rank_mean=0.200 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":1383.496740962,"data":"swa          w@  8192  em=0.000  rank=0.350  rank_mean=0.400 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":1414.72771536,"data":"swa          w@ 16384  em=0.000  rank=0.100  rank_mean=0.100 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":1418.086110742,"data":"transformer  pk@  2048  em=0.000  rank=0.200  rank_mean=0.400 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":1424.942861753,"data":"transformer  pk@  4096  em=0.000  rank=0.300  rank_mean=0.300 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":1443.239874387,"data":"transformer  pk@  8192  em=0.000  rank=0.400  rank_mean=0.350 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":1502.464320827,"data":"transformer  pk@ 16384  em=0.000  rank=0.350  rank_mean=0.250 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":1505.346964991,"data":"transformer  n@  2048  em=0.000  rank=0.250  rank_mean=0.200 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":1512.173893672,"data":"transformer  n@  4096  em=0.000  rank=0.050  rank_mean=0.150 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":1530.417694478,"data":"transformer  n@  8192  em=0.000  rank=0.300  rank_mean=0.300 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":1590.017137902,"data":"transformer  n@ 16384  em=0.000  rank=0.350  rank_mean=0.300 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":1592.910761564,"data":"transformer  w@  2048  em=0.000  rank=0.300  rank_mean=0.250 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":1599.759420065,"data":"transformer  w@  4096  em=0.000  rank=0.300  rank_mean=0.250 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":1618.059992971,"data":"transformer  w@  8192  em=0.000  rank=0.350  rank_mean=0.450 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":1677.502938621,"data":"transformer  w@ 16384  em=0.000  rank=0.100  rank_mean=0.150 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":1827.028369968,"data":"mal          pk@  2048  em=0.000  rank=0.200  rank_mean=0.450 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":2118.932644496,"data":"mal          pk@  4096  em=0.000  rank=0.200  rank_mean=0.200 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":2705.917064774,"data":"mal          pk@  8192  em=0.000  rank=0.550  rank_mean=0.500 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":4300.698721793,"data":"mal          pk@ 16384  em=0.000  rank=0.350  rank_mean=0.350 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":4451.404961527,"data":"mal          n@  2048  em=0.000  rank=0.250  rank_mean=0.250 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":4745.480789233,"data":"mal          n@  4096  em=0.000  rank=0.050  rank_mean=0.250 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":5333.766527056,"data":"mal          n@  8192  em=0.000  rank=0.250  rank_mean=0.300 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":6927.323597592,"data":"mal          n@ 16384  em=0.000  rank=0.250  rank_mean=0.200 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":7077.430677732,"data":"mal          w@  2048  em=0.000  rank=0.300  rank_mean=0.300 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":7370.974222886,"data":"mal          w@  4096  em=0.000  rank=0.250  rank_mean=0.150 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":7951.568206619,"data":"mal          w@  8192  em=0.000  rank=0.250  rank_mean=0.300 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":9545.800647684,"data":"mal          w@ 16384  em=0.000  rank=0.150  rank_mean=0.350 (đoán mò 0.25)\n"}
+,{"stream_name":"stdout","time":9545.965718382,"data":"đã ghi /kaggle/working/sniah_vi.json\n"}
+,{"stream_name":"stdout","time":9546.940826711,"data":"mã thoát 0 | 138.6 phút\n"}
+,{"stream_name":"stdout","time":9546.940861976,"data":"\n"}
+,{"stream_name":"stdout","time":9546.982849419,"data":"/kaggle/working/ppl_length.json | clip_calls: {'soft': 0, 'hard': 284976} | hợp lệ: True\n"}
+,{"stream_name":"stdout","time":9546.982876245,"data":"/kaggle/working/ppl_length_smoke.json | clip_calls: {'soft': 0, 'hard': 156} | hợp lệ: True\n"}
+,{"stream_name":"stdout","time":9546.982882741,"data":"/kaggle/working/run_mal_smoke/log.json | clip_calls: {'soft': 0, 'hard': 540} | hợp lệ: True\n"}
+,{"stream_name":"stdout","time":9546.982887574,"data":"/kaggle/working/sniah_vi.json | clip_calls: {'soft': 0, 'hard': 2090880} | hợp lệ: True\n"}
+,{"stream_name":"stdout","time":9546.982892557,"data":"/kaggle/working/sniah_vi_smoke.json | clip_calls: {'soft': 0, 'hard': 10782} | hợp lệ: True\n"}
+,{"stream_name":"stderr","time":9550.744226631,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":9550.744253899,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":9550.915799192,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":9550.915838529,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":9551.729717595,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":9551.837876607,"data":"[NbConvertApp] Writing 110810 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":9554.490864454,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":9555.266720024,"data":"[NbConvertApp] Writing 661371 bytes to __results__.html\n"}
+]

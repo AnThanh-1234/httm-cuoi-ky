@@ -1,0 +1,103 @@
+[{"stream_name":"stderr","time":9.233012159,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.233094099,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.233102013,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.233109468,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.86188868,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.861955029,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.861958931,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.8619618,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":38.660502614,"data":"torch 2.11.0+cu130 | GPU: Tesla T4\n"}
+,{"stream_name":"stdout","time":38.697360743,"data":"Writing /kaggle/working/code/roadmap/__init__.py\n"}
+,{"stream_name":"stdout","time":38.710232954,"data":"Writing /kaggle/working/code/roadmap/common/__init__.py\n"}
+,{"stream_name":"stdout","time":38.723859863,"data":"Writing /kaggle/working/code/roadmap/common/env.py\n"}
+,{"stream_name":"stdout","time":38.737158283,"data":"Writing /kaggle/working/code/roadmap/common/titans_patch.py\n"}
+,{"stream_name":"stdout","time":38.75515911,"data":"Writing /kaggle/working/code/roadmap/common/stats.py\n"}
+,{"stream_name":"stdout","time":38.769897496,"data":"Writing /kaggle/working/code/roadmap/common/layers.py\n"}
+,{"stream_name":"stdout","time":38.784348898,"data":"Writing /kaggle/working/code/roadmap/common/memory.py\n"}
+,{"stream_name":"stdout","time":38.80190873,"data":"Writing /kaggle/working/code/roadmap/common/models.py\n"}
+,{"stream_name":"stdout","time":38.816039248,"data":"Writing /kaggle/working/code/roadmap/common/train_utils.py\n"}
+,{"stream_name":"stdout","time":38.832277768,"data":"Writing /kaggle/working/code/web/reference/ttt_core.py\n"}
+,{"stream_name":"stdout","time":38.945136383,"data":"Writing /kaggle/working/code/roadmap/b4_pretrain/prepare_data.py\n"}
+,{"stream_name":"stdout","time":38.963173877,"data":"Writing /kaggle/working/code/roadmap/b4_pretrain/pretrain.py\n"}
+,{"stream_name":"stdout","time":38.977813768,"data":"Writing /kaggle/working/code/roadmap/b4_pretrain/eval_ppl_length.py\n"}
+,{"stream_name":"stdout","time":40.409250927,"data":"dữ liệu: /kaggle/input/datasets/thanh70kg/titans-b4-wiki-vi-en ['long_val.bin', 'long_val.json', 'meta.json', 'tokenizer.json', 'train.bin', 'val.bin']\n"}
+,{"stream_name":"stdout","time":40.582331613,"data":"checkpoint: /kaggle/input/notebooks/thanh70kg/b4-lr3e-4-mal-probe/run_mal/ckpt.pt\n"}
+,{"stream_name":"stdout","time":40.606580162,"data":"\u003e\u003e\u003e roadmap.b4_pretrain.prepare_data --smoke\n"}
+,{"stream_name":"stdout","time":44.456857439,"data":"train tokenizer trên 200 tài liệu đầu…\n"}
+,{"stream_name":"stdout","time":44.875711493,"data":"\n"}
+,{"stream_name":"stdout","time":44.879181239,"data":"\n"}
+,{"stream_name":"stdout","time":44.882012379,"data":"\n"}
+,{"stream_name":"stdout","time":45.873866109,"data":"{\"source\": \"synthetic\", \"mix_en_frac\": 0.0, \"vocab\": 340, \"eos\": 1, \"pad\": 0, \"docs\": 512, \"train_tokens\": 718343, \"val_tokens\": 79459, \"long_val_docs\": 32, \"long_val_tokens\": 68178, \"long_min\": 1024}\n"}
+,{"stream_name":"stdout","time":49.818508164,"data":"mã thoát 0 | 0.2 phút\n"}
+,{"stream_name":"stdout","time":49.818583113,"data":"\n"}
+,{"stream_name":"stdout","time":49.841845054,"data":"\u003e\u003e\u003e roadmap.b4_pretrain.pretrain --smoke --model mal\n"}
+,{"stream_name":"stdout","time":54.152243646,"data":"mal: 0.07M tham số, 6 bước × 4×128 token\n"}
+,{"stream_name":"stdout","time":57.419229289,"data":"  bước      0/6 loss=6.022 ppl=412.6 | 157 tok/s | 0.1 phút\n"}
+,{"stream_name":"stdout","time":58.245705449,"data":"  [val] bước 3: loss=5.850 ppl=347.13\n"}
+,{"stream_name":"stdout","time":58.556473524,"data":"đã ghi /kaggle/working/run_mal_smoke/log.json\n"}
+,{"stream_name":"stdout","time":59.375588029,"data":"  [val] bước 6: loss=5.794 ppl=328.33\n"}
+,{"stream_name":"stdout","time":59.392605147,"data":"đã ghi /kaggle/working/run_mal_smoke/log.json\n"}
+,{"stream_name":"stdout","time":60.406699047,"data":"mã thoát 0 | 0.2 phút\n"}
+,{"stream_name":"stdout","time":60.4067363,"data":"\n"}
+,{"stream_name":"stdout","time":60.43087338,"data":"\u003e\u003e\u003e roadmap.b4_pretrain.pretrain --data /tmp/data --mem_batch 64 --tokens 15000000 --batch_tokens 16384 --lr 3e-4 --warmup_frac 0.1 --model mal --max_minutes 690 --resume /tmp/ckpt.pt --out /kaggle/working/run_mal\n"}
+,{"stream_name":"stdout","time":66.515877833,"data":"tiếp tục từ bước 113/915\n"}
+,{"stream_name":"stdout","time":66.518097006,"data":"mal: 27.92M tham số, 915 bước × 8×2048 token\n"}
+,{"stream_name":"stdout","time":370.993402838,"data":"  bước    120/915 loss=7.439 ppl=1701.7 | 430 tok/s | 5.1 phút\n"}
+,{"stream_name":"stdout","time":1126.733850427,"data":"  bước    140/915 loss=7.599 ppl=1996.4 | 433 tok/s | 17.7 phút\n"}
+,{"stream_name":"stdout","time":1877.548249517,"data":"  bước    160/915 loss=7.215 ppl=1359.2 | 434 tok/s | 30.2 phút\n"}
+,{"stream_name":"stdout","time":2626.701931111,"data":"  bước    180/915 loss=7.097 ppl=1208.6 | 435 tok/s | 42.7 phút\n"}
+,{"stream_name":"stdout","time":3377.347051174,"data":"  bước    200/915 loss=7.373 ppl=1592.0 | 435 tok/s | 55.2 phút\n"}
+,{"stream_name":"stdout","time":4124.905434937,"data":"  bước    220/915 loss=6.957 ppl=1051.0 | 436 tok/s | 67.6 phút\n"}
+,{"stream_name":"stdout","time":4867.449146249,"data":"  bước    240/915 loss=6.752 ppl=856.2 | 437 tok/s | 80.0 phút\n"}
+,{"stream_name":"stdout","time":5230.593437149,"data":"  [val] bước 250: loss=6.735 ppl=840.96\n"}
+,{"stream_name":"stdout","time":5640.55182493,"data":"  bước    260/915 loss=6.360 ppl=578.3 | 435 tok/s | 92.9 phút\n"}
+,{"stream_name":"stdout","time":6382.876889631,"data":"  bước    280/915 loss=6.496 ppl=662.4 | 436 tok/s | 105.3 phút\n"}
+,{"stream_name":"stdout","time":7129.461407461,"data":"  bước    300/915 loss=6.327 ppl=559.7 | 436 tok/s | 117.7 phút\n"}
+,{"stream_name":"stdout","time":7868.906343833,"data":"  bước    320/915 loss=6.440 ppl=626.6 | 437 tok/s | 130.0 phút\n"}
+,{"stream_name":"stdout","time":8611.737323435,"data":"  bước    340/915 loss=6.091 ppl=442.1 | 437 tok/s | 142.4 phút\n"}
+,{"stream_name":"stdout","time":9354.987672311,"data":"  bước    360/915 loss=6.208 ppl=496.9 | 437 tok/s | 154.8 phút\n"}
+,{"stream_name":"stdout","time":10105.01598337,"data":"  bước    380/915 loss=6.073 ppl=434.1 | 437 tok/s | 167.3 phút\n"}
+,{"stream_name":"stdout","time":10847.548905893,"data":"  bước    400/915 loss=6.232 ppl=508.6 | 438 tok/s | 179.7 phút\n"}
+,{"stream_name":"stdout","time":11585.754194036,"data":"  bước    420/915 loss=5.904 ppl=366.5 | 438 tok/s | 192.0 phút\n"}
+,{"stream_name":"stdout","time":12329.623219404,"data":"  bước    440/915 loss=6.068 ppl=431.9 | 438 tok/s | 204.4 phút\n"}
+,{"stream_name":"stdout","time":13074.853966131,"data":"  bước    460/915 loss=5.870 ppl=354.4 | 438 tok/s | 216.8 phút\n"}
+,{"stream_name":"stdout","time":13814.456573578,"data":"  bước    480/915 loss=6.135 ppl=461.8 | 439 tok/s | 229.1 phút\n"}
+,{"stream_name":"stdout","time":14546.196888069,"data":"  [val] bước 500: loss=5.862 ppl=351.49\n"}
+,{"stream_name":"stdout","time":14546.517466821,"data":"đã ghi /kaggle/working/run_mal/log.json\n"}
+,{"stream_name":"stdout","time":14583.326237467,"data":"  bước    500/915 loss=6.099 ppl=445.5 | 438 tok/s | 241.9 phút\n"}
+,{"stream_name":"stdout","time":15321.80273441,"data":"  bước    520/915 loss=6.106 ppl=448.4 | 438 tok/s | 254.3 phút\n"}
+,{"stream_name":"stdout","time":16059.198226341,"data":"  bước    540/915 loss=5.782 ppl=324.5 | 438 tok/s | 266.5 phút\n"}
+,{"stream_name":"stdout","time":16802.398615116,"data":"  bước    560/915 loss=5.907 ppl=367.6 | 439 tok/s | 278.9 phút\n"}
+,{"stream_name":"stdout","time":17544.198997713,"data":"  bước    580/915 loss=6.093 ppl=442.7 | 439 tok/s | 291.3 phút\n"}
+,{"stream_name":"stdout","time":18278.496059413,"data":"  bước    600/915 loss=5.777 ppl=322.8 | 439 tok/s | 303.5 phút\n"}
+,{"stream_name":"stdout","time":19024.376256391,"data":"  bước    620/915 loss=5.982 ppl=396.2 | 439 tok/s | 316.0 phút\n"}
+,{"stream_name":"stdout","time":19766.000006406,"data":"  bước    640/915 loss=5.864 ppl=352.0 | 439 tok/s | 328.3 phút\n"}
+,{"stream_name":"stdout","time":20518.460926911,"data":"  bước    660/915 loss=5.416 ppl=225.0 | 439 tok/s | 340.9 phút\n"}
+,{"stream_name":"stdout","time":21273.854803806,"data":"  bước    680/915 loss=5.737 ppl=310.0 | 439 tok/s | 353.5 phút\n"}
+,{"stream_name":"stdout","time":22028.171262034,"data":"  bước    700/915 loss=5.473 ppl=238.1 | 439 tok/s | 366.0 phút\n"}
+,{"stream_name":"stdout","time":22782.119678191,"data":"  bước    720/915 loss=5.875 ppl=355.9 | 439 tok/s | 378.6 phút\n"}
+,{"stream_name":"stdout","time":23535.213746614,"data":"  bước    740/915 loss=5.585 ppl=266.5 | 438 tok/s | 391.1 phút\n"}
+,{"stream_name":"stdout","time":23903.141102178,"data":"  [val] bước 750: loss=5.638 ppl=280.93\n"}
+,{"stream_name":"stdout","time":24313.128628816,"data":"  bước    760/915 loss=5.742 ppl=311.8 | 438 tok/s | 404.1 phút\n"}
+,{"stream_name":"stdout","time":25062.929332584,"data":"  bước    780/915 loss=5.852 ppl=348.1 | 438 tok/s | 416.6 phút\n"}
+,{"stream_name":"stdout","time":25816.698235102,"data":"  bước    800/915 loss=5.644 ppl=282.7 | 438 tok/s | 429.2 phút\n"}
+,{"stream_name":"stdout","time":26566.297562342,"data":"  bước    820/915 loss=5.650 ppl=284.2 | 438 tok/s | 441.7 phút\n"}
+,{"stream_name":"stdout","time":27317.571676785,"data":"  bước    840/915 loss=5.689 ppl=295.7 | 438 tok/s | 454.2 phút\n"}
+,{"stream_name":"stdout","time":28065.29299218,"data":"  bước    860/915 loss=5.548 ppl=256.7 | 438 tok/s | 466.6 phút\n"}
+,{"stream_name":"stdout","time":28820.065211719,"data":"  bước    880/915 loss=5.646 ppl=283.0 | 438 tok/s | 479.2 phút\n"}
+,{"stream_name":"stdout","time":29578.270445571,"data":"  bước    900/915 loss=5.612 ppl=273.8 | 437 tok/s | 491.9 phút\n"}
+,{"stream_name":"stdout","time":30133.861541907,"data":"  [val] bước 915: loss=5.582 ppl=265.73\n"}
+,{"stream_name":"stdout","time":30134.287608027,"data":"đã ghi /kaggle/working/run_mal/log.json\n"}
+,{"stream_name":"stdout","time":30135.287602089,"data":"mã thoát 0 | 501.2 phút\n"}
+,{"stream_name":"stdout","time":30135.287641879,"data":"\n"}
+,{"stream_name":"stdout","time":30135.325900656,"data":"/kaggle/working/run_mal/log.json | clip_calls: {'soft': 0, 'hard': 3849120} | hợp lệ: True\n"}
+,{"stream_name":"stdout","time":30135.325929383,"data":"/kaggle/working/run_mal_smoke/log.json | clip_calls: {'soft': 0, 'hard': 540} | hợp lệ: True\n"}
+,{"stream_name":"stderr","time":30139.125109048,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":30139.125136344,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":30139.321489795,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":30139.321513284,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":30141.032130566,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":30141.132668282,"data":"[NbConvertApp] Writing 92194 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":30143.664339728,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":30144.366410457,"data":"[NbConvertApp] Writing 601136 bytes to __results__.html\n"}
+]

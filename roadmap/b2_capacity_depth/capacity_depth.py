@@ -50,8 +50,17 @@ def mlp_params(depth: int, h: int) -> int:
     return sum(x * y for x, y in zip(dims[:-1], dims[1:]))
 
 
-def build_models(budgets, depths):
+def build_models(budgets, depths, fixed_width=False, expansion=2.0):
     models = {}
+    if fixed_width:
+        h = max(1, int(round(D * expansion)))
+        models[f"TTT-Linear P={D * D}"] = ("ttt", dict(kind="linear", hidden=None), D * D)
+        models[f"TTT-MLP h={h}"] = ("ttt", dict(kind="mlp", hidden=h), 2 * D * h)
+        for L in depths:
+            p = mlp_params(L, h) if L > 1 else D * D
+            models[f"Titans L={L} h={h if L > 1 else D}"] = (
+                "titans", dict(depth=L, expansion=1.0 if L == 1 else expansion, hidden=D if L == 1 else h, real_P=p), p)
+        return models
     for P in budgets:
         if P == D * D:
             models[f"TTT-Linear P={P}"] = ("ttt", dict(kind="linear", hidden=None), P)
@@ -96,6 +105,8 @@ def main():
     ap.add_argument("--tune_seed", type=int, default=0)
     ap.add_argument("--eval_seeds", type=int, nargs="+", default=[1, 2, 3])
     ap.add_argument("--wide_lr", action="store_true", help="thêm lr 10 và 30 cho Titans (độ sâu 3–4 có thể cần)")
+    ap.add_argument("--fixed_width", action="store_true", help="giữ cố định độ rộng lớp ẩn (đúng Hình 3/7 của paper, không ép ngân sách P)")
+    ap.add_argument("--expansion", type=float, default=2.0, help="hệ số mở rộng lớp ẩn khi dùng --fixed_width")
     ap.add_argument("--out", default=None)
     ap.add_argument("--smoke", action="store_true")
     a = ap.parse_args()
@@ -109,7 +120,7 @@ def main():
     if a.smoke:
         grid = {"ttt": grid["ttt"][::4], "titans": grid["titans"][::6]}
 
-    models = build_models(a.budgets, a.depths)
+    models = build_models(a.budgets, a.depths, fixed_width=a.fixed_width, expansion=a.expansion)
     for name, (fam, cfg, P) in models.items():
         print(f"{name:22s} {fam:6s} {cfg}")
 
@@ -134,6 +145,7 @@ def main():
 
     out = a.out or default_out("b2_capacity_depth") / ("capacity_depth_smoke.json" if a.smoke else "capacity_depth.json")
     dump_json(dict(paper_ref="Hình 3/7 (mức cơ chế), Hình 8 (bản PDF NeurIPS)", D=D, block=C["BLOCK"],
+                   fixed_width=a.fixed_width, expansion=a.expansion,
                    budgets=a.budgets, depths=a.depths, tune_seed=a.tune_seed, eval_seeds=a.eval_seeds,
                    models={k: dict(family=v[0], P=v[2], **v[1]) for k, v in models.items()},
                    lr_grid={k: [list(h) for h in v] for k, v in grid.items()},

@@ -1,0 +1,217 @@
+{
+ "paper_ref": "Hình 3/7 (mức cơ chế), Hình 8 (bản PDF NeurIPS)",
+ "D": 64,
+ "block": 16,
+ "fixed_width": true,
+ "expansion": 2.0,
+ "budgets": [
+  4096
+ ],
+ "depths": [
+  1,
+  2,
+  3
+ ],
+ "tune_seed": 0,
+ "eval_seeds": [
+  1
+ ],
+ "models": {
+  "TTT-Linear P=4096": {
+   "family": "ttt",
+   "P": 4096,
+   "kind": "linear",
+   "hidden": null
+  },
+  "TTT-MLP h=128": {
+   "family": "ttt",
+   "P": 16384,
+   "kind": "mlp",
+   "hidden": 128
+  },
+  "Titans L=1 h=64": {
+   "family": "titans",
+   "P": 4096,
+   "depth": 1,
+   "expansion": 1.0,
+   "hidden": 64,
+   "real_P": 4096
+  },
+  "Titans L=2 h=128": {
+   "family": "titans",
+   "P": 16384,
+   "depth": 2,
+   "expansion": 2.0,
+   "hidden": 128,
+   "real_P": 16384
+  },
+  "Titans L=3 h=128": {
+   "family": "titans",
+   "P": 32768,
+   "depth": 3,
+   "expansion": 2.0,
+   "hidden": 128,
+   "real_P": 32768
+  }
+ },
+ "lr_grid": {
+  "ttt": [
+   [
+    0.001,
+    null
+   ],
+   [
+    0.1,
+    null
+   ],
+   [
+    10.0,
+    null
+   ]
+  ],
+  "titans": [
+   [
+    0.001,
+    null
+   ],
+   [
+    0.03,
+    null
+   ],
+   [
+    1.0,
+    null
+   ]
+  ]
+ },
+ "results": [
+  {
+   "model": "TTT-Linear P=4096",
+   "family": "ttt",
+   "P": 4096,
+   "cfg": {
+    "kind": "linear",
+    "hidden": null
+   },
+   "n": 16,
+   "epochs": 1,
+   "lr": 0.1,
+   "momentum": null,
+   "lr_at_grid_edge": false,
+   "acc": 1.0,
+   "per_seed": [
+    1.0
+   ],
+   "tune": {
+    "(0.001, None)": 0.0625,
+    "(0.1, None)": 1.0,
+    "(10.0, None)": 1.0
+   }
+  },
+  {
+   "model": "TTT-MLP h=128",
+   "family": "ttt",
+   "P": 16384,
+   "cfg": {
+    "kind": "mlp",
+    "hidden": 128
+   },
+   "n": 16,
+   "epochs": 1,
+   "lr": 0.1,
+   "momentum": null,
+   "lr_at_grid_edge": false,
+   "acc": 0.6875,
+   "per_seed": [
+    0.6875
+   ],
+   "tune": {
+    "(0.001, None)": 0.0625,
+    "(0.1, None)": 0.5,
+    "(10.0, None)": 0.1875
+   }
+  },
+  {
+   "model": "Titans L=1 h=64",
+   "family": "titans",
+   "P": 4096,
+   "cfg": {
+    "depth": 1,
+    "expansion": 1.0,
+    "hidden": 64,
+    "real_P": 4096
+   },
+   "n": 16,
+   "epochs": 1,
+   "lr": 1.0,
+   "momentum": null,
+   "lr_at_grid_edge": true,
+   "acc": 0.625,
+   "per_seed": [
+    0.625
+   ],
+   "tune": {
+    "(0.001, None)": 0.0625,
+    "(0.03, None)": 0.1875,
+    "(1.0, None)": 0.8125
+   }
+  },
+  {
+   "model": "Titans L=2 h=128",
+   "family": "titans",
+   "P": 16384,
+   "cfg": {
+    "depth": 2,
+    "expansion": 2.0,
+    "hidden": 128,
+    "real_P": 16384
+   },
+   "n": 16,
+   "epochs": 1,
+   "lr": 0.03,
+   "momentum": null,
+   "lr_at_grid_edge": false,
+   "acc": 0.1875,
+   "per_seed": [
+    0.1875
+   ],
+   "tune": {
+    "(0.001, None)": 0.125,
+    "(0.03, None)": 0.4375,
+    "(1.0, None)": 0.3125
+   }
+  },
+  {
+   "model": "Titans L=3 h=128",
+   "family": "titans",
+   "P": 32768,
+   "cfg": {
+    "depth": 3,
+    "expansion": 2.0,
+    "hidden": 128,
+    "real_P": 32768
+   },
+   "n": 16,
+   "epochs": 1,
+   "lr": 0.03,
+   "momentum": null,
+   "lr_at_grid_edge": false,
+   "acc": 0.375,
+   "per_seed": [
+    0.375
+   ],
+   "tune": {
+    "(0.001, None)": 0.125,
+    "(0.03, None)": 0.4375,
+    "(1.0, None)": 0.0625
+   }
+  }
+ ],
+ "sec_per_token": {
+  "TTT-Linear P=4096": 9.687170312489002e-05,
+  "TTT-MLP h=128": 0.00012099896875028548,
+  "Titans L=1 h=64": 0.0007854264375000142,
+  "Titans L=2 h=128": 0.0009905673125008008,
+  "Titans L=3 h=128": 0.0012844531093749723
+ }
+}

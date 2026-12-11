@@ -1,4 +1,4 @@
-"""Xuất báo cáo BAO_CAO_DOI_CHIEU_TITANS.md kèm toàn bộ 8 biểu đồ PNG sang file Word (.docx) trình bày đẹp.
+"""Xuất báo cáo BAO_CAO_DOI_CHIEU_TITANS.md kèm toàn bộ 9 biểu đồ PNG sang file Word (.docx) trình bày đẹp.
 
 Chạy:
     python roadmap/export_report_docx.py

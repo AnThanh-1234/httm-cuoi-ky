@@ -1,0 +1,129 @@
+{
+ "paper_ref": "Hình 3/7, Bảng 1/6 (bản PDF NeurIPS)",
+ "lens": [
+  512,
+  1024,
+  2048,
+  4096,
+  8192,
+  16384
+ ],
+ "n_windows": 32,
+ "clip_calls": {
+  "soft": 0,
+  "hard": 284976
+ },
+ "results": {
+  "swa": {
+   "ckpt": "/tmp/ckpts/swa.pt",
+   "step": 915,
+   "done": true,
+   "by_len": {
+    "512": {
+     "ppl_all": 178.80976058263698,
+     "ppl_tail": 171.43606498830107,
+     "source": "long_docs"
+    },
+    "1024": {
+     "ppl_all": 176.52886689546952,
+     "ppl_tail": 176.97122070079027,
+     "source": "long_docs"
+    },
+    "2048": {
+     "ppl_all": 152.53187598014625,
+     "ppl_tail": 185.5638169128094,
+     "source": "long_docs"
+    },
+    "4096": {
+     "ppl_all": 176.36268009813438,
+     "ppl_tail": 193.31098190697162,
+     "source": "long_docs"
+    },
+    "8192": {
+     "ppl_all": 187.68464711598205,
+     "ppl_tail": 198.82941362943228,
+     "source": "long_docs"
+    },
+    "16384": {
+     "ppl_all": 184.7099865694653,
+     "ppl_tail": 192.3880203909819,
+     "source": "concatenated_val"
+    }
+   }
+  },
+  "transformer": {
+   "ckpt": "/tmp/ckpts/transformer.pt",
+   "step": 915,
+   "done": true,
+   "by_len": {
+    "512": {
+     "ppl_all": 185.14833458945506,
+     "ppl_tail": 177.96888586735565,
+     "source": "long_docs"
+    },
+    "1024": {
+     "ppl_all": 182.71004898660127,
+     "ppl_tail": 182.66818032121782,
+     "source": "long_docs"
+    },
+    "2048": {
+     "ppl_all": 159.7698596608217,
+     "ppl_tail": 193.0786922301531,
+     "source": "long_docs"
+    },
+    "4096": {
+     "ppl_all": 185.23419292981004,
+     "ppl_tail": 207.10681357294885,
+     "source": "long_docs"
+    },
+    "8192": {
+     "ppl_all": 202.6316782128495,
+     "ppl_tail": 225.8228291612451,
+     "source": "long_docs"
+    },
+    "16384": {
+     "ppl_all": 220.46365137694588,
+     "ppl_tail": 260.2152665418614,
+     "source": "concatenated_val"
+    }
+   }
+  },
+  "mal": {
+   "ckpt": "/tmp/ckpts/mal.pt",
+   "step": 915,
+   "done": true,
+   "by_len": {
+    "512": {
+     "ppl_all": 256.80318690961377,
+     "ppl_tail": 239.77448524904605,
+     "source": "long_docs"
+    },
+    "1024": {
+     "ppl_all": 246.37044941077238,
+     "ppl_tail": 248.50697709740382,
+     "source": "long_docs"
+    },
+    "2048": {
+     "ppl_all": 221.47114103975065,
+     "ppl_tail": 267.4910001965838,
+     "source": "long_docs"
+    },
+    "4096": {
+     "ppl_all": 251.58040032207077,
+     "ppl_tail": 277.57232400645546,
+     "source": "long_docs"
+    },
+    "8192": {
+     "ppl_all": 267.36477576526966,
+     "ppl_tail": 289.9634578098973,
+     "source": "long_docs"
+    },
+    "16384": {
+     "ppl_all": 268.9047205098638,
+     "ppl_tail": 287.80149185542405,
+     "source": "concatenated_val"
+    }
+   }
+  }
+ }
+}

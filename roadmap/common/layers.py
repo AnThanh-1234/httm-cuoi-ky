@@ -105,6 +105,15 @@ class CausalDepthwiseConv(nn.Module):
             self.conv.weight[:, 0, -1] = 1.0  # khởi tạo như phép đồng nhất
         nn.init.zeros_(self.conv.bias)
 
-    def forward(self, x):  # x: (B, T, d)
+    def forward(self, x):  # hỗ trợ cả (B, T, d) lẫn (B, H, T, d_h), an toàn khi chunk rỗng T = 0
+        if x.ndim == 4:
+            if x.shape[2] == 0:
+                return x
+            B, H, T, dh = x.shape
+            y = x.permute(0, 1, 3, 2).reshape(B, H * dh, T)
+            y = self.conv(F.pad(y, (self.k - 1, 0)))
+            return y.reshape(B, H, dh, T).permute(0, 1, 3, 2)
+        if x.shape[1] == 0:
+            return x
         y = F.pad(x.transpose(1, 2), (self.k - 1, 0))
         return self.conv(y).transpose(1, 2)

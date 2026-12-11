@@ -467,6 +467,168 @@ def build_b4_lr():
     ], pre=("Tìm dữ liệu và checkpoint", B4_FIND_DATA + B4_FIND_CKPT))
 
 
+B4C_B5_INTRO = """
+# Bước 4c + Bước 5: Đánh giá PPL theo độ dài (512–16K) và S-NIAH zero-shot tiếng Việt (2K–16K)
+
+Đánh giá 3 checkpoint Bước 4 (`lr=3e-4`, 15M token, `d384`, 6 lớp, `mem_batch=64`): `swa`, `transformer`, `mal`.
+
+- **Bước 4c (`eval_ppl_length.py`):** đo `ppl_all` và `ppl_tail` (25% token cuối) tại `L = 512, 1024, 2048, 4096, 8192, 16384` (32 cửa sổ mỗi độ dài, `--eval_tokens 2048` để tránh OOM trên T4). Đối chiếu Hình 3/7 và Bảng 1/6 của paper Titans (NeurIPS 2025).
+- **Bước 5 (`sniah_vi.py`):** S-NIAH zero-shot tiếng Việt (`pk`, `n`, `w`) tại `L = 2048, 4096, 8192, 16384` (khớp 4 cột của Bảng 2 trong paper), `n_eval=20`, `n_cands=4` (đoán mò 25%), `min_gap=1024` (> cửa sổ SWA 512), so theo cặp với `--ref swa`.
+
+**Cài đặt notebook:** GPU T4, bật Internet, thêm dataset `titans-b4-wiki-vi-en` và 3 kernel checkpoint (`b4-lr3e-4-swa`, `b4-lr-transformer`, `b4-lr-mal-resume`) vào Input. Ước tính khoảng 1,5–2,5 giờ.
+"""
+
+B4C_FIND_CKPTS = """
+import glob, os
+os.makedirs("/tmp/ckpts", exist_ok=True)
+for m in ("swa", "transformer", "mal"):
+    hits = [p for p in sorted(glob.glob(f"/kaggle/input/**/run_{m}/ckpt.pt", recursive=True))
+            if "smoke" not in p]
+    assert hits, f"không thấy checkpoint run_{m}/ckpt.pt trong /kaggle/input"
+    dst = f"/tmp/ckpts/{m}.pt"
+    if not os.path.exists(dst):
+        os.symlink(hits[0], dst)
+    print(f"ckpt {m}:", hits[0])
+"""
+
+
+def build_b4c_b5():
+    """Đánh giá Bước 4c (PPL theo độ dài) + Bước 5 (S-NIAH zero-shot tiếng Việt) trên 3 checkpoint b4_lr."""
+    files = [
+        "roadmap/b4_pretrain/prepare_data.py",
+        "roadmap/b4_pretrain/pretrain.py",
+        "roadmap/b4_pretrain/eval_ppl_length.py",
+        "roadmap/b5_sniah_zeroshot/sniah_vi.py",
+    ]
+    ckpts = ["/tmp/ckpts/swa.pt", "/tmp/ckpts/transformer.pt", "/tmp/ckpts/mal.pt"]
+    runs = [
+        ("Tạo dữ liệu giả cho bản chạy thử", ["roadmap.b4_pretrain.prepare_data", "--smoke"]),
+        ("Tạo checkpoint giả cho bản chạy thử", ["roadmap.b4_pretrain.pretrain", "--smoke", "--model", "mal"]),
+        ("Chạy thử Bước 4c (bắt lỗi trước)", ["roadmap.b4_pretrain.eval_ppl_length", "--smoke"]),
+        ("Chạy thử Bước 5 (bắt lỗi trước)", ["roadmap.b5_sniah_zeroshot.sniah_vi", "--smoke"]),
+        ("Bước 4c: Perplexity theo độ dài 512–16K",
+         ["roadmap.b4_pretrain.eval_ppl_length", "--data", "/tmp/data", "--ckpts", *ckpts,
+          "--lens", "512", "1024", "2048", "4096", "8192", "16384",
+          "--n_windows", "32", "--eval_tokens", "2048", "--out", "/kaggle/working/ppl_length.json"]),
+        ("Bước 5: S-NIAH zero-shot tiếng Việt 2K–16K",
+         ["roadmap.b5_sniah_zeroshot.sniah_vi", "--data", "/tmp/data", "--ckpts", *ckpts,
+          "--lens", "2048", "4096", "8192", "16384",
+          "--n_eval", "20", "--n_cands", "4", "--min_gap", "1024", "--ref", "swa",
+          "--out", "/kaggle/working/sniah_vi.json"]),
+    ]
+    build_generic("b4c_b5_eval", B4C_B5_INTRO, files, runs,
+                  pre=("Tìm dữ liệu và 3 checkpoint b4_lr", B4_FIND_DATA + B4C_FIND_CKPTS))
+
+
+B2_V2_INTRO = """
+# Bước 2 v2: Độ sâu bộ nhớ L_M = 1..4 — Đúng giao thức Hình 3, Hình 7 & Hình 8 của paper Titans
+
+Khắc phục lệch giao thức của Bước 2 v1 (v1 cố định tổng tham số P nên bóp hẹp lớp ẩn khi tăng độ sâu):
+1. **2A — Dung lượng KV cố định độ rộng (`--fixed_width`, `expansion=2.0`, `--wide_lr`):** giữ nguyên độ rộng lớp ẩn khi tăng L_M = 1..4 như paper.
+2. **2B — Language Modeling Nhóm B (đúng Hình 3/7/8):** pretrain 5 mô hình `lmm_d1`, `lmm_d2`, `lmm_d3`, `lmm_d4` và `ttt_lmm` trên `titans-b4-wiki-vi-en` (`d128`, 2 lớp, `mem_batch=16`, `conv_mode=qkv`, `lr=5e-4`, 3M token) rồi đo PPL theo độ dài 256→4K (`eval_ppl_length.py`) và throughput theo độ sâu.
+
+**Cài đặt:** GPU T4, bật Internet, thêm dataset `titans-b4-wiki-vi-en`. Ước tính ~50–65 phút.
+"""
+
+
+def build_b2_v2():
+    files = [
+        "notebooks/src/capacity_fair.py",
+        "roadmap/b2_capacity_depth/capacity_depth.py",
+        "roadmap/b4_pretrain/prepare_data.py",
+        "roadmap/b4_pretrain/pretrain.py",
+        "roadmap/b4_pretrain/eval_ppl_length.py",
+    ]
+    lm_common = [
+        "--data", "/tmp/data", "--d_model", "128", "--n_layers", "2", "--heads", "4",
+        "--window", "64", "--n_persist", "16", "--mem_batch", "16", "--conv_mode", "qkv",
+        "--seq_len", "1024", "--batch_tokens", "8192", "--tokens", "3000000",
+        "--lr", "5e-4", "--warmup_frac", "0.1", "--eval_every", "120", "--max_minutes", "60",
+    ]
+    models_lm = ["ttt_lmm", "lmm_d1", "lmm_d2", "lmm_d3", "lmm_d4"]
+    runs = [
+        ("Chạy thử 2A (KV cố định độ rộng)", ["roadmap.b2_capacity_depth.capacity_depth", "--smoke", "--fixed_width"]),
+        ("Tạo dữ liệu giả cho 2B smoke", ["roadmap.b4_pretrain.prepare_data", "--smoke"]),
+        ("Chạy thử 2B (LM lmm_d2 với conv qkv)", ["roadmap.b4_pretrain.pretrain", "--smoke", "--model", "lmm_d2", "--conv_mode", "qkv"]),
+        ("Bước 2A: Dung lượng KV cố định độ rộng (L=1..4, expansion=2, E=1 & 4)",
+         ["roadmap.b2_capacity_depth.capacity_depth", "--fixed_width", "--expansion", "2.0", "--wide_lr",
+          "--ns", "64", "128", "256", "512", "1024", "--epochs", "1", "4",
+          "--out", "/kaggle/working/capacity_depth_fixed_width.json"]),
+    ]
+    for m in models_lm:
+        runs.append((f"Bước 2B: Pretrain LM {m} (d128, 2 lớp, mem_batch=16, 3M token)",
+                     ["roadmap.b4_pretrain.pretrain", *lm_common, "--model", m, "--out", f"/kaggle/working/run_{m}"]))
+    runs.append(("Bước 2B: Đo PPL theo độ dài 256→4K cho lmm_d1..d4 & ttt_lmm (Hình 3/7)",
+                 ["roadmap.b4_pretrain.eval_ppl_length", "--data", "/tmp/data",
+                  "--ckpts", *[f"/kaggle/working/run_{m}/ckpt.pt" for m in models_lm],
+                  "--lens", "256", "512", "1024", "2048", "4096", "--n_windows", "32", "--eval_tokens", "2048",
+                  "--out", "/kaggle/working/lm_depth_ppl.json"]))
+    build_generic("b2_depth_v2", B2_V2_INTRO, files, runs, pre=("Tìm dữ liệu", B4_FIND_DATA))
+
+
+B3_LM_V2_INTRO = """
+# Bước 3 v2: Ablation Bảng 4 trên Language Modeling (PPL ↓ & OOD 2K, 2 seed, mem_batch=16, Conv sau q/k/v)
+
+Khắc phục 3 điểm lệch của Bước 3 v1 (S-NIAH tổng hợp):
+1. Đánh giá trực tiếp **Language Modeling PPL ↓** (khớp Cột 1 Bảng 4 paper), nơi `weight decay`, `momentum`, `deep MLP`, `persistent` và `+Attn` đều có tác dụng thực.
+2. Đặt `Conv1D` **sau phép chiếu q, k, v** (`--conv_mode qkv`, đúng mục 3.3 paper) và bật Conv cho cả **`MAC`** (loại bỏ confounder).
+3. Giữ đúng **`mem_batch=16`** như paper, chạy đủ **2 seed (0, 1)**, so cặp NLL từng cửa sổ validation (CI 95%).
+
+**Cài đặt:** GPU T4, bật Internet, thêm dataset `titans-b4-wiki-vi-en`. Ước tính ~2 giờ.
+"""
+
+
+def build_b3_lm_v2():
+    files = [
+        "roadmap/b4_pretrain/prepare_data.py",
+        "roadmap/b4_pretrain/pretrain.py",
+        "roadmap/b4_pretrain/eval_ppl_length.py",
+        "roadmap/b3_ablation/ablation_lm.py",
+    ]
+    runs = [
+        ("Tạo dữ liệu giả cho smoke", ["roadmap.b4_pretrain.prepare_data", "--smoke"]),
+        ("Chạy thử Bước 3 v2 (kiểm tra qkv conv + MAC + mọi biến thể)",
+         ["roadmap.b3_ablation.ablation_lm", "--smoke"]),
+        ("Bước 3 v2: Ablation 12 biến thể trên LM (d128, 2 lớp, mem_batch=16, 2 seed, 3M tok)",
+         ["roadmap.b3_ablation.ablation_lm", "--data", "/tmp/data",
+          "--seeds", "0", "1", "--d_model", "128", "--n_layers", "2", "--heads", "4",
+          "--window", "64", "--n_persist", "16", "--n_longterm", "16", "--mem_batch", "16",
+          "--conv_mode", "qkv", "--seq_len", "1024", "--batch_tokens", "8192", "--tokens", "3000000",
+          "--lr", "5e-4", "--warmup_frac", "0.1", "--eval_lens", "1024", "2048", "--n_windows", "48",
+          "--out", "/kaggle/working/ablation_lm_v2.json"]),
+    ]
+    build_generic("b3_ablation_lm_v2", B3_LM_V2_INTRO, files, runs, pre=("Tìm dữ liệu", B4_FIND_DATA))
+
+
+B3B_V2_INTRO = """
+# Bước 3b v2: Benchmark MAD (Bảng 10) — Sửa độ mịn chunk, Conv q/k/v, độ hội tụ & bổ sung Titans MAL
+
+Khắc phục 4 điểm bất hợp lý ở Bước 3b v1:
+1. Sửa lỗi `chunk=16` làm mù nửa sau chuỗi ngắn `compression` (T=32) của Titans: dùng `--short_chunk 4` cho chuỗi ≤64 và `--chunk 8` cho T=128–192 (đồng bộ cho cả Titans lẫn TTT).
+2. Đặt `Conv1D` sau chiếu q/k/v (`--conv_mode qkv`) và đánh giá cả **`mal`** (Titans hybrid) lẫn **`lmm`** (chỉ bộ nhớ) so với `ttt_lmm`, `transformer`, `swa` (`window=16`).
+3. Hạ `wd=0.01`, `lr=6e-4`, `batch=32`, 2.200 bước để cả Transformer (ICR/Noisy Recall) lẫn Titans cùng hội tụ mượt.
+4. Tăng `memorization` lên 2.048 cặp khoá–giá trị (tránh trần 100% ở mọi mô hình, sát vùng ~81–84% của Bảng 10).
+
+**Cài đặt:** GPU T4, bật Internet. Ước tính ~2–2,5 giờ (2 seed).
+"""
+
+
+def build_b3b_v2():
+    files = ["roadmap/b3b_mad/mad_tasks.py", "roadmap/b3b_mad/run_mad.py"]
+    runs = [
+        ("Chạy thử Bước 3b v2 (bắt lỗi trước)",
+         ["roadmap.b3b_mad.run_mad", "--smoke", "--suite", "v2", "--conv_mode", "qkv", "--chunk", "8", "--short_chunk", "4"]),
+        ("Bước 3b v2: MAD đầy đủ (5 mô hình × 6 tác vụ × 2 seed)",
+         ["roadmap.b3b_mad.run_mad", "--suite", "v2",
+          "--models", "mal", "lmm", "ttt_lmm", "transformer", "swa",
+          "--seeds", "0", "1", "--d_model", "128", "--n_layers", "2", "--heads", "4",
+          "--window", "16", "--n_persist", "16", "--chunk", "8", "--short_chunk", "4",
+          "--conv_mode", "qkv", "--steps", "2200", "--batch", "32", "--lr", "6e-4", "--wd", "0.01",
+          "--n_eval", "1024", "--out", "/kaggle/working/mad_v2.json"]),
+    ]
+    build_generic("b3b_mad_v2", B3B_V2_INTRO, files, runs)
+
+
 if __name__ == "__main__":
     build_b7()
     build_b1()
@@ -475,3 +637,7 @@ if __name__ == "__main__":
     build_b3()
     build_b4(("mal", "ttt_mal", "swa", "transformer"))
     build_b4_lr()
+    build_b4c_b5()
+    build_b2_v2()
+    build_b3_lm_v2()
+    build_b3b_v2()

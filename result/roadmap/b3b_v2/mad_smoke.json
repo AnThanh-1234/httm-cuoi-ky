@@ -1,0 +1,684 @@
+{
+ "paper_ref": "Bảng 10 (bản PDF NeurIPS)",
+ "suite": "v2",
+ "note": "v2: đồng bộ chunk nhỏ cho chuỗi ngắn, conv qkv, wd=0.01, memorization 2048 cặp",
+ "config": {
+  "suite": "v2",
+  "models": [
+   "lmm",
+   "mal",
+   "transformer",
+   "mac"
+  ],
+  "tasks": [
+   "compression",
+   "in_context_recall",
+   "noisy_recall",
+   "fuzzy_recall",
+   "selective_copy",
+   "memorization"
+  ],
+  "seeds": [
+   0
+  ],
+  "d_model": 32,
+  "n_layers": 2,
+  "heads": 2,
+  "window": 16,
+  "n_persist": 4,
+  "chunk": 8,
+  "short_chunk": 4,
+  "conv_mode": "qkv",
+  "steps": 3,
+  "batch": 4,
+  "lr": 0.001,
+  "wd": 0.1,
+  "n_eval": 8,
+  "out": null,
+  "smoke": true
+ },
+ "clip_calls": {
+  "soft": 0,
+  "hard": 10440
+ },
+ "summary": {
+  "compression": {
+   "lmm": {
+    "acc": 0.004032257944345474,
+    "ci": [
+     0.0,
+     0.012096773833036423
+    ]
+   },
+   "mal": {
+    "acc": 0.008064515888690948,
+    "ci": [
+     0.0,
+     0.02016128972172737
+    ]
+   },
+   "transformer": {
+    "acc": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "mac": {
+    "acc": 0.012096773833036423,
+    "ci": [
+     0.0,
+     0.02822580561041832
+    ]
+   }
+  },
+  "in_context_recall": {
+   "lmm": {
+    "acc": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "mal": {
+    "acc": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "transformer": {
+    "acc": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "mac": {
+    "acc": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "noisy_recall": {
+   "lmm": {
+    "acc": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "mal": {
+    "acc": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "transformer": {
+    "acc": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "mac": {
+    "acc": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "fuzzy_recall": {
+   "lmm": {
+    "acc": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "mal": {
+    "acc": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "transformer": {
+    "acc": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "mac": {
+    "acc": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "selective_copy": {
+   "lmm": {
+    "acc": 0.0078125,
+    "ci": [
+     0.0,
+     0.0234375
+    ]
+   },
+   "mal": {
+    "acc": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "transformer": {
+    "acc": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "mac": {
+    "acc": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "memorization": {
+   "lmm": {
+    "acc": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "mal": {
+    "acc": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "transformer": {
+    "acc": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "mac": {
+    "acc": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "runs": [
+  {
+   "model": "lmm",
+   "task": "compression",
+   "seed": 0,
+   "chunk": 4,
+   "acc": 0.004032257944345474,
+   "per_sample": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.032258063554763794,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "minutes": 0.054850598176320396,
+   "params": 308300
+  },
+  {
+   "model": "mal",
+   "task": "compression",
+   "seed": 0,
+   "chunk": 4,
+   "acc": 0.008064515888690948,
+   "per_sample": [
+    0.032258063554763794,
+    0.032258063554763794,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "minutes": 0.02236598332722982,
+   "params": 316556
+  },
+  {
+   "model": "transformer",
+   "task": "compression",
+   "seed": 0,
+   "chunk": 4,
+   "acc": 0.0,
+   "per_sample": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "minutes": 0.0005519350369771321,
+   "params": 294176
+  },
+  {
+   "model": "mac",
+   "task": "compression",
+   "seed": 0,
+   "chunk": 4,
+   "acc": 0.012096773833036423,
+   "per_sample": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.032258063554763794,
+    0.06451612710952759
+   ],
+   "minutes": 0.029274253050486247,
+   "params": 330034
+  },
+  {
+   "model": "lmm",
+   "task": "in_context_recall",
+   "seed": 0,
+   "chunk": 8,
+   "acc": 0.0,
+   "per_sample": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "minutes": 0.03941942056020101,
+   "params": 308300
+  },
+  {
+   "model": "mal",
+   "task": "in_context_recall",
+   "seed": 0,
+   "chunk": 8,
+   "acc": 0.0,
+   "per_sample": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "minutes": 0.037393077214558916,
+   "params": 316556
+  },
+  {
+   "model": "transformer",
+   "task": "in_context_recall",
+   "seed": 0,
+   "chunk": 8,
+   "acc": 0.0,
+   "per_sample": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "minutes": 0.0006858547528584798,
+   "params": 294176
+  },
+  {
+   "model": "mac",
+   "task": "in_context_recall",
+   "seed": 0,
+   "chunk": 8,
+   "acc": 0.0,
+   "per_sample": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "minutes": 0.07308064699172974,
+   "params": 330034
+  },
+  {
+   "model": "lmm",
+   "task": "noisy_recall",
+   "seed": 0,
+   "chunk": 8,
+   "acc": 0.0,
+   "per_sample": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "minutes": 0.03763182560602824,
+   "params": 308300
+  },
+  {
+   "model": "mal",
+   "task": "noisy_recall",
+   "seed": 0,
+   "chunk": 8,
+   "acc": 0.0,
+   "per_sample": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "minutes": 0.03721514542897542,
+   "params": 316556
+  },
+  {
+   "model": "transformer",
+   "task": "noisy_recall",
+   "seed": 0,
+   "chunk": 8,
+   "acc": 0.0,
+   "per_sample": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "minutes": 0.0006913423538208007,
+   "params": 294176
+  },
+  {
+   "model": "mac",
+   "task": "noisy_recall",
+   "seed": 0,
+   "chunk": 8,
+   "acc": 0.0,
+   "per_sample": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "minutes": 0.06810946067174276,
+   "params": 330034
+  },
+  {
+   "model": "lmm",
+   "task": "fuzzy_recall",
+   "seed": 0,
+   "chunk": 8,
+   "acc": 0.0,
+   "per_sample": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "minutes": 0.03843300739924113,
+   "params": 308300
+  },
+  {
+   "model": "mal",
+   "task": "fuzzy_recall",
+   "seed": 0,
+   "chunk": 8,
+   "acc": 0.0,
+   "per_sample": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "minutes": 0.03850550651550293,
+   "params": 316556
+  },
+  {
+   "model": "transformer",
+   "task": "fuzzy_recall",
+   "seed": 0,
+   "chunk": 8,
+   "acc": 0.0,
+   "per_sample": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "minutes": 0.0007489959398905437,
+   "params": 294176
+  },
+  {
+   "model": "mac",
+   "task": "fuzzy_recall",
+   "seed": 0,
+   "chunk": 8,
+   "acc": 0.0,
+   "per_sample": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "minutes": 0.07058237393697103,
+   "params": 330034
+  },
+  {
+   "model": "lmm",
+   "task": "selective_copy",
+   "seed": 0,
+   "chunk": 8,
+   "acc": 0.0078125,
+   "per_sample": [
+    0.0,
+    0.0,
+    0.0625,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "minutes": 0.055192220211029056,
+   "params": 308300
+  },
+  {
+   "model": "mal",
+   "task": "selective_copy",
+   "seed": 0,
+   "chunk": 8,
+   "acc": 0.0,
+   "per_sample": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "minutes": 0.05785119930903117,
+   "params": 316556
+  },
+  {
+   "model": "transformer",
+   "task": "selective_copy",
+   "seed": 0,
+   "chunk": 8,
+   "acc": 0.0,
+   "per_sample": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "minutes": 0.0006404598553975423,
+   "params": 294176
+  },
+  {
+   "model": "mac",
+   "task": "selective_copy",
+   "seed": 0,
+   "chunk": 8,
+   "acc": 0.0,
+   "per_sample": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "minutes": 0.1069277803103129,
+   "params": 330034
+  },
+  {
+   "model": "lmm",
+   "task": "memorization",
+   "seed": 0,
+   "chunk": 4,
+   "acc": 0.0,
+   "per_sample": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "minutes": 0.020455976327260334,
+   "params": 308300
+  },
+  {
+   "model": "mal",
+   "task": "memorization",
+   "seed": 0,
+   "chunk": 4,
+   "acc": 0.0,
+   "per_sample": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "minutes": 0.021190778414408366,
+   "params": 316556
+  },
+  {
+   "model": "transformer",
+   "task": "memorization",
+   "seed": 0,
+   "chunk": 4,
+   "acc": 0.0,
+   "per_sample": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "minutes": 0.000590062141418457,
+   "params": 294176
+  },
+  {
+   "model": "mac",
+   "task": "memorization",
+   "seed": 0,
+   "chunk": 4,
+   "acc": 0.0,
+   "per_sample": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "minutes": 0.028149159749348958,
+   "params": 330034
+  }
+ ]
+}

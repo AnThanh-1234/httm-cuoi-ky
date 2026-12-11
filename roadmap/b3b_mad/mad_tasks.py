@@ -148,6 +148,18 @@ TASKS = {
     "memorization": Memorization(),
 }
 
+# Bộ v2: giữ nguyên các tác vụ truy xuất/nén, chỉnh selective_copy T=192 (gấp 12x window 16)
+# và tăng memorization lên 2.048 cặp khoá–giá trị (tránh trần 100% ở mọi mô hình, sát Bảng 10 ~81–84%).
+VOCAB_V2 = 4200
+TASKS_V2 = {
+    "compression": compression,
+    "in_context_recall": in_context_recall,
+    "noisy_recall": noisy_recall,
+    "fuzzy_recall": fuzzy_recall,
+    "selective_copy": lambda rng, B: selective_copy(rng, B, T=192, n_copy=16, n_tok=16),
+    "memorization": Memorization(n_keys=2048, seed=1234),
+}
+
 
 def to_torch(*arrs, device="cpu"):
     return [None if a is None else torch.as_tensor(a, device=device) for a in arrs]

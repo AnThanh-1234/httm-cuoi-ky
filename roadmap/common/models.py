@@ -21,7 +21,7 @@ import torch
 import torch.nn as nn
 
 from roadmap.common.layers import SWA, FullAttention, SwiGLU
-from roadmap.common.memory import MemCfg, MemoryMixer, make_neural_memory  # noqa: F401
+from roadmap.common.memory import MemCfg, MemoryMixer, add_qkv_conv, make_neural_memory  # noqa: F401
 from roadmap.common.titans_patch import disable_decay, fix_memory_params
 
 ARCHS = ("transformer", "swa", "lmm", "mal", "mag", "mac")
@@ -133,11 +133,14 @@ class MACLM(nn.Module):
             heads=cfg.n_heads, dim_head=cfg.d_model // cfg.n_heads, num_residual_streams=1,
             sliding_window_attn=True, use_flex_attn=False)
         fix_memory_params(self.net)
-        if not m.decay:
+        if (m.conv and m.conv_mode == "qkv") or not m.decay:
             from titans_pytorch import NeuralMemory
             for mod in self.net.modules():
                 if isinstance(mod, NeuralMemory):
-                    disable_decay(mod)
+                    if m.conv and m.conv_mode == "qkv":
+                        add_qkv_conv(mod, k=4)
+                    if not m.decay:
+                        disable_decay(mod)
 
     def forward(self, ids):
         return self.net(ids)

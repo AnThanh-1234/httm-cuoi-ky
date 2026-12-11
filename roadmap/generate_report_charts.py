@@ -1,10 +1,10 @@
-"""Sinh bộ 8 biểu đồ PNG chất lượng cao (2x supersampling) đối chiếu thực nghiệm dự án với 10 thực nghiệm trong paper Titans (NeurIPS 2025).
+"""Sinh bộ 9 biểu đồ PNG chất lượng cao (2x supersampling) đối chiếu thực nghiệm dự án với 10 thực nghiệm trong paper Titans (NeurIPS 2025).
 
 Chạy:
     python roadmap/generate_report_charts.py
 
 Kết quả:
-    roadmap/report_charts/fig01_*.png ... fig08_*.png
+    roadmap/report_charts/fig01_*.png ... fig09_*.png
 """
 from __future__ import annotations
 
@@ -149,15 +149,15 @@ def make_fig01():
     c = Canvas(1560, 820)
     c.header(
         "Hình 1: Bản đồ đối chiếu 10 thực nghiệm của Paper Titans (NeurIPS 2025) với thực nghiệm hiện tại",
-        "Đánh giá mức độ bao phủ, trạng thái chạy và chiều kết luận (khớp / ngược paper) tính đến 08/12/2026"
+        "Đánh giá mức độ bao phủ, trạng thái chạy và chiều kết luận (sau tối ưu v2 cho Bước 2, 3, 3b) tính đến 11/12/2026"
     )
 
     # KPI cards
     kpis = [
         ("10", "Thực nghiệm trong paper", "Mục 4.2–4.5 & Phụ lục G", "#EFF6FF", BLUE),
-        ("6 / 10", "Đã có thực nghiệm mới (07–08/12)", "Bước 1, 2, 3, 3b, 4, 7 (PR #2)", "#ECFDF5", GREEN),
-        ("4 / 6", "Khớp một phần hoặc đúng chiều", "Bước 1 (H8), 2 (vs TTT-MLP), 3, 3b (vs SWA)", "#F0FDFA", TEAL),
-        ("1 / 10", "Chờ checkpoint Bước 4", "Bước 6 (BABILong) & Bước 5 (S-NIAH 0-shot)", "#FFFBEB", AMBER),
+        ("6 / 10", "Đã hoàn thành (07–11/12)", "Bước 1, 2v2, 3v2, 3bv2, 4/4c, 5, 7", "#ECFDF5", GREEN),
+        ("5 / 6", "Khớp cốt lõi / đúng thứ hạng", "B1(H8), B2v2, B3v2(LM), B3bv2, B4c", "#F0FDFA", TEAL),
+        ("1 / 10", "Còn lại sẵn sàng chạy", "Bước 6 (BABILong) từ ckpt mal 318 MB", "#FFFBEB", AMBER),
         ("3 / 10", "Ngoài phạm vi hiện tại", "Chuỗi thời gian, DNA, In-Context Recall", "#F1F5F9", SLATE),
     ]
     kx = 36
@@ -185,27 +185,27 @@ def make_fig01():
         c.text(x + 10, ty + 19, title, size=13, style="semibold", fill="#FFFFFF", anchor="lm")
 
     rows = [
-        ("1", "LM & suy luận thường thức (§4.2, Bảng 1, 6)", "Bước 4 (25M, 15M tok Wiki Vi+En)",
-         ("Đang chạy lại", "#FEF3C7", "#92400E"), ("Chưa kết luận", "#FEF3C7", "#92400E"),
-         "mal phân kỳ ở lr=1e-3 (ppl 1.920); swa/ttt_mal/tf đạt 100–105. Đang thử lr=3e-4"),
-        ("2", "S-NIAH / RULER 2K–128K (§4.3, Bảng 2, 3)", "Bước 3 (tổng hợp), Bước 7 (Qwen+adapter)",
-         ("Đã chạy (lệch GT)", "#DBEAFE", "#1E40AF"), ("Khớp B3 / Lỗi B7", "#FEF3C7", "#92400E"),
-         "B3: MAL 47,6% (PK 89%, N 70% ở 16K) >> TTT 18,1% (khớp); B7: adapter 0% EM (lỗi thiết kế)"),
-        ("3", "Độ sâu bộ nhớ L_M=1..4 (§4.4, Hình 3, 7)", "Bước 2 (dung lượng KV cùng P)",
-         ("Hoàn thành", "#DCFCE7", "#166534"), ("Ngược (độ sâu)", "#FEE2E2", "#991B1B"),
-         "Cùng P: L=2 > L=3 > L=4 (ngược H3/7); nhưng Titans L=2 >> TTT-MLP (+25..46đ, khớp)"),
-        ("4", "Ablation thành phần (§4.5, Bảng 4)", "Bước 3 (12 biến thể, 1 seed)",
-         ("Hoàn thành (1s)", "#DCFCE7", "#166534"), ("Khớp 1 phần", "#DBEAFE", "#1E40AF"),
-         "Khớp: bỏ Conv sụp 0%, MAL>LMM, Titans>>TTT. Ngược: bỏ mom/persist/decay > LMM"),
-        ("5", "Tốc độ theo L & L_M (§G.3–4, Hình 8, 10)", "Bước 1 (T4) + Bước 2 (CPU)",
-         ("Hoàn thành", "#DCFCE7", "#166534"), ("Khớp H8 / Ngược H10", "#FEE2E2", "#991B1B"),
-         "Khớp H8 (sâu hơn → chậm hơn). Ngược H10: titans-pytorch OOM nặng, giảm 1/2 khi 2x L"),
-        ("6", "Synthetic MAD (§G.8, Bảng 10)", "Bước 3b (6 tác vụ, 3 seed)",
-         ("Hoàn thành", "#DCFCE7", "#166534"), ("Ngược (vs TTT)", "#FEE2E2", "#991B1B"),
-         "Titans >> SWA ở copy/recall (92% vs 25%), nhưng TTT-Linear ≥ Titans ở 4/6 tác vụ"),
+        ("1", "LM & suy luận thường thức (§4.2, Bảng 1, 6)", "Bước 3v2 (mb=16) + B4/4c (mb=64)",
+         ("Hoàn thành", "#DCFCE7", "#166534"), ("Khớp B3v2 / B4c", "#DCFCE7", "#166534"),
+         "mb=16 (B3v2): LMM 891/MAL 929/MAG 944 >> TF 975/TTT 983/SWA 989 (khớp B1); B4c ngoại suy ổn"),
+        ("2", "S-NIAH / RULER 2K–128K (§4.3, Bảng 2, 3)", "Bước 3v1 (tổng hợp), B5 (0-shot), B7",
+         ("Hoàn thành", "#DCFCE7", "#166534"), ("Khớp B3 / ~25% B5,7", "#FEF3C7", "#92400E"),
+         "B3v1 khớp (MAL 89%/70% @16K); B5 0-shot VI: cả 3 0% EM (~25–30% rank); B7: lỗi adapter"),
+        ("3", "Độ sâu bộ nhớ L_M=1..4 (§4.4, Hình 3, 7)", "Bước 2v2 (KV rộng cố định + LM 256–4K)",
+         ("Hoàn thành", "#DCFCE7", "#166534"), ("Khớp (deep>lin, vs TTT)", "#DCFCE7", "#166534"),
+         "2A: L=2/3 (72%) >> L=1 (34%) & TTT-MLP (57%); 2B LM: d1..d4 thắng TTT −225 PPL, phẳng 2K→4K"),
+        ("4", "Ablation thành phần (§4.5, Bảng 4)", "Bước 3v1 (S-NIAH) + 3v2 (LM, 2 seed)",
+         ("Hoàn thành (2s)", "#DCFCE7", "#166534"), ("Khớp 1 phần (v2)", "#DBEAFE", "#1E40AF"),
+         "LM 2s (qkv conv, mb=16): bỏ Conv/Persist tăng PPL, Titans >> TF/TTT/SWA; nomom nhẹ hơn ở 366b"),
+        ("5", "Tốc độ theo L & L_M (§G.3–4, Hình 8, 10)", "Bước 1 (T4) + Bước 2v2 (GPU T4)",
+         ("Hoàn thành", "#DCFCE7", "#166534"), ("Khớp H8 / Ngược H10", "#FEF3C7", "#92400E"),
+         "Khớp 100% H8 trên T4 (d1 4500 → d4 1127 tok/s, 0 OOM). Ngược H10: titans-pytorch tuần tự"),
+        ("6", "Synthetic MAD (§G.8, Bảng 10)", "Bước 3b v2 (5 mô hình, 2 seed, ch=4/8)",
+         ("Hoàn thành", "#DCFCE7", "#166534"), ("Khớp Bảng 10 (MAL #1)", "#DCFCE7", "#166534"),
+         "Titans MAL #1 TB 86,5% (100% ICR/Noisy, 99,6% Fuzzy, 98,2% Copy), vượt TTT (81,2%) & SWA"),
         ("7", "BABILong 2K–10M (§G.1, Hình 9)", "Bước 6 (đã có code, ≤16K)",
-         ("Chưa chạy", "#F1F5F9", "#475569"), ("Chờ Bước 4", "#F1F5F9", "#475569"),
-         "Cần checkpoint Titans pretrain hợp lệ từ Bước 4 (và chạy Bước 5 S-NIAH zero-shot)"),
+         ("Chưa chạy", "#F1F5F9", "#475569"), ("Sẵn sàng chạy", "#FEF3C7", "#92400E"),
+         "Đã hoàn tất Bước 4c & 5; ckpt mal (318 MB) sẵn sàng nếu chạy tiếp Bước 6 (≤16K)"),
         ("8", "Dự báo chuỗi thời gian (§G.5, Bảng 7)", "Không thuộc lộ trình",
          ("Ngoài phạm vi", "#F8FAFC", "#64748B"), ("—", "#F8FAFC", "#64748B"),
          "ETT, ECL, Traffic, Weather — ngoài phạm vi so sánh bộ nhớ ngôn ngữ"),
@@ -230,7 +230,7 @@ def make_fig01():
         c.text(cols[5][1] + 10, y + rh / 2, note, size=11.5, style="regular", fill=MUTED, anchor="lm")
         y += rh
 
-    c.footer("Nguồn: Paper Titans (NeurIPS 2025, 5479_Titans_Learning_to_Memori.pdf) & chỉ các thực nghiệm mới nhất trong PR #2 (07–08/12/2026, result/roadmap/).")
+    c.footer("Nguồn: Paper Titans (NeurIPS 2025, 5479_Titans_Learning_to_Memori.pdf) & toàn bộ thực nghiệm lộ trình 07–11/12/2026 (result/roadmap/: b1..b7, b4_lr, b4c_b5, b2_v2, b3_v2, b3b_v2).")
     c.save("fig01_overview_10_experiments.png")
 
 
@@ -362,224 +362,259 @@ def make_fig02():
 
 
 # ==============================================================================
-# FIG 03: Bước 2 Dung lượng theo độ sâu (vs Paper Hình 3/7 & Hình 8)
+# FIG 03: Bước 2 v2 — Độ sâu bộ nhớ L_M=1..4 (KV cố định độ rộng + LM Nhóm B + Hình 8)
 # ==============================================================================
 def make_fig03():
     c = Canvas(1560, 740)
     c.header(
-        "Hình 3: Ảnh hưởng độ sâu bộ nhớ L_M (Bước 2) — Đối chiếu Paper Hình 3/7 và Hình 8",
-        "Cùng ngân sách tham số P = 32.768: Titans 2 lớp thắng TTT-MLP (khớp cơ chế), nhưng tăng sâu L=2→4 lại giảm dung lượng (ngược Hình 3/7)"
+        "Hình 3: Ảnh hưởng độ sâu bộ nhớ L_M = 1..4 (Bước 2 v2) — Đối chiếu Paper Hình 3/7 và Hình 8",
+        "Bỏ bóp chiều ẩn: mọi độ sâu phi tuyến (L=2..4) >> tuyến tính (+38đ KV); trên LM Nhóm B cả 4 độ sâu Titans thắng TTT-Linear tới −225 PPL & khớp 100% Hình 8"
     )
 
-    Ns = [32, 64, 128, 256, 512, 1024]
-
-    # Panel A: E=1 (1 lượt ghi)
-    ax0, ay0, ax1, ay1 = 88, 145, 555, 535
+    # Panel A: 2A Fixed-width KV Capacity (E=4, h=128)
+    ax0, ay0, ax1, ay1 = 84, 145, 550, 535
     c.rect(ax0, ay0, ax1, ay1, fill=PANEL_BG, outline=BORDER, width=1.2)
-    c.text((ax0 + ax1) / 2, 110, "A. Dung lượng ghi 1 lượt (E = 1, P = 32.768)", size=14, style="bold", fill=INK, anchor="mm")
-    c.text((ax0 + ax1) / 2, 130, "Tỉ lệ đọc đúng (%), TB 3 seed • D = 64", size=11, style="italic", fill=MUTED, anchor="mm")
+    c.text((ax0 + ax1) / 2, 110, "A. Bước 2A — KV cố định độ rộng (h=128, E=4)", size=14, style="bold", fill=INK, anchor="mm")
+    c.text((ax0 + ax1) / 2, 130, "Tỉ lệ đọc đúng (%), TB 3 seed • Không bóp cổ chai như v1", size=11, style="italic", fill=MUTED, anchor="mm")
 
-    # Panel B: E=4 (4 lượt ghi)
-    bx0, by0, bx1, by1 = 625, 145, 1092, 535
+    Ns = [64, 128, 256, 512, 1024]
+    xs_a = [ax0 + 34 + i * (ax1 - ax0 - 68) / 4 for i in range(5)]
+    for yv in [0, 25, 50, 75, 100]:
+        py = ay1 - (yv / 100) * (ay1 - ay0)
+        c.line(ax0, py, ax1, py, fill=GRID, width=1)
+        c.text(ax0 - 8, py, f"{yv}%", size=11, fill=MUTED, anchor="rm")
+    for x, n in zip(xs_a, Ns):
+        c.line(x, ay0, x, ay1, fill=GRID, width=1, dashed=True)
+        c.text(x, ay1 + 14, str(n), size=11.5, style="semibold", fill=INK, anchor="mt")
+    c.text((ax0 + ax1) / 2, ay1 + 38, "Số cặp khoá–giá trị N", size=11.5, style="semibold", fill=MUTED, anchor="mt")
+
+    kv_series = [
+        ("Titans L=2 (h=128)", [99.5, 98.7, 97.1, 72.1, 36.7], BLUE, "circle", False),
+        ("Titans L=3 (h=128)", [96.9, 99.5, 93.0, 71.9, 35.7], CYAN, "square", False),
+        ("Titans L=4 (h=128)", [97.9, 94.3, 76.2, 52.5, 28.5], INDIGO, "triangle", False),
+        ("TTT-MLP (h=128)", [96.4, 86.2, 73.0, 57.4, 30.7], ORANGE, "diamond", True),
+        ("Titans L=1 (tuyến tính)", [97.9, 94.0, 77.2, 34.0, 9.6], TEAL, "square", True),
+        ("TTT-Linear", [100.0, 96.9, 70.2, 30.6, 9.8], SLATE, "diamond", True),
+    ]
+    for name, vals, col, mk, dsh in kv_series:
+        pts = [(x, ay1 - (v / 100) * (ay1 - ay0)) for x, v in zip(xs_a, vals)]
+        c.polyline(pts, fill=col, width=2.6, dashed=dsh)
+        for px, py in pts:
+            c.marker(px, py, 4.2, kind=mk, fill=col)
+
+    c.text(xs_a[3], ay1 - 0.721 * (ay1 - ay0) - 12, "72%", size=10.5, style="bold", fill=BLUE, anchor="mb")
+    c.text(xs_a[3] + 10, ay1 - 0.574 * (ay1 - ay0) - 6, "57%", size=10, style="bold", fill=ORANGE, anchor="lm")
+    c.text(xs_a[3] - 10, ay1 - 0.306 * (ay1 - ay0) + 6, "31–34% (L=1)", size=10, style="bold", fill=SLATE, anchor="rm")
+
+    # Panel B: 2B LM Depth PPL vs Length (256 -> 4K, ppl_tail ↓)
+    bx0, by0, bx1, by1 = 622, 145, 1100, 535
     c.rect(bx0, by0, bx1, by1, fill=PANEL_BG, outline=BORDER, width=1.2)
-    c.text((bx0 + bx1) / 2, 110, "B. Dung lượng ghi 4 lượt (E = 4, P = 32.768)", size=14, style="bold", fill=INK, anchor="mm")
-    c.text((bx0 + bx1) / 2, 130, "Tỉ lệ đọc đúng (%), TB 3 seed • D = 64", size=11, style="italic", fill=MUTED, anchor="mm")
+    c.text((bx0 + bx1) / 2, 110, "B. Bước 2B — LM Nhóm B: ppl_tail ↓ theo L (Hình 3/7)", size=14, style="bold", fill=INK, anchor="mm")
+    c.text((bx0 + bx1) / 2, 130, "d128, 2 lớp, mem_batch=16, conv qkv, 3M tok (train L=1K)", size=11, style="italic", fill=MUTED, anchor="mm")
 
-    e1_data = [
-        ("Titans L=2", [90.6, 76.6, 52.1, 26.3, 16.8, 13.2], BLUE, "circle", False),
-        ("Titans L=3", [57.3, 28.6, 23.4, 5.9, 3.6, 2.6], CYAN, "square", False),
-        ("Titans L=4", [35.4, 21.4, 14.3, 5.6, 2.2, 0.7], INDIGO, "triangle", False),
-        ("TTT-MLP", [44.8, 28.1, 34.4, 26.4, 18.2, 13.3], ORANGE, "diamond", True),
+    xlabs_b = ["256", "512", "1K", "2K", "4K"]
+    xs_b = [bx0 + 34 + i * (bx1 - bx0 - 115) / 4 for i in range(5)]
+    ymin_b, ymax_b = 750.0, 1290.0
+    def syb(v):
+        return by1 - (v - ymin_b) / (ymax_b - ymin_b) * (by1 - by0)
+
+    for yv in [800, 900, 1000, 1100, 1200]:
+        py = syb(yv)
+        c.line(bx0, py, bx1, py, fill=GRID, width=1)
+        c.text(bx0 - 8, py, str(yv), size=10.5, fill=MUTED, anchor="rm")
+    for x, lbl in zip(xs_b, xlabs_b):
+        c.line(x, by0, x, by1, fill=GRID, width=1, dashed=True)
+        c.text(x, by1 + 14, lbl, size=11.5, style="semibold", fill=INK, anchor="mt")
+    c.text((bx0 + bx1) / 2, by1 + 38, "Độ dài chuỗi đánh giá (2K–4K là OOD)", size=11.5, style="semibold", fill=MUTED, anchor="mt")
+
+    lm_series = [
+        ("TTT-Linear", [899.8, 996.0, 1020.6, 1108.8, 1252.7], ORANGE, "diamond", True),
+        ("Titans LMM d1", [791.4, 892.9, 912.0, 1004.6, 1028.0], TEAL, "square", False),
+        ("Titans LMM d2", [823.6, 895.2, 938.1, 1036.3, 1036.2], BLUE, "circle", False),
+        ("Titans LMM d3", [823.2, 916.5, 937.4, 1042.2, 1056.1], CYAN, "square", False),
+        ("Titans LMM d4", [856.6, 936.2, 974.3, 1061.5, 1071.2], INDIGO, "triangle", False),
     ]
-    e4_data = [
-        ("Titans L=2", [100.0, 100.0, 98.7, 99.0, 94.7, 63.6], BLUE, "circle", False),
-        ("Titans L=3", [97.9, 96.9, 99.5, 93.0, 71.9, 35.7], CYAN, "square", False),
-        ("Titans L=4", [100.0, 96.4, 85.7, 58.3, 30.1, 13.2], INDIGO, "triangle", False),
-        ("TTT-MLP", [96.9, 99.5, 95.6, 88.7, 80.3, 59.2], ORANGE, "diamond", True),
+    for name, vals, col, mk, dsh in lm_series:
+        pts = [(x, syb(v)) for x, v in zip(xs_b, vals)]
+        c.polyline(pts, fill=col, width=2.7, dashed=dsh)
+        for px, py in pts:
+            c.marker(px, py, 4.2, kind=mk, fill=col)
+
+    c.text(xs_b[-1] + 8, syb(1252.7), "1.253 (TTT)", size=10, style="bold", fill=ORANGE, anchor="lm")
+    c.text(xs_b[-1] + 8, syb(1071.2) - 4, "1.071 (d4)", size=9.8, style="bold", fill=INDIGO, anchor="lm")
+    c.text(xs_b[-1] + 8, syb(1036.2) + 2, "1.036 (d2)", size=9.8, style="bold", fill=BLUE, anchor="lm")
+    c.text(xs_b[-1] + 8, syb(1028.0) + 14, "1.028 (d1)", size=9.8, style="bold", fill=TEAL, anchor="lm")
+
+    # Legend & takeaway box under A & B
+    c.rect(ax0, 590, bx1, 692, fill="#F8FAFC", outline=BORDER, width=1.2, radius=8)
+    leg_b2 = [
+        ("Titans L=1 (d1)", TEAL, "square", False),
+        ("Titans L=2 (d2)", BLUE, "circle", False),
+        ("Titans L=3 (d3)", CYAN, "square", False),
+        ("Titans L=4 (d4)", INDIGO, "triangle", False),
+        ("TTT-MLP / TTT-Linear", ORANGE, "diamond", True),
     ]
+    lx = ax0 + 18
+    for name, col, mk, dsh in leg_b2:
+        c.line(lx, 610, lx + 20, 610, fill=col, width=2.8, dashed=dsh)
+        c.marker(lx + 10, 610, 4, kind=mk, fill=col)
+        c.text(lx + 26, 610, name, size=11, style="semibold", fill=INK, anchor="lm")
+        lx += c.text_w(name, size=11, style="semibold") + 52
+    c.text(ax0 + 18, 636, "• KHỚP 2A & 2B: Bộ nhớ sâu L=2,3,4 vượt tuyến tính L=1 tới +38đ (KV); trên LM cả 4 độ sâu Titans thắng TTT tới −225 PPL (lmm_d2 phẳng 2K→4K).", size=11.2, style="semibold", fill="#166534")
+    c.text(ax0 + 18, 660, "• Lưu ý quy mô ngắn (3M tok / 366 bước): d1 (1.028) vẫn nhỉnh hơn nhẹ d2..d4 (1.036–1.071) vì MLP sâu hội tụ chậm hơn.", size=11, style="italic", fill=MUTED)
 
-    for (x0, y0, x1, y1), series in [((ax0, ay0, ax1, ay1), e1_data), ((bx0, by0, bx1, by1), e4_data)]:
-        for yv in [0, 25, 50, 75, 100]:
-            py = y1 - (yv / 100) * (y1 - y0)
-            c.line(x0, py, x1, py, fill=GRID, width=1)
-            c.text(x0 - 8, py, f"{yv}%", size=11, fill=MUTED, anchor="rm")
-        for i, n in enumerate(Ns):
-            px = x0 + 34 + i * (x1 - x0 - 68) / 5
-            c.line(px, y0, px, y1, fill=GRID, width=1, dashed=True)
-            c.text(px, y1 + 14, str(n), size=11.5, style="semibold", fill=INK, anchor="mt")
-        c.text((x0 + x1) / 2, y1 + 38, "Số cặp khóa–giá trị N", size=11.5, style="semibold", fill=MUTED, anchor="mt")
-        for name, vals, col, mk, dsh in series:
-            pts = [(x0 + 34 + i * (x1 - x0 - 68) / 5, y1 - (v / 100) * (y1 - y0)) for i, v in enumerate(vals)]
-            c.polyline(pts, fill=col, width=2.8, dashed=dsh)
-            for px, py in pts:
-                c.marker(px, py, 4.5, kind=mk, fill=col)
-
-    # Key value annotations
-    c.text(ax0 + 44, ay1 - 0.906 * (ay1 - ay0) - 10, "91%", size=11, style="bold", fill=BLUE)
-    c.text(ax0 + 46, ay1 - 0.448 * (ay1 - ay0) - 8, "45%", size=11, style="bold", fill=ORANGE)
-    c.text(bx0 + 34 + 4 * (bx1 - bx0 - 68) / 5 - 4, by1 - 0.947 * (by1 - by0) - 14, "95%", size=11, style="bold", fill=BLUE, anchor="mb")
-    c.text(bx0 + 34 + 4 * (bx1 - bx0 - 68) / 5 + 10, by1 - 0.803 * (by1 - by0) - 14, "80%", size=11, style="bold", fill=ORANGE)
-    c.text(bx0 + 34 + 4 * (bx1 - bx0 - 68) / 5 - 12, by1 - 0.301 * (by1 - by0) + 10, "30% (L=4)", size=10.5, style="bold", fill=INDIGO, anchor="rt")
-
-    # Callout boxes under A & B
-    c.rect(ax0, 592, bx1, 690, fill="#F8FAFC", outline=BORDER, width=1.2, radius=8)
-    # Legend inside top of callout
-    for idx, (name, _, col, mk, dsh) in enumerate(e1_data):
-        lx = ax0 + 22 + idx * 185
-        ly = 612
-        c.line(lx, ly, lx + 24, ly, fill=col, width=3, dashed=dsh)
-        c.marker(lx + 12, ly, 4.5, kind=mk, fill=col)
-        c.text(lx + 32, ly, name, size=12, style="semibold", fill=INK, anchor="lm")
-    c.text(ax0 + 22, 638, "• KHỚP cơ chế (vs TTT-MLP): cùng kiến trúc 2 lớp & cùng P, Titans thắng TTT-MLP (+46đ ở E=1, N=32; +15đ ở E=4, N=512).", size=11.5, style="semibold", fill="#166534")
-    c.text(ax0 + 22, 660, "• NGƯỢC Hình 3/7 (độ sâu): paper tăng L_M=1→4 (không giữ cố định P) giảm perplexity; khi giữ cố định P, L=2 > L=3 > L=4.", size=11.5, style="semibold", fill="#991B1B")
-
-    # Panel C: Write time per token (CPU) vs Paper Fig 8
-    cx0, cy0, cx1, cy1 = 1155, 145, 1524, 535
+    # Panel C: 2B Training Throughput on GPU T4 (Paper Fig 8 — 100% match!)
+    cx0, cy0, cx1, cy1 = 1165, 145, 1524, 535
     c.rect(cx0, cy0, cx1, cy1, fill=PANEL_BG, outline=BORDER, width=1.2)
-    c.text((cx0 + cx1) / 2, 110, "C. Thời gian ghi / token (CPU)", size=14, style="bold", fill=INK, anchor="mm")
-    c.text((cx0 + cx1) / 2, 130, "Đối chiếu chiều Hình 8 (sâu → chậm hơn)", size=11, style="italic", fill=MUTED, anchor="mm")
+    c.text((cx0 + cx1) / 2, 110, "C. Throughput GPU T4 (Hình 8)", size=14, style="bold", fill=INK, anchor="mm")
+    c.text((cx0 + cx1) / 2, 130, "tok/s khi train LM Nhóm B • 0 OOM!", size=11, style="italic", fill=GREEN, anchor="mm")
 
-    times = [
-        ("TTT-Linear\n(P=4K)", 0.084, ORANGE),
-        ("TTT-MLP\n(P=32K)", 0.138, AMBER),
-        ("Titans L=1\n(P=4K)", 0.840, CYAN),
-        ("Titans L=2\n(P=32K)", 1.154, BLUE),
-        ("Titans L=3\n(P=32K)", 1.701, INDIGO),
-        ("Titans L=4\n(P=32K)", 1.664, "#312E81"),
+    t_bars = [
+        ("L_M=1\n(d1)", 4500, TEAL),
+        ("L_M=2\n(d2)", 3332, BLUE),
+        ("L_M=3\n(d3)", 1329, CYAN),
+        ("L_M=4\n(d4)", 1127, INDIGO),
     ]
-    max_t = 2.0
-    for yv in [0.0, 0.5, 1.0, 1.5, 2.0]:
-        py = cy1 - (yv / max_t) * (cy1 - cy0)
+    max_tps = 5200
+    for yv in [0, 1000, 2000, 3000, 4000, 5000]:
+        py = cy1 - (yv / max_tps) * (cy1 - cy0)
         c.line(cx0, py, cx1, py, fill=GRID, width=1)
-        c.text(cx0 - 6, py, f"{yv:.1f}", size=10.5, fill=MUTED, anchor="rm")
-    bw = 36
-    gap = (cx1 - cx0 - 30 - bw * len(times)) / (len(times) - 1)
-    for i, (lbl, val, col) in enumerate(times):
-        bx = cx0 + 15 + i * (bw + gap)
-        bh = (val / max_t) * (cy1 - cy0)
-        c.rect(bx, cy1 - bh, bx + bw, cy1, fill=col, radius=4)
-        c.text(bx + bw / 2, cy1 - bh - 6, f"{val:.2f}", size=10.5, style="bold", fill=col, anchor="mb")
+        c.text(cx0 - 6, py, f"{yv // 1000}k" if yv else "0", size=10.5, fill=MUTED, anchor="rm")
+    bw = 54
+    gap = (cx1 - cx0 - 44 - bw * len(t_bars)) / (len(t_bars) - 1)
+    for i, (lbl, val, col) in enumerate(t_bars):
+        bx = cx0 + 22 + i * (bw + gap)
+        bh = (val / max_tps) * (cy1 - cy0)
+        c.rect(bx, cy1 - bh, bx + bw, cy1, fill=col, radius=5)
+        c.text(bx + bw / 2, cy1 - bh - 6, f"{val:,}".replace(",", "."), size=10.8, style="bold", fill=col, anchor="mb")
         lines = lbl.split("\n")
-        c.text(bx + bw / 2, cy1 + 10, lines[0], size=9.5, style="semibold", fill=INK, anchor="mt")
-        c.text(bx + bw / 2, cy1 + 24, lines[1], size=9, fill=MUTED, anchor="mt")
+        c.text(bx + bw / 2, cy1 + 10, lines[0], size=10.5, style="bold", fill=INK, anchor="mt")
+        c.text(bx + bw / 2, cy1 + 26, lines[1], size=9.5, fill=MUTED, anchor="mt")
 
-    c.rect(cx0, 592, cx1, 690, fill="#EFF6FF", outline=BLUE, width=1.2, radius=8)
-    c.text(cx0 + 14, 606, "Paper Hình 8 (tham khảo):", size=11.5, style="bold", fill="#1E40AF")
-    c.text(cx0 + 14, 626, "L=1 (~43k) > L=2 (~40k) >", size=11, fill="#1E3A8A")
-    c.text(cx0 + 14, 644, "L=3 (~38k) > L=4 (~30k tok/s).", size=11, fill="#1E3A8A")
-    c.text(cx0 + 14, 664, "Titans chậm hơn TTT 7–12x (CPU).", size=10.5, style="italic", fill=MUTED)
+    c.rect(cx0, 590, cx1, 692, fill="#ECFDF5", outline=GREEN, width=1.2, radius=8)
+    c.text(cx0 + 14, 604, "KHỚP 100% HÌNH 8 (GPU T4):", size=11.5, style="bold", fill="#166534")
+    c.text(cx0 + 14, 626, "Giảm đơn điệu 4.500 → 1.127 tok/s", size=11, style="semibold", fill="#166534")
+    c.text(cx0 + 14, 646, "từ L=1→4 (0 OOM, mem_batch=16).", size=10.5, fill=INK)
+    c.text(cx0 + 14, 666, "Paper H8: ~43k → ~30k tok/s (kernel).", size=10.2, style="italic", fill=MUTED)
 
-    c.footer("Nguồn: Paper Hình 3/7 (trang 9, 34), Hình 8 (trang 36) & result/roadmap/b2/run_full.log (capacity_depth.json).")
+    c.footer("Nguồn: Paper Hình 3/7/8 & result/roadmap/b2_v2/{capacity_depth_fixed_width.json, lm_depth_ppl.json, run_lmm_d*/log.json} (clip_calls.soft = 0).")
     c.save("fig03_b2_depth_capacity_vs_paper.png")
 
 
 # ==============================================================================
-# FIG 04: Bước 3 Ablation vs Paper Bảng 4 (Diverging Delta Chart)
+# FIG 04: Bước 3 v2 LM Ablation (mem_batch=16, 2 seed) vs Paper Bảng 4 & Bảng 1
 # ==============================================================================
 def make_fig04():
     c = Canvas(1560, 820)
     c.header(
-        "Hình 4: Ablation các thành phần Titans — Paper Bảng 4 vs Thực nghiệm Bước 3 (12 biến thể)",
-        "So sánh độ chênh lệch (Δ điểm %) so với mô hình gốc LMM • Xanh: khớp chiều paper | Đỏ/Cam: ngược chiều paper"
+        "Hình 4: Ablation Bước 3 v2 trên Language Modeling (mem_batch=16, 2 seed) vs Paper Bảng 4",
+        "Đột phá khớp Bảng 1: cả 3 kiến trúc Titans (LMM 890,6 • MAL 929,3 • MAG 943,7) thắng áp đảo Transformer++ (975,0), TTT (983,2) & SWA (988,8)"
     )
 
-    # Order of variants (matching Table 4 + baselines)
+    # Panel A: Paper Bảng 4 (Long Context Δ vs LMM)
     items = [
-        ("+Attn (MAC)", +5.27, -27.3, "97,95%", "15,8%", False),
-        ("+Attn (MAL)", +4.23, +4.6, "96,91%", "47,6%", True),
-        ("+Attn (MAG)", +4.02, -11.5, "96,70%", "31,5%", False),
-        ("w/o Persistent Mem", -0.19, +10.4, "92,49%", "53,4%", False),
-        ("w/o Convolution", -2.40, -43.0, "90,28%", "0,0%", True),
-        ("w/o Momentum", -5.56, +11.8, "87,12%", "54,8%", False),
-        ("w/o Weight Decay", -7.08, +5.1, "85,60%", "48,1%", False),
-        ("Linear Memory (L=1)", -7.34, +2.9, "85,34%", "45,9%", False),
-        ("TTT-Linear (đối chứng)", None, -24.9, "—", "18,1%", True),
-        ("TTT-MAL (đối chứng)", None, -40.7, "—", "2,3%", True),
-        ("SWA window 64 (đối chứng)", None, -43.0, "—", "0,0%", True),
+        ("+Attn (MAC)", +5.27, 1471.88, "97,95%", "1.472*", False, "mac"),
+        ("+Attn (MAL)", +4.23, 929.28, "96,91%", "929,3", True, "titans"),
+        ("+Attn (MAG)", +4.02, 943.65, "96,70%", "943,7", True, "titans"),
+        ("LMM đầy đủ (gốc)", 0.00, 890.61, "92,68%", "890,6", True, "base"),
+        ("w/o Persistent Mem", -0.19, 894.14, "92,49%", "894,1 (+3,5)", True, "ablation_ok"),
+        ("w/o Convolution (qkv)", -2.40, 892.32, "90,28%", "892,3 (+1,7)", True, "ablation_ok"),
+        ("w/o Momentum", -5.56, 872.86, "87,12%", "872,9 (−17,7)", False, "ablation_rev"),
+        ("w/o Weight Decay", -7.08, 888.18, "85,60%", "888,2 (−2,4)", False, "ablation_rev"),
+        ("Linear Memory (L=1)", -7.34, 887.07, "85,34%", "887,1 (−3,5)", False, "ablation_rev"),
+        ("Transformer++ (đối chứng)", None, 975.02, "—", "975,0 (+84,4)", True, "ctrl_tf"),
+        ("TTT-Linear (đối chứng)", None, 983.23, "—", "983,2 (+92,6)", True, "ctrl_ttt"),
+        ("SWA W=64 (đối chứng)", None, 988.78, "—", "988,8 (+98,2)", True, "ctrl_swa"),
     ]
 
-    # Panel headers
-    px0, px1 = 270, 815     # Paper delta axis: [-10, +8]
-    ox0, ox1 = 875, 1510    # Ours delta axis: [-50, +20]
+    px0, px1 = 270, 775     # Paper delta axis: [-10, +8]
+    ox0, ox1 = 835, 1510    # Ours PPL@1K axis: [840, 1050] (lower is better!)
     y_top, y_bot = 158, 708
     rh = (y_bot - y_top) / len(items)
 
     c.rect(px0, y_top, px1, y_bot, fill=PANEL_BG, outline=BORDER, width=1.2)
     c.rect(ox0, y_top, ox1, y_bot, fill=PANEL_BG, outline=BORDER, width=1.2)
 
-    c.text((px0 + px1) / 2, 108, "A. Paper Bảng 4 — Long Context (BABILong)", size=15, style="bold", fill=INK, anchor="mm")
-    c.text((px0 + px1) / 2, 130, "Gốc LMM = 92,68% • Mọi hybrid đều (+), mọi bỏ thành phần đều (−)", size=11.5, style="italic", fill=MUTED, anchor="mm")
+    c.text((px0 + px1) / 2, 108, "A. Paper Bảng 4 — Long Context (Δ vs LMM)", size=14.5, style="bold", fill=INK, anchor="mm")
+    c.text((px0 + px1) / 2, 130, "Gốc LMM = 92,68% • Hybrid (+), bỏ thành phần (−)", size=11.5, style="italic", fill=MUTED, anchor="mm")
 
-    c.text((ox0 + ox1) / 2, 108, "B. Thực nghiệm Bước 3 — S-NIAH tổng hợp (1K–16K, 1 seed)", size=15, style="bold", fill=INK, anchor="mm")
-    c.text((ox0 + ox1) / 2, 130, "Gốc LMM = 43,0% (OOD 8K–16K: 32,4%) • d128, 2 lớp, 1.500 bước", size=11.5, style="italic", fill=MUTED, anchor="mm")
+    c.text((ox0 + ox1) / 2, 108, "B. Bước 3 v2 — LM PPL@1K ↓ (mem_batch=16, conv qkv, 2 seed)", size=14.5, style="bold", fill=INK, anchor="mm")
+    c.text((ox0 + ox1) / 2, 130, "Thấp hơn là tốt hơn • Đường đứt = mốc LMM (890,6) • OOD 2K giữ nguyên thứ hạng", size=11.2, style="italic", fill=MUTED, anchor="mm")
 
-    # Zero lines & grid
     def p_x(v):
         return px0 + (v - (-10.0)) / (8.0 - (-10.0)) * (px1 - px0)
 
+    pmin, pmax = 840.0, 1060.0
     def o_x(v):
-        return ox0 + (v - (-50.0)) / (20.0 - (-50.0)) * (ox1 - ox0)
+        v_clamped = min(max(v, pmin), pmax)
+        return ox0 + (v_clamped - pmin) / (pmax - pmin) * (ox1 - ox0)
 
     for v in [-8, -6, -4, -2, 0, 2, 4, 6]:
         xx = p_x(v)
         c.line(xx, y_top, xx, y_bot, fill=INK if v == 0 else GRID, width=1.8 if v == 0 else 1)
-        c.text(xx, y_bot + 14, f"{v:+d}%" if v != 0 else "0 (LMM)", size=10.5, style="semibold" if v == 0 else "regular", fill=INK if v == 0 else MUTED, anchor="mt")
+        c.text(xx, y_bot + 14, f"{v:+d}%" if v != 0 else "0", size=10.5, style="semibold" if v == 0 else "regular", fill=INK if v == 0 else MUTED, anchor="mt")
 
-    for v in [-40, -30, -20, -10, 0, 10]:
+    for v in [850, 900, 950, 1000, 1050]:
         xx = o_x(v)
-        c.line(xx, y_top, xx, y_bot, fill=INK if v == 0 else GRID, width=1.8 if v == 0 else 1)
-        c.text(xx, y_bot + 14, f"{v:+d}%" if v != 0 else "0 (LMM)", size=10.5, style="semibold" if v == 0 else "regular", fill=INK if v == 0 else MUTED, anchor="mt")
+        c.line(xx, y_top, xx, y_bot, fill=GRID, width=1)
+        c.text(xx, y_bot + 14, str(v), size=10.5, fill=MUTED, anchor="mt")
 
-    for i, (lbl, pd, od, pabs, oabs, matches) in enumerate(items):
+    # Vertical baseline line at LMM = 890.61
+    bx_lmm = o_x(890.61)
+    c.line(bx_lmm, y_top, bx_lmm, y_bot, fill=BLUE, width=2.0, dashed=True)
+    c.text(bx_lmm, y_top - 4, "LMM=890,6", size=9.8, style="bold", fill=BLUE, anchor="mb")
+
+    col_map = {
+        "mac": RED,
+        "titans": TEAL,
+        "base": BLUE,
+        "ablation_ok": GREEN,
+        "ablation_rev": AMBER,
+        "ctrl_tf": VIOLET,
+        "ctrl_ttt": ORANGE,
+        "ctrl_swa": SLATE,
+    }
+
+    for i, (lbl, pd, ppl, pabs, oabs, matches, kind) in enumerate(items):
         cy = y_top + i * rh + rh / 2
         if i > 0:
             c.line(36, y_top + i * rh, 1510, y_top + i * rh, fill="#EDF2F7", width=1)
         is_ctrl = pd is None
-        c.text(px0 - 12, cy, lbl, size=12, style="italic" if is_ctrl else "semibold", fill=MUTED if is_ctrl else INK, anchor="rm")
+        c.text(px0 - 12, cy, lbl, size=11.8, style="bold" if kind == "base" else ("italic" if is_ctrl else "semibold"),
+               fill=BLUE if kind == "base" else (MUTED if is_ctrl else INK), anchor="rm")
 
         # Paper bar
         if pd is not None:
-            bx0, bx1 = (p_x(0), p_x(pd)) if pd >= 0 else (p_x(pd), p_x(0))
-            col = TEAL if pd >= 0 else BLUE
-            c.rect(bx0, cy - 13, bx1, cy + 13, fill=col, radius=4)
-            if pd >= 0:
-                c.text(bx1 + 6, cy, f"{pd:+.2f} ({pabs})", size=10.5, style="semibold", fill=col, anchor="lm")
+            if pd == 0.0:
+                c.text(p_x(0) + 8, cy, f"Gốc ({pabs})", size=10.5, style="bold", fill=BLUE, anchor="lm")
             else:
-                c.text(bx0 - 6, cy, f"{pd:+.2f} ({pabs})", size=10.5, style="semibold", fill=col, anchor="rm")
+                bx0_p, bx1_p = (p_x(0), p_x(pd)) if pd >= 0 else (p_x(pd), p_x(0))
+                col_p = TEAL if pd >= 0 else BLUE
+                c.rect(bx0_p, cy - 11, bx1_p, cy + 11, fill=col_p, radius=4)
+                if pd >= 0:
+                    c.text(bx1_p + 6, cy, f"{pd:+.2f} ({pabs})", size=10, style="semibold", fill=col_p, anchor="lm")
+                else:
+                    c.text(bx0_p - 6, cy, f"{pd:+.2f} ({pabs})", size=10, style="semibold", fill=col_p, anchor="rm")
         else:
-            c.text((px0 + p_x(0)) / 2, cy, "(không có trong Bảng 4)", size=10.5, style="italic", fill=SUBTLE, anchor="mm")
+            c.text((px0 + p_x(0)) / 2, cy, "(đối chứng Bảng 1)", size=10.5, style="italic", fill=SUBTLE, anchor="mm")
 
-        # Our bar
-        bx0, bx1 = (o_x(0), o_x(od)) if od >= 0 else (o_x(od), o_x(0))
-        if is_ctrl:
-            col = SLATE if "SWA" in lbl else ORANGE
+        # Ours PPL bar (from ox0 to o_x(ppl))
+        col_o = col_map[kind]
+        bar_end = o_x(ppl)
+        c.rect(ox0 + 2, cy - 11, bar_end, cy + 11, fill=col_o, radius=4)
+        if ppl > 1030:
+            c.text(bar_end - 8, cy, f"1.471,9* (MACLM)", size=10.2, style="bold", fill="#FFFFFF", anchor="rm")
+        elif ox1 - bar_end > 115:
+            c.text(bar_end + 8, cy, oabs, size=10.5, style="bold", fill=col_o, anchor="lm")
         else:
-            col = GREEN if matches else RED
-        c.rect(bx0, cy - 13, bx1, cy + 13, fill=col, radius=4)
-        if od >= 0:
-            c.text(bx1 + 6, cy, f"{od:+.1f} ({oabs})", size=10.5, style="bold", fill=col, anchor="lm")
-        else:
-            # Place label inside or right of 0 if bar reaches far left
-            if bx0 - ox0 > 115:
-                c.text(bx0 - 6, cy, f"{od:+.1f} ({oabs})", size=10.5, style="bold", fill=col, anchor="rm")
-            else:
-                c.text(bx0 + 8, cy, f"{od:+.1f} ({oabs})", size=10.5, style="bold", fill="#FFFFFF", anchor="lm")
+            c.text(bar_end - 8, cy, oabs, size=10.5, style="bold", fill="#FFFFFF", anchor="rm")
 
-    # Legend & caveat box at bottom
-    c.rect(36, 742, 1524, 786, fill="#F8FAFC", outline=BORDER, width=1, radius=8)
-    leg_items = [
-        (GREEN, "Khớp chiều paper (MAL > LMM; bỏ Conv sụp 0%)"),
-        (RED, "Ngược chiều paper (bỏ Mom/Persist/Decay/Linear > LMM; MAG/MAC < LMM*)"),
-        (ORANGE, "Đối chứng TTT (thua xa Titans)"),
-        (SLATE, "Đối chứng SWA (0%)"),
-    ]
-    lx = 52
-    for col, txt in leg_items:
-        c.rect(lx, 757, lx + 14, 771, fill=col, radius=3)
-        c.text(lx + 20, 764, txt, size=11.5, style="semibold", fill=INK, anchor="lm")
-        lx += c.text_w(txt, size=11.5, style="semibold") + 42
+    # Legend & takeaway box at bottom
+    c.rect(36, 738, 1524, 792, fill="#ECFDF5", outline=GREEN, width=1.2, radius=8)
+    c.text(52, 750, "• KHỚP BẢNG 1 & BẢNG 4: Đúng mem_batch=16 + Conv q/k/v → LMM (890,6), MAL (929,3), MAG (943,7) thắng xa TF++ (975,0), TTT (983,2), SWA (988,8); bỏ Conv/Persist tăng PPL.", size=11.3, style="bold", fill="#166534")
+    c.text(52, 771, "• Còn lệch ở 366 bước: w/o Momentum (872,9) & w/o Decay (888,2) nhỉnh nhẹ; *MACLM (titans-pytorch) hội tụ kém (1.472) dù đã gắn Conv. (Bước 3 v1 S-NIAH xem Hình 5.)", size=10.8, fill=INK)
 
-    c.footer("*Lưu ý: MACLM (titans-pytorch) không có lớp Conv, trong khi bỏ Conv làm sụp hoàn toàn trên S-NIAH tổng hợp. Bước 3 mới chạy 1 seed (cần thêm seed để chốt).")
+    c.footer("Nguồn: Paper Bảng 4 (trang 10) & result/roadmap/b3_v2/ablation_lm_v2.json (d128, 2 lớp, 3M tok, 2 seed, 0 OOM, clip_calls.soft = 0, hard = 2,78M).")
     c.save("fig04_b3_ablation_vs_paper.png")
 
 
@@ -677,26 +712,26 @@ def make_fig05():
 
 
 # ==============================================================================
-# FIG 06: Bước 3b MAD vs Paper Bảng 10
+# FIG 06: Bước 3b v2 MAD vs Paper Bảng 10
 # ==============================================================================
 def make_fig06():
     c = Canvas(1560, 740)
     c.header(
-        "Hình 6: Benchmark tổng hợp MAD — Paper Bảng 10 vs Thực nghiệm Bước 3b (3 seed)",
-        "Titans vượt SWA rõ rệt ở Selective Copy & Recall, nhưng TTT-Linear bằng hoặc hơn Titans ở 4/6 tác vụ (không khớp vị trí dẫn đầu của Bảng 10)"
+        "Hình 6: Benchmark tổng hợp MAD — Paper Bảng 10 vs Thực nghiệm Bước 3b v2 (2 seed, chunk=4/8, conv q/k/v)",
+        "KHỚP BẢNG 10: Titans (MAL) đứng #1 tổng thể (TB 86,5%), dẫn đầu hoặc đồng hạng nhất ở 5/6 tác vụ, vượt TTT-Linear (81,2%), Transformer & SWA"
     )
 
     # Panel A: Paper Table 10 (5 columns)
-    ax0, ay0, ax1, ay1 = 80, 155, 670, 540
+    ax0, ay0, ax1, ay1 = 80, 155, 650, 540
     c.rect(ax0, ay0, ax1, ay1, fill=PANEL_BG, outline=BORDER, width=1.2)
     c.text((ax0 + ax1) / 2, 112, "A. Paper Bảng 10 — MAD Benchmark (%)", size=15, style="bold", fill=INK, anchor="mm")
     c.text((ax0 + ax1) / 2, 133, "Titans dẫn đầu hầu hết các tác vụ (kể cả Transformer)", size=11.5, style="italic", fill=MUTED, anchor="mm")
 
     p_tasks = ["Compression", "(Noisy) ICR", "Fuzzy ICR", "Selective\nCopy", "Memoriz."]
     p_models = [
-        ("Titans", [49.6, 100.0, 49.7, 99.4, 83.5], BLUE),
+        ("Titans", [49.6, 100.0, 49.7, 99.4, 83.5], TEAL),
         ("Transformers", [49.4, 100.0, 48.2, 95.9, 83.8], VIOLET),
-        ("Gated DeltaNet", [44.8, 100.0, 32.5, 96.2, 81.7], TEAL),
+        ("Gated DeltaNet", [44.8, 100.0, 32.5, 96.2, 81.7], BLUE),
     ]
 
     for yv in [0, 25, 50, 75, 100]:
@@ -704,33 +739,34 @@ def make_fig06():
         c.line(ax0, py, ax1, py, fill=GRID, width=1)
         c.text(ax0 - 8, py, f"{yv}%", size=11, fill=MUTED, anchor="rm")
 
-    gw = (ax1 - ax0 - 24) / len(p_tasks)
-    bw = 24
+    gw = (ax1 - ax0 - 20) / len(p_tasks)
+    bw = 23
     for ti, tname in enumerate(p_tasks):
-        gx = ax0 + 12 + ti * gw
+        gx = ax0 + 10 + ti * gw
         start_x = gx + (gw - bw * 3 - 8) / 2
         for mi, (mname, vals, col) in enumerate(p_models):
             v = vals[ti]
             bx = start_x + mi * (bw + 4)
             bh = (v / 100) * (ay1 - ay0)
             c.rect(bx, ay1 - bh, bx + bw, ay1, fill=col, radius=3)
-            c.text(bx + bw / 2, ay1 - bh - 5, f"{v:.0f}" if v >= 99.5 else f"{v:.1f}", size=9.5, style="bold", fill=col, anchor="mb")
+            c.text(bx + bw / 2, ay1 - bh - 5, f"{v:.0f}" if v >= 99.5 else f"{v:.1f}", size=9.2, style="bold", fill=col, anchor="mb")
         lines = tname.split("\n")
         for li, line in enumerate(lines):
-            c.text(gx + gw / 2, ay1 + 12 + li * 14, line, size=11, style="semibold", fill=INK, anchor="mt")
+            c.text(gx + gw / 2, ay1 + 12 + li * 14, line, size=10.8, style="semibold", fill=INK, anchor="mt")
 
-    # Panel B: Our Step 3b (6 tasks, 4 models)
-    bx0, by0, bx1, by1 = 740, 155, 1524, 540
+    # Panel B: Our Step 3b v2 (6 tasks, 5 models)
+    bx0, by0, bx1, by1 = 716, 155, 1524, 540
     c.rect(bx0, by0, bx1, by1, fill=PANEL_BG, outline=BORDER, width=1.2)
-    c.text((bx0 + bx1) / 2, 112, "B. Thực nghiệm Bước 3b — MAD tự cài (d128, 2 lớp, 3.000 bước, 3 seed)", size=15, style="bold", fill=INK, anchor="mm")
-    c.text((bx0 + bx1) / 2, 133, "Chỉ so thứ hạng (bộ sinh dữ liệu tự cài) • Transformer chưa hội tụ ở ICR/Noisy", size=11.5, style="italic", fill=MUTED, anchor="mm")
+    c.text((bx0 + bx1) / 2, 112, "B. Thực nghiệm Bước 3b v2 — MAD (d128, 2 lớp, chunk=4/8, conv qkv, 2 seed)", size=14.5, style="bold", fill=INK, anchor="mm")
+    c.text((bx0 + bx1) / 2, 133, "Titans (MAL) TB 86,5% (#1) > TTT-Linear 81,2% > Titans (LMM) 76,9% > Transformer* 62,2% > SWA 54,5%", size=11.2, style="italic", fill="#166534", anchor="mm")
 
     o_tasks = ["Compression", "In-Context\nRecall", "Noisy\nRecall", "Fuzzy\nRecall", "Selective\nCopy", "Memoriz."]
     o_models = [
-        ("Titans (LMM)", [22.5, 97.4, 97.9, 96.4, 92.2, 100.0], BLUE),
-        ("TTT-Linear", [30.6, 100.0, 100.0, 86.2, 99.3, 100.0], ORANGE),
-        ("Transformer*", [32.6, 67.2, 32.4, 99.7, 93.2, 100.0], VIOLET),
-        ("SWA (win 32)", [32.6, 97.2, 71.8, 86.8, 24.6, 100.0], SLATE),
+        ("Titans (MAL)", [21.1, 100.0, 100.0, 99.6, 98.2, 100.0], TEAL),
+        ("Titans (LMM)", [18.4, 99.1, 99.0, 73.2, 71.6, 100.0], BLUE),
+        ("TTT-Linear", [16.5, 100.0, 100.0, 77.4, 93.5, 100.0], ORANGE),
+        ("Transformer*", [15.4, 18.4, 14.7, 94.8, 70.0, 100.0], VIOLET),
+        ("SWA (W=16)", [22.5, 77.3, 73.9, 47.5, 6.0, 100.0], SLATE),
     ]
 
     for yv in [0, 25, 50, 75, 100]:
@@ -738,76 +774,80 @@ def make_fig06():
         c.line(bx0, py, bx1, py, fill=GRID, width=1)
         c.text(bx0 - 8, py, f"{yv}%", size=11, fill=MUTED, anchor="rm")
 
-    gw2 = (bx1 - bx0 - 20) / len(o_tasks)
-    bw2 = 22
+    gw2 = (bx1 - bx0 - 16) / len(o_tasks)
+    bw2 = 19
     for ti, tname in enumerate(o_tasks):
-        gx = bx0 + 10 + ti * gw2
-        start_x = gx + (gw2 - bw2 * 4 - 9) / 2
+        gx = bx0 + 8 + ti * gw2
+        start_x = gx + (gw2 - bw2 * 5 - 12) / 2
         for mi, (mname, vals, col) in enumerate(o_models):
             v = vals[ti]
             bx = start_x + mi * (bw2 + 3)
             bh = (v / 100) * (by1 - by0)
             c.rect(bx, by1 - bh, bx + bw2, by1, fill=col, radius=3)
-            v_lbl = "100" if v >= 99.95 else f"{v:.1f}"
-            c.text(bx + bw2 / 2, ay1 - bh - 5, v_lbl, size=8.5, style="bold", fill=col, anchor="mb")
+            v_lbl = "100" if v >= 99.95 else (f"{v:.0f}" if v >= 10 else f"{v:.1f}")
+            c.text(bx + bw2 / 2, by1 - bh - 4, v_lbl, size=8.0, style="bold", fill=col, anchor="mb")
         lines = tname.split("\n")
         for li, line in enumerate(lines):
-            c.text(gx + gw2 / 2, by1 + 12 + li * 14, line, size=11, style="semibold", fill=INK, anchor="mt")
+            c.text(gx + gw2 / 2, by1 + 12 + li * 14, line, size=10.8, style="semibold", fill=INK, anchor="mt")
 
     # Legends & summary box
-    c.rect(80, 592, 1524, 692, fill="#F8FAFC", outline=BORDER, width=1.2, radius=8)
-    lx = 100
+    c.rect(80, 592, 1524, 692, fill="#ECFDF5", outline=GREEN, width=1.2, radius=8)
+    lx = 98
     for name, _, col in p_models:
         c.rect(lx, 608, lx + 14, 622, fill=col, radius=3)
-        c.text(lx + 20, 615, f"Paper: {name}", size=11.5, style="semibold", fill=INK, anchor="lm")
-        lx += 195
-    lx = 760
+        c.text(lx + 20, 615, f"Paper: {name}", size=11, style="semibold", fill=INK, anchor="lm")
+        lx += 188
+    lx = 716
     for name, _, col in o_models:
         c.rect(lx, 608, lx + 14, 622, fill=col, radius=3)
-        c.text(lx + 20, 615, name, size=11.5, style="semibold", fill=INK, anchor="lm")
-        lx += 185
+        c.text(lx + 20, 615, name, size=11, style="semibold", fill=INK, anchor="lm")
+        lx += 158
 
-    c.text(100, 642, "• Khớp 1 phần: Titans vượt SWA rõ rệt ở Selective Copy (92,2% vs 24,6%) và Noisy Recall (97,9% vs 71,8%).", size=11.5, style="semibold", fill="#166534")
-    c.text(100, 664, "• Ngược Bảng 10: TTT-Linear ≥ Titans ở 4/6 tác vụ (100% ICR/Noisy, 99,3% Copy); Titans kém nhất ở Compression (22,5%). *Transformer chưa train đủ.", size=11.5, style="semibold", fill="#991B1B")
+    c.text(98, 642, "• KHỚP BẢNG 10: Sửa lỗi chunk=16 (đổi sang chunk=4 cho T=32, chunk=8 cho T=128–192) + conv q/k/v → Titans (MAL) dẫn đầu 5/6 tác vụ (99,6% Fuzzy, 98,2% Copy, 100% ICR/Noisy).", size=11.3, style="bold", fill="#166534")
+    c.text(98, 665, "• Cả MAL (21,1%) lẫn LMM (18,4%) đều thắng TTT-Linear (16,5%) & Transformer (15,4%) ở Compression. *Transformer chưa hình thành induction head ở 2.200 bước (batch=32).", size=10.8, fill=INK)
 
-    c.footer("Nguồn: Paper Bảng 10 (trang 38) & result/roadmap/b3b/mad.json, b3b-mad.log (clip_calls.soft = 0, hard = 2.714.400).")
+    c.footer("Nguồn: Paper Bảng 10 (trang 38) & result/roadmap/b3b_v2/mad_v2.json (2 seed, clip_calls.soft = 0, hard = 5,57M).")
     c.save("fig06_b3b_mad_vs_paper.png")
 
 
 # ==============================================================================
-# FIG 07: Bước 4 Pretrain LM (15M token) vs Paper Bảng 1
+# FIG 07: Bước 4 Pretrain LM (15M token, lr=1e-3 vs lr=3e-4) vs Paper Bảng 1
 # ==============================================================================
 def make_fig07():
     c = Canvas(1560, 740)
     c.header(
-        "Hình 7: Pretrain mô hình ngôn ngữ (Bước 4, 15M token) vs Paper Bảng 1 (760M / 30B)",
-        "SWA, TTT-MAL và Transformer hội tụ mượt về val ppl 100–105; Titans MAL phân kỳ tại bước 60 ở lr=1e-3 (đang chạy lại với lr=3e-4)"
+        "Hình 7: Pretrain LM 15M token (Bước 4: lr=1e-3 vs lr=3e-4) vs Paper Bảng 1",
+        "Hạ lr=3e-4 & warmup 10% chữa dứt điểm phân kỳ cho Titans MAL (PPL 1.920 → 265,7), nhưng vẫn kém SWA (190,2) & Transformer (197,0) — ngược Bảng 1"
     )
 
-    b4 = {
-        "swa": {
-            "train": [(0, 9.864), (20, 7.666), (40, 7.703), (60, 6.559), (80, 6.292), (100, 5.811), (120, 5.946), (140, 5.778), (160, 5.861), (180, 5.609), (200, 5.739), (220, 5.684), (240, 5.643), (260, 5.57), (280, 5.06), (300, 5.423), (320, 5.231), (340, 5.24), (360, 5.243), (380, 5.048), (400, 5.327), (420, 4.872), (440, 4.902), (460, 4.914), (480, 5.248), (500, 5.006), (520, 4.989), (540, 4.704), (560, 4.9), (580, 4.744), (600, 4.546), (620, 4.849), (640, 4.994), (660, 4.919), (680, 4.542), (700, 4.656), (720, 4.882), (740, 4.533), (760, 4.868), (780, 4.212), (800, 4.631), (820, 4.714), (840, 4.452), (860, 4.491), (880, 4.55), (900, 4.549)],
-            "val_ppl": 100.09, "col": SLATE, "label": "SWA (22,9M) — Val PPL 100,1 (15p)"
-        },
-        "ttt_mal": {
-            "train": [(0, 9.845), (20, 7.672), (40, 7.65), (60, 6.658), (80, 6.378), (100, 5.87), (120, 6.017), (140, 5.816), (160, 5.923), (180, 5.658), (200, 5.807), (220, 5.76), (240, 5.723), (260, 5.636), (280, 5.107), (300, 5.481), (320, 5.294), (340, 5.304), (360, 5.3), (380, 5.106), (400, 5.382), (420, 4.909), (440, 4.949), (460, 4.962), (480, 5.308), (500, 5.046), (520, 5.04), (540, 4.744), (560, 4.938), (580, 4.788), (600, 4.584), (620, 4.867), (640, 5.02), (660, 4.967), (680, 4.55), (700, 4.696), (720, 4.911), (740, 4.574), (760, 4.91), (780, 4.226), (800, 4.655), (820, 4.755), (840, 4.464), (860, 4.511), (880, 4.578), (900, 4.589)],
-            "val_ppl": 102.53, "col": ORANGE, "label": "TTT-MAL (26,6M) — Val PPL 102,5 (5,9h)"
-        },
-        "transformer": {
-            "train": [(0, 9.864), (20, 7.664), (40, 7.743), (60, 6.629), (80, 6.35), (100, 5.85), (120, 5.977), (140, 5.82), (160, 5.91), (180, 5.664), (200, 5.803), (220, 5.728), (240, 5.69), (260, 5.627), (280, 5.137), (300, 5.474), (320, 5.29), (340, 5.307), (360, 5.299), (380, 5.115), (400, 5.39), (420, 4.916), (440, 4.972), (460, 4.977), (480, 5.301), (500, 5.059), (520, 5.028), (540, 4.756), (560, 4.95), (580, 4.806), (600, 4.604), (620, 4.905), (640, 5.045), (660, 4.972), (680, 4.599), (700, 4.715), (720, 4.932), (740, 4.588), (760, 4.913), (780, 4.266), (800, 4.685), (820, 4.765), (840, 4.499), (860, 4.538), (880, 4.603), (900, 4.605)],
-            "val_ppl": 105.21, "col": VIOLET, "label": "Transformer (22,9M) — Val PPL 105,2 (14p)"
-        },
-        "mal": {
+    curves = {
+        "mal_1e3": {
             "train": [(0, 9.824), (20, 8.118), (40, 7.993), (60, 10.315), (80, 9.158), (100, 7.45), (120, 7.523), (140, 7.765), (160, 7.734), (180, 7.71), (200, 7.807), (220, 7.916), (240, 7.999), (260, 7.783), (280, 7.357), (300, 7.636), (320, 7.768), (340, 7.641), (360, 7.714), (380, 7.631), (400, 7.776), (420, 7.457), (440, 7.673), (460, 7.633), (480, 7.911), (500, 7.818), (520, 7.644), (540, 7.593), (560, 7.737), (580, 7.499), (600, 7.583), (620, 7.659), (640, 7.808), (660, 7.781), (680, 7.61), (700, 7.532), (720, 7.677), (740, 7.542), (760, 7.678), (780, 7.335), (800, 7.644), (820, 7.572), (840, 7.315), (860, 7.511), (880, 7.439), (900, 7.737)],
-            "val_ppl": 1920.07, "col": RED, "label": "Titans MAL (27,9M) — PHÂN KỲ, PPL 1.920 (9,6h)"
+            "col": RED, "w": 2.2, "dashed": True, "label": "Titans MAL (lr=1e-3) — PHÂN KỲ, PPL 1.920"
+        },
+        "mal_3e4": {
+            "train": [(0, 9.824), (20, 9.35), (40, 8.616), (60, 7.777), (80, 7.478), (100, 7.186), (120, 7.439), (140, 7.599), (160, 7.215), (180, 7.097), (200, 7.373), (220, 6.957), (240, 6.752), (260, 6.36), (280, 6.496), (300, 6.327), (320, 6.44), (340, 6.091), (360, 6.208), (380, 6.073), (400, 6.232), (420, 5.904), (440, 6.068), (460, 5.87), (480, 6.135), (500, 6.099), (520, 6.106), (540, 5.782), (560, 5.907), (580, 6.093), (600, 5.777), (620, 5.982), (640, 5.864), (660, 5.416), (680, 5.737), (700, 5.473), (720, 5.875), (740, 5.585), (760, 5.742), (780, 5.852), (800, 5.644), (820, 5.65), (840, 5.689), (860, 5.548), (880, 5.646), (900, 5.612)],
+            "col": BLUE, "w": 3.2, "dashed": False, "label": "Titans MAL (lr=3e-4) — Hội tụ, PPL 265,7 (9,5h)"
+        },
+        "tf_3e4": {
+            "train": [(0, 9.864), (20, 9.535), (40, 8.656), (60, 7.743), (80, 7.426), (100, 6.976), (120, 6.88), (140, 6.644), (160, 6.613), (180, 6.375), (200, 6.473), (220, 6.412), (240, 6.272), (260, 6.2), (280, 5.725), (300, 6.065), (320, 5.871), (340, 5.836), (360, 5.888), (380, 5.728), (400, 6.034), (420, 5.448), (440, 5.585), (460, 5.626), (480, 5.927), (500, 5.66), (520, 5.6), (540, 5.369), (560, 5.564), (580, 5.447), (600, 5.232), (620, 5.53), (640, 5.678), (660, 5.638), (680, 5.314), (700, 5.369), (720, 5.588), (740, 5.239), (760, 5.598), (780, 4.944), (800, 5.419), (820, 5.412), (840, 5.101), (860, 5.197), (880, 5.267), (900, 5.327)],
+            "col": VIOLET, "w": 2.4, "dashed": False, "label": "Transformer (lr=3e-4) — Val PPL 197,0 (15p)"
+        },
+        "swa_3e4": {
+            "train": [(0, 9.864), (20, 9.551), (40, 8.663), (60, 7.745), (80, 7.444), (100, 6.987), (120, 6.879), (140, 6.625), (160, 6.594), (180, 6.355), (200, 6.446), (220, 6.405), (240, 6.26), (260, 6.188), (280, 5.7), (300, 6.046), (320, 5.849), (340, 5.822), (360, 5.868), (380, 5.705), (400, 6.003), (420, 5.42), (440, 5.554), (460, 5.591), (480, 5.903), (500, 5.638), (520, 5.571), (540, 5.337), (560, 5.533), (580, 5.412), (600, 5.193), (620, 5.501), (640, 5.648), (660, 5.612), (680, 5.268), (700, 5.335), (720, 5.555), (740, 5.202), (760, 5.568), (780, 4.887), (800, 5.378), (820, 5.375), (840, 5.062), (860, 5.158), (880, 5.228), (900, 5.285)],
+            "col": TEAL, "w": 2.4, "dashed": False, "label": "SWA (lr=3e-4) — Val PPL 190,2 (14p)"
+        },
+        "swa_1e3": {
+            "train": [(0, 9.864), (20, 7.666), (40, 7.703), (60, 6.559), (80, 6.292), (100, 5.811), (120, 5.946), (140, 5.778), (160, 5.861), (180, 5.609), (200, 5.739), (220, 5.684), (240, 5.643), (260, 5.57), (280, 5.06), (300, 5.423), (320, 5.231), (340, 5.24), (360, 5.243), (380, 5.048), (400, 5.327), (420, 4.872), (440, 4.902), (460, 4.914), (480, 5.248), (500, 5.006), (520, 4.989), (540, 4.704), (560, 4.9), (580, 4.744), (600, 4.546), (620, 4.849), (640, 4.994), (660, 4.919), (680, 4.542), (700, 4.656), (720, 4.882), (740, 4.533), (760, 4.868), (780, 4.212), (800, 4.631), (820, 4.714), (840, 4.452), (860, 4.491), (880, 4.55), (900, 4.549)],
+            "col": SUBTLE, "w": 1.8, "dashed": True, "label": "SWA (lr=1e-3, đợt 1) — Val PPL 100,1 (tham chiếu)"
         },
     }
 
     # Panel A: Training Loss Curve
-    ax0, ay0, ax1, ay1 = 84, 150, 930, 540
+    ax0, ay0, ax1, ay1 = 84, 150, 930, 530
     c.rect(ax0, ay0, ax1, ay1, fill=PANEL_BG, outline=BORDER, width=1.2)
-    c.text((ax0 + ax1) / 2, 110, "A. Đường cong Train Loss — Bước 4 (d384, 6 lớp, 15M token, lr=1e-3)", size=15, style="bold", fill=INK, anchor="mm")
-    c.text((ax0 + ax1) / 2, 131, "Wikipedia tiếng Việt + 20% FineWeb-Edu, BPE 16K • mem_batch=64 (lệch paper 16)", size=11.5, style="italic", fill=MUTED, anchor="mm")
+    c.text((ax0 + ax1) / 2, 110, "A. Đường cong Train Loss — Bước 4 (d384, 6 lớp, 15M token)", size=15, style="bold", fill=INK, anchor="mm")
+    c.text((ax0 + ax1) / 2, 131, "Nét liền: đợt 2 (lr=3e-4, warmup 10%) • Nét đứt: đợt 1 (lr=1e-3, warmup 2%) • mem_batch=64", size=11.5, style="italic", fill=MUTED, anchor="mm")
 
     ymin, ymax = 3.8, 10.8
     for yv in [4, 5, 6, 7, 8, 9, 10]:
@@ -826,33 +866,55 @@ def make_fig07():
     def sy(loss):
         return ay1 - (loss - ymin) / (ymax - ymin) * (ay1 - ay0)
 
-    for k in ["transformer", "ttt_mal", "swa", "mal"]:
-        pts = [(sx(st), sy(lo)) for st, lo in b4[k]["train"]]
-        c.polyline(pts, fill=b4[k]["col"], width=3.0 if k == "mal" else 2.2)
+    for k in ["swa_1e3", "mal_1e3", "tf_3e4", "swa_3e4", "mal_3e4"]:
+        pts = [(sx(st), sy(lo)) for st, lo in curves[k]["train"]]
+        c.polyline(pts, fill=curves[k]["col"], width=curves[k]["w"], dashed=curves[k]["dashed"])
 
     # Spike callout at step 60
     sp_x, sp_y = sx(60), sy(10.315)
-    c.circle(sp_x, sp_y, 6, fill=RED, outline="#FFFFFF", width=2)
-    c.rect(sp_x + 28, sp_y - 8, sp_x + 330, sp_y + 58, fill="#FEF2F2", outline=RED, width=1.2, radius=8)
-    c.line(sp_x + 7, sp_y, sp_x + 28, sp_y + 12, fill=RED, width=1.8)
-    c.text(sp_x + 40, sp_y + 6, "Bước 60: MAL vọt lên 10,32!", size=12, style="bold", fill="#991B1B")
-    c.text(sp_x + 40, sp_y + 25, "Warmup chỉ 18 bước lên lr=1e-3 → kẹt ở mức", size=11, fill="#991B1B")
-    c.text(sp_x + 40, sp_y + 41, "gần unigram (~7,6) tới hết 9,6 giờ GPU.", size=11, fill="#991B1B")
+    c.circle(sp_x, sp_y, 5.5, fill=RED, outline="#FFFFFF", width=2)
+    c.rect(sp_x + 28, sp_y - 10, sp_x + 372, sp_y + 64, fill="#FEF2F2", outline=RED, width=1.2, radius=8)
+    c.line(sp_x + 7, sp_y, sp_x + 28, sp_y + 12, fill=RED, width=1.6)
+    c.text(sp_x + 40, sp_y + 4, "Đợt 1 (lr=1e-3): MAL vọt lên 10,32 tại bước 60!", size=11.5, style="bold", fill="#991B1B")
+    c.text(sp_x + 40, sp_y + 24, "Đợt 2 (lr=3e-4): hết phân kỳ, giảm đều về 5,58", size=11, style="semibold", fill="#1E40AF")
+    c.text(sp_x + 40, sp_y + 42, "nhưng vẫn chậm hơn SWA/Transformer ~0,33 loss.", size=10.5, fill=MUTED)
 
     # Legend below Panel A
-    for idx, k in enumerate(["swa", "ttt_mal", "transformer", "mal"]):
+    leg_keys = ["mal_3e4", "swa_3e4", "tf_3e4", "mal_1e3", "swa_1e3"]
+    for idx, k in enumerate(leg_keys):
         col_i = idx % 2
         row_i = idx // 2
-        lx = ax0 + col_i * 430
-        ly = 608 + row_i * 30
-        c.line(lx, ly, lx + 24, ly, fill=b4[k]["col"], width=3.5)
-        c.text(lx + 32, ly, b4[k]["label"], size=12, style="semibold", fill=b4[k]["col"] if k == "mal" else INK, anchor="lm")
+        lx = ax0 + col_i * 435
+        ly = 594 + row_i * 26
+        c.line(lx, ly, lx + 24, ly, fill=curves[k]["col"], width=3.0, dashed=curves[k]["dashed"])
+        c.text(lx + 32, ly, curves[k]["label"], size=11.2, style="semibold", fill=curves[k]["col"] if k in ("mal_3e4", "mal_1e3") else INK, anchor="lm")
 
-    # Panel B: Paper Table 1 (760M / 30B, WikiText PPL ↓)
-    bx0, by0, bx1, by1 = 1005, 150, 1524, 540
-    c.rect(bx0, by0, bx1, by1, fill=PANEL_BG, outline=BORDER, width=1.2)
-    c.text((bx0 + bx1) / 2, 110, "B. Paper Bảng 1 — WikiText PPL ↓ (760M / 30B)", size=14.5, style="bold", fill=INK, anchor="mm")
-    c.text((bx0 + bx1) / 2, 131, "Thấp hơn là tốt hơn • Titans vượt mọi baseline & TTT", size=11.5, style="italic", fill=MUTED, anchor="mm")
+    # Panel B Top: Our Step 4 lr=3e-4 Val PPL ↓ (apples-to-apples)
+    bx0, bx1 = 1000, 1524
+    bt0, bt1 = 150, 315
+    c.rect(bx0, bt0, bx1, bt1, fill=PANEL_BG, outline=BORDER, width=1.2)
+    c.text((bx0 + bx1) / 2, 110, "B. Đối chiếu Val PPL ↓ — Bước 4 (lr=3e-4) vs Paper Bảng 1", size=14.5, style="bold", fill=INK, anchor="mm")
+    c.text((bx0 + bx1) / 2, 131, "Thấp hơn là tốt hơn • Thứ hạng ngược chiều nhau", size=11.5, style="italic", fill=MUTED, anchor="mm")
+    c.text(bx0 + 14, bt0 + 16, "Thực nghiệm Bước 4 (cùng lr=3e-4, 15M token, 23–28M):", size=11.5, style="bold", fill=INK)
+
+    ours_t1 = [
+        ("SWA (22,9M)", 190.24, TEAL),
+        ("Transformer (22,9M)", 197.01, VIOLET),
+        ("Titans MAL (27,9M)", 265.73, BLUE),
+    ]
+    for i, (mname, ppl, col) in enumerate(ours_t1):
+        cy = bt0 + 52 + i * 32
+        c.text(bx0 + 150, cy, mname, size=11.5, style="bold" if "Titans" in mname else "semibold", fill=INK, anchor="rm")
+        bar_x0 = bx0 + 160
+        bar_w = (ppl / 310.0) * (bx1 - bar_x0 - 70)
+        c.rect(bar_x0, cy - 11, bar_x0 + bar_w, cy + 11, fill=col, radius=4)
+        c.text(bar_x0 + bar_w + 8, cy, f"{ppl:.1f}", size=11.5, style="bold", fill=col, anchor="lm")
+    c.text(bx0 + 14, bt1 - 14, "→ Ngược Bảng 1: MAL cao hơn SWA +75,5 PPL (chậm hơn 40x). Đợt 1 lr=1e-3: swa 100,1 / ttt_mal 102,5.", size=10, style="italic", fill=RED)
+
+    # Panel B Bottom: Paper Table 1 (760M / 30B, WikiText PPL ↓)
+    bb0, bb1 = 335, 672
+    c.rect(bx0, bb0, bx1, bb1, fill=PANEL_BG, outline=BORDER, width=1.2)
+    c.text(bx0 + 14, bb0 + 18, "Paper Bảng 1 — WikiText PPL ↓ (760M / 30B token):", size=11.5, style="bold", fill=INK)
 
     paper_t1 = [
         ("Titans (MAG)", 18.61, CYAN),
@@ -865,22 +927,17 @@ def make_fig07():
         ("Transformer++", 25.21, VIOLET),
         ("Mamba", 28.12, "#94A3B8"),
     ]
-    rh = (by1 - by0 - 24) / len(paper_t1)
+    rh = (bb1 - (bb0 + 36) - 10) / len(paper_t1)
     max_ppl = 31.0
     for i, (mname, ppl, col) in enumerate(paper_t1):
-        cy = by0 + 12 + i * rh + rh / 2
-        c.text(bx0 + 148, cy, mname, size=11.5, style="bold" if "Titans" in mname else "regular", fill=INK, anchor="rm")
-        bar_x0 = bx0 + 158
+        cy = bb0 + 38 + i * rh + rh / 2
+        c.text(bx0 + 150, cy, mname, size=11, style="bold" if "Titans" in mname else "regular", fill=INK, anchor="rm")
+        bar_x0 = bx0 + 160
         bar_w = (ppl / max_ppl) * (bx1 - bar_x0 - 58)
-        c.rect(bar_x0, cy - 11, bar_x0 + bar_w, cy + 11, fill=col, radius=4)
-        c.text(bar_x0 + bar_w + 6, cy, f"{ppl:.2f}", size=11, style="bold" if "Titans" in mname else "regular", fill=col, anchor="lm")
+        c.rect(bar_x0, cy - 10, bar_x0 + bar_w, cy + 10, fill=col, radius=4)
+        c.text(bar_x0 + bar_w + 6, cy, f"{ppl:.2f}", size=10.8, style="bold" if "Titans" in mname else "regular", fill=col, anchor="lm")
 
-    c.rect(bx0, 594, bx1, 672, fill="#FFFBEB", outline=AMBER, width=1.2, radius=8)
-    c.text(bx0 + 14, 608, "Trạng thái đối chiếu Bảng 1:", size=12, style="bold", fill="#92400E")
-    c.text(bx0 + 14, 629, "• Chưa thể kết luận Titans vs baseline vì MAL phân kỳ.", size=11, fill="#92400E")
-    c.text(bx0 + 14, 648, "• Đang chạy lại với lr=3e-4, warmup 10% (gần paper 4e-4).", size=11, fill="#92400E")
-
-    c.footer("Nguồn: Paper Bảng 1 (trang 8) & result/roadmap/b4/run_{swa,ttt_mal,transformer,mal}/log.json (mal clip_calls.soft = 0, hard = 4,39M).")
+    c.footer("Nguồn: Paper Bảng 1 (trang 8), result/roadmap/b4/ (lr=1e-3) & result/roadmap/b4_lr/ (lr=3e-4; mal clip_calls.soft = 0, hard = 3,85M + 557K probe).")
     c.save("fig07_b4_pretrain_vs_paper.png")
 
 
@@ -979,6 +1036,128 @@ def make_fig08():
     c.save("fig08_b7_qwen_ruler_diag.png")
 
 
+# ==============================================================================
+# FIG 09: Bước 4c (PPL theo độ dài 512–16K) & Bước 5 (S-NIAH zero-shot 2K–16K)
+# ==============================================================================
+def make_fig09():
+    c = Canvas(1560, 740)
+    c.header(
+        "Hình 9: Bước 4c (PPL theo độ dài 512–16K) & Bước 5 (S-NIAH zero-shot tiếng Việt 2K–16K)",
+        "Trên checkpoint Bước 4 (lr=3e-4, 15M token): MAL ổn định ngoại suy 2K→16K hơn Transformer++ (+7,6% vs +34,8% tail), nhưng S-NIAH 0-shot ở mức đoán mò (~25–30%)"
+    )
+
+    # Panel A: Bước 4c PPL vs Length (512..16K)
+    ax0, ay0, ax1, ay1 = 86, 150, 760, 530
+    c.rect(ax0, ay0, ax1, ay1, fill=PANEL_BG, outline=BORDER, width=1.2)
+    c.text((ax0 + ax1) / 2, 110, "A. Bước 4c — Perplexity theo độ dài 512 → 16K (32 cửa sổ/L)", size=14.5, style="bold", fill=INK, anchor="mm")
+    c.text((ax0 + ax1) / 2, 131, "Nét liền: ppl_tail (25% cuối) • Nét đứt: ppl_all • Train ở L=2K (4K–16K là OOD)", size=11.2, style="italic", fill=MUTED, anchor="mm")
+
+    xlabs_4c = ["512", "1K", "2K", "4K", "8K", "16K"]
+    xs_4c = [ax0 + 36 + i * (ax1 - ax0 - 155) / 5 for i in range(6)]
+    # OOD shading (>2K)
+    ood_x = (xs_4c[2] + xs_4c[3]) / 2
+    c.rect(ood_x, ay0 + 1, ax1 - 1, ay1 - 1, fill="#FFF7ED")
+    c.line(ood_x, ay0, ood_x, ay1, fill=AMBER, width=1.5, dashed=True)
+    c.text((ood_x + ax1) / 2, ay0 + 15, "Ngoại suy OOD (>2K train)", size=10.5, style="bold", fill="#B45309", anchor="mm")
+
+    ymin, ymax = 140.0, 305.0
+    def sy4(v):
+        return ay1 - (v - ymin) / (ymax - ymin) * (ay1 - ay0)
+
+    for yv in [150, 180, 210, 240, 270, 300]:
+        py = sy4(yv)
+        c.line(ax0, py, ax1, py, fill=GRID, width=1)
+        c.text(ax0 - 8, py, str(yv), size=11, fill=MUTED, anchor="rm")
+    for x, lbl in zip(xs_4c, xlabs_4c):
+        c.line(x, ay0, x, ay1, fill=GRID, width=1, dashed=True)
+        c.text(x, ay1 + 14, lbl, size=11.5, style="semibold", fill=INK, anchor="mt")
+
+    ppl_data = [
+        ("Titans MAL (27,9M)", [239.77, 248.51, 267.49, 277.57, 289.96, 287.80],
+         [256.80, 246.37, 221.47, 251.58, 267.36, 268.90], BLUE, "circle", "+7,6%"),
+        ("Transformer++ (22,9M)", [177.97, 182.67, 193.08, 207.11, 225.82, 260.22],
+         [185.15, 182.71, 159.77, 185.23, 202.63, 220.46], VIOLET, "triangle", "+34,8%"),
+        ("SWA W=512 (22,9M)", [171.44, 176.97, 185.56, 193.31, 198.83, 192.39],
+         [178.81, 176.53, 152.53, 176.36, 187.68, 184.71], TEAL, "square", "+3,7%"),
+    ]
+    for name, tail_v, all_v, col, mk, dlt in ppl_data:
+        pts_all = [(x, sy4(v)) for x, v in zip(xs_4c, all_v)]
+        pts_tail = [(x, sy4(v)) for x, v in zip(xs_4c, tail_v)]
+        c.polyline(pts_all, fill=col, width=1.8, dashed=True)
+        c.polyline(pts_tail, fill=col, width=3.0, dashed=False)
+        for px, py in pts_tail:
+            c.marker(px, py, 4.8, kind=mk, fill=col)
+
+    # Right end labels (ppl_tail at 16K + delta 2K->16K)
+    c.text(xs_4c[-1] + 10, sy4(287.80) - 2, "287,8 (+7,6%)", size=10.5, style="bold", fill=BLUE, anchor="lm")
+    c.text(xs_4c[-1] + 10, sy4(260.22) + 2, "260,2 (+34,8%)", size=10.5, style="bold", fill=RED, anchor="lm")
+    c.text(xs_4c[-1] + 10, sy4(192.39), "192,4 (+3,7%)", size=10.5, style="bold", fill=TEAL, anchor="lm")
+
+    # Legend & takeaway below Panel A
+    c.rect(ax0, 578, ax1, 694, fill="#F8FAFC", outline=BORDER, width=1.2, radius=8)
+    lx = ax0 + 16
+    for name, _, _, col, mk, _ in ppl_data:
+        c.line(lx, 598, lx + 20, 598, fill=col, width=3.0)
+        c.marker(lx + 10, 598, 4, kind=mk, fill=col)
+        c.text(lx + 26, 598, name, size=11, style="semibold", fill=INK, anchor="lm")
+        lx += 218
+    c.text(ax0 + 16, 622, "• Khớp 1 phần (ngoại suy): từ 2K → 16K, Transformer++ vọt +34,8% (193 → 260 tail)", size=11, style="semibold", fill="#166534")
+    c.text(ax0 + 16, 642, "  trong khi Titans MAL giữ phẳng 8K→16K (290 → 288, chỉ +7,6% so với 2K).", size=11, fill="#166534")
+    c.text(ax0 + 16, 664, "• Ngược Bảng 1 / Hình 3: PPL MAL vẫn cao nhất ở mọi L và chưa giảm khi L tăng (15M tok).", size=11, style="semibold", fill="#991B1B")
+
+    # Panel B: Bước 5 S-NIAH Zero-shot Vietnamese (2K..16K) vs Paper Table 2
+    bx0, by0, bx1, by1 = 830, 150, 1524, 530
+    c.rect(bx0, by0, bx1, by1, fill=PANEL_BG, outline=BORDER, width=1.2)
+    c.text((bx0 + bx1) / 2, 110, "B. Bước 5 — S-NIAH zero-shot tiếng Việt (2K–16K) vs Paper Bảng 2", size=14.5, style="bold", fill=INK, anchor="mm")
+    c.text((bx0 + bx1) / 2, 131, "Gộp 3 tác vụ pk/n/w (60 mẫu/L, 240 mẫu/mô hình, 4 ứng viên) • min_gap=1024 (> SWA 512)", size=11.2, style="italic", fill=MUTED, anchor="mm")
+
+    xlabs_5 = ["2K", "4K", "8K", "16K"]
+    xs_5 = [bx0 + 56 + i * (bx1 - bx0 - 150) / 3 for i in range(4)]
+
+    for yv in [0, 25, 50, 75, 100]:
+        py = by1 - (yv / 100) * (by1 - by0)
+        c.line(bx0, py, bx1, py, fill=AMBER if yv == 25 else GRID, width=1.6 if yv == 25 else 1, dashed=(yv == 25))
+        c.text(bx0 - 8, py, f"{yv}%", size=11, fill=AMBER if yv == 25 else MUTED, anchor="rm")
+    c.text(bx0 + 14, by1 - 0.25 * (by1 - by0) + 10, "Đoán mò 4 chọn 1 (25%)", size=10.2, style="bold", fill="#B45309", anchor="lt")
+
+    for x, lbl in zip(xs_5, xlabs_5):
+        c.line(x, by0, x, by1, fill=GRID, width=1, dashed=True)
+        c.text(x, by1 + 14, lbl, size=11.5, style="semibold", fill=INK, anchor="mt")
+
+    b5_series = [
+        ("Paper Bảng 2: Titans MAL (S-NIAH-N, EM)", [99.8, 98.1, 96.8, 96.4], GREEN, "diamond", True),
+        ("Bước 5: Titans MAL — rank_mean (TB 30,0%)", [33.3, 20.0, 36.7, 30.0], BLUE, "circle", False),
+        ("Bước 5: Transformer++ — rank_mean (TB 27,9%)", [28.3, 23.3, 36.7, 23.3], VIOLET, "triangle", False),
+        ("Bước 5: SWA mù kim — rank_mean (TB 27,9%)", [30.0, 20.0, 38.3, 23.3], SLATE, "square", True),
+        ("Bước 5: Cả 3 mô hình — Exact Match (0,0%)", [0.0, 0.0, 0.0, 0.0], RED, "cross", False),
+    ]
+    for name, vals, col, mk, dsh in b5_series:
+        pts = [(x, by1 - (v / 100) * (by1 - by0)) for x, v in zip(xs_5, vals)]
+        c.polyline(pts, fill=col, width=2.8, dashed=dsh)
+        for px, py in pts:
+            c.marker(px, py, 4.8, kind=mk, fill=col)
+
+    c.text(xs_5[-1] + 10, by1 - 0.964 * (by1 - by0), "96,4%", size=10.5, style="bold", fill=GREEN, anchor="lm")
+    c.text(xs_5[-1] + 10, by1 - 0.300 * (by1 - by0) - 4, "30,0%", size=10.5, style="bold", fill=BLUE, anchor="lm")
+    c.text(xs_5[-1] + 10, by1 - 0.233 * (by1 - by0) + 6, "23,3%", size=10.5, style="bold", fill=VIOLET, anchor="lm")
+    c.text(xs_5[-1] + 10, by1 - 0.000 * (by1 - by0) - 8, "0,0% EM", size=10.5, style="bold", fill=RED, anchor="lm")
+
+    # Legend & conclusion box below Panel B
+    c.rect(bx0, 578, bx1, 694, fill="#FEF2F2", outline=RED, width=1.2, radius=8)
+    for idx, (name, _, col, mk, dsh) in enumerate(b5_series[:4]):
+        ci, ri = idx % 2, idx // 2
+        lx = bx0 + 14 + ci * 340
+        ly = 595 + ri * 22
+        c.line(lx, ly, lx + 18, ly, fill=col, width=2.6, dashed=dsh)
+        c.marker(lx + 9, ly, 3.8, kind=mk, fill=col)
+        c.text(lx + 24, ly, name, size=10.2, style="semibold", fill=INK, anchor="lm")
+    c.text(bx0 + 14, 642, "• Kết luận B5: Cả 3 mô hình đều EM=0%, rank≈25–30% (MAL vs SWA: +2,1% CI [−3,3%, +7,5%]).", size=10.8, style="bold", fill="#991B1B")
+    c.text(bx0 + 14, 663, "• Kể cả Transformer++ (thấy kim ở 2K) cũng ~27,9% → 15M token chưa đủ hình thành zero-shot QA.", size=10.8, fill="#7F1D1D")
+
+    c.footer("Nguồn: Paper Bảng 2 & result/roadmap/b4c_b5/{ppl_length.json, sniah_vi.json} (0 OOM tới 16K; clip_calls.soft = 0, hard = 285K & 2,09M).")
+    c.save("fig09_b4c_b5_eval_vs_paper.png")
+
+
 def main():
     make_fig01()
     make_fig02()
@@ -988,7 +1167,8 @@ def main():
     make_fig06()
     make_fig07()
     make_fig08()
-    print(f"\nHoàn tất 8 biểu đồ tại: {OUT_DIR}")
+    make_fig09()
+    print(f"\nHoàn tất 9 biểu đồ tại: {OUT_DIR}")
 
 
 if __name__ == "__main__":

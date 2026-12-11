@@ -1,0 +1,337 @@
+[{"stream_name":"stderr","time":7.508205841,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.5082459870000005,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.508249979,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.508252468,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.09024227,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.090271076,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.090275695,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.090279378,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":29.546624116,"data":"torch 2.11.0+cu130 | GPU: Tesla T4\n"}
+,{"stream_name":"stdout","time":29.668524593,"data":"Writing /kaggle/working/code/roadmap/__init__.py\n"}
+,{"stream_name":"stdout","time":29.681419368,"data":"Writing /kaggle/working/code/roadmap/common/__init__.py\n"}
+,{"stream_name":"stdout","time":29.695475698,"data":"Writing /kaggle/working/code/roadmap/common/env.py\n"}
+,{"stream_name":"stdout","time":29.709776017,"data":"Writing /kaggle/working/code/roadmap/common/titans_patch.py\n"}
+,{"stream_name":"stdout","time":29.723176109,"data":"Writing /kaggle/working/code/roadmap/common/stats.py\n"}
+,{"stream_name":"stdout","time":29.738720672,"data":"Writing /kaggle/working/code/roadmap/common/layers.py\n"}
+,{"stream_name":"stdout","time":29.753745283,"data":"Writing /kaggle/working/code/roadmap/common/memory.py\n"}
+,{"stream_name":"stdout","time":29.771556738,"data":"Writing /kaggle/working/code/roadmap/common/models.py\n"}
+,{"stream_name":"stdout","time":29.786486074,"data":"Writing /kaggle/working/code/roadmap/common/train_utils.py\n"}
+,{"stream_name":"stdout","time":29.802786404,"data":"Writing /kaggle/working/code/web/reference/ttt_core.py\n"}
+,{"stream_name":"stdout","time":29.818973685,"data":"Writing /kaggle/working/code/roadmap/b4_pretrain/prepare_data.py\n"}
+,{"stream_name":"stdout","time":29.836855693,"data":"Writing /kaggle/working/code/roadmap/b4_pretrain/pretrain.py\n"}
+,{"stream_name":"stdout","time":29.853304678,"data":"Writing /kaggle/working/code/roadmap/b4_pretrain/eval_ppl_length.py\n"}
+,{"stream_name":"stdout","time":29.871997786,"data":"Writing /kaggle/working/code/roadmap/b3_ablation/ablation_lm.py\n"}
+,{"stream_name":"stdout","time":30.070092489,"data":"dữ liệu: /kaggle/input/datasets/thanh70kg/titans-b4-wiki-vi-en ['long_val.bin', 'long_val.json', 'meta.json', 'tokenizer.json', 'train.bin', 'val.bin']\n"}
+,{"stream_name":"stdout","time":30.092788214,"data":"\u003e\u003e\u003e roadmap.b4_pretrain.prepare_data --smoke\n"}
+,{"stream_name":"stdout","time":34.037887141,"data":"train tokenizer trên 200 tài liệu đầu…\n"}
+,{"stream_name":"stdout","time":34.422025868,"data":"\n"}
+,{"stream_name":"stdout","time":34.424147027,"data":"\n"}
+,{"stream_name":"stdout","time":34.425550466,"data":"\n"}
+,{"stream_name":"stdout","time":35.487369622,"data":"{\"source\": \"synthetic\", \"mix_en_frac\": 0.0, \"vocab\": 340, \"eos\": 1, \"pad\": 0, \"docs\": 512, \"train_tokens\": 718343, \"val_tokens\": 79459, \"long_val_docs\": 32, \"long_val_tokens\": 68178, \"long_min\": 1024}\n"}
+,{"stream_name":"stdout","time":38.402817541,"data":"mã thoát 0 | 0.1 phút\n"}
+,{"stream_name":"stdout","time":38.402882531,"data":"\n"}
+,{"stream_name":"stdout","time":38.427307794,"data":"\u003e\u003e\u003e roadmap.b3_ablation.ablation_lm --smoke\n"}
+,{"stream_name":"stdout","time":44.901153883,"data":"  [lmm            s0] bước    0/4 loss=5.899 ppl=364.6 | 238 tok/s\n"}
+,{"stream_name":"stdout","time":45.185585086,"data":"  [lmm            s0] bước    1/4 loss=5.955 ppl=385.6 | 421 tok/s\n"}
+,{"stream_name":"stdout","time":45.467090387,"data":"  [lmm            s0] bước    2/4 loss=5.968 ppl=390.6 | 566 tok/s\n"}
+,{"stream_name":"stdout","time":45.759886638,"data":"  [lmm            s0] bước    3/4 loss=5.880 ppl=357.6 | 681 tok/s\n"}
+,{"stream_name":"stdout","time":45.897326689,"data":"    [eval] lmm            s0 L=  128 ppl= 369.49 ppl_tail= 345.32 (long_docs)\n"}
+,{"stream_name":"stdout","time":46.146038213,"data":"    [eval] lmm            s0 L=  256 ppl= 368.67 ppl_tail= 370.08 (long_docs)\n"}
+,{"stream_name":"stdout","time":46.147904532,"data":"đã ghi /kaggle/working/ablation_lm_smoke.json\n"}
+,{"stream_name":"stdout","time":46.434243506,"data":"  [lmm_noconv     s0] bước    0/4 loss=5.991 ppl=399.7 | 1866 tok/s\n"}
+,{"stream_name":"stdout","time":46.708189511,"data":"  [lmm_noconv     s0] bước    1/4 loss=5.959 ppl=387.3 | 1868 tok/s\n"}
+,{"stream_name":"stdout","time":46.984753928,"data":"  [lmm_noconv     s0] bước    2/4 loss=5.981 ppl=395.8 | 1862 tok/s\n"}
+,{"stream_name":"stdout","time":47.25750303,"data":"  [lmm_noconv     s0] bước    3/4 loss=5.963 ppl=388.8 | 1866 tok/s\n"}
+,{"stream_name":"stdout","time":47.399722376,"data":"    [eval] lmm_noconv     s0 L=  128 ppl= 399.19 ppl_tail= 410.18 (long_docs)\n"}
+,{"stream_name":"stdout","time":47.634483009,"data":"    [eval] lmm_noconv     s0 L=  256 ppl= 384.45 ppl_tail= 364.61 (long_docs)\n"}
+,{"stream_name":"stdout","time":47.643849844,"data":"đã ghi /kaggle/working/ablation_lm_smoke.json\n"}
+,{"stream_name":"stdout","time":48.111007116,"data":"  [mac            s0] bước    0/4 loss=6.013 ppl=408.7 | 1155 tok/s\n"}
+,{"stream_name":"stdout","time":48.452128503,"data":"  [mac            s0] bước    1/4 loss=5.958 ppl=387.0 | 1305 tok/s\n"}
+,{"stream_name":"stdout","time":48.798550715,"data":"  [mac            s0] bước    2/4 loss=5.917 ppl=371.1 | 1358 tok/s\n"}
+,{"stream_name":"stdout","time":49.138078203,"data":"  [mac            s0] bước    3/4 loss=5.860 ppl=350.9 | 1393 tok/s\n"}
+,{"stream_name":"stdout","time":49.290040938,"data":"    [eval] mac            s0 L=  128 ppl= 352.03 ppl_tail= 350.71 (long_docs)\n"}
+,{"stream_name":"stdout","time":49.592007837,"data":"    [eval] mac            s0 L=  256 ppl= 342.45 ppl_tail= 344.42 (long_docs)\n"}
+,{"stream_name":"stdout","time":49.597244749,"data":"đã ghi /kaggle/working/ablation_lm_smoke.json\n"}
+,{"stream_name":"stdout","time":49.96355856,"data":"  [mag            s0] bước    0/4 loss=5.979 ppl=395.1 | 1462 tok/s\n"}
+,{"stream_name":"stdout","time":50.248395978,"data":"  [mag            s0] bước    1/4 loss=5.828 ppl=339.7 | 1609 tok/s\n"}
+,{"stream_name":"stdout","time":50.531306098,"data":"  [mag            s0] bước    2/4 loss=5.888 ppl=360.6 | 1671 tok/s\n"}
+,{"stream_name":"stdout","time":50.814936884,"data":"  [mag            s0] bước    3/4 loss=5.847 ppl=346.3 | 1702 tok/s\n"}
+,{"stream_name":"stdout","time":50.952685626,"data":"    [eval] mag            s0 L=  128 ppl= 348.40 ppl_tail= 351.65 (long_docs)\n"}
+,{"stream_name":"stdout","time":51.244569396,"data":"    [eval] mag            s0 L=  256 ppl= 343.64 ppl_tail= 337.38 (long_docs)\n"}
+,{"stream_name":"stdout","time":51.2513051,"data":"đã ghi /kaggle/working/ablation_lm_smoke.json\n"}
+,{"stream_name":"stdout","time":51.548420837,"data":"  [mal            s0] bước    0/4 loss=6.010 ppl=407.7 | 1796 tok/s\n"}
+,{"stream_name":"stdout","time":51.830519261,"data":"  [mal            s0] bước    1/4 loss=6.001 ppl=403.9 | 1805 tok/s\n"}
+,{"stream_name":"stdout","time":52.113948685,"data":"  [mal            s0] bước    2/4 loss=5.911 ppl=368.9 | 1806 tok/s\n"}
+,{"stream_name":"stdout","time":52.410462618,"data":"  [mal            s0] bước    3/4 loss=5.965 ppl=389.7 | 1788 tok/s\n"}
+,{"stream_name":"stdout","time":52.544817946,"data":"    [eval] mal            s0 L=  128 ppl= 374.14 ppl_tail= 372.73 (long_docs)\n"}
+,{"stream_name":"stdout","time":52.798322508,"data":"    [eval] mal            s0 L=  256 ppl= 383.49 ppl_tail= 384.89 (long_docs)\n"}
+,{"stream_name":"stdout","time":52.805833638,"data":"đã ghi /kaggle/working/ablation_lm_smoke.json\n"}
+,{"stream_name":"stdout","time":52.899395523,"data":"  [ttt_lmm        s0] bước    0/4 loss=5.983 ppl=396.6 | 5864 tok/s\n"}
+,{"stream_name":"stdout","time":52.984044238,"data":"  [ttt_lmm        s0] bước    1/4 loss=5.974 ppl=393.2 | 5961 tok/s\n"}
+,{"stream_name":"stdout","time":53.072682161,"data":"  [ttt_lmm        s0] bước    2/4 loss=5.916 ppl=370.9 | 5905 tok/s\n"}
+,{"stream_name":"stdout","time":53.161510487,"data":"  [ttt_lmm        s0] bước    3/4 loss=5.959 ppl=387.2 | 5864 tok/s\n"}
+,{"stream_name":"stdout","time":53.187030199,"data":"    [eval] ttt_lmm        s0 L=  128 ppl= 368.30 ppl_tail= 359.12 (long_docs)\n"}
+,{"stream_name":"stdout","time":53.230922683,"data":"    [eval] ttt_lmm        s0 L=  256 ppl= 382.57 ppl_tail= 414.39 (long_docs)\n"}
+,{"stream_name":"stdout","time":53.239467917,"data":"đã ghi /kaggle/working/ablation_lm_smoke.json\n"}
+,{"stream_name":"stdout","time":53.257149698,"data":"  [swa            s0] bước    0/4 loss=6.009 ppl=407.1 | 38038 tok/s\n"}
+,{"stream_name":"stdout","time":53.269699391,"data":"  [swa            s0] bước    1/4 loss=5.958 ppl=386.6 | 39327 tok/s\n"}
+,{"stream_name":"stdout","time":53.282732007999996,"data":"  [swa            s0] bước    2/4 loss=5.996 ppl=402.0 | 39324 tok/s\n"}
+,{"stream_name":"stdout","time":53.295229589,"data":"  [swa            s0] bước    3/4 loss=5.957 ppl=386.5 | 39684 tok/s\n"}
+,{"stream_name":"stdout","time":53.301313113,"data":"    [eval] swa            s0 L=  128 ppl= 396.66 ppl_tail= 385.31 (long_docs)\n"}
+,{"stream_name":"stdout","time":53.308572518,"data":"    [eval] swa            s0 L=  256 ppl= 396.42 ppl_tail= 408.74 (long_docs)\n"}
+,{"stream_name":"stdout","time":53.319008191,"data":"đã ghi /kaggle/working/ablation_lm_smoke.json\n"}
+,{"stream_name":"stdout","time":53.319954495,"data":"\n"}
+,{"stream_name":"stdout","time":53.320870063,"data":"biến thể             PPL@128     PPL@256  so với lmm@128\n"}
+,{"stream_name":"stdout","time":53.327144867,"data":"lmm                   369.49      368.67  \n"}
+,{"stream_name":"stdout","time":53.328264886,"data":"lmm_noconv            399.19      384.45  Δppl=+29.69 (thua)\n"}
+,{"stream_name":"stdout","time":53.329297882,"data":"mac                   352.03      342.45  Δppl=-17.46 (ngang)\n"}
+,{"stream_name":"stdout","time":53.330519286,"data":"mag                   348.40      343.64  Δppl=-21.09 (ngang)\n"}
+,{"stream_name":"stdout","time":53.33165645,"data":"mal                   374.14      383.49  Δppl=+4.65 (ngang)\n"}
+,{"stream_name":"stdout","time":53.332689664,"data":"ttt_lmm               368.30      382.57  Δppl=-1.19 (ngang)\n"}
+,{"stream_name":"stdout","time":53.33381033,"data":"swa                   396.66      396.42  Δppl=+27.17 (thua)\n"}
+,{"stream_name":"stdout","time":54.313670711,"data":"mã thoát 0 | 0.3 phút\n"}
+,{"stream_name":"stdout","time":54.313723048,"data":"\n"}
+,{"stream_name":"stdout","time":54.345002171,"data":"\u003e\u003e\u003e roadmap.b3_ablation.ablation_lm --data /tmp/data --seeds 0 1 --d_model 128 --n_layers 2 --heads 4 --window 64 --n_persist 16 --n_longterm 16 --mem_batch 16 --conv_mode qkv --seq_len 1024 --batch_tokens 8192 --tokens 3000000 --lr 5e-4 --warmup_frac 0.1 --eval_lens 1024 2048 --n_windows 48 --out /kaggle/working/ablation_lm_v2.json\n"}
+,{"stream_name":"stdout","time":62.933264631,"data":"  [lmm            s0] bước    0/366 loss=9.845 ppl=18858.9 | 1957 tok/s\n"}
+,{"stream_name":"stdout","time":247.661041171,"data":"  [lmm            s0] bước   73/366 loss=7.920 ppl=2750.7 | 3209 tok/s\n"}
+,{"stream_name":"stdout","time":421.671734628,"data":"  [lmm            s0] bước  146/366 loss=7.563 ppl=1925.3 | 3318 tok/s\n"}
+,{"stream_name":"stdout","time":591.601073383,"data":"  [lmm            s0] bước  219/366 loss=7.116 ppl=1231.7 | 3382 tok/s\n"}
+,{"stream_name":"stdout","time":760.064293376,"data":"  [lmm            s0] bước  292/366 loss=7.417 ppl=1664.2 | 3423 tok/s\n"}
+,{"stream_name":"stdout","time":926.757938932,"data":"  [lmm            s0] bước  365/366 loss=7.070 ppl=1175.6 | 3454 tok/s\n"}
+,{"stream_name":"stdout","time":938.873371378,"data":"    [eval] lmm            s0 L= 1024 ppl= 904.70 ppl_tail= 912.09 (long_docs)\n"}
+,{"stream_name":"stdout","time":962.139195675,"data":"    [eval] lmm            s0 L= 2048 ppl= 917.97 ppl_tail=1074.78 (long_docs)\n"}
+,{"stream_name":"stdout","time":962.405503384,"data":"đã ghi /kaggle/working/ablation_lm_v2.json\n"}
+,{"stream_name":"stdout","time":965.006199259,"data":"  [lmm            s1] bước    0/366 loss=9.849 ppl=18939.9 | 3216 tok/s\n"}
+,{"stream_name":"stdout","time":1132.124121127,"data":"  [lmm            s1] bước   73/366 loss=7.860 ppl=2591.4 | 3573 tok/s\n"}
+,{"stream_name":"stdout","time":1297.741193521,"data":"  [lmm            s1] bước  146/366 loss=7.360 ppl=1572.3 | 3592 tok/s\n"}
+,{"stream_name":"stdout","time":1463.00302478,"data":"  [lmm            s1] bước  219/366 loss=7.010 ppl=1107.6 | 3601 tok/s\n"}
+,{"stream_name":"stdout","time":1627.62689235,"data":"  [lmm            s1] bước  292/366 loss=7.513 ppl=1831.0 | 3609 tok/s\n"}
+,{"stream_name":"stdout","time":1790.661497264,"data":"  [lmm            s1] bước  365/366 loss=6.922 ppl=1014.3 | 3620 tok/s\n"}
+,{"stream_name":"stdout","time":1802.747808654,"data":"    [eval] lmm            s1 L= 1024 ppl= 876.73 ppl_tail= 892.87 (long_docs)\n"}
+,{"stream_name":"stdout","time":1825.558145127,"data":"    [eval] lmm            s1 L= 2048 ppl= 893.47 ppl_tail=1050.92 (long_docs)\n"}
+,{"stream_name":"stdout","time":1825.812622222,"data":"đã ghi /kaggle/working/ablation_lm_v2.json\n"}
+,{"stream_name":"stdout","time":1827.546430287,"data":"  [lmm_linear     s0] bước    0/366 loss=9.833 ppl=18632.1 | 4876 tok/s\n"}
+,{"stream_name":"stdout","time":1947.455168196,"data":"  [lmm_linear     s0] bước   73/366 loss=8.072 ppl=3203.4 | 4986 tok/s\n"}
+,{"stream_name":"stdout","time":2071.495183034,"data":"  [lmm_linear     s0] bước  146/366 loss=7.560 ppl=1920.5 | 4903 tok/s\n"}
+,{"stream_name":"stdout","time":2190.853146125,"data":"  [lmm_linear     s0] bước  219/366 loss=7.091 ppl=1200.9 | 4938 tok/s\n"}
+,{"stream_name":"stdout","time":2310.080948878,"data":"  [lmm_linear     s0] bước  292/366 loss=7.394 ppl=1625.5 | 4957 tok/s\n"}
+,{"stream_name":"stdout","time":2429.798160016,"data":"  [lmm_linear     s0] bước  365/366 loss=7.047 ppl=1149.1 | 4965 tok/s\n"}
+,{"stream_name":"stdout","time":2439.22642389,"data":"    [eval] lmm_linear     s0 L= 1024 ppl= 882.08 ppl_tail= 902.01 (long_docs)\n"}
+,{"stream_name":"stdout","time":2457.178747968,"data":"    [eval] lmm_linear     s0 L= 2048 ppl= 895.30 ppl_tail=1068.68 (long_docs)\n"}
+,{"stream_name":"stdout","time":2457.270158796,"data":"đã ghi /kaggle/working/ablation_lm_v2.json\n"}
+,{"stream_name":"stdout","time":2458.974170979,"data":"  [lmm_linear     s1] bước    0/366 loss=9.855 ppl=19058.4 | 4966 tok/s\n"}
+,{"stream_name":"stdout","time":2578.302055318,"data":"  [lmm_linear     s1] bước   73/366 loss=8.012 ppl=3015.6 | 5011 tok/s\n"}
+,{"stream_name":"stdout","time":2697.648916846,"data":"  [lmm_linear     s1] bước  146/366 loss=7.370 ppl=1588.1 | 5011 tok/s\n"}
+,{"stream_name":"stdout","time":2816.83196955,"data":"  [lmm_linear     s1] bước  219/366 loss=7.017 ppl=1115.6 | 5013 tok/s\n"}
+,{"stream_name":"stdout","time":2936.04878844,"data":"  [lmm_linear     s1] bước  292/366 loss=7.538 ppl=1878.8 | 5014 tok/s\n"}
+,{"stream_name":"stdout","time":3057.645642602,"data":"  [lmm_linear     s1] bước  365/366 loss=6.973 ppl=1067.7 | 4995 tok/s\n"}
+,{"stream_name":"stdout","time":3067.067477641,"data":"    [eval] lmm_linear     s1 L= 1024 ppl= 892.10 ppl_tail= 905.51 (long_docs)\n"}
+,{"stream_name":"stdout","time":3085.065247037,"data":"    [eval] lmm_linear     s1 L= 2048 ppl= 899.92 ppl_tail=1060.24 (long_docs)\n"}
+,{"stream_name":"stdout","time":3085.150105222,"data":"đã ghi /kaggle/working/ablation_lm_v2.json\n"}
+,{"stream_name":"stdout","time":3087.477471304,"data":"  [lmm_noconv     s0] bước    0/366 loss=9.867 ppl=19284.3 | 3600 tok/s\n"}
+,{"stream_name":"stdout","time":3243.980989416,"data":"  [lmm_noconv     s0] bước   73/366 loss=7.910 ppl=2724.4 | 3818 tok/s\n"}
+,{"stream_name":"stdout","time":3400.605455641,"data":"  [lmm_noconv     s0] bước  146/366 loss=7.565 ppl=1929.0 | 3818 tok/s\n"}
+,{"stream_name":"stdout","time":3557.583978176,"data":"  [lmm_noconv     s0] bước  219/366 loss=7.112 ppl=1226.9 | 3815 tok/s\n"}
+,{"stream_name":"stdout","time":3714.171741863,"data":"  [lmm_noconv     s0] bước  292/366 loss=7.459 ppl=1736.2 | 3816 tok/s\n"}
+,{"stream_name":"stdout","time":3874.671581542,"data":"  [lmm_noconv     s0] bước  365/366 loss=7.099 ppl=1210.5 | 3798 tok/s\n"}
+,{"stream_name":"stdout","time":3887.728442452,"data":"    [eval] lmm_noconv     s0 L= 1024 ppl= 907.76 ppl_tail= 921.15 (long_docs)\n"}
+,{"stream_name":"stdout","time":3912.594924997,"data":"    [eval] lmm_noconv     s0 L= 2048 ppl= 912.49 ppl_tail=1087.16 (long_docs)\n"}
+,{"stream_name":"stdout","time":3912.841344237,"data":"đã ghi /kaggle/working/ablation_lm_v2.json\n"}
+,{"stream_name":"stdout","time":3915.441974028,"data":"  [lmm_noconv     s1] bước    0/366 loss=9.851 ppl=18984.1 | 3217 tok/s\n"}
+,{"stream_name":"stdout","time":4076.434534417,"data":"  [lmm_noconv     s1] bước   73/366 loss=7.853 ppl=2572.5 | 3707 tok/s\n"}
+,{"stream_name":"stdout","time":4233.074709474,"data":"  [lmm_noconv     s1] bước  146/366 loss=7.356 ppl=1566.3 | 3761 tok/s\n"}
+,{"stream_name":"stdout","time":4390.209881907,"data":"  [lmm_noconv     s1] bước  219/366 loss=7.017 ppl=1115.8 | 3776 tok/s\n"}
+,{"stream_name":"stdout","time":4555.533452919,"data":"  [lmm_noconv     s1] bước  292/366 loss=7.481 ppl=1773.3 | 3735 tok/s\n"}
+,{"stream_name":"stdout","time":4718.266290314,"data":"  [lmm_noconv     s1] bước  365/366 loss=6.921 ppl=1013.4 | 3723 tok/s\n"}
+,{"stream_name":"stdout","time":4730.036964291,"data":"    [eval] lmm_noconv     s1 L= 1024 ppl= 877.15 ppl_tail= 886.41 (long_docs)\n"}
+,{"stream_name":"stdout","time":4752.166122781,"data":"    [eval] lmm_noconv     s1 L= 2048 ppl= 888.97 ppl_tail=1031.80 (long_docs)\n"}
+,{"stream_name":"stdout","time":4752.433649895,"data":"đã ghi /kaggle/working/ablation_lm_v2.json\n"}
+,{"stream_name":"stdout","time":4754.303982786,"data":"  [lmm_nomom      s0] bước    0/366 loss=9.848 ppl=18927.7 | 4520 tok/s\n"}
+,{"stream_name":"stdout","time":4879.766482322,"data":"  [lmm_nomom      s0] bước   73/366 loss=7.880 ppl=2643.5 | 4763 tok/s\n"}
+,{"stream_name":"stdout","time":5007.150370756,"data":"  [lmm_nomom      s0] bước  146/366 loss=7.538 ppl=1878.7 | 4729 tok/s\n"}
+,{"stream_name":"stdout","time":5132.089308505,"data":"  [lmm_nomom      s0] bước  219/366 loss=7.063 ppl=1167.4 | 4748 tok/s\n"}
+,{"stream_name":"stdout","time":5254.715969455,"data":"  [lmm_nomom      s0] bước  292/366 loss=7.331 ppl=1527.0 | 4779 tok/s\n"}
+,{"stream_name":"stdout","time":5377.984157305,"data":"  [lmm_nomom      s0] bước  365/366 loss=7.019 ppl=1117.9 | 4794 tok/s\n"}
+,{"stream_name":"stdout","time":5387.434586316,"data":"    [eval] lmm_nomom      s0 L= 1024 ppl= 869.74 ppl_tail= 877.12 (long_docs)\n"}
+,{"stream_name":"stdout","time":5405.791850073,"data":"    [eval] lmm_nomom      s0 L= 2048 ppl= 875.48 ppl_tail=1032.02 (long_docs)\n"}
+,{"stream_name":"stdout","time":5406.054584894,"data":"đã ghi /kaggle/working/ablation_lm_v2.json\n"}
+,{"stream_name":"stdout","time":5407.931438011,"data":"  [lmm_nomom      s1] bước    0/366 loss=9.842 ppl=18805.8 | 4508 tok/s\n"}
+,{"stream_name":"stdout","time":5535.173271607,"data":"  [lmm_nomom      s1] bước   73/366 loss=7.847 ppl=2558.3 | 4698 tok/s\n"}
+,{"stream_name":"stdout","time":5672.40091426,"data":"  [lmm_nomom      s1] bước  146/366 loss=7.355 ppl=1564.3 | 4522 tok/s\n"}
+,{"stream_name":"stdout","time":5814.289103633,"data":"  [lmm_nomom      s1] bước  219/366 loss=7.008 ppl=1105.1 | 4415 tok/s\n"}
+,{"stream_name":"stdout","time":5963.725023264,"data":"  [lmm_nomom      s1] bước  292/366 loss=7.509 ppl=1823.6 | 4305 tok/s\n"}
+,{"stream_name":"stdout","time":6100.779348016,"data":"  [lmm_nomom      s1] bước  365/366 loss=6.929 ppl=1021.4 | 4316 tok/s\n"}
+,{"stream_name":"stdout","time":6110.04139321,"data":"    [eval] lmm_nomom      s1 L= 1024 ppl= 876.00 ppl_tail= 890.01 (long_docs)\n"}
+,{"stream_name":"stdout","time":6127.776284237,"data":"    [eval] lmm_nomom      s1 L= 2048 ppl= 895.65 ppl_tail=1061.19 (long_docs)\n"}
+,{"stream_name":"stdout","time":6128.024087785,"data":"đã ghi /kaggle/working/ablation_lm_v2.json\n"}
+,{"stream_name":"stdout","time":6130.468509893,"data":"  [lmm_nodecay    s0] bước    0/366 loss=9.844 ppl=18850.1 | 3428 tok/s\n"}
+,{"stream_name":"stdout","time":6295.687500156,"data":"  [lmm_nodecay    s0] bước   73/366 loss=7.904 ppl=2706.9 | 3617 tok/s\n"}
+,{"stream_name":"stdout","time":6461.107034596,"data":"  [lmm_nodecay    s0] bước  146/366 loss=7.560 ppl=1920.2 | 3616 tok/s\n"}
+,{"stream_name":"stdout","time":6625.967124671,"data":"  [lmm_nodecay    s0] bước  219/366 loss=7.113 ppl=1227.3 | 3620 tok/s\n"}
+,{"stream_name":"stdout","time":6790.980395963,"data":"  [lmm_nodecay    s0] bước  292/366 loss=7.404 ppl=1642.5 | 3621 tok/s\n"}
+,{"stream_name":"stdout","time":6956.654030716,"data":"  [lmm_nodecay    s0] bước  365/366 loss=7.061 ppl=1165.3 | 3619 tok/s\n"}
+,{"stream_name":"stdout","time":6968.519804996,"data":"    [eval] lmm_nodecay    s0 L= 1024 ppl= 901.85 ppl_tail= 909.32 (long_docs)\n"}
+,{"stream_name":"stdout","time":6991.433652777,"data":"    [eval] lmm_nodecay    s0 L= 2048 ppl= 915.40 ppl_tail=1071.82 (long_docs)\n"}
+,{"stream_name":"stdout","time":6991.674198954,"data":"đã ghi /kaggle/working/ablation_lm_v2.json\n"}
+,{"stream_name":"stdout","time":6994.103478387,"data":"  [lmm_nodecay    s1] bước    0/366 loss=9.849 ppl=18939.7 | 3448 tok/s\n"}
+,{"stream_name":"stdout","time":7158.544462384,"data":"  [lmm_nodecay    s1] bước   73/366 loss=7.843 ppl=2548.3 | 3634 tok/s\n"}
+,{"stream_name":"stdout","time":7323.133914322,"data":"  [lmm_nodecay    s1] bước  146/366 loss=7.358 ppl=1569.0 | 3634 tok/s\n"}
+,{"stream_name":"stdout","time":7487.238577503,"data":"  [lmm_nodecay    s1] bước  219/366 loss=7.007 ppl=1103.9 | 3637 tok/s\n"}
+,{"stream_name":"stdout","time":7651.860491727,"data":"  [lmm_nodecay    s1] bước  292/366 loss=7.508 ppl=1822.6 | 3636 tok/s\n"}
+,{"stream_name":"stdout","time":7815.866939954,"data":"  [lmm_nodecay    s1] bước  365/366 loss=6.919 ppl=1011.1 | 3638 tok/s\n"}
+,{"stream_name":"stdout","time":7827.860628095,"data":"    [eval] lmm_nodecay    s1 L= 1024 ppl= 874.72 ppl_tail= 890.08 (long_docs)\n"}
+,{"stream_name":"stdout","time":7850.9205362,"data":"    [eval] lmm_nodecay    s1 L= 2048 ppl= 889.54 ppl_tail=1043.78 (long_docs)\n"}
+,{"stream_name":"stdout","time":7851.194008283,"data":"đã ghi /kaggle/working/ablation_lm_v2.json\n"}
+,{"stream_name":"stdout","time":7853.546500129,"data":"  [lmm_nopersist  s0] bước    0/366 loss=9.829 ppl=18560.1 | 3563 tok/s\n"}
+,{"stream_name":"stdout","time":8012.551763779,"data":"  [lmm_nopersist  s0] bước   73/366 loss=7.901 ppl=2700.2 | 3758 tok/s\n"}
+,{"stream_name":"stdout","time":8171.373740463,"data":"  [lmm_nopersist  s0] bước  146/366 loss=7.557 ppl=1913.2 | 3762 tok/s\n"}
+,{"stream_name":"stdout","time":8329.880131603,"data":"  [lmm_nopersist  s0] bước  219/366 loss=7.099 ppl=1210.4 | 3766 tok/s\n"}
+,{"stream_name":"stdout","time":8488.36844277,"data":"  [lmm_nopersist  s0] bước  292/366 loss=7.388 ppl=1615.9 | 3767 tok/s\n"}
+,{"stream_name":"stdout","time":8646.854047806,"data":"  [lmm_nopersist  s0] bước  365/366 loss=7.064 ppl=1169.5 | 3769 tok/s\n"}
+,{"stream_name":"stdout","time":8658.425562232,"data":"    [eval] lmm_nopersist  s0 L= 1024 ppl= 905.22 ppl_tail= 916.30 (long_docs)\n"}
+,{"stream_name":"stdout","time":8680.877995707,"data":"    [eval] lmm_nopersist  s0 L= 2048 ppl= 910.68 ppl_tail=1073.31 (long_docs)\n"}
+,{"stream_name":"stdout","time":8681.153174845,"data":"đã ghi /kaggle/working/ablation_lm_v2.json\n"}
+,{"stream_name":"stdout","time":8683.508941611,"data":"  [lmm_nopersist  s1] bước    0/366 loss=9.864 ppl=19217.4 | 3575 tok/s\n"}
+,{"stream_name":"stdout","time":8843.591664396,"data":"  [lmm_nopersist  s1] bước   73/366 loss=7.878 ppl=2639.5 | 3734 tok/s\n"}
+,{"stream_name":"stdout","time":9002.901540983,"data":"  [lmm_nopersist  s1] bước  146/366 loss=7.378 ppl=1600.2 | 3744 tok/s\n"}
+,{"stream_name":"stdout","time":9164.240670605,"data":"  [lmm_nopersist  s1] bước  219/366 loss=7.023 ppl=1122.3 | 3731 tok/s\n"}
+,{"stream_name":"stdout","time":9329.193211196,"data":"  [lmm_nopersist  s1] bước  292/366 loss=7.502 ppl=1811.4 | 3704 tok/s\n"}
+,{"stream_name":"stdout","time":9495.147635157,"data":"  [lmm_nopersist  s1] bước  365/366 loss=6.900 ppl=992.5 | 3684 tok/s\n"}
+,{"stream_name":"stdout","time":9507.473540342,"data":"    [eval] lmm_nopersist  s1 L= 1024 ppl= 883.20 ppl_tail= 890.78 (long_docs)\n"}
+,{"stream_name":"stdout","time":9531.307020501,"data":"    [eval] lmm_nopersist  s1 L= 2048 ppl= 893.04 ppl_tail=1039.26 (long_docs)\n"}
+,{"stream_name":"stdout","time":9531.579428388,"data":"đã ghi /kaggle/working/ablation_lm_v2.json\n"}
+,{"stream_name":"stdout","time":9534.733933441,"data":"  [mac            s0] bước    0/366 loss=9.802 ppl=18077.3 | 2651 tok/s\n"}
+,{"stream_name":"stdout","time":9750.766557918,"data":"  [mac            s0] bước   73/366 loss=7.729 ppl=2273.7 | 2767 tok/s\n"}
+,{"stream_name":"stdout","time":9980.253150894,"data":"  [mac            s0] bước  146/366 loss=7.757 ppl=2339.0 | 2684 tok/s\n"}
+,{"stream_name":"stdout","time":10209.154265554,"data":"  [mac            s0] bước  219/366 loss=7.542 ppl=1885.4 | 2660 tok/s\n"}
+,{"stream_name":"stdout","time":10438.036007655,"data":"  [mac            s0] bước  292/366 loss=7.894 ppl=2680.3 | 2648 tok/s\n"}
+,{"stream_name":"stdout","time":10666.910007694,"data":"  [mac            s0] bước  365/366 loss=7.587 ppl=1972.8 | 2641 tok/s\n"}
+,{"stream_name":"stdout","time":10683.347831213,"data":"    [eval] mac            s0 L= 1024 ppl=1483.06 ppl_tail=1512.07 (long_docs)\n"}
+,{"stream_name":"stdout","time":10715.479332384,"data":"    [eval] mac            s0 L= 2048 ppl=1457.13 ppl_tail=1676.02 (long_docs)\n"}
+,{"stream_name":"stdout","time":10715.843736077,"data":"đã ghi /kaggle/working/ablation_lm_v2.json\n"}
+,{"stream_name":"stdout","time":10719.220098725,"data":"  [mac            s1] bước    0/366 loss=9.793 ppl=17905.9 | 2478 tok/s\n"}
+,{"stream_name":"stdout","time":10948.683636594,"data":"  [mac            s1] bước   73/366 loss=7.644 ppl=2087.3 | 2604 tok/s\n"}
+,{"stream_name":"stdout","time":11176.683097752,"data":"  [mac            s1] bước  146/366 loss=7.613 ppl=2024.4 | 2614 tok/s\n"}
+,{"stream_name":"stdout","time":11406.122214138,"data":"  [mac            s1] bước  219/366 loss=7.463 ppl=1742.8 | 2611 tok/s\n"}
+,{"stream_name":"stdout","time":11635.299829917,"data":"  [mac            s1] bước  292/366 loss=7.916 ppl=2741.9 | 2611 tok/s\n"}
+,{"stream_name":"stdout","time":11865.065812972,"data":"  [mac            s1] bước  365/366 loss=7.438 ppl=1699.6 | 2609 tok/s\n"}
+,{"stream_name":"stdout","time":11881.578326678,"data":"    [eval] mac            s1 L= 1024 ppl=1460.78 ppl_tail=1492.92 (long_docs)\n"}
+,{"stream_name":"stdout","time":11913.898428638,"data":"    [eval] mac            s1 L= 2048 ppl=1446.97 ppl_tail=1677.20 (long_docs)\n"}
+,{"stream_name":"stdout","time":11914.235830686,"data":"đã ghi /kaggle/working/ablation_lm_v2.json\n"}
+,{"stream_name":"stdout","time":11916.998655846,"data":"  [mag            s0] bước    0/366 loss=9.871 ppl=19357.7 | 3034 tok/s\n"}
+,{"stream_name":"stdout","time":12102.254347368,"data":"  [mag            s0] bước   73/366 loss=7.681 ppl=2166.1 | 3225 tok/s\n"}
+,{"stream_name":"stdout","time":12286.585983391,"data":"  [mag            s0] bước  146/366 loss=7.583 ppl=1965.4 | 3235 tok/s\n"}
+,{"stream_name":"stdout","time":12471.130659127,"data":"  [mag            s0] bước  219/366 loss=7.112 ppl=1227.1 | 3237 tok/s\n"}
+,{"stream_name":"stdout","time":12656.030847769,"data":"  [mag            s0] bước  292/366 loss=7.349 ppl=1554.1 | 3236 tok/s\n"}
+,{"stream_name":"stdout","time":12840.850865258,"data":"  [mag            s0] bước  365/366 loss=7.085 ppl=1193.4 | 3236 tok/s\n"}
+,{"stream_name":"stdout","time":12854.435191388,"data":"    [eval] mag            s0 L= 1024 ppl= 953.37 ppl_tail= 969.56 (long_docs)\n"}
+,{"stream_name":"stdout","time":12880.559803765,"data":"    [eval] mag            s0 L= 2048 ppl= 953.76 ppl_tail=1104.12 (long_docs)\n"}
+,{"stream_name":"stdout","time":12880.857023905,"data":"đã ghi /kaggle/working/ablation_lm_v2.json\n"}
+,{"stream_name":"stdout","time":12883.578587213,"data":"  [mag            s1] bước    0/366 loss=9.829 ppl=18563.5 | 3081 tok/s\n"}
+,{"stream_name":"stdout","time":13068.440743774,"data":"  [mag            s1] bước   73/366 loss=7.599 ppl=1996.2 | 3233 tok/s\n"}
+,{"stream_name":"stdout","time":13253.633143916,"data":"  [mag            s1] bước  146/366 loss=7.405 ppl=1644.4 | 3231 tok/s\n"}
+,{"stream_name":"stdout","time":13438.304041999,"data":"  [mag            s1] bước  219/366 loss=7.069 ppl=1174.9 | 3233 tok/s\n"}
+,{"stream_name":"stdout","time":13622.924837281,"data":"  [mag            s1] bước  292/366 loss=7.508 ppl=1822.7 | 3235 tok/s\n"}
+,{"stream_name":"stdout","time":13808.006732347,"data":"  [mag            s1] bước  365/366 loss=6.959 ppl=1053.0 | 3234 tok/s\n"}
+,{"stream_name":"stdout","time":13821.536643256,"data":"    [eval] mag            s1 L= 1024 ppl= 934.04 ppl_tail= 940.57 (long_docs)\n"}
+,{"stream_name":"stdout","time":13847.682414734,"data":"    [eval] mag            s1 L= 2048 ppl= 936.86 ppl_tail=1082.94 (long_docs)\n"}
+,{"stream_name":"stdout","time":13847.952915753,"data":"đã ghi /kaggle/working/ablation_lm_v2.json\n"}
+,{"stream_name":"stdout","time":13850.667193864,"data":"  [mal            s0] bước    0/366 loss=9.852 ppl=19001.3 | 3090 tok/s\n"}
+,{"stream_name":"stdout","time":14036.113432215,"data":"  [mal            s0] bước   73/366 loss=7.686 ppl=2177.5 | 3223 tok/s\n"}
+,{"stream_name":"stdout","time":14221.453173456,"data":"  [mal            s0] bước  146/366 loss=7.571 ppl=1940.5 | 3225 tok/s\n"}
+,{"stream_name":"stdout","time":14406.766509479,"data":"  [mal            s0] bước  219/366 loss=7.105 ppl=1217.9 | 3226 tok/s\n"}
+,{"stream_name":"stdout","time":14591.459532009,"data":"  [mal            s0] bước  292/366 loss=7.369 ppl=1586.0 | 3229 tok/s\n"}
+,{"stream_name":"stdout","time":14776.165411744,"data":"  [mal            s0] bước  365/366 loss=7.064 ppl=1169.1 | 3230 tok/s\n"}
+,{"stream_name":"stdout","time":14789.679979392,"data":"    [eval] mal            s0 L= 1024 ppl= 924.71 ppl_tail= 938.65 (long_docs)\n"}
+,{"stream_name":"stdout","time":14815.925176491,"data":"    [eval] mal            s0 L= 2048 ppl= 925.82 ppl_tail=1073.39 (long_docs)\n"}
+,{"stream_name":"stdout","time":14816.199030265,"data":"đã ghi /kaggle/working/ablation_lm_v2.json\n"}
+,{"stream_name":"stdout","time":14818.916193664,"data":"  [mal            s1] bước    0/366 loss=9.831 ppl=18607.2 | 3086 tok/s\n"}
+,{"stream_name":"stdout","time":15004.410079926,"data":"  [mal            s1] bước   73/366 loss=7.623 ppl=2044.4 | 3222 tok/s\n"}
+,{"stream_name":"stdout","time":15189.158163266,"data":"  [mal            s1] bước  146/366 loss=7.405 ppl=1643.8 | 3230 tok/s\n"}
+,{"stream_name":"stdout","time":15373.984276376,"data":"  [mal            s1] bước  219/366 loss=7.081 ppl=1189.5 | 3232 tok/s\n"}
+,{"stream_name":"stdout","time":15558.534195137,"data":"  [mal            s1] bước  292/366 loss=7.511 ppl=1828.4 | 3234 tok/s\n"}
+,{"stream_name":"stdout","time":15743.166766016,"data":"  [mal            s1] bước  365/366 loss=6.966 ppl=1060.3 | 3235 tok/s\n"}
+,{"stream_name":"stdout","time":15756.618830134,"data":"    [eval] mal            s1 L= 1024 ppl= 933.87 ppl_tail= 941.43 (long_docs)\n"}
+,{"stream_name":"stdout","time":15782.60330302,"data":"    [eval] mal            s1 L= 2048 ppl= 943.72 ppl_tail=1092.62 (long_docs)\n"}
+,{"stream_name":"stdout","time":15782.91633679,"data":"đã ghi /kaggle/working/ablation_lm_v2.json\n"}
+,{"stream_name":"stdout","time":15783.545311988,"data":"  [ttt_lmm        s0] bước    0/366 loss=9.863 ppl=19205.9 | 14260 tok/s\n"}
+,{"stream_name":"stdout","time":15824.335864207,"data":"  [ttt_lmm        s0] bước   73/366 loss=7.656 ppl=2112.8 | 14662 tok/s\n"}
+,{"stream_name":"stdout","time":15865.665377708,"data":"  [ttt_lmm        s0] bước  146/366 loss=7.603 ppl=2003.2 | 14565 tok/s\n"}
+,{"stream_name":"stdout","time":15907.155345245,"data":"  [ttt_lmm        s0] bước  219/366 loss=7.198 ppl=1336.5 | 14515 tok/s\n"}
+,{"stream_name":"stdout","time":15948.645418167,"data":"  [ttt_lmm        s0] bước  292/366 loss=7.567 ppl=1932.8 | 14489 tok/s\n"}
+,{"stream_name":"stdout","time":15990.133781444,"data":"  [ttt_lmm        s0] bước  365/366 loss=7.188 ppl=1322.9 | 14474 tok/s\n"}
+,{"stream_name":"stdout","time":15992.355898664,"data":"    [eval] ttt_lmm        s0 L= 1024 ppl= 994.92 ppl_tail=1013.80 (long_docs)\n"}
+,{"stream_name":"stdout","time":15996.357579316,"data":"    [eval] ttt_lmm        s0 L= 2048 ppl= 994.81 ppl_tail=1175.15 (long_docs)\n"}
+,{"stream_name":"stdout","time":15996.470974053,"data":"đã ghi /kaggle/working/ablation_lm_v2.json\n"}
+,{"stream_name":"stdout","time":15997.103699609,"data":"  [ttt_lmm        s1] bước    0/366 loss=9.845 ppl=18856.6 | 14158 tok/s\n"}
+,{"stream_name":"stdout","time":16038.415592144,"data":"  [ttt_lmm        s1] bước   73/366 loss=7.570 ppl=1938.4 | 14476 tok/s\n"}
+,{"stream_name":"stdout","time":16079.718782726,"data":"  [ttt_lmm        s1] bước  146/366 loss=7.396 ppl=1629.5 | 14477 tok/s\n"}
+,{"stream_name":"stdout","time":16121.074090905,"data":"  [ttt_lmm        s1] bước  219/366 loss=7.097 ppl=1207.9 | 14472 tok/s\n"}
+,{"stream_name":"stdout","time":16162.235132533,"data":"  [ttt_lmm        s1] bước  292/366 loss=7.631 ppl=2061.6 | 14486 tok/s\n"}
+,{"stream_name":"stdout","time":16203.573706718,"data":"  [ttt_lmm        s1] bước  365/366 loss=7.056 ppl=1159.5 | 14482 tok/s\n"}
+,{"stream_name":"stdout","time":16205.748238376,"data":"    [eval] ttt_lmm        s1 L= 1024 ppl= 971.66 ppl_tail= 986.59 (long_docs)\n"}
+,{"stream_name":"stdout","time":16209.73754753,"data":"    [eval] ttt_lmm        s1 L= 2048 ppl= 983.71 ppl_tail=1151.27 (long_docs)\n"}
+,{"stream_name":"stdout","time":16209.846132441,"data":"đã ghi /kaggle/working/ablation_lm_v2.json\n"}
+,{"stream_name":"stdout","time":16209.926543147,"data":"  [swa            s0] bước    0/366 loss=9.836 ppl=18694.3 | 274713 tok/s\n"}
+,{"stream_name":"stdout","time":16214.605195906,"data":"  [swa            s0] bước   73/366 loss=7.719 ppl=2251.5 | 128749 tok/s\n"}
+,{"stream_name":"stdout","time":16219.308027624,"data":"  [swa            s0] bước  146/366 loss=7.609 ppl=2015.3 | 127955 tok/s\n"}
+,{"stream_name":"stdout","time":16224.05391797,"data":"  [swa            s0] bước  219/366 loss=7.203 ppl=1343.5 | 127303 tok/s\n"}
+,{"stream_name":"stdout","time":16228.820641311,"data":"  [swa            s0] bước  292/366 loss=7.537 ppl=1876.7 | 126837 tok/s\n"}
+,{"stream_name":"stdout","time":16233.589191294,"data":"  [swa            s0] bước  365/366 loss=7.187 ppl=1322.4 | 126626 tok/s\n"}
+,{"stream_name":"stdout","time":16234.031650451,"data":"    [eval] swa            s0 L= 1024 ppl= 999.80 ppl_tail=1015.59 (long_docs)\n"}
+,{"stream_name":"stdout","time":16234.451368091,"data":"    [eval] swa            s0 L= 2048 ppl= 997.18 ppl_tail=1137.11 (long_docs)\n"}
+,{"stream_name":"stdout","time":16234.513987805,"data":"đã ghi /kaggle/working/ablation_lm_v2.json\n"}
+,{"stream_name":"stdout","time":16234.595708889,"data":"  [swa            s1] bước    0/366 loss=9.871 ppl=19356.5 | 262581 tok/s\n"}
+,{"stream_name":"stdout","time":16239.283270737,"data":"  [swa            s1] bước   73/366 loss=7.660 ppl=2122.5 | 128468 tok/s\n"}
+,{"stream_name":"stdout","time":16243.946131956,"data":"  [swa            s1] bước  146/366 loss=7.438 ppl=1699.4 | 128362 tok/s\n"}
+,{"stream_name":"stdout","time":16248.598704695,"data":"  [swa            s1] bước  219/366 loss=7.132 ppl=1251.7 | 128419 tok/s\n"}
+,{"stream_name":"stdout","time":16253.238904229,"data":"  [swa            s1] bước  292/366 loss=7.593 ppl=1984.4 | 128534 tok/s\n"}
+,{"stream_name":"stdout","time":16257.865631313,"data":"  [swa            s1] bước  365/366 loss=7.029 ppl=1129.0 | 128674 tok/s\n"}
+,{"stream_name":"stdout","time":16258.317165121,"data":"    [eval] swa            s1 L= 1024 ppl= 977.88 ppl_tail= 995.17 (long_docs)\n"}
+,{"stream_name":"stdout","time":16258.734030301,"data":"    [eval] swa            s1 L= 2048 ppl= 981.96 ppl_tail=1130.00 (long_docs)\n"}
+,{"stream_name":"stdout","time":16258.787949239,"data":"đã ghi /kaggle/working/ablation_lm_v2.json\n"}
+,{"stream_name":"stdout","time":16258.866128989,"data":"  [transformer    s0] bước    0/366 loss=9.836 ppl=18686.9 | 295385 tok/s\n"}
+,{"stream_name":"stdout","time":16263.837868372,"data":"  [transformer    s0] bước   73/366 loss=7.799 ppl=2438.9 | 121588 tok/s\n"}
+,{"stream_name":"stdout","time":16268.766537063,"data":"  [transformer    s0] bước  146/366 loss=7.609 ppl=2016.9 | 121295 tok/s\n"}
+,{"stream_name":"stdout","time":16273.721990574,"data":"  [transformer    s0] bước  219/366 loss=7.197 ppl=1335.0 | 121089 tok/s\n"}
+,{"stream_name":"stdout","time":16278.676495175,"data":"  [transformer    s0] bước  292/366 loss=7.521 ppl=1846.0 | 120992 tok/s\n"}
+,{"stream_name":"stdout","time":16283.633651645,"data":"  [transformer    s0] bước  365/366 loss=7.178 ppl=1310.4 | 120921 tok/s\n"}
+,{"stream_name":"stdout","time":16284.074292768,"data":"    [eval] transformer    s0 L= 1024 ppl= 979.92 ppl_tail= 995.57 (long_docs)\n"}
+,{"stream_name":"stdout","time":16284.488829407,"data":"    [eval] transformer    s0 L= 2048 ppl= 984.68 ppl_tail=1137.40 (long_docs)\n"}
+,{"stream_name":"stdout","time":16284.545632713,"data":"đã ghi /kaggle/working/ablation_lm_v2.json\n"}
+,{"stream_name":"stdout","time":16284.621411175,"data":"  [transformer    s1] bước    0/366 loss=9.871 ppl=19364.7 | 317071 tok/s\n"}
+,{"stream_name":"stdout","time":16289.594347199,"data":"  [transformer    s1] bước   73/366 loss=7.740 ppl=2298.5 | 121272 tok/s\n"}
+,{"stream_name":"stdout","time":16294.581519415,"data":"  [transformer    s1] bước  146/366 loss=7.440 ppl=1702.5 | 120751 tok/s\n"}
+,{"stream_name":"stdout","time":16299.568990234,"data":"  [transformer    s1] bước  219/366 loss=7.131 ppl=1250.1 | 120364 tok/s\n"}
+,{"stream_name":"stdout","time":16304.585766728,"data":"  [transformer    s1] bước  292/366 loss=7.591 ppl=1981.0 | 120075 tok/s\n"}
+,{"stream_name":"stdout","time":16309.612115303,"data":"  [transformer    s1] bước  365/366 loss=7.040 ppl=1141.0 | 119853 tok/s\n"}
+,{"stream_name":"stdout","time":16310.058609219,"data":"    [eval] transformer    s1 L= 1024 ppl= 970.14 ppl_tail= 986.85 (long_docs)\n"}
+,{"stream_name":"stdout","time":16310.473927273,"data":"    [eval] transformer    s1 L= 2048 ppl= 978.88 ppl_tail=1138.13 (long_docs)\n"}
+,{"stream_name":"stdout","time":16310.530073653,"data":"đã ghi /kaggle/working/ablation_lm_v2.json\n"}
+,{"stream_name":"stdout","time":16310.531243638,"data":"\n"}
+,{"stream_name":"stdout","time":16310.532441245,"data":"biến thể            PPL@1024    PPL@2048  so với lmm@1024\n"}
+,{"stream_name":"stdout","time":16310.567936211,"data":"lmm                   890.61      905.63  \n"}
+,{"stream_name":"stdout","time":16310.568907651,"data":"lmm_linear            887.07      897.61  Δppl=-3.53 (ngang)\n"}
+,{"stream_name":"stdout","time":16310.570420748,"data":"lmm_noconv            892.32      900.65  Δppl=+1.72 (ngang)\n"}
+,{"stream_name":"stdout","time":16310.571128208,"data":"lmm_nomom             872.86      885.51  Δppl=-17.74 (hơn)\n"}
+,{"stream_name":"stdout","time":16310.572166225,"data":"lmm_nodecay           888.18      902.38  Δppl=-2.42 (hơn)\n"}
+,{"stream_name":"stdout","time":16310.573345466,"data":"lmm_nopersist         894.14      901.82  Δppl=+3.54 (ngang)\n"}
+,{"stream_name":"stdout","time":16310.574613602,"data":"mac                  1471.88     1452.04  Δppl=+581.27 (thua)\n"}
+,{"stream_name":"stdout","time":16310.575676281,"data":"mag                   943.65      945.27  Δppl=+53.05 (thua)\n"}
+,{"stream_name":"stdout","time":16310.576581502,"data":"mal                   929.28      934.73  Δppl=+38.68 (thua)\n"}
+,{"stream_name":"stdout","time":16310.57744208,"data":"ttt_lmm               983.23      989.24  Δppl=+92.62 (thua)\n"}
+,{"stream_name":"stdout","time":16310.57825379,"data":"swa                   988.78      989.54  Δppl=+98.17 (thua)\n"}
+,{"stream_name":"stdout","time":16310.579134329,"data":"transformer           975.02      981.77  Δppl=+84.41 (thua)\n"}
+,{"stream_name":"stdout","time":16311.696238356,"data":"mã thoát 0 | 271.0 phút\n"}
+,{"stream_name":"stdout","time":16311.696275269,"data":"\n"}
+,{"stream_name":"stdout","time":16311.766532111,"data":"/kaggle/working/ablation_lm_smoke.json | clip_calls: {'soft': 0, 'hard': 1908} | hợp lệ: True\n"}
+,{"stream_name":"stdout","time":16311.766562796,"data":"/kaggle/working/ablation_lm_v2.json | clip_calls: {'soft': 0, 'hard': 2779416} | hợp lệ: True\n"}
+,{"stream_name":"stderr","time":16316.767559872,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":16316.767610116,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":16316.929638716,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":16316.929665013,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":16317.773595419,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":16317.915549779,"data":"[NbConvertApp] Writing 126747 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":16320.821798904,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":16321.720804807,"data":"[NbConvertApp] Writing 693308 bytes to __results__.html\n"}
+]

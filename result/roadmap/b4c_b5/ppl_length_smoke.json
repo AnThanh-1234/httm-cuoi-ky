@@ -1,0 +1,31 @@
+{
+ "paper_ref": "Hình 3/7, Bảng 1/6 (bản PDF NeurIPS)",
+ "lens": [
+  128,
+  256
+ ],
+ "n_windows": 4,
+ "clip_calls": {
+  "soft": 0,
+  "hard": 156
+ },
+ "results": {
+  "mal": {
+   "ckpt": "/kaggle/working/run_mal_smoke/ckpt.pt",
+   "step": 6,
+   "done": true,
+   "by_len": {
+    "128": {
+     "ppl_all": 336.8119507673546,
+     "ppl_tail": 350.7673409890695,
+     "source": "long_docs"
+    },
+    "256": {
+     "ppl_all": 343.410919385556,
+     "ppl_tail": 350.1491956193619,
+     "source": "long_docs"
+    }
+   }
+  }
+ }
+}
