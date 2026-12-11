@@ -169,7 +169,7 @@ def make_fig01():
     kpis = [
         ("10", "Thực nghiệm trong paper", "Mục 4.2–4.5 & Phụ lục G", "#EFF6FF", BLUE),
         ("6 / 10", "Đã hoàn thành (07–11/12)", "Bước 1, 2v2, 3v2, 3bv2, 4/4c, 5, 7", "#ECFDF5", GREEN),
-        ("5 / 6", "Khớp cốt lõi / đúng thứ hạng", "B1(H8), B2v2, B3v2(LM), B3bv2, B4c", "#F0FDFA", TEAL),
+        ("4 / 6", "Khớp cốt lõi / 1 phần", "B1(H8), B3v2(B1), B3v1(B2), B3bv2(B10), B4c", "#F0FDFA", TEAL),
         ("1 / 10", "Còn lại sẵn sàng chạy", "Bước 6 (BABILong) từ ckpt mal 318 MB", "#FFFBEB", AMBER),
         ("3 / 10", "Ngoài phạm vi hiện tại", "Chuỗi thời gian, DNA, In-Context Recall", "#F1F5F9", SLATE),
     ]
@@ -205,8 +205,8 @@ def make_fig01():
          ("Hoàn thành", "#DCFCE7", "#166534"), ("Khớp B3 / ~25% B5,7", "#FEF3C7", "#92400E"),
          "B3v1 khớp (MAL 89%/70% @16K); B5 0-shot VI: cả 3 0% EM (~25–30% rank); B7: lỗi adapter"),
         ("3", "Độ sâu bộ nhớ L_M=1..4 (§4.4, Hình 3, 7)", "Bước 2v2 (KV rộng cố định + LM 256–4K)",
-         ("Hoàn thành", "#DCFCE7", "#166534"), ("Khớp (deep>lin, vs TTT)", "#DCFCE7", "#166534"),
-         "2A: L=2/3 (72%) >> L=1 (34%) & TTT-MLP (57%); 2B LM: d1..d4 thắng TTT −225 PPL, phẳng 2K→4K"),
+         ("Hoàn thành", "#DCFCE7", "#166534"), ("Ngược L_M / Khớp vs TTT", "#FEE2E2", "#991B1B"),
+         "Ngược H3/7: LM ra d1>d2>d3>d4, KV ra L2≈L3>L4 (chỉ khớp L2..4>L1 ở KV & 4 độ sâu thắng TTT)"),
         ("4", "Ablation thành phần (§4.5, Bảng 4)", "Bước 3v1 (S-NIAH) + 3v2 (LM, 2 seed)",
          ("Hoàn thành (2s)", "#DCFCE7", "#166534"), ("Khớp 1 phần (v2)", "#DBEAFE", "#1E40AF"),
          "LM 2s (qkv conv, mb=16): bỏ Conv/Persist tăng PPL, Titans >> TF/TTT/SWA; nomom nhẹ hơn ở 366b"),
@@ -382,7 +382,7 @@ def make_fig03():
     c = Canvas(1560, 740)
     c.header(
         "Hình 3: Ảnh hưởng độ sâu bộ nhớ L_M = 1..4 (Bước 2 v2) — Đối chiếu Paper Hình 3/7 và Hình 8",
-        "Bỏ bóp chiều ẩn: mọi độ sâu phi tuyến (L=2..4) >> tuyến tính (+38đ KV); trên LM Nhóm B cả 4 độ sâu Titans thắng TTT-Linear tới −225 PPL & khớp 100% Hình 8"
+        "Ngược chiều sâu Hình 3/7 (LM: d1 tốt hơn d2..d4; KV: L=2≈3 > L=4) • Khớp ở: KV phi tuyến L=2..4 >> L=1, cả 4 độ sâu thắng TTT & khớp 100% Hình 8"
     )
 
     # Panel A: 2A Fixed-width KV Capacity (E=4, h=128)
@@ -476,8 +476,8 @@ def make_fig03():
         c.marker(lx + 10, 610, 4, kind=mk, fill=col)
         c.text(lx + 26, 610, name, size=11, style="semibold", fill=INK, anchor="lm")
         lx += c.text_w(name, size=11, style="semibold") + 52
-    c.text(ax0 + 18, 636, "• KHỚP 2A & 2B: Bộ nhớ sâu L=2,3,4 vượt tuyến tính L=1 tới +38đ (KV); trên LM cả 4 độ sâu Titans thắng TTT tới −225 PPL (lmm_d2 phẳng 2K→4K).", size=11.2, style="semibold", fill="#166534")
-    c.text(ax0 + 18, 660, "• Lưu ý quy mô ngắn (3M tok / 366 bước): d1 (1.028) vẫn nhỉnh hơn nhẹ d2..d4 (1.036–1.071) vì MLP sâu hội tụ chậm hơn.", size=11, style="italic", fill=MUTED)
+    c.text(ax0 + 18, 636, "• NGƯỢC chiều sâu Hình 3/7: Paper càng sâu càng tốt (L4 > L3 > L2 > L1), còn ở quy mô 4,5M/3M tok: LM ra d1 > d2 > d3 > d4; KV ra L=2 ≈ L=3 > L=4.", size=10.8, style="bold", fill="#991B1B")
+    c.text(ax0 + 18, 660, "• KHỚP 1 phần: Trên KV, bộ nhớ sâu L=2..4 vượt tuyến tính L=1 (+38đ); trên LM cả 4 độ sâu Titans đều thắng TTT tới −225 PPL (lmm_d2 phẳng 2K→4K).", size=10.8, style="semibold", fill="#166534")
 
     # Panel C: 2B Training Throughput on GPU T4 (Paper Fig 8 — 100% match!)
     cx0, cy0, cx1, cy1 = 1178, 145, 1524, 526
