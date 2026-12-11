@@ -27,12 +27,20 @@ from roadmap.common.models import LMCfg, MemCfg, build_model, count_params, vari
 from roadmap.common.train_utils import cosine_lambda
 
 
+def task_chunk(a, seq_len):
+    """Bộ nhớ chỉ đọc trọng số ở đầu chunk, nên token trong cùng chunk không thấy nhau qua bộ nhớ. Với chuỗi ngắn (compression:
+    32 token, chunk 16) token cuối dùng để giải mã chỉ thấy nửa đầu chuỗi → điểm LMM/MAL/TTT bị dìm oan. Chuỗi ≤ 4 chunk
+    dùng --short_chunk."""
+    return a.chunk if seq_len > 4 * a.chunk else min(a.chunk, a.short_chunk)
+
+
 def train_eval(a, model_name, data: MadlabTask, lr, wd, seed):
     torch.manual_seed(seed)
     seq_len = data.train[0].shape[1]
+    chunk = task_chunk(a, seq_len)
     base = LMCfg(vocab=data.vocab, arch="lmm", d_model=a.d_model, n_layers=a.n_layers, n_heads=a.heads,
                  window=min(a.window, seq_len), n_persist=a.n_persist, n_longterm=16,
-                 mem=MemCfg(heads=a.heads, depth=2, expansion=4.0, chunk=a.chunk, batch=a.chunk, conv=True,
+                 mem=MemCfg(heads=a.heads, depth=2, expansion=4.0, chunk=chunk, batch=chunk, conv=True,
                             conv_mode="qkv", impl=a.mem_impl))
     model = WithHidden(build_model(variant_cfg(base, model_name))).to(DEVICE)
     params = list(model.parameters())
@@ -90,7 +98,7 @@ def train_eval(a, model_name, data: MadlabTask, lr, wd, seed):
     del model, dec, opt
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
-    return dict(val=best["val"], test=test, epoch=best["epoch"]), n_params
+    return dict(val=best["val"], test=test, epoch=best["epoch"], chunk=chunk), n_params
 
 
 def main():
@@ -110,10 +118,13 @@ def main():
     ap.add_argument("--window", type=int, default=32, help="SWA ngắn hơn chuỗi để không thành full attention")
     ap.add_argument("--n_persist", type=int, default=16)
     ap.add_argument("--chunk", type=int, default=16)
+    ap.add_argument("--short_chunk", type=int, default=4, help="chunk cho chuỗi ≤ 4×chunk (compression: 32 token)")
     ap.add_argument("--mem_impl", choices=["lib", "fast"], default="fast")
     ap.add_argument("--out", default=None)
     ap.add_argument("--smoke", action="store_true")
     a = ap.parse_args()
+    if min(a.chunk, a.short_chunk) < 1:
+        ap.error("--chunk và --short_chunk phải lớn hơn 0")
     if a.smoke:
         a.d_model, a.heads, a.n_persist, a.epochs, a.batch = 32, 2, 4, 1, 64
         a.lrs, a.wds, a.tasks, a.models = [1e-3], [0.0], ["compression", "in_context_recall", "memorization"], ["lmm", "transformer"]
@@ -131,7 +142,7 @@ def main():
                           f"(epoch {r['epoch']}) ({(time.time() - t0) / 60:.1f} phút)", flush=True)
                     if best is None or r["val"] > best["val_acc"]:          # chọn theo VAL, không nhìn test
                         best = dict(task=task, level=li, cfg=cfg, model=m, val_acc=r["val"], acc=r["test"],
-                                    epoch=r["epoch"], lr=lr, wd=wd, params=n_params)
+                                    epoch=r["epoch"], lr=lr, wd=wd, params=n_params, chunk=r["chunk"])
                 print(f"{task:18s} lvl{li} {m:12s} → chọn lr={best['lr']:g} wd={best['wd']:g} epoch {best['epoch']} "
                       f"theo val; TEST = {100 * best['acc']:5.1f}%", flush=True)
                 rows.append(best)

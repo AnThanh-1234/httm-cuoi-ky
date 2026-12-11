@@ -18,6 +18,7 @@ import torch
 import torch.nn.functional as F
 
 from roadmap.common.env import DEVICE, dump_json
+from roadmap.common.tokenization import encode_pair
 
 TASKS = ["wikitext", "lambada_openai", "piqa", "hellaswag", "winogrande", "arc_easy", "arc_challenge", "social_iqa", "boolq"]
 # (tác vụ, chỉ số trong kết quả lm-eval, tên cột Bảng 1)
@@ -59,24 +60,31 @@ def make_lm_class():
                     ids = seqs[j][0]
                     x[r, :len(ids)] = torch.tensor(ids)
                 x = x.to(DEVICE)
+                if L < 2:                          # không có token nào để chấm (chuỗi chỉ có <s>)
+                    for j in idx:
+                        res[j] = (0.0, True)
+                    continue
                 with torch.autocast("cuda", dtype=self.amp, enabled=DEVICE == "cuda" and self.amp is not None):
                     logits = self.model(x[:, :-1])
-                logp = F.log_softmax(logits.float(), -1)
                 for r, j in enumerate(idx):
                     ids, nc = seqs[j]
                     n = len(ids)
+                    nc = min(nc, n - 1)            # sau khi cắt trái, phần đáp án không thể dài hơn n - 1
+                    if nc <= 0:
+                        res[j] = (0.0, True)
+                        continue
                     tgt = x[r, n - nc:n]
-                    lp = logp[r, n - nc - 1:n - 1]
+                    # chỉ log_softmax đúng các vị trí cần chấm: tránh tensor float32 (B, L, 32000) hàng GB
+                    lp = F.log_softmax(logits[r, n - nc - 1:n - 1].float(), -1)
                     res[j] = (float(lp.gather(-1, tgt[:, None]).sum()), bool((lp.argmax(-1) == tgt).all()))
+                del logits
             return res
 
         def loglikelihood(self, requests, disable_tqdm=False):
             seqs = []
             for req in requests:
                 ctx, cont = req.args
-                whole = self.enc(ctx + cont)
-                c_ids = self.enc(ctx)
-                cont_ids = whole[len(c_ids):] or self.enc(cont)
+                c_ids, cont_ids = encode_pair(self.enc, ctx, cont)
                 ids = ([self.bos] + c_ids + cont_ids)[-(self.max_len + 1):]
                 seqs.append((ids, len(cont_ids)))
             return self._score(seqs)

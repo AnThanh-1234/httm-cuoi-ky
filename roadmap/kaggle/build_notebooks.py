@@ -751,12 +751,16 @@ print("checkpoint:", root)
 
 def build_paper_fig9():
     files = ["roadmap/b4_pretrain/prepare_data.py", "roadmap/b4_pretrain/pretrain.py",
-             "roadmap/b4_pretrain/eval_ppl_length.py", "roadmap/b6_babilong/babilong.py"]
-    runs = [("Chạy thử (dữ liệu giả)", ["roadmap.b6_babilong.babilong", "--smoke"]),
+             "roadmap/b4_pretrain/eval_ppl_length.py", "roadmap/b6_babilong/babilong.py",
+             "roadmap/common/tokenization.py"]
+    runs = [("Tạo dữ liệu giả cho smoke", ["roadmap.b4_pretrain.prepare_data", "--smoke"]),
+            ("Checkpoint MAC nhỏ cho smoke", ["roadmap.b4_pretrain.pretrain", "--smoke", "--model", "mac_lm", *PAPER_FAST]),
+            ("Checkpoint MAL nhỏ cho smoke", ["roadmap.b4_pretrain.pretrain", "--smoke", "--model", "mal", *PAPER_FAST]),
+            ("Chạy thử (dữ liệu giả)", ["roadmap.b6_babilong.babilong", "--smoke", "--amp", "fp16"]),
             ("Fine-tune MAC và MAL trên BABILong qa1–qa5, đo 0K–16K",
              ["roadmap.b6_babilong.babilong", "--data", "/tmp/data", "--ckpts", "/tmp/ckpts/mac_lm/ckpt_best.pt",
               "/tmp/ckpts/mal/ckpt_best.pt", "--n_train", "2000", "--n_val", "50", "--steps", "3000",
-              "--max_len", "4200", "--eval_max_len", "17000",
+              "--max_len", "4200", "--eval_max_len", "17000", "--amp", "fp16",
               "--out", "/kaggle/working/paper_fig9_babilong.json"])]
     pre = FIND_PAPER_CKPTS + '\nos.makedirs("/tmp/ckpts", exist_ok=True)\nfor m in ("mac_lm", "mal"):\n' \
         '    if not os.path.exists(f"/tmp/ckpts/{m}"):\n        os.symlink(os.path.join(root, m), f"/tmp/ckpts/{m}")\n'

@@ -32,6 +32,7 @@ import torch.nn.functional as F
 
 from roadmap.b4_pretrain.eval_ppl_length import load_model
 from roadmap.common.env import DEVICE, default_out, dump_json
+from roadmap.common.tokenization import encode_pair
 from roadmap.common.stats import boot_ci
 
 NAMES = ["Mary", "John", "Sandra", "Daniel"]
@@ -78,8 +79,13 @@ TRUNC = {"train": [0, 0], "eval": [0, 0]}  # [số mẫu bị cắt, tổng số
 def encode(tok, ex, max_len, eos, kind="train"):
     """Cắt từ bên trái nếu quá dài: phần bị mất là đầu văn bản, có thể chứa sự kiện cần thiết. Tokenizer của Bước 4 chủ yếu
     tiếng Việt nên văn bản tiếng Anh nở ra nhiều token hơn; số mẫu bị cắt được đếm vào TRUNC và ghi trong output."""
-    prompt = tok.encode(f"{ex['input']}\nQuestion: {ex['question']}\nAnswer:").ids
-    ans = tok.encode(f" {ex['target']}", add_special_tokens=False).ids + [eos]   # không chèn <s> vào giữa chuỗi
+    text = f"{ex['input']}\nQuestion: {ex['question']}\nAnswer:"
+    prompt, ans = encode_pair(lambda s: tok.encode(s, add_special_tokens=False).ids, text, f" {ex['target']}")
+    if (bos := tok.token_to_id("<s>")) is not None:
+        prompt.insert(0, bos)
+    if not ans or len(ans) + 1 >= max_len:
+        raise ValueError("Đáp án BABILong rỗng hoặc không còn chỗ cho ngữ cảnh.")
+    ans.append(eos)
     TRUNC[kind][1] += 1
     if len(prompt) > max_len - len(ans):
         TRUNC[kind][0] += 1
@@ -87,9 +93,16 @@ def encode(tok, ex, max_len, eos, kind="train"):
     return np.array(prompt + ans, dtype=np.int64), len(prompt), len(ans)
 
 
+AMP = {"none": None, "fp16": torch.float16, "bf16": torch.bfloat16}
+AMP_DTYPE = None   # đặt trong main() theo --amp
+
+
 def answer_nll_and_em(model, seq, P, A):
     x = torch.from_numpy(seq)[None].to(DEVICE)
-    lp = F.log_softmax(model(x[:, :-1]).float(), -1)[0, P - 1:P - 1 + A]
+    with torch.autocast("cuda", dtype=AMP_DTYPE, enabled=AMP_DTYPE is not None and DEVICE == "cuda"):
+        logits = model(x[:, :-1])
+    # chỉ log_softmax A vị trí của đáp án: với ngữ cảnh 17K và vocab 32K, log_softmax cả chuỗi tốn > 2 GB float32
+    lp = F.log_softmax(logits[0, P - 1:P - 1 + A].float(), -1)
     tgt = x[0, P:P + A]
     nll = -lp.gather(-1, tgt[:, None]).mean()
     em = bool((lp[:-1].argmax(-1) == tgt[:-1]).all().item())  # không tính token <|eos|> cuối
@@ -116,6 +129,7 @@ def finetune(a, model, tok, eos, rng):
         model.train()
         return em
 
+    scaler = torch.amp.GradScaler("cuda") if AMP_DTYPE == torch.float16 and DEVICE == "cuda" else None
     best = dict(em=-1.0, step=0, state=None)
     val_every = max(1, a.steps // a.n_val_checks)
     t0 = time.time()
@@ -124,10 +138,17 @@ def finetune(a, model, tok, eos, rng):
         for _ in range(a.accum):
             seq, P, A = data[int(rng.integers(0, len(data)))]
             nll, _ = answer_nll_and_em(model, seq, P, A)
-            (nll / a.accum).backward()
+            l = nll / a.accum
+            (scaler.scale(l) if scaler else l).backward()
             loss += nll.item() / a.accum
+        if scaler:
+            scaler.unscale_(opt)
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-        opt.step()
+        if scaler:
+            scaler.step(opt)
+            scaler.update()
+        else:
+            opt.step()
         sched.step()
         opt.zero_grad(set_to_none=True)
         if step % max(1, a.steps // 10) == 0:
@@ -185,8 +206,12 @@ def main():
     ap.add_argument("--eval_max_len", type=int, default=17000)
     ap.add_argument("--synthetic", action="store_true")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--amp", choices=list(AMP), default="none",
+                    help="bf16 trên A100/H100; T4 không có bf16 phần cứng nên dùng fp16 (có GradScaler)")
     ap.add_argument("--smoke", action="store_true")
     a = ap.parse_args()
+    global AMP_DTYPE
+    AMP_DTYPE = AMP[a.amp]
     if a.smoke:
         root = Path(default_out("b4_pretrain"))
         a.data = a.data or str(root / "data_smoke")

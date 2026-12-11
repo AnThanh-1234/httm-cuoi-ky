@@ -1,4 +1,4 @@
-"""Tái hiện Bảng 1, Bảng 2, Hình 8, Hình 10 của paper Titans trên Modal (GPU H100), trong ngân sách nhỏ (mặc định 30 USD).
+"""Tái hiện Bảng 1, Bảng 2, Hình 8, Hình 10 của paper Titans trên Modal (GPU H100, hoặc A100 qua TITANS_GPU), trong ngân sách nhỏ (mặc định 30 USD).
 
 Khớp paper (mục 4.1, Phụ lục E.1, Bảng 5 dòng 170M):
 - Dữ liệu FineWeb-Edu (sample-10BT), tokenizer Llama 2 32K, độ dài train 4K.
@@ -17,7 +17,8 @@ Lệch paper (do ngân sách, ghi vào kết quả):
 
 Chạy (cần `pip install modal` và `modal setup` một lần):
   modal run roadmap/modal_app.py --stage prep                         # CPU, tải + token hoá FineWeb-Edu (~1 USD)
-  modal run roadmap/modal_app.py --stage probe                        # H100 vài phút: đo tok/s từng mô hình
+  modal run roadmap/modal_app.py --stage probe                        # vài phút GPU: đo tok/s từng mô hình
+  (đổi GPU: đặt TITANS_GPU=A100-80GB cho MỌI lệnh, và chạy lại probe vì tốc độ đo được phụ thuộc GPU)
   modal run --detach roadmap/modal_app.py --stage train --budget-usd 20
   modal run --detach roadmap/modal_app.py --stage eval
   modal run roadmap/modal_app.py --stage throughput
@@ -40,7 +41,14 @@ VOL = "/vol"
 DATA = f"{VOL}/data/fineweb_llama2"
 RUNS = f"{VOL}/runs"
 RES = f"{VOL}/results"
-H100_USD_PER_H = 3.95      # bảng giá Modal (ước tính, kiểm tra lại trên modal.com/pricing)
+# Chọn GPU bằng biến môi trường TITANS_GPU (H100 | A100-80GB | A100-40GB), vd. `TITANS_GPU=A100-80GB modal run ...`.
+# Giá USD/giờ là ước tính, kiểm tra lại trên modal.com/pricing trước khi chạy.
+GPU_USD_PER_H = {"H100": 3.95, "A100-80GB": 2.50, "A100-40GB": 2.10}
+GPU = os.environ.get("TITANS_GPU", "H100")
+assert GPU in GPU_USD_PER_H, f"TITANS_GPU phải là một trong {list(GPU_USD_PER_H)}"
+USD_PER_H = GPU_USD_PER_H[GPU]
+TRAIN_TIMEOUT_MIN = 8 * 60
+MAX_TRAIN_MIN = TRAIN_TIMEOUT_MIN - 30   # chừa 30 phút cho khởi động, val cuối, lưu checkpoint trước khi Modal cắt
 
 PAPER_170M = ["--d_model", "768", "--n_layers", "12", "--heads", "16", "--seq_len", "4096", "--n_longterm", "256"]
 WINDOW = {"mac_lm": 512}   # MAC: segment 512; SWA của MAL/MAG: 2048 (paper E.1)
@@ -49,11 +57,12 @@ DEFAULT_MODELS = ["transformer", "lmm", "mac_lm", "mag", "mal"]
 
 app = modal.App(APP)
 vol = modal.Volume.from_name(APP, create_if_missing=True)
+# datasets < 4: datasets 4 bỏ hẳn dataset script, mà vài tác vụ lm-eval của Bảng 1 (piqa, siqa…) vẫn tải bằng script
 image = (
     modal.Image.debian_slim(python_version="3.11")
-    .pip_install("torch==2.6.0", "numpy<2.3", "titans-pytorch==0.6.0", "datasets>=3.0", "tokenizers>=0.20",
+    .pip_install("torch==2.8.0", "numpy<2.3", "titans-pytorch==0.6.0", "datasets>=3.0,<4.0", "tokenizers>=0.20",
                  "lm_eval==0.4.13", "huggingface_hub", "einops")
-    .env({"PYTHONIOENCODING": "utf-8", "HF_HUB_ENABLE_HF_TRANSFER": "0", "TOKENIZERS_PARALLELISM": "true"})
+    .env({"TITANS_GPU": GPU, "PYTHONIOENCODING": "utf-8", "HF_HUB_ENABLE_HF_TRANSFER": "0", "TOKENIZERS_PARALLELISM": "true"})
     .add_local_dir(ROOT / "roadmap", "/root/roadmap",
                    ignore=["**/out/**", "**/__pycache__/**", "kaggle/*.ipynb", "report_charts/**"])
     .add_local_dir(ROOT / "web" / "reference", "/root/web/reference", ignore=["**/*.pt", "notebooks/**"])
@@ -81,7 +90,7 @@ def prep(max_tokens: int = 1_500_000_000):
     vol.commit()
 
 
-@app.function(image=image, volumes={VOL: vol}, gpu="H100", timeout=3600)
+@app.function(image=image, volumes={VOL: vol}, gpu=GPU, timeout=3600)
 def probe(models: list[str], micro_bsz: int = 8):
     """Đo tok/s train (fwd+bwd+AdamW, bf16) ở cấu hình 170M, chuỗi 4K, micro-batch như lúc train."""
     out = {}
@@ -94,12 +103,12 @@ def probe(models: list[str], micro_bsz: int = 8):
         out[m] = dict(tok_per_s=r.get("tok_per_s", 0.0), status=r["status"], peak_gb=r.get("peak_gb"), params=r.get("params"))
         print(m, out[m], flush=True)
     Path(RES).mkdir(parents=True, exist_ok=True)
-    json.dump(out, open(f"{RES}/probe.json", "w"), indent=1)
+    json.dump(out, open(f"{RES}/probe_{GPU}.json", "w"), indent=1)
     vol.commit()
     return out
 
 
-@app.function(image=image, volumes={VOL: vol}, gpu="H100", timeout=8 * 3600)
+@app.function(image=image, volumes={VOL: vol}, gpu=GPU, timeout=TRAIN_TIMEOUT_MIN * 60)
 def train(model: str, tokens: int, max_minutes: float, lr: float = 1e-3, micro_bsz: int = 8):
     out = Path(RUNS) / model
     out.mkdir(parents=True, exist_ok=True)
@@ -107,18 +116,18 @@ def train(model: str, tokens: int, max_minutes: float, lr: float = 1e-3, micro_b
     sh(["roadmap.b4_pretrain.pretrain", "--data", DATA, *model_args(model), *PAPER_170M, "--mem_impl", "fast",
         "--amp", "bf16", "--tokens", str(tokens), "--batch_tokens", "65536", "--micro_bsz", str(micro_bsz),
         "--lr", str(lr), "--warmup_frac", "0.05", "--wd", "0.1", "--eval_every", "200", "--ckpt_every", "200",
-        "--max_minutes", str(max_minutes), "--out", str(out), *resume])
+        "--max_minutes", str(min(max_minutes, MAX_TRAIN_MIN)), "--out", str(out), *resume])
     vol.commit()
     return json.load(open(out / "log.json"))["step"]
 
 
-@app.function(image=image, volumes={VOL: vol}, gpu="H100", timeout=3 * 3600)
+@app.function(image=image, volumes={VOL: vol}, gpu=GPU, timeout=3 * 3600)
 def evaluate(model: str, ruler_n: int = 100):
     ck = f"{RUNS}/{model}/ckpt_best.pt"           # checkpoint chọn theo val, không theo test
     Path(RES).mkdir(parents=True, exist_ok=True)
     sh(["roadmap.b4_pretrain.eval_ppl_length", "--data", DATA, "--ckpts", ck, "--split", "test",
         "--lens", "1024", "2048", "4096", "8192", "16384", "--n_windows", "32", "--eval_tokens", "65536",
-        "--out", f"{RES}/test_ppl_{model}.json"])
+        "--amp", "bf16", "--out", f"{RES}/test_ppl_{model}.json"])
     sh(["roadmap.paper_eval.lm_harness", "--ckpt", ck, "--tokenizer", f"{DATA}/tokenizer.json",
         "--out", f"{RES}/table1_{model}.json"])
     vol.commit()
@@ -127,7 +136,7 @@ def evaluate(model: str, ruler_n: int = 100):
     vol.commit()
 
 
-@app.function(image=image, volumes={VOL: vol}, gpu="H100", timeout=3600)
+@app.function(image=image, volumes={VOL: vol}, gpu=GPU, timeout=3600)
 def throughput():
     """Hình 8 (bộ nhớ L_M = 1..4) và Hình 10 (các mô hình) theo độ dài chuỗi, cố định 32K token mỗi batch."""
     Path(RES).mkdir(parents=True, exist_ok=True)
@@ -143,7 +152,10 @@ def throughput():
 
 
 def read_probe():
-    data = b"".join(vol.read_file("results/probe.json"))
+    try:
+        data = b"".join(vol.read_file(f"results/probe_{GPU}.json"))
+    except FileNotFoundError as error:
+        raise RuntimeError(f"Chạy --stage probe với TITANS_GPU={GPU} trước khi train.") from error
     return json.loads(data)
 
 
@@ -159,13 +171,19 @@ def main(stage: str = "probe", models: str = ",".join(DEFAULT_MODELS), budget_us
         pr = read_probe()
         rates = {m: pr[m]["tok_per_s"] for m in ms}
         assert all(r > 0 for r in rates.values()), f"có mô hình OOM/chưa đo: {rates}"
-        gpu_min = budget_usd / H100_USD_PER_H * 60 * 0.9              # chừa 10% cho khởi động, val, checkpoint
+        gpu_min = budget_usd / USD_PER_H * 60 * 0.9                   # chừa 10% cho khởi động, val, checkpoint
         T = tokens or int(gpu_min * 60 / sum(1 / r for r in rates.values()))
         T = T // 65536 * 65536
         plan = {m: dict(tokens=T, minutes=T / rates[m] / 60) for m in ms}
-        print(f"ngân sách {budget_usd} USD ≈ {gpu_min:.0f} phút H100 → mỗi mô hình {T / 1e6:.0f}M token")
+        for m in ms:
+            want = plan[m]["minutes"] * 1.15 + 5
+            plan[m]["max_minutes"] = min(want, MAX_TRAIN_MIN)
+            if want > MAX_TRAIN_MIN:
+                print(f"CẢNH BÁO {m}: cần ~{want:.0f} phút > {MAX_TRAIN_MIN} phút một lần gọi; sẽ dừng sớm và lưu "
+                      f"ckpt.pt + ckpt_best.pt. Chạy lại đúng lệnh này (cùng --tokens {T}) để train tiếp từ checkpoint.")
+        print(f"ngân sách {budget_usd} USD ≈ {gpu_min:.0f} phút {GPU} → mỗi mô hình {T / 1e6:.0f}M token")
         print(json.dumps(plan, indent=1))
-        calls = [train.spawn(m, T, plan[m]["minutes"] * 1.15 + 5, lr) for m in ms]   # chạy song song, mỗi mô hình 1 GPU
+        calls = [train.spawn(m, T, plan[m]["max_minutes"], lr) for m in ms]   # chạy song song, mỗi mô hình 1 GPU
         for m, c in zip(ms, calls):
             print(m, "xong ở bước", c.get(), flush=True)
     elif stage == "eval":

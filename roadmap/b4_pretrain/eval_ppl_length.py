@@ -58,12 +58,35 @@ def windows_for(data_dir: Path, L: int, n: int, seed=0, split: str = "val"):
     return np.stack([flat[i:i + L + 1] for i in s]).astype(np.int64), f"concatenated_{split}"
 
 
+AMP = {"none": None, "fp16": torch.float16, "bf16": torch.bfloat16}
+
+
+def unique_names(entries):
+    """entries: list (model, mem_depth, path). Tên duy nhất cho mỗi checkpoint; nhiều checkpoint cùng mô hình (vd. LMM với
+    L_M = 1..4 ở Hình 3) không được ghi đè nhau: thêm _d<L_M>, nếu vẫn trùng thì dùng tên thư mục run."""
+    models = [m for m, _, _ in entries]
+    names = [m if models.count(m) == 1 else f"{m}_d{d}" for m, d, _ in entries]
+    bases = [n if names.count(n) == 1 else Path(p).parent.name or n
+             for n, (_, _, p) in zip(names, entries)]
+    used = set()
+    result = []
+    for base in bases:
+        name, suffix = base, 2
+        while name in used:
+            name = f"{base}_{suffix}"
+            suffix += 1
+        used.add(name)
+        result.append(name)
+    return result
+
+
 @torch.no_grad()
-def ppl_at(model, x, bs):
+def ppl_at(model, x, bs, amp=None):
     nll_all, nll_tail, n_all, n_tail = 0.0, 0.0, 0, 0
     for i in range(0, len(x), bs):
         b = torch.from_numpy(x[i:i + bs]).to(DEVICE)
-        logits = model(b[:, :-1])
+        with torch.autocast("cuda", dtype=amp, enabled=amp is not None and DEVICE == "cuda"):
+            logits = model(b[:, :-1])
         nll = F.cross_entropy(logits.float().transpose(1, 2), b[:, 1:], reduction="none")
         T = nll.shape[1]
         nll_all += nll.sum().item()
@@ -81,6 +104,7 @@ def main():
     ap.add_argument("--n_windows", type=int, default=64)
     ap.add_argument("--split", default="test", choices=["val", "test"], help="báo cáo trên test; val chỉ để chọn")
     ap.add_argument("--eval_tokens", type=int, default=32768, help="số token mỗi batch đánh giá")
+    ap.add_argument("--amp", choices=list(AMP), default="none", help="bf16 trên A100/H100; T4 nên để none")
     ap.add_argument("--out", default=None)
     ap.add_argument("--smoke", action="store_true")
     a = ap.parse_args()
@@ -90,27 +114,31 @@ def main():
         a.ckpts = a.ckpts or [str(p) for p in sorted(root.glob("run_*_smoke/ckpt.pt"))]
         a.lens, a.n_windows, a.eval_tokens = [128, 256], 4, 1024
     data = Path(a.data)
-    res = {}
+    rows = []
     for path in a.ckpts:
         model, ck = load_model(path)
-        name = ck["args"]["model"]
-        res[name] = dict(ckpt=str(path), step=ck["step"], done=ck["done"], by_len={})
+        name, label = str(path), Path(path).parent.name   # tên cuối cùng đặt sau vòng lặp (unique_names)
+        row = dict(ckpt=name, model=ck["args"]["model"], mem_depth=ck["args"].get("mem_depth"),
+                   step=ck["step"], done=ck["done"], by_len={})
+        rows.append(row)
         for L in a.lens:
             x, src = windows_for(data, L, a.n_windows, split=a.split)
             try:
-                pa, pt = ppl_at(model, x, max(1, a.eval_tokens // L))
+                pa, pt = ppl_at(model, x, max(1, a.eval_tokens // L), AMP[a.amp])
             except torch.cuda.OutOfMemoryError:
                 torch.cuda.empty_cache()
-                res[name]["by_len"][str(L)] = "OOM"
-                print(f"{name:12s} L={L:6d} OOM", flush=True)
+                row["by_len"][str(L)] = "OOM"
+                print(f"{label:12s} L={L:6d} OOM", flush=True)
                 continue
-            res[name]["by_len"][str(L)] = dict(ppl_all=pa, ppl_tail=pt, source=src)
-            print(f"{name:12s} L={L:6d} ppl={pa:8.2f}  ppl_25%_cuối={pt:8.2f}  ({src})", flush=True)
+            row["by_len"][str(L)] = dict(ppl_all=pa, ppl_tail=pt, source=src)
+            print(f"{label:12s} L={L:6d} ppl={pa:8.2f}  ppl_25%_cuối={pt:8.2f}  ({src})", flush=True)
         del model
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
+    names = unique_names([(r["model"], r["mem_depth"], r["ckpt"]) for r in rows])
+    res = dict(zip(names, rows))
     out = a.out or default_out("b4_pretrain") / ("ppl_length_smoke.json" if a.smoke else "ppl_length.json")
-    dump_json(dict(paper_ref="Hình 3/7, Bảng 1/6 (bản PDF NeurIPS)", lens=a.lens, n_windows=a.n_windows, split=a.split,
+    dump_json(dict(paper_ref="Hình 3/7, Bảng 1/6 (bản PDF NeurIPS)", lens=a.lens, n_windows=a.n_windows, split=a.split, amp=a.amp,
                    clip_calls=dict(CALLS), results=res), out)
 
 

@@ -55,16 +55,20 @@ def lm_loss(model, x):
 
 
 @torch.no_grad()
-def val_loss(model, val: Windows, n_batches, B):
+def val_loss(model, val: Windows, n_batches, B, dtype=None):
+    was_training = model.training
     model.eval()
-    rng_state = val.rng.bit_generator.state
+    old_rng = val.rng
     val.rng = np.random.default_rng(12345)  # cùng các cửa sổ val ở mọi lần đánh giá và mọi mô hình
     tot = 0.0
-    for _ in range(n_batches):
-        x = val.batch(B).to(DEVICE)
-        tot += lm_loss(model, x)[0].item()
-    val.rng.bit_generator.state = rng_state
-    model.train()
+    try:
+        for _ in range(n_batches):
+            x = val.batch(B).to(DEVICE)
+            with torch.autocast(DEVICE, dtype=dtype, enabled=dtype is not None):
+                tot += lm_loss(model, x)[0].item()
+    finally:
+        val.rng = old_rng
+        model.train(was_training)
     return tot / n_batches
 
 
@@ -166,36 +170,47 @@ def main():
                        args=vars(a), params=count_params(model), step=step, steps=steps, done=done,
                        clip_calls=dict(CALLS), log=log), out / "log.json")
 
+    def eval_and_select(at):
+        best_path = out / "ckpt_best.pt"
+        if log["val"] and log["val"][-1]["step"] == at and best_path.is_file():
+            return
+        v = val_loss(model, val, 2 if a.smoke else 16, max(1, B // 4), dtype)
+        log["val"].append(dict(step=at, loss=v, ppl=math.exp(min(20, v))))
+        print(f"  [val] bước {at}: loss={v:.3f} ppl={math.exp(min(20, v)):.2f}", flush=True)
+        if math.isfinite(v) and (not best_path.is_file() or v < log.get("best_val", {}).get("loss", float("inf"))):
+            save_best(at, v)
+            print(f"  [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước {at})", flush=True)
+
     t0, tok_seen, step = time.time(), 0, start
     session = dict(start_step=start)
     for step in range(start, steps):
         x = train.batch(B).to(DEVICE)
         info = stepper.step((x,), loss_fn, step)
         tok_seen += B * a.seq_len
+        out_of_time = (time.time() - t0) / 60 > a.max_minutes
         if info is None:
             print("  loss không hữu hạn, bỏ batch")
-            continue
-        if step % 20 == 0:
+        elif step % 20 == 0:
             el = time.time() - t0
             log["train"].append(dict(step=step, loss=info["loss"], lr=sched.get_last_lr()[0], tok_per_s=tok_seen / el))
             print(f"  bước {step:6d}/{steps} loss={info['loss']:.3f} ppl={math.exp(min(20, info['loss'])):.1f} "
                   f"| {tok_seen / el:.0f} tok/s | {el / 60:.1f} phút", flush=True)
-        if (step + 1) % a.eval_every == 0 or step == steps - 1:
-            v = val_loss(model, val, 2 if a.smoke else 16, max(1, B // 4))
-            log["val"].append(dict(step=step + 1, loss=v, ppl=math.exp(min(20, v))))
-            print(f"  [val] bước {step + 1}: loss={v:.3f} ppl={math.exp(min(20, v)):.2f}", flush=True)
-            if v < log.get("best_val", {}).get("loss", float("inf")):
-                save_best(step + 1, v)
-                print(f"  [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước {step + 1})", flush=True)
+        # đo val ở mỗi eval_every, ở bước cuối, và cả khi dừng sớm vì hết giờ (để luôn có ckpt_best.pt)
+        if (step + 1) % a.eval_every == 0 or step == steps - 1 or out_of_time:
+            eval_and_select(step + 1)
         if (step + 1) % a.ckpt_every == 0:
             save(step + 1, False)
-        if (time.time() - t0) / 60 > a.max_minutes:
+        if out_of_time:
             print(f"hết ngân sách {a.max_minutes} phút: lưu và dừng ở bước {step + 1}. Chạy lại với --resume.")
             break
+    if not (out / "ckpt_best.pt").exists() and step >= start:   # vd. vòng lặp thoát do mọi batch không hữu hạn
+        eval_and_select(step + 1)
     log["oom"] += stepper.oom_events
     session.update(end_step=step + 1, minutes=(time.time() - t0) / 60)
     log["sessions"].append(session)
     save(step + 1, step + 1 >= steps)
+    if not (out / "ckpt_best.pt").is_file():
+        raise RuntimeError("Không có loss validation hữu hạn để chọn ckpt_best.pt.")
 
 
 if __name__ == "__main__":

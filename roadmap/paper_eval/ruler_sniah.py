@@ -29,6 +29,7 @@ import torch
 from roadmap.b7_qwen_ruler.ruler_en import RulerGen
 from roadmap.common.env import DEVICE, dump_json
 from roadmap.common.stats import boot_ci
+from roadmap.common.tokenization import encode_pair
 
 PG_ZIP = "https://github.com/gkamradt/LLMTest_NeedleInAHaystack/archive/refs/heads/main.zip"
 TASKS = {"pk": "s1", "n": "s2", "w": "s3"}
@@ -47,19 +48,26 @@ def load_pg_essays(cache: Path) -> str:
 
 
 @torch.no_grad()
-def score(model, seqs, n_ans, batch_tokens):
-    """seqs: list mảng token (đã gồm đáp án ở cuối); n_ans: số token đáp án. Trả về list 0/1."""
+def score(model, seqs, n_ans, batch_tokens, pad_id=0):
+    """seqs: list mảng token (đã gồm đáp án ở cuối), độ dài có thể khác nhau; n_ans: số token đáp án. Trả về list 0/1.
+    Gộp batch bằng cách ĐỆM PHẢI tới chuỗi dài nhất: mô hình nhân quả nên token đệm phía sau không ảnh hưởng vị trí trước
+    nó, và không cắt mất phần đầu ngữ cảnh (kim đặt ở độ sâu 0 vẫn còn nguyên)."""
     out = []
-    L = len(seqs[0])
+    L = max(len(s) for s in seqs)
     bs = max(1, batch_tokens // L)
     for i in range(0, len(seqs), bs):
-        x = torch.tensor(np.stack(seqs[i:i + bs]), dtype=torch.long, device=DEVICE)
+        chunk = seqs[i:i + bs]
+        Lb = max(len(s) for s in chunk)
+        x = torch.full((len(chunk), Lb), pad_id, dtype=torch.long)
+        for r, s in enumerate(chunk):
+            x[r, :len(s)] = torch.from_numpy(np.asarray(s, dtype=np.int64))
+        x = x.to(DEVICE)
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=DEVICE == "cuda"):
             logits = model(x[:, :-1])
-        for r in range(x.shape[0]):
-            k = n_ans[i + r]
-            pred = logits[r, -k:].argmax(-1)
-            out.append(float((pred == x[r, -k:]).all()))
+        for r, s in enumerate(chunk):
+            n, k = len(s), n_ans[i + r]
+            pred = logits[r, n - 1 - k:n - 1].argmax(-1)      # logits[j] dự đoán token j + 1
+            out.append(float((pred == x[r, n - k:n]).all()))
     return out
 
 
@@ -108,14 +116,12 @@ def main():
             seqs, n_ans = [], []
             for _ in range(a.n):
                 ex = gen.sample(TASKS[t], L, rng, "test")
-                q = enc(ex["prompt"])
-                full = enc(ex["prompt"] + " " + ex["gold"])
-                ans = full[len(q):] if full[:len(q)] == q else enc(" " + ex["gold"])
+                q, ans = encode_pair(enc, ex["prompt"], " " + ex["gold"])
+                if not ans:
+                    raise ValueError("Đáp án RULER không có token để chấm.")
                 seqs.append(np.array([bos] + ex["ctx"] + q + ans, dtype=np.int64))
                 n_ans.append(len(ans))
-            # cùng độ dài trong một ô để gộp batch: cắt trái phần thừa của ngữ cảnh (câu hỏi luôn được giữ nguyên)
-            Lmax = min(len(s) for s in seqs)
-            samples[(t, L)] = ([s[-Lmax:] for s in seqs], n_ans)
+            samples[(t, L)] = (seqs, n_ans)          # giữ nguyên độ dài từng mẫu; score() đệm phải khi gộp batch
 
     summary, t0 = {}, time.time()
     for name, m in models.items():
