@@ -502,67 +502,68 @@ def make_fig03():
 
 
 # ==============================================================================
-# FIG 04: Bước 3 v2 LM Ablation (mem_batch=16, 2 seed) vs Paper Bảng 4 & Bảng 1
+# FIG 04: Bước 3 v2 LM Ablation (mem_batch=16, 2 seed) vs Paper Bảng 4 (cùng chiều %!)
 # ==============================================================================
 def make_fig04():
     c = Canvas(1560, 820)
     c.header(
         "Hình 4: Ablation Bước 3 v2 trên Language Modeling (mem_batch=16, 2 seed) vs Paper Bảng 4",
-        "Đột phá khớp Bảng 1: cả 3 kiến trúc Titans (LMM 890,6 • MAL 929,3 • MAG 943,7) thắng áp đảo Transformer++ (975,0), TTT (983,2) & SWA (988,8)"
+        "Đồng nhất đơn vị % và cùng chiều nhìn ở cả 2 bảng: sang PHẢI (+%) = TỐT HƠN gốc LMM • sang TRÁI (−%) = KÉM HƠN gốc LMM"
     )
 
-    # Panel A: Paper Bảng 4 (Long Context Δ vs LMM)
+    # (label, paper_delta_pct, our_pct_gain_vs_lmm, paper_abs, our_ppl_str, kind)
+    # our_pct_gain_vs_lmm = (890.61 - ppl) / 890.61 * 100  (>0 = better than LMM, <0 = worse than LMM)
     items = [
-        ("+Attn (MAC)", +5.27, 1471.88, "97,95%", "1.472*", False, "mac"),
-        ("+Attn (MAL)", +4.23, 929.28, "96,91%", "929,3", True, "titans"),
-        ("+Attn (MAG)", +4.02, 943.65, "96,70%", "943,7", True, "titans"),
-        ("LMM đầy đủ (gốc)", 0.00, 890.61, "92,68%", "890,6", True, "base"),
-        ("w/o Persistent Mem", -0.19, 894.14, "92,49%", "894,1 (+3,5)", True, "ablation_ok"),
-        ("w/o Convolution (qkv)", -2.40, 892.32, "90,28%", "892,3 (+1,7)", True, "ablation_ok"),
-        ("w/o Momentum", -5.56, 872.86, "87,12%", "872,9 (−17,7)", False, "ablation_rev"),
-        ("w/o Weight Decay", -7.08, 888.18, "85,60%", "888,2 (−2,4)", False, "ablation_rev"),
-        ("Linear Memory (L=1)", -7.34, 887.07, "85,34%", "887,1 (−3,5)", False, "ablation_rev"),
-        ("Transformer++ (đối chứng)", None, 975.02, "—", "975,0 (+84,4)", True, "ctrl_tf"),
-        ("TTT-Linear (đối chứng)", None, 983.23, "—", "983,2 (+92,6)", True, "ctrl_ttt"),
-        ("SWA W=64 (đối chứng)", None, 988.78, "—", "988,8 (+98,2)", True, "ctrl_swa"),
+        ("+Attn (MAC)", +5.27, -65.27, "97,95%", "1.472", "mac"),
+        ("+Attn (MAL)", +4.23, -4.34, "96,91%", "929,3", "titans"),
+        ("+Attn (MAG)", +4.02, -5.96, "96,70%", "943,7", "titans"),
+        ("LMM đầy đủ (gốc)", 0.00, 0.00, "92,68%", "890,6", "base"),
+        ("w/o Persistent Mem", -0.19, -0.40, "92,49%", "894,1", "ablation_ok"),
+        ("w/o Convolution (qkv)", -2.40, -0.19, "90,28%", "892,3", "ablation_ok"),
+        ("w/o Momentum", -5.56, +1.99, "87,12%", "872,9", "ablation_rev"),
+        ("w/o Weight Decay", -7.08, +0.27, "85,60%", "888,2", "ablation_rev"),
+        ("Linear Memory (L=1)", -7.34, +0.40, "85,34%", "887,1", "ablation_rev"),
+        ("Transformer++ (đối chứng)", None, -9.48, "—", "975,0", "ctrl_tf"),
+        ("TTT-Linear (đối chứng)", None, -10.40, "—", "983,2", "ctrl_ttt"),
+        ("SWA W=64 (đối chứng)", None, -11.02, "—", "988,8", "ctrl_swa"),
     ]
 
-    px0, px1 = 270, 775     # Paper delta axis: [-10, +8]
-    ox0, ox1 = 835, 1510    # Ours PPL@1K axis: [840, 1050] (lower is better!)
-    y_top, y_bot = 158, 708
+    px0, px1 = 270, 795     # Paper delta axis: [-10, +8]
+    ox0, ox1 = 845, 1510    # Ours % gain axis: [-16, +6] (right = better, left = worse!)
+    y_top, y_bot = 162, 706
     rh = (y_bot - y_top) / len(items)
 
     c.rect(px0, y_top, px1, y_bot, fill=PANEL_BG, outline=BORDER, width=1.2)
     c.rect(ox0, y_top, ox1, y_bot, fill=PANEL_BG, outline=BORDER, width=1.2)
 
-    c.text((px0 + px1) / 2, 108, "A. Paper Bảng 4 — Long Context (Δ vs LMM)", size=14.5, style="bold", fill=INK, anchor="mm")
-    c.text((px0 + px1) / 2, 130, "Gốc LMM = 92,68% • Hybrid (+), bỏ thành phần (−)", size=11.5, style="italic", fill=MUTED, anchor="mm")
+    c.text((px0 + px1) / 2, 106, "A. Paper Bảng 4 — Long Context (% Δ so với LMM)", size=14.5, style="bold", fill=INK, anchor="mm")
+    c.text((px0 + px1) / 2, 127, "Gốc LMM = 92,68% • ← Kém hơn LMM  |  Tốt hơn LMM →", size=11.2, style="italic", fill=MUTED, anchor="mm")
 
-    c.text((ox0 + ox1) / 2, 108, "B. Bước 3 v2 — LM PPL@1K ↓ (mem_batch=16, conv qkv, 2 seed)", size=14.5, style="bold", fill=INK, anchor="mm")
-    c.text((ox0 + ox1) / 2, 130, "Thấp hơn là tốt hơn • Đường đứt = mốc LMM (890,6) • OOD 2K giữ nguyên thứ hạng", size=11.2, style="italic", fill=MUTED, anchor="mm")
+    c.text((ox0 + ox1) / 2, 106, "B. Bước 3 v2 — % Cải thiện PPL@1K so với LMM (2 seed)", size=14.5, style="bold", fill=INK, anchor="mm")
+    c.text((ox0 + ox1) / 2, 127, "Δ% = (PPL_LMM − PPL)/PPL_LMM • ← Kém hơn LMM  |  Tốt hơn LMM →", size=11.2, style="italic", fill=MUTED, anchor="mm")
 
     def p_x(v):
         return px0 + (v - (-10.0)) / (8.0 - (-10.0)) * (px1 - px0)
 
-    pmin, pmax = 840.0, 1060.0
     def o_x(v):
-        v_clamped = min(max(v, pmin), pmax)
-        return ox0 + (v_clamped - pmin) / (pmax - pmin) * (ox1 - ox0)
+        vc = min(max(v, -16.0), 6.0)
+        return ox0 + (vc - (-16.0)) / (6.0 - (-16.0)) * (ox1 - ox0)
+
+    # Direction guide labels right above top border
+    c.text(p_x(-5), y_top - 6, "← Kém hơn", size=10, style="semibold", fill=MUTED, anchor="mb")
+    c.text(p_x(+4), y_top - 6, "Tốt hơn →", size=10, style="semibold", fill=TEAL, anchor="mb")
+    c.text(o_x(-8), y_top - 6, "← Kém hơn LMM (PPL cao hơn)", size=10, style="semibold", fill=RED, anchor="mb")
+    c.text(o_x(+3), y_top - 6, "Tốt hơn →", size=10, style="semibold", fill=GREEN, anchor="mb")
 
     for v in [-8, -6, -4, -2, 0, 2, 4, 6]:
         xx = p_x(v)
         c.line(xx, y_top, xx, y_bot, fill=INK if v == 0 else GRID, width=1.8 if v == 0 else 1)
-        c.text(xx, y_bot + 14, f"{v:+d}%" if v != 0 else "0", size=10.5, style="semibold" if v == 0 else "regular", fill=INK if v == 0 else MUTED, anchor="mt")
+        c.text(xx, y_bot + 14, f"{v:+d}%" if v != 0 else "0%", size=10.5, style="semibold" if v == 0 else "regular", fill=INK if v == 0 else MUTED, anchor="mt")
 
-    for v in [850, 900, 950, 1000, 1050]:
+    for v in [-15, -10, -5, 0, 5]:
         xx = o_x(v)
-        c.line(xx, y_top, xx, y_bot, fill=GRID, width=1)
-        c.text(xx, y_bot + 14, str(v), size=10.5, fill=MUTED, anchor="mt")
-
-    # Vertical baseline line at LMM = 890.61
-    bx_lmm = o_x(890.61)
-    c.line(bx_lmm, y_top, bx_lmm, y_bot, fill=BLUE, width=2.0, dashed=True)
-    c.text(bx_lmm, y_top - 4, "LMM=890,6", size=9.8, style="bold", fill=BLUE, anchor="mb")
+        c.line(xx, y_top, xx, y_bot, fill=INK if v == 0 else GRID, width=1.8 if v == 0 else 1)
+        c.text(xx, y_bot + 14, f"{v:+d}%" if v != 0 else "0% (LMM)", size=10.5, style="semibold" if v == 0 else "regular", fill=INK if v == 0 else MUTED, anchor="mt")
 
     col_map = {
         "mac": RED,
@@ -575,7 +576,7 @@ def make_fig04():
         "ctrl_swa": SLATE,
     }
 
-    for i, (lbl, pd, ppl, pabs, oabs, matches, kind) in enumerate(items):
+    for i, (lbl, pd, og, pabs, oppl, kind) in enumerate(items):
         cy = y_top + i * rh + rh / 2
         if i > 0:
             c.line(36, y_top + i * rh, 1510, y_top + i * rh, fill="#EDF2F7", width=1)
@@ -583,36 +584,43 @@ def make_fig04():
         c.text(px0 - 12, cy, lbl, size=11.8, style="bold" if kind == "base" else ("italic" if is_ctrl else "semibold"),
                fill=BLUE if kind == "base" else (MUTED if is_ctrl else INK), anchor="rm")
 
-        # Paper bar
+        # Panel A: Paper bar
         if pd is not None:
             if pd == 0.0:
-                c.text(p_x(0) + 8, cy, f"Gốc ({pabs})", size=10.5, style="bold", fill=BLUE, anchor="lm")
+                c.text(p_x(0) + 8, cy, f"Gốc ({pabs})", size=10.2, style="bold", fill=BLUE, anchor="lm")
             else:
                 bx0_p, bx1_p = (p_x(0), p_x(pd)) if pd >= 0 else (p_x(pd), p_x(0))
                 col_p = TEAL if pd >= 0 else BLUE
                 c.rect(bx0_p, cy - 11, bx1_p, cy + 11, fill=col_p, radius=4)
                 if pd >= 0:
-                    c.text(bx1_p + 6, cy, f"{pd:+.2f} ({pabs})", size=10, style="semibold", fill=col_p, anchor="lm")
+                    c.text(bx1_p + 6, cy, f"{pd:+.2f}% ({pabs})", size=10, style="semibold", fill=col_p, anchor="lm")
                 else:
-                    c.text(bx0_p - 6, cy, f"{pd:+.2f} ({pabs})", size=10, style="semibold", fill=col_p, anchor="rm")
+                    c.text(bx0_p - 6, cy, f"{pd:+.2f}% ({pabs})", size=10, style="semibold", fill=col_p, anchor="rm")
         else:
-            c.text((px0 + p_x(0)) / 2, cy, "(đối chứng Bảng 1)", size=10.5, style="italic", fill=SUBTLE, anchor="mm")
+            c.text((px0 + p_x(0)) / 2, cy, "(đối chứng Bảng 1)", size=10.2, style="italic", fill=SUBTLE, anchor="mm")
 
-        # Ours PPL bar (from ox0 to o_x(ppl))
+        # Panel B: Ours diverging % bar around 0% (LMM)
         col_o = col_map[kind]
-        bar_end = o_x(ppl)
-        c.rect(ox0 + 2, cy - 11, bar_end, cy + 11, fill=col_o, radius=4)
-        if ppl > 1030:
-            c.text(bar_end - 8, cy, f"1.471,9* (MACLM)", size=10.2, style="bold", fill="#FFFFFF", anchor="rm")
-        elif ox1 - bar_end > 115:
-            c.text(bar_end + 8, cy, oabs, size=10.5, style="bold", fill=col_o, anchor="lm")
+        if kind == "base":
+            c.text(o_x(0) + 8, cy, f"Gốc 0% (PPL {oppl})", size=10.2, style="bold", fill=BLUE, anchor="lm")
+        elif og >= 0:
+            bx0_o, bx1_o = o_x(0), max(o_x(0) + 4, o_x(og))
+            c.rect(bx0_o, cy - 11, bx1_o, cy + 11, fill=col_o, radius=4)
+            c.text(bx1_o + 6, cy, f"{og:+.1f}% ({oppl})".replace(".", ","), size=10, style="bold", fill=col_o, anchor="lm")
         else:
-            c.text(bar_end - 8, cy, oabs, size=10.5, style="bold", fill="#FFFFFF", anchor="rm")
+            bx0_o, bx1_o = min(o_x(0) - 4, o_x(og)), o_x(0)
+            c.rect(bx0_o, cy - 11, bx1_o, cy + 11, fill=col_o, radius=4)
+            if og < -15.5:
+                c.text(bx0_o + 8, cy, f"« {og:+.1f}%* (MACLM: PPL {oppl})".replace(".", ","), size=10, style="bold", fill="#FFFFFF", anchor="lm")
+            elif bx0_o - ox0 > 125:
+                c.text(bx0_o - 6, cy, f"{og:+.1f}% ({oppl})".replace(".", ","), size=10, style="bold", fill=col_o, anchor="rm")
+            else:
+                c.text(bx0_o + 8, cy, f"{og:+.1f}% ({oppl})".replace(".", ","), size=10, style="bold", fill="#FFFFFF", anchor="lm")
 
-    # Legend & takeaway box at bottom
+    # Summary box at bottom
     c.rect(36, 738, 1524, 792, fill="#ECFDF5", outline=GREEN, width=1.2, radius=8)
-    c.text(52, 750, "• KHỚP BẢNG 1 & BẢNG 4: Đúng mem_batch=16 + Conv q/k/v → LMM (890,6), MAL (929,3), MAG (943,7) thắng xa TF++ (975,0), TTT (983,2), SWA (988,8); bỏ Conv/Persist tăng PPL.", size=11.3, style="bold", fill="#166534")
-    c.text(52, 771, "• Còn lệch ở 366 bước: w/o Momentum (872,9) & w/o Decay (888,2) nhỉnh nhẹ; *MACLM (titans-pytorch) hội tụ kém (1.472) dù đã gắn Conv. (Bước 3 v1 S-NIAH xem Hình 5.)", size=10.8, fill=INK)
+    c.text(52, 750, "• NHÌN CÙNG CHIỀU: Cả 3 đối chứng đều tụt sâu sang trái (−9,5% TF++ • −10,4% TTT • −11,0% SWA) → Titans (LMM, MAL, MAG) thắng rõ rệt (khớp Bảng 1).", size=11.2, style="bold", fill="#166534")
+    c.text(52, 771, "• Ablation: bỏ Persistent (−0,4%) & bỏ Conv (−0,2%) giảm đúng chiều; w/o Mom (+2,0%) / Decay (+0,3%) / Linear (+0,4%) nhỉnh nhẹ do mới train 366 bước ngắn (3M tok).", size=10.7, fill=INK)
 
     c.footer("Nguồn: Paper Bảng 4 (trang 10) & result/roadmap/b3_v2/ablation_lm_v2.json (d128, 2 lớp, 3M tok, 2 seed, 0 OOM, clip_calls.soft = 0, hard = 2,78M).")
     c.save("fig04_b3_ablation_vs_paper.png")
