@@ -676,12 +676,12 @@ Paper train LMM với L_M = 1, 2, 3, 4 trên một phần The Pile rồi vẽ pe
 (vi phạm bản quyền Books3…), nên dùng `monology/pile-uncopyrighted` = The Pile bỏ các phần có bản quyền; đây là bản gần
 nhất còn phát hành công khai. Mamba (đối chứng trong hình) không có ở đây vì kernel mamba-ssm không hỗ trợ T4.
 
-Cỡ: d_model 256, 4 lớp, 8 head, chuỗi train 2048, 25M token mỗi mô hình, bộ nhớ song song theo chunk có ResidualNorm +
-hidden residual (khớp MemoryMLP + ResidualNorm của paper / titans-pytorch), `inner_lr_cap = 0.01`, `eta_cap = 0.95`.
-Cùng `lr = 8e-4` cho cả L_M = 1..4 để so sánh công bằng; chia train / val / test theo hash; checkpoint chọn theo val
-(`ckpt_best.pt`); PPL ở 1K/2K/4K/8K báo cáo trên các tài liệu dài của tập test.
+Cỡ: d_model 256, 4 lớp, 8 head, chuỗi train 2048, 25M token mỗi mô hình, bộ nhớ song song theo chunk với residual trên các
+lớp ẩn vuông (L_M = 3, 4), xấp xỉ bậc nhất (FOMAML) cho cập nhật trọng số nội bộ (loại bỏ nổ Hessian qua 128 chunk trong
+khi giữ nguyên forward 100%), `inner_lr_cap = 0.01`, `eta_cap = 0.95`. Cùng `lr = 1e-3` cho cả L_M = 1..4 để so sánh công
+bằng; chia train / val / test theo hash; checkpoint chọn theo val (`ckpt_best.pt`); PPL ở 1K/2K/4K/8K trên tập test.
 
-**Cài đặt:** GPU T4, bật Internet. Ước tính khoảng 4–4,5 giờ.
+**Cài đặt:** GPU T4, bật Internet. Ước tính khoảng 3,5–4 giờ.
 """
 
 
@@ -694,14 +694,14 @@ def build_paper_fig3():
             ("Chạy thử (bắt lỗi trước)", ["roadmap.b4_pretrain.pretrain", "--smoke", "--model", "lmm",
                                           "--inner_lr_cap", "0.01", *PAPER_FAST]),
             prep_run("pile_unc", 110_000_000)]
-    # Bản sửa ổn định số học: ResidualNorm + hidden residual trong FastNeuralMemory, loss mean(-1), scale.detach(), eta_cap 0.95.
-    # Dùng cùng lr 8e-4 và inner_lr_cap 0.01 cho cả L_M = 1..4 để so sánh công bằng Hình 3.
+    # Residual trên các lớp ẩn vuông + xấp xỉ bậc nhất FOMAML + scale.detach() + eta_cap 0.95.
+    # Dùng cùng lr 1e-3 và inner_lr_cap 0.01 cho cả L_M = 1..4 để so sánh công bằng Hình 3.
     for dep in (1, 2, 3, 4):
-        runs.append((f"LMM L_M = {dep} (lr 8e-4, inner_lr_cap 0.01)",
+        runs.append((f"LMM L_M = {dep} (lr 1e-3, inner_lr_cap 0.01)",
                      ["roadmap.b4_pretrain.pretrain", "--data", "/tmp/data", "--model", "lmm",
                       "--mem_depth", str(dep), "--d_model", "256", "--n_layers", "4", "--heads", "8",
                       "--n_persist", "32", "--seq_len", "2048", "--batch_tokens", "16384",
-                      "--tokens", "25000000", "--lr", "8e-4", "--warmup_frac", "0.05",
+                      "--tokens", "25000000", "--lr", "1e-3", "--warmup_frac", "0.05",
                       "--inner_lr_cap", "0.01", "--max_consecutive_skips", "30",
                       "--eval_every", "500", "--ckpt_every", "500",
                       *PAPER_FAST, "--out", f"/kaggle/working/run_lmm_d{dep}"], "soft"))

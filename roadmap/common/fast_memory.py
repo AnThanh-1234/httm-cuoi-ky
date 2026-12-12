@@ -2,11 +2,14 @@
 NeuralMemory của titans-pytorch.
 
 Công thức (paper, phương trình 13–14), với chunk b token và gradient lấy tại trọng số đầu chunk M_{t'}:
-    M(x) = x + LayerNorm(MLP(x))                     (ResidualNorm như mục 3.1 / titans-pytorch; ẩn vuông có residual)
-    ℓ(M; x_t) = mean((M(k_t) − v_t)²)                (trung bình theo chiều dh như default_loss_fn của titans-pytorch)
+    M(x) = MLP(x) với residual trên các lớp ẩn vuông (0 < l < L_M − 1)
+    ℓ(M; x_t) = ‖M(k_t) − v_t‖²
     S_t = η_t·S_{t−1} − θ_t·∇ℓ(M_{t'}; x_t)          (surprise có momentum, η_t ≤ eta_cap)
     M_t = (1 − α_t)·M_{t−1} + S_t                    (quên có cổng)
     y_t = M_{t'}(q_t)                                (truy xuất, không cập nhật; dùng trạng thái đầu chunk nên nhân quả)
+Khi lan truyền ngược qua T/b chunk (BPTT), đạo hàm bên trong ∇ℓ dùng trọng số tách đồ thị M_{t'}.detach() (xấp xỉ bậc nhất
+kiểu FOMAML): forward giữ nguyên 100% (khớp cài đặt ngây thơ), q/k/v/W0/θ/η/α đều nhận đủ gradient, còn Jacobian qua các
+chunk chỉ còn tam giác trên với trị riêng ≤ 1 nên loại bỏ hoàn toàn hiện tượng nổ Hessian bậc 2 ở L_M = 3, 4.
 Vì θ, η, α chỉ phụ thuộc x, hệ số của mọi token trong mọi chunk tính song song một lần (tích luỹ trong log). Gradient của bộ
 nhớ MLP là tổng các tích ngoài δ_i·h_iᵀ nên tổng có trọng số của cả chunk là một phép nhân ma trận; không tạo gradient riêng
 của từng token. Chỉ phần nối các chunk là tuần tự (T/b bước), giống paper.
@@ -61,14 +64,10 @@ def chunk_coeffs(theta, eta, beta, momentum: bool):
     return A, a0, wM, eS, wS
 
 
-_LN_EPS = 1e-5
-
-
 def mlp_forward(Ws, x):
     """x (B,H,n,in); Ws[l] (B,H,out,in) hoặc (H,out,in).
-    MLP L_M lớp với residual trên các lớp ẩn vuông (0 < l < L_M - 1) và ResidualNorm ngoài cùng:
-        M(x) = x + LayerNorm(u)
-    Trả về (out, hs, zs, u_hat, r) để chunk_step tính backward giải tích chính xác."""
+    MLP L_M lớp, GELU, có residual trên các lớp ẩn vuông (0 < l < L_M - 1) để L_M = 3, 4 không bị suy giảm tín hiệu và bao
+    hàm trực tiếp L_M = 2. Trả về (out, hs, zs)."""
     hs, zs = [], []
     h = x
     L = len(Ws)
@@ -82,26 +81,18 @@ def mlp_forward(Ws, x):
             h = F.gelu(z)
         else:
             h = h + F.gelu(z)
-    ub = h - h.mean(-1, keepdim=True)
-    r = (ub.square().mean(-1, keepdim=True) + _LN_EPS).sqrt()
-    u_hat = ub / r
-    return x + u_hat, hs, zs, u_hat, r
+    return h, hs, zs
 
 
 def chunk_step(Ws, Ss, qc, kc, vc, Ac, a0c, wMc, eSc, wSc, max_grad_norm: float, momentum: bool):
     """Một chunk của đệ quy: đọc bằng trọng số đầu chunk, gradient (cắt norm từng token) lấy tại trọng số đầu chunk, rồi cập
     nhật M và S theo hệ số đóng. Ws/Ss: list trọng số / momentum (B,H,out,in). Trả về (đầu ra truy xuất, Ws mới, Ss mới)."""
-    b = qc.shape[2]
-    dh = qc.shape[-1]
-    out, hs, zs, u_hat, r = mlp_forward(Ws, torch.cat([qc, kc], 2))
-    hs = [h[:, :, b:] for h in hs]
-    zs = [z[:, :, b:] for z in zs]
-    u_hat_k = u_hat[:, :, b:]
-    r_k = r[:, :, b:]
-    # ℓ = mean((M(k) - v)^2) → ∂ℓ/∂M(k) = (2 / dh) * (M(k) - v)
-    g = (2.0 / dh) * (out[:, :, b:] - vc)
-    # backward qua M(k) = k + LayerNorm(u)
-    g = (g - g.mean(-1, keepdim=True) - (g * u_hat_k).mean(-1, keepdim=True) * u_hat_k) / r_k
+    out_q = mlp_forward(Ws, qc)[0]
+    # Tách Ws khi tính ∇ℓ(W; k, v) (xấp xỉ bậc nhất kiểu FOMAML): bỏ số hạng Hessian không lồi ∂(∇ℓ)/∂W gây nổ BPTT qua
+    # 128 chunk ở L_M = 3, 4, trong khi forward giống hệt 100% và mọi tham số (W0, q, k, v, θ, η, α) đều nhận đủ gradient.
+    Ws_det = [W.detach() for W in Ws]
+    out_k, hs, zs = mlp_forward(Ws_det, kc)
+    g = 2.0 * (out_k - vc)
     L = len(Ws)
     deltas = [None] * L
     for l in range(L - 1, -1, -1):
@@ -109,13 +100,13 @@ def chunk_step(Ws, Ss, qc, kc, vc, Ac, a0c, wMc, eSc, wSc, max_grad_norm: float,
             delta_l = g
             deltas[l] = delta_l
             if l > 0:
-                g = delta_l @ Ws[l]
+                g = delta_l @ Ws_det[l]
         elif l == 0:
             deltas[0] = g * gelu_grad(zs[0])
         else:
             delta_l = g * gelu_grad(zs[l])
             deltas[l] = delta_l
-            g = g + delta_l @ Ws[l]
+            g = g + delta_l @ Ws_det[l]
     # ‖g_i‖_F = sqrt(sum_l (‖δ_l‖_2 · ‖h_l‖_2)^2); tránh bình phương trước sqrt để không tràn float32, detach scale khi BPTT
     norms = [dl.norm(dim=-1) * hl.norm(dim=-1) for dl, hl in zip(deltas, hs)]
     gnorm = torch.linalg.vector_norm(torch.stack(norms, dim=0), dim=0)
@@ -130,7 +121,7 @@ def chunk_step(Ws, Ss, qc, kc, vc, Ac, a0c, wMc, eSc, wSc, max_grad_norm: float,
     if momentum:
         ws = (wSc * scale).unsqueeze(-1)
         Ss = [eSc[:, :, None, None] * S - (dl * ws).transpose(-1, -2) @ hl for S, dl, hl in zip(Ss, deltas, hs)]
-    return out[:, :, :b], newW, Ss
+    return out_q, newW, Ss
 
 
 _COMPILED = None
@@ -176,7 +167,7 @@ class FastNeuralMemory(nn.Module):
         dims = [self.dh] + [int(self.dh * expansion)] * (depth - 1) + [self.dh]
         ws = []
         for l, (i, o) in enumerate(zip(dims[:-1], dims[1:])):
-            scale = (0.5 / math.sqrt(i * max(1, depth - 2))) if (0 < l < depth - 1) else (1.0 / math.sqrt(i))
+            scale = (0.25 / math.sqrt(i * max(1, depth - 2))) if (0 < l < depth - 1) else (1.0 / math.sqrt(i))
             ws.append(nn.Parameter(torch.randn(heads, o, i) * scale))
         self.W0 = nn.ParameterList(ws)
         self.out_norm = nn.RMSNorm(self.dh)
