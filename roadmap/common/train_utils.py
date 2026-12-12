@@ -25,6 +25,7 @@ class MicroStepper:
         self.model, self.opt, self.sched, self.clip = model, opt, sched, clip
         self.n_micro, self.max_micro, self.scaler = 1, max_micro, scaler
         self.oom_events = []
+        self.skipped = []          # bước bỏ qua vì grad không hữu hạn
 
     def step(self, tensors, loss_fn, step_idx=None):
         B = tensors[0].shape[0]
@@ -43,7 +44,14 @@ class MicroStepper:
                     stats.append((info, chunk[0].shape[0]))
                 if self.scaler:
                     self.scaler.unscale_(self.opt)
-                torch.nn.utils.clip_grad_norm_(self.model.parameters(), self.clip)
+                gnorm = torch.nn.utils.clip_grad_norm_(self.model.parameters(), self.clip)
+                if not self.scaler and not torch.isfinite(gnorm):
+                    # grad inf/NaN: clip nhân inf·0 = NaN rồi ghi vào tham số, mô hình chết hẳn (MAC, 12/12). Bỏ bước này.
+                    self.opt.zero_grad(set_to_none=True)
+                    self.skipped.append(step_idx)
+                    if len(self.skipped) <= 20 or len(self.skipped) % 100 == 0:
+                        print(f"  bỏ bước {step_idx}: grad không hữu hạn (đã bỏ {len(self.skipped)} bước)", flush=True)
+                    return None
                 if self.scaler:
                     self.scaler.step(self.opt)
                     self.scaler.update()
