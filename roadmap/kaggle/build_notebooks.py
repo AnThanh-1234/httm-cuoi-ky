@@ -789,7 +789,32 @@ def build_paper_fig9():
     build_generic("paper_fig9_babilong", PAPER_FIG9_INTRO, files, runs, pre=("Tìm checkpoint Modal", pre))
 
 
+PAPER_MEM_PROBE_INTRO = """
+# Chẩn đoán bài memorization của MAD (Bảng 10): vì sao LMM chỉ đạt 9,7% (paper 83,5%)
+
+Dữ liệu tự sinh cùng định dạng mad-lab (`roadmap/b3b_mad/memorization_probe.py`). So sánh: train lâu hơn (200 epoch như mad-lab),
+conv nhân quả trước bộ nhớ khởi tạo đồng nhất (mặc định của repo) với khởi tạo mặc định của PyTorch (`conv_rand`), và bộ nhớ
+không học lúc chạy (`no_ttl`). Trên CPU: LMM 50 epoch 3,9%, `no_ttl` 4,1%, lr 3e-3 10,5%, `conv_rand` 100%.
+
+**Cài đặt:** GPU T4, bật Internet. Ước tính dưới 30 phút.
+"""
+
+
+def build_paper_mem_probe():
+    files = ["roadmap/b3b_mad/mad_tasks.py", "roadmap/b3b_mad/run_mad.py", "roadmap/b3b_mad/madlab_suite.py",
+             "roadmap/b3b_mad/run_madlab.py", "roadmap/b3b_mad/memorization_probe.py"]
+    runs = [("Chạy thử (bắt lỗi trước)", ["roadmap.b3b_mad.memorization_probe", "--runs", "lmm:1:1e-3",
+                                          "lmm:1:1e-3:conv_rand", "--out", "/kaggle/working/probe_smoke.json"]),
+            ("Memorization: 200 epoch, conv đồng nhất / ngẫu nhiên, LMM / TTT-LMM / MAL / Transformer",
+             ["roadmap.b3b_mad.memorization_probe", "--runs",
+              "lmm:50:1e-3", "lmm:200:1e-3", "lmm:200:1e-3:no_ttl", "lmm:50:1e-3:conv_rand", "lmm:200:1e-3:conv_rand",
+              "ttt_lmm:200:1e-3", "ttt_lmm:50:1e-3:conv_rand", "mal:200:1e-3", "mal:50:1e-3:conv_rand",
+              "transformer:50:1e-3", "--out", "/kaggle/working/paper_mem_probe.json"])]
+    build_generic("paper_mem_probe", PAPER_MEM_PROBE_INTRO, files, runs)
+
+
 if __name__ == "__main__":
+    build_paper_mem_probe()
     build_b7()
     build_b1()
     build_probe()

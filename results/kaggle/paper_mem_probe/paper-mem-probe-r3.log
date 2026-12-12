@@ -1,0 +1,81 @@
+[{"stream_name":"stderr","time":8.479780822,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.479833464,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.479839461,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.479843063,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.081362944,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.081393532,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.081396955,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.081399587,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":33.276833277,"data":"torch 2.11.0+cu130 | GPU: Tesla T4\n"}
+,{"stream_name":"stdout","time":33.315267506,"data":"Writing /kaggle/working/code/roadmap/__init__.py\n"}
+,{"stream_name":"stdout","time":33.328849671,"data":"Writing /kaggle/working/code/roadmap/common/__init__.py\n"}
+,{"stream_name":"stdout","time":33.342851211,"data":"Writing /kaggle/working/code/roadmap/common/env.py\n"}
+,{"stream_name":"stdout","time":33.357298488,"data":"Writing /kaggle/working/code/roadmap/common/titans_patch.py\n"}
+,{"stream_name":"stdout","time":33.371266045,"data":"Writing /kaggle/working/code/roadmap/common/stats.py\n"}
+,{"stream_name":"stdout","time":33.389020168,"data":"Writing /kaggle/working/code/roadmap/common/layers.py\n"}
+,{"stream_name":"stdout","time":33.408938733,"data":"Writing /kaggle/working/code/roadmap/common/fast_memory.py\n"}
+,{"stream_name":"stdout","time":33.425239083,"data":"Writing /kaggle/working/code/roadmap/common/memory.py\n"}
+,{"stream_name":"stdout","time":33.444190164,"data":"Writing /kaggle/working/code/roadmap/common/models.py\n"}
+,{"stream_name":"stdout","time":33.461361437,"data":"Writing /kaggle/working/code/roadmap/common/train_utils.py\n"}
+,{"stream_name":"stdout","time":33.479694292,"data":"Writing /kaggle/working/code/web/reference/ttt_core.py\n"}
+,{"stream_name":"stdout","time":33.584472452,"data":"Writing /kaggle/working/code/roadmap/b3b_mad/mad_tasks.py\n"}
+,{"stream_name":"stdout","time":33.603077009,"data":"Writing /kaggle/working/code/roadmap/b3b_mad/run_mad.py\n"}
+,{"stream_name":"stdout","time":33.620358522,"data":"Writing /kaggle/working/code/roadmap/b3b_mad/madlab_suite.py\n"}
+,{"stream_name":"stdout","time":33.637660077,"data":"Writing /kaggle/working/code/roadmap/b3b_mad/run_madlab.py\n"}
+,{"stream_name":"stdout","time":33.654596869,"data":"Writing /kaggle/working/code/roadmap/b3b_mad/memorization_probe.py\n"}
+,{"stream_name":"stdout","time":33.701884105,"data":"\u003e\u003e\u003e roadmap.b3b_mad.memorization_probe --runs lmm:1:1e-3 lmm:1:1e-3:conv_rand --out /kaggle/working/probe_smoke.json\n"}
+,{"stream_name":"stdout","time":45.386121599,"data":"W1212 07:59:07.430000 62 torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode\n"}
+,{"stream_name":"stdout","time":64.377657043,"data":"{\"run\": \"lmm:1:1e-3\", \"model\": \"lmm\", \"epochs\": 1, \"lr\": 0.001, \"patch\": null, \"params\": 536280, \"minutes\": 0.45, \"val\": 0.011669921875, \"test\": 0.0111328125, \"epoch\": 1, \"chunk\": 4}\n"}
+,{"stream_name":"stdout","time":64.378592317,"data":"đã ghi /kaggle/working/probe_smoke.json\n"}
+,{"stream_name":"stdout","time":65.237339946,"data":"{\"run\": \"lmm:1:1e-3:conv_rand\", \"model\": \"lmm\", \"epochs\": 1, \"lr\": 0.001, \"patch\": \"conv_rand\", \"params\": 536280, \"minutes\": 0.01, \"val\": 0.01630859375, \"test\": 0.016845703125, \"epoch\": 1, \"chunk\": 4}\n"}
+,{"stream_name":"stdout","time":65.237384601,"data":"đã ghi /kaggle/working/probe_smoke.json\n"}
+,{"stream_name":"stdout","time":65.241951159,"data":"\n"}
+,{"stream_name":"stdout","time":65.243240423,"data":"run                                  val    test  epoch\n"}
+,{"stream_name":"stdout","time":65.246445917,"data":"lmm:1:1e-3                          1.2%    1.1%      1\n"}
+,{"stream_name":"stdout","time":65.247540228,"data":"lmm:1:1e-3:conv_rand                1.6%    1.7%      1\n"}
+,{"stream_name":"stdout","time":70.020841756,"data":"mã thoát 0 | 0.6 phút\n"}
+,{"stream_name":"stdout","time":70.020888611,"data":"\n"}
+,{"stream_name":"stdout","time":70.047644738,"data":"\u003e\u003e\u003e roadmap.b3b_mad.memorization_probe --runs lmm:50:1e-3 lmm:200:1e-3 lmm:200:1e-3:no_ttl lmm:50:1e-3:conv_rand lmm:200:1e-3:conv_rand ttt_lmm:200:1e-3 ttt_lmm:50:1e-3:conv_rand mal:200:1e-3 mal:50:1e-3:conv_rand transformer:50:1e-3 --out /kaggle/working/paper_mem_probe.json\n"}
+,{"stream_name":"stdout","time":92.29939739,"data":"{\"run\": \"lmm:50:1e-3\", \"model\": \"lmm\", \"epochs\": 50, \"lr\": 0.001, \"patch\": null, \"params\": 536280, \"minutes\": 0.31, \"val\": 0.037158203125, \"test\": 0.039404296875, \"epoch\": 50, \"chunk\": 4}\n"}
+,{"stream_name":"stdout","time":92.300159066,"data":"đã ghi /kaggle/working/paper_mem_probe.json\n"}
+,{"stream_name":"stdout","time":142.663917775,"data":"{\"run\": \"lmm:200:1e-3\", \"model\": \"lmm\", \"epochs\": 200, \"lr\": 0.001, \"patch\": null, \"params\": 536280, \"minutes\": 0.84, \"val\": 1.0, \"test\": 1.0, \"epoch\": 100, \"chunk\": 4}\n"}
+,{"stream_name":"stdout","time":142.664760869,"data":"đã ghi /kaggle/working/paper_mem_probe.json\n"}
+,{"stream_name":"stdout","time":193.01301584,"data":"{\"run\": \"lmm:200:1e-3:no_ttl\", \"model\": \"lmm\", \"epochs\": 200, \"lr\": 0.001, \"patch\": \"no_ttl\", \"params\": 536280, \"minutes\": 0.84, \"val\": 1.0, \"test\": 1.0, \"epoch\": 80, \"chunk\": 4}\n"}
+,{"stream_name":"stdout","time":193.014118056,"data":"đã ghi /kaggle/working/paper_mem_probe.json\n"}
+,{"stream_name":"stdout","time":208.595887876,"data":"{\"run\": \"lmm:50:1e-3:conv_rand\", \"model\": \"lmm\", \"epochs\": 50, \"lr\": 0.001, \"patch\": \"conv_rand\", \"params\": 536280, \"minutes\": 0.26, \"val\": 1.0, \"test\": 1.0, \"epoch\": 25, \"chunk\": 4}\n"}
+,{"stream_name":"stdout","time":208.596862975,"data":"đã ghi /kaggle/working/paper_mem_probe.json\n"}
+,{"stream_name":"stdout","time":260.73704996,"data":"{\"run\": \"lmm:200:1e-3:conv_rand\", \"model\": \"lmm\", \"epochs\": 200, \"lr\": 0.001, \"patch\": \"conv_rand\", \"params\": 536280, \"minutes\": 0.87, \"val\": 1.0, \"test\": 1.0, \"epoch\": 40, \"chunk\": 4}\n"}
+,{"stream_name":"stdout","time":260.738116067,"data":"đã ghi /kaggle/working/paper_mem_probe.json\n"}
+,{"stream_name":"stdout","time":301.558438038,"data":"{\"run\": \"ttt_lmm:200:1e-3\", \"model\": \"ttt_lmm\", \"epochs\": 200, \"lr\": 0.001, \"patch\": null, \"params\": 475272, \"minutes\": 0.68, \"val\": 0.987060546875, \"test\": 0.9884765625, \"epoch\": 200, \"chunk\": 4}\n"}
+,{"stream_name":"stdout","time":301.559542471,"data":"đã ghi /kaggle/working/paper_mem_probe.json\n"}
+,{"stream_name":"stdout","time":314.04886801,"data":"{\"run\": \"ttt_lmm:50:1e-3:conv_rand\", \"model\": \"ttt_lmm\", \"epochs\": 50, \"lr\": 0.001, \"patch\": \"conv_rand\", \"params\": 475272, \"minutes\": 0.21, \"val\": 1.0, \"test\": 1.0, \"epoch\": 40, \"chunk\": 4}\n"}
+,{"stream_name":"stdout","time":314.049780557,"data":"đã ghi /kaggle/working/paper_mem_probe.json\n"}
+,{"stream_name":"stdout","time":370.528252366,"data":"{\"run\": \"mal:200:1e-3\", \"model\": \"mal\", \"epochs\": 200, \"lr\": 0.001, \"patch\": null, \"params\": 667608, \"minutes\": 0.94, \"val\": 1.0, \"test\": 1.0, \"epoch\": 40, \"chunk\": 4}\n"}
+,{"stream_name":"stdout","time":370.529102266,"data":"đã ghi /kaggle/working/paper_mem_probe.json\n"}
+,{"stream_name":"stdout","time":387.346593837,"data":"{\"run\": \"mal:50:1e-3:conv_rand\", \"model\": \"mal\", \"epochs\": 50, \"lr\": 0.001, \"patch\": \"conv_rand\", \"params\": 667608, \"minutes\": 0.28, \"val\": 1.0, \"test\": 1.0, \"epoch\": 25, \"chunk\": 4}\n"}
+,{"stream_name":"stdout","time":387.347799904,"data":"đã ghi /kaggle/working/paper_mem_probe.json\n"}
+,{"stream_name":"stdout","time":389.012251637,"data":"{\"run\": \"transformer:50:1e-3\", \"model\": \"transformer\", \"epochs\": 50, \"lr\": 0.001, \"patch\": null, \"params\": 463744, \"minutes\": 0.03, \"val\": 1.0, \"test\": 1.0, \"epoch\": 40, \"chunk\": 4}\n"}
+,{"stream_name":"stdout","time":389.012996314,"data":"đã ghi /kaggle/working/paper_mem_probe.json\n"}
+,{"stream_name":"stdout","time":389.013862231,"data":"\n"}
+,{"stream_name":"stdout","time":389.014667428,"data":"run                                  val    test  epoch\n"}
+,{"stream_name":"stdout","time":389.015498711,"data":"lmm:50:1e-3                         3.7%    3.9%     50\n"}
+,{"stream_name":"stdout","time":389.016282162,"data":"lmm:200:1e-3                      100.0%  100.0%    100\n"}
+,{"stream_name":"stdout","time":389.0171903,"data":"lmm:200:1e-3:no_ttl               100.0%  100.0%     80\n"}
+,{"stream_name":"stdout","time":389.018141263,"data":"lmm:50:1e-3:conv_rand             100.0%  100.0%     25\n"}
+,{"stream_name":"stdout","time":389.019077707,"data":"lmm:200:1e-3:conv_rand            100.0%  100.0%     40\n"}
+,{"stream_name":"stdout","time":389.019887649,"data":"ttt_lmm:200:1e-3                   98.7%   98.8%    200\n"}
+,{"stream_name":"stdout","time":389.020645694,"data":"ttt_lmm:50:1e-3:conv_rand         100.0%  100.0%     40\n"}
+,{"stream_name":"stdout","time":389.021383338,"data":"mal:200:1e-3                      100.0%  100.0%     40\n"}
+,{"stream_name":"stdout","time":389.022103356,"data":"mal:50:1e-3:conv_rand             100.0%  100.0%     25\n"}
+,{"stream_name":"stdout","time":389.022967799,"data":"transformer:50:1e-3               100.0%  100.0%     40\n"}
+,{"stream_name":"stdout","time":390.653112168,"data":"mã thoát 0 | 5.3 phút\n"}
+,{"stream_name":"stdout","time":390.653144328,"data":"\n"}
+,{"stream_name":"stderr","time":394.258358959,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":394.258386959,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":394.411363581,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":394.411386776,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":395.165932266,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":395.259925693,"data":"[NbConvertApp] Writing 132456 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":397.740213055,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":398.537701806,"data":"[NbConvertApp] Writing 789102 bytes to __results__.html\n"}
+]

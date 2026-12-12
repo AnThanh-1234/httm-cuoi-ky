@@ -104,10 +104,22 @@ _COMPILED = None
 
 
 def _compiled_step():
+    """Bản compile của chunk_step. Mỗi tổ hợp (batch, số head, độ sâu, có momentum…) là một lần biên dịch riêng; một tiến trình
+    train/đánh giá nhiều mô hình (ablation 5 biến thể, đánh giá 4 độ sâu ở 4 độ dài) vượt giới hạn mặc định 8 lần biên dịch lại
+    và crash (paper-fig3-depth, 12/12), nên nâng giới hạn. Nếu vẫn lỗi thì _recur quay về bản eager."""
     global _COMPILED
     if _COMPILED is None:
+        import torch._dynamo
+        cfg = torch._dynamo.config
+        for name, value in (("recompile_limit", 512), ("cache_size_limit", 512), ("accumulated_recompile_limit", 4096),
+                            ("accumulated_cache_size_limit", 4096)):
+            if hasattr(cfg, name):
+                setattr(cfg, name, max(getattr(cfg, name), value))
         _COMPILED = torch.compile(chunk_step, dynamic=False, fullgraph=True)
     return _COMPILED
+
+
+_COMPILE_FAILED = False
 
 
 class FastNeuralMemory(nn.Module):
@@ -185,15 +197,28 @@ class FastNeuralMemory(nn.Module):
         A, a0, wM, eS, wS = chunk_coeffs(theta.reshape(B, H, n, b), eta.reshape(B, H, n, b),
                                          beta.reshape(B, H, n, b), self.momentum)
         Ws, Ss = state if state is not None else self.init_state(B, q.dtype)
+        global _COMPILE_FAILED
         step = chunk_step
-        if q.is_cuda and self.compile_step:
+        if q.is_cuda and self.compile_step and not _COMPILE_FAILED:
             # Phần tuần tự (T/b chunk) bị giới hạn bởi số kernel nhỏ phải khởi chạy, không phải bởi FLOP: torch.compile gộp các
             # phép theo từng phần tử của một chunk thành ít kernel hơn (cả lúc forward lẫn backward).
             step = _compiled_step()
         outs = []
         for c in range(n):
-            out, Ws, Ss = step(Ws, Ss, q[:, :, c], k[:, :, c], v[:, :, c], A[:, :, c], a0[:, :, c], wM[:, :, c],
-                               eS[:, :, c], wS[:, :, c], self.max_grad_norm, self.momentum)
+            args = (Ws, Ss, q[:, :, c], k[:, :, c], v[:, :, c], A[:, :, c], a0[:, :, c], wM[:, :, c], eS[:, :, c], wS[:, :, c],
+                    self.max_grad_norm, self.momentum)
+            if step is chunk_step:
+                out, Ws, Ss = step(*args)
+            else:
+                try:
+                    out, Ws, Ss = step(*args)
+                except Exception as e:  # lỗi của torch.compile (vd. vượt giới hạn biên dịch lại): chạy tiếp bằng eager
+                    if not type(e).__module__.startswith("torch._"):
+                        raise
+                    print(f"[fast_memory] torch.compile lỗi ({type(e).__name__}), chuyển sang eager", flush=True)
+                    _COMPILE_FAILED = True
+                    step = chunk_step
+                    out, Ws, Ss = step(*args)
             outs.append(out)
         return torch.stack(outs, 2).reshape(B, H, T, dh), (Ws, Ss)
 
