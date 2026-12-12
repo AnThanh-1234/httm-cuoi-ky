@@ -655,15 +655,20 @@ def build_paper_t4(only=None):
              "p2": (["lmm_nopersist", "mac_lm", "mag", "mal"], "khoảng 6–8 giờ"),
              # 12/12: chạy lại riêng MAC sau khi viết lại đúng phương trình 21–25 (ghi y_t vào bộ nhớ, đọc bằng trạng thái
              # segment trước); cùng dữ liệu và cấu hình với p2 để so trực tiếp với LMM/MAG/MAL đã có.
-             "mac": (["mac_lm"], "khoảng 1,5–2 giờ")}
+             "mac": (["mac_lm"], "khoảng 1,5–2 giờ"),
+             # 12/12: bản sao p1 với θ ≤ 0,01 (p1 gốc đang chạy với 0,1), để cả Bảng 4 cùng một thiết lập.
+             "p1c": (["lmm", "lmm_linear", "lmm_noconv", "lmm_nomom", "lmm_nodecay"], "khoảng 6–8 giờ")}
+    # 12/12: MAC bản viết lại ra NaN với θ ≤ 0,1 (grad qua vòng cập nhật bộ nhớ nổ). Chạy lại MAC và p2 với θ ≤ 0,01
+    # (mặc định titans-pytorch) để Bảng 4 so cùng một thiết lập; p1 đang chạy với 0,1 nên giữ nguyên.
+    extra = {"p2": ["--inner_lr_cap", "0.01"], "mac": ["--inner_lr_cap", "0.01"], "p1c": ["--inner_lr_cap", "0.01"]}
     for part, (variants, hours) in parts.items():
         if only and part not in only:
             continue
         runs = [("Tạo dữ liệu giả cho smoke", ["roadmap.b4_pretrain.prepare_data", "--smoke"]),
                 ("Chạy thử (bắt lỗi trước)", ["roadmap.b3_ablation.ablation_lm", "--smoke", *PAPER_FAST,
-                                              "--variants", *variants]),
+                                              *extra.get(part, []), "--variants", *variants]),
                 prep_run("fineweb_edu", 40_000_000),
-                (f"Ablation {part}", ["roadmap.b3_ablation.ablation_lm", *common, "--variants", *variants,
+                (f"Ablation {part}", ["roadmap.b3_ablation.ablation_lm", *common, *extra.get(part, []), "--variants", *variants,
                                       "--out", f"/kaggle/working/paper_table4_{part}.json"])]
         build_generic(f"paper_table4_{part}", PAPER_T4_INTRO.format(part=part.upper(), variants=", ".join(variants),
                                                                     hours=hours), files, runs)
@@ -684,23 +689,27 @@ lr 1e-3 cho L_M = 1, 2 và 5e-4 cho L_M = 3, 4 (lần chạy đầu, L_M = 4 v�
 """
 
 
-def build_paper_fig3():
+def build_paper_fig3(cap=None, name="paper_fig3_depth"):
+    """cap: trần lr θ của bộ nhớ. Bản cap=0.01 (paper_fig3_depth_c, 12/12) dùng lr 1e-3 cho mọi độ sâu: lr 5e-4 cho L_M 3–4
+    chỉ là cách né NaN do θ ≤ 0,1 gây ra."""
+    cap_args = ["--inner_lr_cap", str(cap)] if cap else []
     files = ["roadmap/b4_pretrain/prepare_data.py", "roadmap/b4_pretrain/pretrain.py",
              "roadmap/b4_pretrain/eval_ppl_length.py"]
     runs = [("Tạo dữ liệu giả cho smoke", ["roadmap.b4_pretrain.prepare_data", "--smoke"]),
-            ("Chạy thử (bắt lỗi trước)", ["roadmap.b4_pretrain.pretrain", "--smoke", "--model", "lmm", *PAPER_FAST]),
+            ("Chạy thử (bắt lỗi trước)", ["roadmap.b4_pretrain.pretrain", "--smoke", "--model", "lmm", *PAPER_FAST,
+                                          *cap_args]),
             prep_run("pile_unc", 110_000_000)]
     # Lần 1 (lr 1e-3, mỗi mô hình tối đa 150 phút): L_M = 4 phân kỳ ra NaN, L_M = 3 bị cắt ở bước 1411/1525.
     # Lần 2: L_M = 3, 4 dùng lr 5e-4; bỏ giới hạn phút để mọi độ sâu train đủ 25M token (tổng ước tính ~9,5 giờ).
     for dep in (1, 2, 3, 4):
-        lr = "1e-3" if dep <= 2 else "5e-4"
+        lr = "1e-3" if dep <= 2 or cap else "5e-4"
         runs.append((f"LMM L_M = {dep} (lr {lr})",
                      ["roadmap.b4_pretrain.pretrain", "--data", "/tmp/data", "--model", "lmm",
                       "--mem_depth", str(dep), "--d_model", "256", "--n_layers", "4", "--heads", "8",
                       "--n_persist", "32", "--seq_len", "2048", "--batch_tokens", "16384",
                       "--tokens", "25000000", "--lr", lr, "--warmup_frac", "0.05",
                       "--eval_every", "500", "--ckpt_every", "500",
-                      *PAPER_FAST, "--out", f"/kaggle/working/run_lmm_d{dep}"], "soft"))
+                      *PAPER_FAST, *cap_args, "--out", f"/kaggle/working/run_lmm_d{dep}"], "soft"))
     runs.append(("PPL theo độ dài (Hình 3), bỏ qua độ sâu không có ckpt_best.pt", """
 import os
 ckpts = [f"/kaggle/working/run_lmm_d{d}/ckpt_best.pt" for d in (1, 2, 3, 4)]
@@ -710,7 +719,11 @@ run("roadmap.b4_pretrain.eval_ppl_length", "--data", "/tmp/data", "--ckpts", *[c
     "--split", "test", "--lens", "1024", "2048", "4096", "8192", "--n_windows", "32",
     "--out", "/kaggle/working/paper_fig3_ppl.json")
 """))
-    build_generic("paper_fig3_depth", PAPER_FIG3_INTRO, files, runs)
+    intro = PAPER_FIG3_INTRO
+    if cap:
+        intro += (f"\n**Bản θ ≤ {cap}:** trần lr của bộ nhớ {cap} (mặc định titans-pytorch) thay cho 0,1 — với 0,1 grad lan ngược qua "
+                  "vòng cập nhật bộ nhớ nổ ra NaN. Mọi độ sâu dùng lr 1e-3.\n")
+    build_generic(name, intro, files, runs)
 
 
 PAPER_T10_INTRO = """

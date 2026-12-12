@@ -158,6 +158,9 @@ def main():
     ap.add_argument("--mem_batch", type=int, default=16)
     ap.add_argument("--mem_impl", choices=["lib", "fast"], default="lib")
     ap.add_argument("--conv_mode", choices=["pre", "qkv"], default="qkv")
+    ap.add_argument("--inner_lr_cap", type=float, default=0.1,
+                    help="trần lr θ của bộ nhớ; 0,1 làm grad lan ngược qua vòng cập nhật bộ nhớ nổ ra NaN (MAC, 12/12), "
+                         "0,01 = mặc định titans-pytorch")
     ap.add_argument("--seq_len", type=int, default=1024)
     ap.add_argument("--batch_tokens", type=int, default=8192)
     ap.add_argument("--tokens", type=int, default=3_000_000)
@@ -201,7 +204,7 @@ def main():
     base = LMCfg(vocab=meta["vocab"], arch="lmm", d_model=a.d_model, n_layers=a.n_layers, n_heads=a.heads,
                  window=a.window, n_persist=a.n_persist, n_longterm=a.n_longterm,
                  mem=MemCfg(heads=a.heads, depth=2, expansion=4.0, chunk=16, batch=a.mem_batch,
-                            conv=True, conv_mode=a.conv_mode, impl=a.mem_impl))
+                            conv=True, conv_mode=a.conv_mode, impl=a.mem_impl, inner_lr_cap=a.inner_lr_cap))
 
     steps = max(1, a.tokens // a.batch_tokens)
     B = max(1, a.batch_tokens // a.seq_len)
@@ -268,7 +271,7 @@ def main():
                 cfg=cfg.to_dict(), params=count_params(model), steps=steps, selected_step=best["step"],
                 selected_val_loss=best["loss"], eval_split=a.eval_split,
                 minutes=el / 60, tok_per_s=tok_seen / max(el, 1e-6),
-                oom_events=stepper.oom_events, log=log)
+                oom_events=stepper.oom_events, skipped_steps=stepper.skipped, log=log)
 
             del model, opt, sched
             if torch.cuda.is_available():
