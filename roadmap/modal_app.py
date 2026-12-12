@@ -16,6 +16,7 @@ Lệch paper (do ngân sách, ghi vào kết quả):
   công bố code chính thức và titans-pytorch quá chậm/tốn VRAM ở cỡ này.
 
 Chạy (cần `pip install modal` và token: `modal setup`, hoặc đặt MODAL_TOKEN_ID / MODAL_TOKEN_SECRET):
+  Với `--detach`, đợi in Function Call ID rồi có thể đóng terminal. Theo dõi bằng lệnh `modal app logs` được in kèm.
   modal run --detach roadmap/modal_app.py --stage all --budget-usd 20  # CHẠY HẾT trên Modal, đóng terminal vẫn chạy:
       prep ‖ probe ‖ throughput → chia token theo ngân sách → train 5 mô hình song song (tự resume) → đánh giá từng mô hình
       theo dõi: modal volume get titans-paper results/pipeline_status.json - ; log từng bước ở /logs trên volume
@@ -282,32 +283,23 @@ def pipeline(models: list[str], budget_usd: float = 20.0, tokens: int = 0, lr: f
 
 
 def read_probe():
+    vol.reload()
     try:
-        data = b"".join(vol.read_file(f"results/probe_{GPU}.json"))
+        data = Path(RES, f"probe_{GPU}.json").read_text(encoding="utf-8")
     except FileNotFoundError as error:
         raise RuntimeError(f"Chạy --stage probe với TITANS_GPU={GPU} trước khi train.") from error
     return json.loads(data)
 
 
-@app.local_entrypoint()
-def main(stage: str = "all", models: str = ",".join(DEFAULT_MODELS), budget_usd: float = 20.0,
-         tokens: int = 0, lr: float = PAPER_LR, ruler_n: int = 100):
-    ms = [m for m in models.split(",") if m]
-    if stage == "all":
-        # chạy bằng `modal run --detach ... --stage all`: hàm điều phối chạy trên Modal, đóng terminal vẫn chạy tiếp
-        pipeline.remote(ms, budget_usd, tokens, lr, ruler_n)
-    elif stage == "prep":
-        prep.remote()
-    elif stage == "probe":
-        print(json.dumps(probe.remote(ms + ["ttt_lmm"]), indent=1))
-    elif stage == "bench":                                   # chỉ đo, không train: vài phút GPU
-        print(json.dumps(probe.remote(ms), indent=1))
-    elif stage == "train":
+@app.function(image=image, volumes={VOL: vol}, cpu=1, memory=2048, timeout=(TRAIN_TIMEOUT_MIN + 60) * 60)
+def run_model_stage(stage: str, models: list[str], budget_usd: float, tokens: int, lr: float, ruler_n: int):
+    """Gửi và chờ các job theo mô hình từ một hàm điều phối trên Modal."""
+    if stage == "train":
         pr = read_probe()
-        rates = {m: pr[m]["tok_per_s"] for m in ms}
+        rates = {m: pr[m]["tok_per_s"] for m in models}
         assert all(r > 0 for r in rates.values()), f"có mô hình OOM/chưa đo: {rates}"
         T, gpu_min, plan = plan_tokens(rates, budget_usd, tokens)
-        for m in ms:
+        for m in models:
             want = plan[m]["max_minutes"]
             plan[m]["max_minutes"] = min(want, MAX_TRAIN_MIN)
             if want > MAX_TRAIN_MIN:
@@ -315,14 +307,46 @@ def main(stage: str = "all", models: str = ",".join(DEFAULT_MODELS), budget_usd:
                       f"ckpt.pt + ckpt_best.pt. Chạy lại đúng lệnh này (cùng --tokens {T}) để train tiếp từ checkpoint.")
         print(f"ngân sách {budget_usd} USD ≈ {gpu_min:.0f} phút {GPU} → mỗi mô hình {T / 1e6:.0f}M token")
         print(json.dumps(plan, indent=1))
-        calls = [train.spawn(m, T, plan[m]["max_minutes"], lr, pr[m].get("micro_bsz") or 16) for m in ms]   # chạy song song, mỗi mô hình 1 GPU
-        for m, c in zip(ms, calls):
+        calls = [train.spawn(m, T, plan[m]["max_minutes"], lr, pr[m].get("micro_bsz") or 16) for m in models]
+        for m, c in zip(models, calls):
             print(m, "xong ở bước", c.get(), flush=True)
-    elif stage == "eval":
-        for m, c in [(m, evaluate.spawn(m, ruler_n)) for m in ms]:
-            c.get()
-            print(m, "đánh giá xong", flush=True)
+        return
+
+    calls = [evaluate.spawn(m, ruler_n) for m in models]
+    for m, c in zip(models, calls):
+        c.get()
+        print(m, "đánh giá xong", flush=True)
+
+
+@app.local_entrypoint()
+def main(stage: str = "all", models: str = ",".join(DEFAULT_MODELS), budget_usd: float = 20.0,
+         tokens: int = 0, lr: float = PAPER_LR, ruler_n: int = 100):
+    from click import get_current_context
+
+    ms = [m.strip() for m in models.split(",") if m.strip()]
+    if stage == "all":
+        job, args = pipeline, (ms, budget_usd, tokens, lr, ruler_n)
+    elif stage == "prep":
+        job, args = prep, ()
+    elif stage in ("probe", "bench"):
+        if stage == "probe" and "ttt_lmm" not in ms:
+            ms.append("ttt_lmm")
+        job, args = probe, (ms,)
+    elif stage in ("train", "eval"):
+        job, args = run_model_stage, (stage, ms, budget_usd, tokens, lr, ruler_n)
     elif stage == "throughput":
-        throughput.remote()
+        job, args = throughput, ()
     else:
         raise SystemExit(f"stage không hợp lệ: {stage}")
+
+    # Cờ --detach thuộc lệnh cha `modal run`, còn --stage thuộc entrypoint này.
+    context = get_current_context(silent=True)
+    if context is not None and context.parent is not None and context.parent.params.get("detach", False):
+        call = job.spawn(*args)
+        print(f"Submitted stage {stage}. Function Call ID: {call.object_id}", flush=True)
+        print(f"Follow logs: modal app logs -f {app.app_id}", flush=True)
+        return
+
+    result = job.remote(*args)
+    if stage in ("probe", "bench"):
+        print(json.dumps(result, indent=1))
