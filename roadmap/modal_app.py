@@ -33,17 +33,23 @@ Hoặc từng bước:
 Cấu hình nhỏ (33–40M tham số, 458 bước ~30M token mỗi mô hình):
   modal run --detach roadmap/modal_app.py --stage probe --preset small
   modal run --detach roadmap/modal_app.py --stage train --preset small --steps 458
-  Dùng --preset small khi chạy eval hoặc throughput. Dữ liệu dùng chung, kết quả ghi ở results/small.
+  Train tự chuẩn bị tập FineWeb-Edu 30M token. Dùng --preset small khi chạy eval hoặc throughput.
+
+Cấu hình tiny (9,38–10,30M tham số, tập train 100M token):
+  modal run --detach roadmap/modal_app.py --stage probe --preset tiny
+  modal run --detach roadmap/modal_app.py --stage train --preset tiny --tokens 100000000
 """
 from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import modal
 
@@ -82,6 +88,7 @@ class TrainingPreset:
     warmup_frac: float
     seq_len: int = 4096
     default_steps: int = 0
+    train_data_tokens: int = 0
 
     def arch_args(self) -> list[str]:
         return ["--d_model", str(self.d_model), "--n_layers", str(self.n_layers), "--heads", str(self.heads)]
@@ -89,7 +96,10 @@ class TrainingPreset:
 
 PRESETS = {
     "paper": TrainingPreset(768, 12, 16, BATCH_TOKENS, (64, 32, 16), PAPER_LR, 0.05),
-    "small": TrainingPreset(384, 5, 8, 65_536, (16, 8, 4), 3e-4, 0.1, default_steps=458),
+    "small": TrainingPreset(384, 5, 8, 65_536, (16, 8, 4), 3e-4, 0.1,
+                            default_steps=458, train_data_tokens=30_000_000),
+    "tiny": TrainingPreset(128, 6, 4, 65_536, (16, 8, 4), 3e-4, 0.1,
+                           default_steps=1525, train_data_tokens=100_000_000),
 }
 
 app = modal.App(APP)
@@ -136,13 +146,76 @@ def preset_dir(base: str, preset: str) -> Path:
     return Path(base) if preset == DEFAULT_PRESET else Path(base, preset)
 
 
+def training_dir(base: str, preset: str) -> Path:
+    path = preset_dir(base, preset)
+    count = PRESETS[preset].train_data_tokens
+    return path / f"fineweb_{count // 1_000_000}m" if count else path
+
+
 PREP_TOKENS = 800_000_000   # đủ cho ngân sách train tới ~60 USD trên H100 mà không lặp dữ liệu; tăng nếu có thêm tiền
 
 
+def prepare_fineweb(out: Path, max_tokens: int, log: str):
+    sh(["roadmap.b4_pretrain.prepare_data", "--source", "fineweb_edu", "--hf_tokenizer", "llama2",
+        "--max_tokens", str(max_tokens), "--val_frac", "0.002", "--test_frac", "0.002", "--long_min", "16384",
+        "--out", str(out)], log=log)
+
+
+def prepare_subset_data(preset: str):
+    """Tạo một tập train uint16 theo preset và giữ các tập val/test tách riêng."""
+    count = PRESETS[preset].train_data_tokens
+    out = preset_dir(DATA, preset)
+    meta = out / "meta.json"
+    train_bytes = 2 * count
+    files = ("tokenizer.json", "val.bin", "test.bin", "long_val.bin", "long_test.bin", "long_val.json", "long_test.json")
+    if all((out / name).is_file() for name in (*files, "train.bin", "meta.json")):
+        info = json.loads(meta.read_text(encoding="utf-8"))
+        if info.get("train_tokens") == count and (out / "train.bin").stat().st_size == train_bytes:
+            return info
+
+    log = str(preset_dir(LOGS, preset) / "prep.log")
+    with TemporaryDirectory() as tmp:
+        source = Path(DATA)
+        if (not all((source / name).is_file() for name in (*files, "train.bin", "meta.json"))
+                or (source / "train.bin").stat().st_size < train_bytes):
+            source = Path(tmp) / "source"
+            prepare_fineweb(source, count, log)
+
+        info = json.loads((source / "meta.json").read_text(encoding="utf-8"))
+        info["source_train_tokens"] = info["train_tokens"]
+        info["train_tokens"] = count
+        info["train_subset"] = "first_tokens"
+        info.pop("docs", None)  # số tài liệu gốc không phải của tập train đã cắt
+
+        out.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=out) as staging:
+            staged = Path(staging)
+            with (source / "train.bin").open("rb") as src, (staged / "train.bin").open("wb") as dst:
+                remaining = train_bytes
+                while remaining:
+                    chunk = src.read(min(remaining, 8 * 1024 * 1024))
+                    if not chunk:
+                        raise RuntimeError(f"{source / 'train.bin'} không đủ {count:,} token.")
+                    dst.write(chunk)
+                    remaining -= len(chunk)
+            for name in files:
+                shutil.copyfile(source / name, staged / name)
+            (staged / "meta.json").write_text(json.dumps(info, indent=1), encoding="utf-8")
+            for name in ("train.bin", *files, "meta.json"):
+                (staged / name).replace(out / name)
+        print(f"Tập {preset}: {count:,} token train ở {out}", flush=True)
+    return info
+
+
 @app.function(image=image, volumes={VOL: vol}, cpu=16, memory=32768, timeout=6 * 3600)
-def prep(max_tokens: int = PREP_TOKENS):
+def prep(max_tokens: int = PREP_TOKENS, preset: str = DEFAULT_PRESET):
     """Tải FineWeb-Edu (sample-10BT) + token hoá bằng tokenizer Llama 2, chia train/val/test, ghi thẳng lên volume."""
     vol.reload()
+    if PRESETS[preset].train_data_tokens:
+        info = prepare_subset_data(preset)
+        vol.commit()
+        return info
+
     meta = Path(DATA, "meta.json")
     if meta.exists():
         have = json.loads(meta.read_text()).get("train_tokens", 0)
@@ -150,9 +223,7 @@ def prep(max_tokens: int = PREP_TOKENS):
             print("dữ liệu đã có trên volume:", meta.read_text())
             return json.loads(meta.read_text())
         print(f"dữ liệu trên volume chỉ có {have} token < {max_tokens}: chuẩn bị lại")
-    sh(["roadmap.b4_pretrain.prepare_data", "--source", "fineweb_edu", "--hf_tokenizer", "llama2",
-        "--max_tokens", str(max_tokens), "--val_frac", "0.002", "--test_frac", "0.002", "--long_min", "16384",
-        "--out", DATA], log=f"{LOGS}/prep.log")
+    prepare_fineweb(Path(DATA), max_tokens, f"{LOGS}/prep.log")
     vol.commit()
     return json.loads(meta.read_text())
 
@@ -200,17 +271,18 @@ def train(model: str, tokens: int, max_minutes: float, lr: float | None = None, 
     cfg = PRESETS[preset]
     lr = cfg.lr if lr is None else lr
     vol.reload()
-    out = preset_dir(RUNS, preset) / model
+    data = str(preset_dir(DATA, preset))
+    out = training_dir(RUNS, preset) / model
     out.mkdir(parents=True, exist_ok=True)
     resume = ["--resume", str(out / "ckpt.pt")] if (out / "ckpt.pt").exists() else []
     try:
-        sh(["roadmap.b4_pretrain.pretrain", "--data", DATA, *model_args(model), *cfg.arch_args(),
+        sh(["roadmap.b4_pretrain.pretrain", "--data", data, *model_args(model), *cfg.arch_args(),
             "--seq_len", str(cfg.seq_len), "--n_longterm", "256", "--mem_impl", "fast",
             "--amp", "bf16", "--tokens", str(tokens), "--batch_tokens", str(cfg.batch_tokens), "--micro_bsz", str(micro_bsz),
             "--mem_saving", "--lr", str(lr), "--warmup_frac", str(cfg.warmup_frac), "--wd", "0.1", "--eval_every", "25",
             "--ckpt_every", "25",
             "--max_minutes", str(min(max_minutes, MAX_TRAIN_MIN)), "--out", str(out), *resume],
-           log=str(preset_dir(LOGS, preset) / f"train_{model}.log"))
+           log=str(training_dir(LOGS, preset) / f"train_{model}.log"))
     finally:
         vol.commit()
     lg = json.load(open(out / "log.json"))
@@ -220,18 +292,19 @@ def train(model: str, tokens: int, max_minutes: float, lr: float | None = None, 
 @app.function(image=image, volumes={VOL: vol}, gpu=GPU, timeout=3 * 3600)
 def evaluate(model: str, ruler_n: int = 100, preset: str = DEFAULT_PRESET):
     vol.reload()
-    ck = str(preset_dir(RUNS, preset) / model / "ckpt_best.pt")
-    res = preset_dir(RES, preset)
+    data = str(preset_dir(DATA, preset))
+    ck = str(training_dir(RUNS, preset) / model / "ckpt_best.pt")
+    res = training_dir(RES, preset)
     res.mkdir(parents=True, exist_ok=True)
-    log = str(preset_dir(LOGS, preset) / f"eval_{model}.log")
-    sh(["roadmap.b4_pretrain.eval_ppl_length", "--data", DATA, "--ckpts", ck, "--split", "test",
+    log = str(training_dir(LOGS, preset) / f"eval_{model}.log")
+    sh(["roadmap.b4_pretrain.eval_ppl_length", "--data", data, "--ckpts", ck, "--split", "test",
         "--lens", "1024", "2048", "4096", "8192", "16384", "--n_windows", "32", "--eval_tokens", "65536",
         "--amp", "bf16", "--out", str(res / f"test_ppl_{model}.json")], log=log)
     vol.commit()
-    sh(["roadmap.paper_eval.lm_harness", "--ckpt", ck, "--tokenizer", f"{DATA}/tokenizer.json",
+    sh(["roadmap.paper_eval.lm_harness", "--ckpt", ck, "--tokenizer", f"{data}/tokenizer.json",
         "--out", str(res / f"table1_{model}.json")], log=log)
     vol.commit()
-    sh(["roadmap.paper_eval.ruler_sniah", "--ckpts", ck, "--tokenizer", f"{DATA}/tokenizer.json", "--n", str(ruler_n),
+    sh(["roadmap.paper_eval.ruler_sniah", "--ckpts", ck, "--tokenizer", f"{data}/tokenizer.json", "--n", str(ruler_n),
         "--batch_tokens", "65536", "--cache", f"{VOL}/cache/ruler", "--out", str(res / f"table2_{model}.json")], log=log)
     vol.commit()
 
@@ -281,7 +354,7 @@ def pipeline(models: list[str], budget_usd: float = 20.0, tokens: int = 0, lr: f
     import threading
 
     batch_tokens = PRESETS[preset].batch_tokens
-    res = preset_dir(RES, preset)
+    res = training_dir(RES, preset)
     lock = threading.Lock()
     status = dict(gpu=GPU, preset=preset, models=models, budget_usd=None if tokens else budget_usd,
                   started=time.strftime("%Y-%m-%d %H:%M:%S"), stages={})
@@ -296,7 +369,7 @@ def pipeline(models: list[str], budget_usd: float = 20.0, tokens: int = 0, lr: f
             )
             vol.commit()
 
-    c_prep = prep.spawn(prep_tokens)
+    c_prep = prep.spawn(prep_tokens, preset=preset)
     c_probe = probe.spawn(models + (["ttt_lmm"] if "ttt_lmm" not in models else []), preset=preset)
     c_thr = throughput.spawn(preset)
     pr = c_probe.get()
@@ -356,6 +429,8 @@ def run_model_stage(stage: str, models: list[str], budget_usd: float, tokens: in
         pr = read_probe(preset)
         rates = {m: pr[m]["tok_per_s"] for m in models}
         assert all(r > 0 for r in rates.values()), f"có mô hình OOM/chưa đo: {rates}"
+        if PRESETS[preset].train_data_tokens:
+            prep.remote(preset=preset)
         T, gpu_min, plan = plan_tokens(rates, budget_usd, tokens, batch_tokens)
         steps = T // batch_tokens
         for m in models:
@@ -409,7 +484,6 @@ def main(stage: str = "all", models: str = ",".join(DEFAULT_MODELS), budget_usd:
         job, args = pipeline, (ms, budget_usd, tokens, lr, ruler_n)
     elif stage == "prep":
         job, args = prep, ()
-        kwargs = {}  # hai preset dùng chung dữ liệu và tokenizer
     elif stage in ("probe", "bench"):
         if stage == "probe" and "ttt_lmm" not in ms:
             ms.append("ttt_lmm")

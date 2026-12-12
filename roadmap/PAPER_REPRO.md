@@ -90,8 +90,10 @@ python roadmap/kaggle/build_notebooks.py             # tạo lại notebook Kagg
 Mỗi bước của preset `paper` dùng 524.288 token. Có thể dùng `--steps` với `--stage all` để chạy cả pipeline.
 
 Preset `small` dùng 5 block, chiều 384, 8 head, chuỗi 4.096 token và batch 65.536 token.
-Mặc định chạy 458 bước mỗi mô hình (30.015.488 token) khi bỏ qua các cờ `--steps`, `--tokens` và `--budget-usd`.
-Learning rate mặc định là 3e-4 với warmup 10%. Preset dùng chung FineWeb-Edu và tokenizer với preset `paper`.
+Mặc định chạy 458 bước mỗi mô hình (30.015.488 token được xử lý) khi bỏ qua các cờ `--steps`, `--tokens` và `--budget-usd`.
+Learning rate mặc định là 3e-4 với warmup 10%. Stage `train` tự tạo tập train đúng 30.000.000 token ở
+`data/fineweb_llama2/small/`. Nếu dữ liệu FineWeb-Edu đã có trên volume, bước này lấy 30M token đầu của
+split train và dùng lại tokenizer cùng các split val/test đã tách. Vòng lặp train lấy mẫu các đoạn từ tập 30M này.
 
 ```powershell
 modal run --detach roadmap/modal_app.py --stage probe --preset small
@@ -103,9 +105,16 @@ modal run --detach roadmap/modal_app.py --stage throughput --preset small
 modal volume get titans-paper results/small result/paper_repro_small
 ```
 
-Checkpoint nằm ở `runs/small/<model>/`, log ở `logs/small/`. Nếu dùng checkpoint nhỏ cho Figure 9, lấy
-`runs/small/mac_lm/ckpt_best.pt` và `runs/small/mal/ckpt_best.pt` từ volume. Trong dataset Kaggle, giữ các đường dẫn
-`mac_lm/ckpt_best.pt`, `mal/ckpt_best.pt` và `tokenizer.json` mà notebook đang đọc.
+Checkpoint của tập train 30M nằm ở `runs/small/fineweb_30m/<model>/`. Kết quả eval nằm ở
+`results/small/fineweb_30m/`, còn probe và throughput nằm ngay trong `results/small/`.
+Nếu dùng checkpoint nhỏ cho Figure 9, lấy `mac_lm/ckpt_best.pt` và `mal/ckpt_best.pt` từ
+`runs/small/fineweb_30m/` cùng `tokenizer.json` từ `data/fineweb_llama2/small/`. Trong dataset Kaggle, giữ các
+đường dẫn `mac_lm/ckpt_best.pt`, `mal/ckpt_best.pt` và `tokenizer.json` mà notebook đang đọc.
+
+Preset `tiny` dùng 6 block, chiều 128, 4 head, chuỗi 4.096 token, batch 65.536 token và tập train FineWeb-Edu 100M token.
+Mặc định mỗi mô hình chạy 1.525 step, xử lý 99.942.400 token. Chạy probe với `--preset tiny` trước khi train.
+Dữ liệu nằm ở `data/fineweb_llama2/tiny/`, checkpoint ở `runs/tiny/fineweb_100m/<model>/` và kết quả eval ở
+`results/tiny/fineweb_100m/`. Cả sáu lệnh train, gồm TTT-Linear, được liệt kê trong `run.txt` ở thư mục cha của repo.
 
 ## 7. Đã kiểm tra và chưa kiểm tra
 
