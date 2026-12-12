@@ -8,7 +8,7 @@
 | mal           | bộ nhớ → SWA → SwiGLU                            | Titans (MAL), Hình 6 (kiểu Samba)         |
 | mag           | (SWA ‖ bộ nhớ) → trộn bằng cổng → SwiGLU         | Titans (MAG), Hình 5, công thức (11)–(13) |
 | mac           | MemoryAsContextTransformer của titans-pytorch    | Titans (MAC), Hình 2 (thư viện ngoài)     |
-| mac_lm        | MAC chuẩn Hình 2 trên cùng khung LM (RoPE/SwiGLU)| Titans (MAC), Hình 2 (đồng khung LMM/MAL) |
+| mac_lm        | MAC đúng pt. 21–25 (tuần tự theo segment, ghi y_t)| Titans (MAC), Hình 2 (đồng khung LMM/MAL) |
 
 Loại bộ nhớ chọn bằng MemCfg.kind: "titans", "ttt_linear", "ttt_mlp". Ví dụ arch="lmm" + kind="ttt_linear" là mô hình chỉ có
 bộ nhớ TTT-Linear. Persistent memory (`n_persist` token học được, mục 2.3) được nối vào đầu chuỗi và bị bỏ khỏi đầu ra; SWA
@@ -20,7 +20,10 @@ from dataclasses import asdict, dataclass, field
 
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
+from torch.utils.checkpoint import checkpoint
 
+from roadmap.common.fast_memory import FastNeuralMemory
 from roadmap.common.layers import MACAttention, SWA, FullAttention, SwiGLU
 from roadmap.common.memory import MemCfg, MemoryMixer, add_qkv_conv, make_neural_memory  # noqa: F401
 from roadmap.common.titans_patch import disable_decay, fix_memory_params
@@ -68,6 +71,8 @@ class Block(nn.Module):
             self.attn = MACAttention(d, cfg.n_heads, cfg.window)
         if a in ("lmm", "mal", "mag", "mac_lm"):
             self.mem = MemoryMixer(d, cfg.mem)
+            if a == "mac_lm":
+                assert isinstance(self.mem.mem, FastNeuralMemory), "mac_lm cần bộ nhớ fast (đọc/ghi theo segment)"
         if a == "mag":  # chuẩn hoá hai nhánh bằng trọng số vector học được rồi trộn phi tuyến (mục 3.2)
             self.gy, self.gm = nn.RMSNorm(d), nn.RMSNorm(d)
             self.gate_out = nn.Linear(d, d, bias=False)
@@ -84,9 +89,7 @@ class Block(nn.Module):
             m = self.mem(h)
             x = x + self.gate_out(self.gy(y) * torch.sigmoid(self.gm(m)))
         elif self.arch == "mac_lm":
-            m = self.mem(h)
-            y = self.attn(h, m, n_prefix)
-            x = x + y * (1.0 + torch.tanh(self.gate_out(self.gm(m))))
+            x = x + self.mac(h, n_prefix)
         else:
             if self.mem is not None:
                 x = x + self.mem(h)
@@ -95,6 +98,30 @@ class Block(nn.Module):
             if self.attn is not None:
                 x = x + self.attn(h, n_prefix)
         return x + self.ff(self.n3(x))
+
+
+    def mac(self, h, P):
+        """Titans MAC đúng phương trình 21–25 của paper, tuần tự theo segment độ dài W (trong mỗi segment bộ nhớ vẫn song
+        song theo chunk):
+            h_t = M*_{t-1}(q_t)                         đọc bằng trạng thái sau segment trước, không cập nhật
+            y_t = Attn([persistent ‖ h_t ‖ S(t)])       (MACAttention.segment)
+            M_t = M_{t-1}(y_t)                          ghi đầu ra attention vào bộ nhớ
+            o_t = y_t ⊗ M*(y_t)                         cổng đầu ra; M*(y_t) truy xuất theo chunk trong lúc ghi (nhân quả)
+        Cổng dùng dạng y·(1 + tanh(W·norm(m))) khởi tạo W = 0 (ban đầu là đồng nhất) để hội tụ ổn định."""
+        mem, att = self.mem.mem, self.attn
+        B, T, _ = h.shape
+        W = att.w
+        q, k, v = att.project(h)
+        hx = h[:, P:]
+        qm = mem.query(hx)
+        state = mem.init_state(B, qm.dtype)
+        outs = [att.prefix(q, k, v, P)] if P else []
+        for s in range(0, T - P, W):
+            r = mem.read(qm[:, :, s:s + W], state, h.dtype)
+            y = att.segment(q, k, v, P, s, r)
+            m, state = mem.write(y, state)
+            outs.append(y * (1.0 + torch.tanh(self.gate_out(self.gm(m)))))
+        return torch.cat(outs, 1)
 
 
 class LM(nn.Module):
@@ -107,16 +134,19 @@ class LM(nn.Module):
         self.blocks = nn.ModuleList([Block(cfg) for _ in range(cfg.n_layers)])
         self.norm = nn.RMSNorm(cfg.d_model)
         self.head = nn.Linear(cfg.d_model, cfg.vocab, bias=False)
+        self.block_ckpt = False       # bật bằng set_memory_saving(): checkpoint cả block, không lưu activation từng lớp
 
-    def forward(self, ids):
+    def forward(self, ids, return_hidden: bool = False):
         x = self.emb(ids)
         P = 0
         if self.persist is not None:
             P = self.persist.shape[0]
             x = torch.cat([self.persist[None].expand(x.shape[0], -1, -1).to(x.dtype), x], 1)
+        ckpt = self.block_ckpt and self.training and torch.is_grad_enabled()
         for b in self.blocks:
-            x = b(x, P)
-        return self.head(self.norm(x[:, P:]))
+            x = checkpoint(b, x, P, use_reentrant=False) if ckpt else b(x, P)
+        h = self.norm(x[:, P:])
+        return h if return_hidden else self.head(h)
 
 
 class MACLM(nn.Module):
@@ -155,6 +185,40 @@ class MACLM(nn.Module):
 
     def forward(self, ids):
         return self.net(ids)
+
+
+def set_memory_saving(model: nn.Module, on: bool = True):
+    """Chế độ tiết kiệm bộ nhớ khi train (để tăng micro-batch: phần đệ quy theo chunk của bộ nhớ tốn thời gian gần như cố
+    định mỗi bước, nên nhiều chuỗi hơn mỗi bước ≈ nhiều tok/s hơn). Checkpoint từng block; tắt checkpoint bên trong
+    FastNeuralMemory để tổng số lần tính lại forward của bộ nhớ không đổi (2 lần); loss tính theo đoạn (lm_loss)."""
+    # NeuralMemory của titans-pytorch dùng torch.func.grad, không chạy được trong checkpoint (saved tensor hooks)
+    if on and any(type(mod).__name__ == "NeuralMemory" for mod in model.modules()):
+        on = False
+    if isinstance(model, LM):
+        model.block_ckpt = on
+        for mod in model.modules():
+            if isinstance(mod, FastNeuralMemory):
+                mod.use_checkpoint = not on
+    return model
+
+
+def lm_loss(model: nn.Module, ids: torch.Tensor, chunk_tokens: int = 8192):
+    """Loss dự đoán token kế tiếp (trung bình trên mọi token). Nếu mô hình ở chế độ tiết kiệm bộ nhớ, tính head + cross-entropy
+    theo từng đoạn chunk_tokens token có checkpoint: không giữ cả tensor logits (B, T, 32000) float32 (vài chục GB)."""
+    tgt = ids[:, 1:]
+    if not (isinstance(model, LM) and model.block_ckpt):
+        logits = model(ids[:, :-1])
+        return F.cross_entropy(logits.reshape(-1, logits.shape[-1]).float(), tgt.reshape(-1))
+    h = model(ids[:, :-1], return_hidden=True)
+    h, tgt = h.reshape(-1, h.shape[-1]), tgt.reshape(-1)
+
+    def part(hc, tc):
+        return F.cross_entropy(model.head(hc).float(), tc, reduction="sum")
+
+    grad = torch.is_grad_enabled()
+    total = sum(checkpoint(part, h[i:i + chunk_tokens], tgt[i:i + chunk_tokens], use_reentrant=False) if grad
+                else part(h[i:i + chunk_tokens], tgt[i:i + chunk_tokens]) for i in range(0, h.shape[0], chunk_tokens))
+    return total / tgt.numel()
 
 
 def build_model(cfg: LMCfg) -> nn.Module:

@@ -19,7 +19,7 @@ import time
 import torch
 
 from roadmap.common.env import DEVICE, default_out, dump_json, sync
-from roadmap.common.models import LMCfg, MemCfg, build_model, count_params, variant_cfg
+from roadmap.common.models import LMCfg, MemCfg, build_model, count_params, lm_loss, set_memory_saving, variant_cfg
 from roadmap.common.titans_patch import CALLS
 
 # Hình 10: các kiến trúc đầy đủ. Hình 8: chỉ bộ nhớ, độ sâu 1–4.
@@ -27,9 +27,9 @@ FIG10 = ["transformer", "swa", "lmm", "mal", "mag", "mac", "ttt_lmm", "ttt_mal",
 FIG8 = ["lmm_d1", "lmm_d2", "lmm_d3", "lmm_d4"]
 
 
-def bench_one(cfg: LMCfg, L: int, tokens: int, warmup: int, iters: int):
+def bench_one(cfg: LMCfg, L: int, tokens: int, warmup: int, iters: int, amp=None, mem_saving: bool = False):
     torch.manual_seed(0)
-    model = build_model(cfg).to(DEVICE).train()
+    model = set_memory_saving(build_model(cfg).to(DEVICE).train(), mem_saving)
     opt = torch.optim.AdamW(model.parameters(), lr=1e-4)
     B = max(1, tokens // L)
     ids = torch.randint(0, cfg.vocab, (B, L), device=DEVICE)
@@ -37,8 +37,8 @@ def bench_one(cfg: LMCfg, L: int, tokens: int, warmup: int, iters: int):
         torch.cuda.reset_peak_memory_stats()
 
     def step():
-        logits = model(ids[:, :-1])
-        loss = torch.nn.functional.cross_entropy(logits.reshape(-1, logits.shape[-1]).float(), ids[:, 1:].reshape(-1))
+        with torch.autocast("cuda", dtype=amp, enabled=amp is not None and DEVICE == "cuda"):
+            loss = lm_loss(model, ids)
         opt.zero_grad(set_to_none=True)
         loss.backward()
         opt.step()
@@ -74,7 +74,12 @@ def main():
     ap.add_argument("--tokens", type=int, default=16384, help="số token mỗi batch, giữ cố định ở mọi độ dài")
     ap.add_argument("--models", nargs="+", default=FIG10 + FIG8)
     ap.add_argument("--warmup", type=int, default=3)
+    ap.add_argument("--mem_impl", choices=["lib", "fast"], default="lib")
+    ap.add_argument("--amp", choices=["none", "bf16"], default="none")
+    ap.add_argument("--vocab", type=int, default=1024, help="paper: 32000 (Llama 2)")
+    ap.add_argument("--n_persist", type=int, default=0)
     ap.add_argument("--iters", type=int, default=10)
+    ap.add_argument("--mem_saving", action="store_true", help="checkpoint từng block + loss chia đoạn (như pretrain)")
     ap.add_argument("--out", default=None)
     ap.add_argument("--smoke", action="store_true")
     a = ap.parse_args()
@@ -82,13 +87,15 @@ def main():
         a.d_model, a.n_layers, a.heads, a.window = 32, 1, 2, 16
         a.lens, a.tokens, a.warmup, a.iters = [64, 128], 256, 1, 1
 
-    base = LMCfg(vocab=1024, d_model=a.d_model, n_layers=a.n_layers, n_heads=a.heads, window=a.window,
-                 n_persist=0, n_longterm=16, mem=MemCfg(heads=a.heads, chunk=16, batch=a.mem_batch))
+    base = LMCfg(vocab=a.vocab, d_model=a.d_model, n_layers=a.n_layers, n_heads=a.heads, window=a.window,
+                 n_persist=a.n_persist, n_longterm=16,
+                 mem=MemCfg(heads=a.heads, chunk=16, batch=a.mem_batch, conv=a.mem_impl == "fast", impl=a.mem_impl))
     rows = []
     for name in a.models:
         cfg = variant_cfg(base, name)
         for L in a.lens:
-            r = bench_one(cfg, L, a.tokens, a.warmup, a.iters)
+            r = bench_one(cfg, L, a.tokens, a.warmup, a.iters, amp=torch.bfloat16 if a.amp == "bf16" else None,
+                         mem_saving=a.mem_saving)
             r.update(model=name, L=L)
             rows.append(r)
             msg = f"{r['tok_per_s']:9.0f} tok/s" if r["status"] == "ok" else "OOM"
