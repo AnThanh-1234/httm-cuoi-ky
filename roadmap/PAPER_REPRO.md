@@ -85,6 +85,28 @@ modal volume get titans-paper results result/paper_repro
 python roadmap/kaggle/build_notebooks.py             # tạo lại notebook Kaggle
 ```
 
+Để đặt số bước pretrain trực tiếp, sau khi có kết quả `probe` chạy `modal run --detach roadmap/modal_app.py --stage train --steps 100`.
+`--steps` đặt tổng số bước cho từng mô hình, tính cả các bước trong checkpoint khi resume.
+Mỗi bước của preset `paper` dùng 524.288 token. Có thể dùng `--steps` với `--stage all` để chạy cả pipeline.
+
+Preset `small` dùng 5 block, chiều 384, 8 head, chuỗi 4.096 token và batch 65.536 token.
+Mặc định chạy 458 bước mỗi mô hình (30.015.488 token) khi bỏ qua các cờ `--steps`, `--tokens` và `--budget-usd`.
+Learning rate mặc định là 3e-4 với warmup 10%. Preset dùng chung FineWeb-Edu và tokenizer với preset `paper`.
+
+```powershell
+modal run --detach roadmap/modal_app.py --stage probe --preset small
+# Đợi probe hoàn tất
+modal run --detach roadmap/modal_app.py --stage train --preset small --steps 458
+# Đợi train hoàn tất
+modal run --detach roadmap/modal_app.py --stage eval --preset small
+modal run --detach roadmap/modal_app.py --stage throughput --preset small
+modal volume get titans-paper results/small result/paper_repro_small
+```
+
+Checkpoint nằm ở `runs/small/<model>/`, log ở `logs/small/`. Nếu dùng checkpoint nhỏ cho Figure 9, lấy
+`runs/small/mac_lm/ckpt_best.pt` và `runs/small/mal/ckpt_best.pt` từ volume. Trong dataset Kaggle, giữ các đường dẫn
+`mac_lm/ckpt_best.pt`, `mal/ckpt_best.pt` và `tokenizer.json` mà notebook đang đọc.
+
 ## 7. Đã kiểm tra và chưa kiểm tra
 
 - Đã kiểm tra trên CPU:
