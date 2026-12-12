@@ -28,7 +28,8 @@ import torch
 import torch.nn.functional as F
 
 from roadmap.common.env import DEVICE, default_out, dump_json
-from roadmap.common.models import LMCfg, MemCfg, build_model, count_params, variant_cfg
+from roadmap.common.models import LMCfg, MemCfg, build_model, count_params, set_memory_saving, variant_cfg
+from roadmap.common.models import lm_loss as model_lm_loss
 from roadmap.common.titans_patch import CALLS
 from roadmap.common.train_utils import MicroStepper, cosine_lambda
 
@@ -49,8 +50,7 @@ class Windows:
 
 
 def lm_loss(model, x):
-    logits = model(x[:, :-1])
-    loss = F.cross_entropy(logits.reshape(-1, logits.shape[-1]).float(), x[:, 1:].reshape(-1))
+    loss = model_lm_loss(model, x)        # chia đoạn logits khi bật --mem_saving
     return loss, dict(loss=loss.item())
 
 
@@ -88,6 +88,8 @@ def get_args():
     ap.add_argument("--seq_len", type=int, default=2048)
     ap.add_argument("--mem_impl", choices=["lib", "fast"], default="lib", help="fast: bộ nhớ Titans song song theo chunk")
     ap.add_argument("--mem_depth", type=int, default=2, help="L_M của bộ nhớ (paper: 2)")
+    ap.add_argument("--mem_saving", action="store_true",
+                    help="checkpoint từng block + loss chia đoạn: micro-batch lớn hơn (bộ nhớ Titans nhanh hơn trên GPU lớn)")
     ap.add_argument("--micro_bsz", type=int, default=0, help="số chuỗi mỗi micro-batch (0: để MicroStepper tự dò)")
     ap.add_argument("--batch_tokens", type=int, default=65536, help="số token mỗi bước optimizer")
     ap.add_argument("--tokens", type=int, default=200_000_000, help="tổng số token train")
@@ -120,7 +122,7 @@ def main():
                             conv_mode=a.conv_mode, impl=a.mem_impl))
     cfg = variant_cfg(base, a.model)
     torch.manual_seed(a.seed)
-    model = build_model(cfg).to(DEVICE)
+    model = set_memory_saving(build_model(cfg).to(DEVICE), a.mem_saving)
     steps = max(1, a.tokens // a.batch_tokens)
     B = max(1, a.batch_tokens // a.seq_len)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=a.wd, betas=(0.9, 0.95))

@@ -216,8 +216,9 @@ print("torch", torch.__version__, "| GPU:", torch.cuda.get_device_name(0) if tor
 GENERIC_RUNNER = """
 import os, subprocess, sys, time
 
-def run(*args):
-    \"\"\"Chạy `python -m <module> <args>` trong /kaggle/working/code, in log theo thời gian thực, dừng notebook nếu lỗi.\"\"\"
+def run(*args, check=True):
+    \"\"\"Chạy `python -m <module> <args>` trong /kaggle/working/code, in log theo thời gian thực, dừng notebook nếu lỗi
+    (check=False: chỉ báo lỗi rồi chạy tiếp các ô sau).\"\"\"
     t0 = time.time()
     print(">>>", " ".join(args), flush=True)
     p = subprocess.Popen([sys.executable, "-u", "-W", "ignore", "-m", *args], cwd="/kaggle/working/code",
@@ -227,7 +228,8 @@ def run(*args):
         print(line, end="", flush=True)
     p.wait()
     print(f"mã thoát {p.returncode} | {(time.time() - t0) / 60:.1f} phút\\n", flush=True)
-    assert p.returncode == 0, "lỗi, xem log phía trên"
+    assert p.returncode == 0 or not check, "lỗi, xem log phía trên"
+    return p.returncode
 """
 
 GENERIC_CHECK = """
@@ -252,8 +254,13 @@ def build_generic(name, intro, files, runs, pre=None):
     cells += [md("## 3. Chạy"), code(GENERIC_RUNNER)]
     if pre:
         cells += [md(f"### {pre[0]}"), code(pre[1])]
-    for title, argv in runs:
-        cells += [md(f"### {title}"), code("run(" + ", ".join(json.dumps(x, ensure_ascii=False) for x in argv) + ")")]
+    for title, argv, *opt in runs:
+        if isinstance(argv, str):  # ô code viết sẵn
+            cells += [md(f"### {title}"), code(argv)]
+            continue
+        soft = ", check=False" if opt and opt[0] == "soft" else ""
+        cells += [md(f"### {title}"),
+                  code("run(" + ", ".join(json.dumps(x, ensure_ascii=False) for x in argv) + soft + ")")]
     cells += [md("## 4. Kiểm tra bản vá cắt norm cứng trong mọi file kết quả"), code(GENERIC_CHECK)]
     for i, c in enumerate(cells):
         c["id"] = f"c{i:02d}"
@@ -637,7 +644,7 @@ Biến thể: {variants}. Cỡ: d_model 256, 4 lớp, 8 head, chuỗi train 1024
 """
 
 
-def build_paper_t4():
+def build_paper_t4(only=None):
     files = ["roadmap/b4_pretrain/prepare_data.py", "roadmap/b4_pretrain/pretrain.py",
              "roadmap/b4_pretrain/eval_ppl_length.py", "roadmap/b3_ablation/ablation_lm.py"]
     common = ["--data", "/tmp/data", "--seeds", "0", "--d_model", "256", "--n_layers", "4", "--heads", "8",
@@ -645,8 +652,13 @@ def build_paper_t4():
               "--batch_tokens", "16384", "--tokens", "30000000", "--lr", "1e-3", "--warmup_frac", "0.05",
               "--eval_lens", "1024", "2048", "4096", "--n_windows", "32", "--eval_tokens", "8192", *PAPER_FAST]
     parts = {"p1": (["lmm", "lmm_linear", "lmm_noconv", "lmm_nomom", "lmm_nodecay"], "khoảng 6–8 giờ"),
-             "p2": (["lmm_nopersist", "mac_lm", "mag", "mal"], "khoảng 6–8 giờ")}
+             "p2": (["lmm_nopersist", "mac_lm", "mag", "mal"], "khoảng 6–8 giờ"),
+             # 12/12: chạy lại riêng MAC sau khi viết lại đúng phương trình 21–25 (ghi y_t vào bộ nhớ, đọc bằng trạng thái
+             # segment trước); cùng dữ liệu và cấu hình với p2 để so trực tiếp với LMM/MAG/MAL đã có.
+             "mac": (["mac_lm"], "khoảng 1,5–2 giờ")}
     for part, (variants, hours) in parts.items():
+        if only and part not in only:
+            continue
         runs = [("Tạo dữ liệu giả cho smoke", ["roadmap.b4_pretrain.prepare_data", "--smoke"]),
                 ("Chạy thử (bắt lỗi trước)", ["roadmap.b3_ablation.ablation_lm", "--smoke", *PAPER_FAST,
                                               "--variants", *variants]),
@@ -666,8 +678,9 @@ nhất còn phát hành công khai. Mamba (đối chứng trong hình) không c�
 
 Cỡ: d_model 256, 4 lớp, 8 head, chuỗi train 2048, 25M token mỗi mô hình, bộ nhớ song song theo chunk. Chia train / val /
 test theo hash; checkpoint chọn theo val (`ckpt_best.pt`); PPL ở 1K/2K/4K/8K báo cáo trên các tài liệu dài của tập test.
+lr 1e-3 cho L_M = 1, 2 và 5e-4 cho L_M = 3, 4 (lần chạy đầu, L_M = 4 với lr 1e-3 phân kỳ ra NaN).
 
-**Cài đặt:** GPU T4, bật Internet. Ước tính khoảng 7–9 giờ.
+**Cài đặt:** GPU T4, bật Internet. Ước tính khoảng 9–10 giờ.
 """
 
 
@@ -677,17 +690,26 @@ def build_paper_fig3():
     runs = [("Tạo dữ liệu giả cho smoke", ["roadmap.b4_pretrain.prepare_data", "--smoke"]),
             ("Chạy thử (bắt lỗi trước)", ["roadmap.b4_pretrain.pretrain", "--smoke", "--model", "lmm", *PAPER_FAST]),
             prep_run("pile_unc", 110_000_000)]
+    # Lần 1 (lr 1e-3, mỗi mô hình tối đa 150 phút): L_M = 4 phân kỳ ra NaN, L_M = 3 bị cắt ở bước 1411/1525.
+    # Lần 2: L_M = 3, 4 dùng lr 5e-4; bỏ giới hạn phút để mọi độ sâu train đủ 25M token (tổng ước tính ~9,5 giờ).
     for dep in (1, 2, 3, 4):
-        runs.append((f"LMM L_M = {dep}", ["roadmap.b4_pretrain.pretrain", "--data", "/tmp/data", "--model", "lmm",
-                                          "--mem_depth", str(dep), "--d_model", "256", "--n_layers", "4", "--heads", "8",
-                                          "--n_persist", "32", "--seq_len", "2048", "--batch_tokens", "16384",
-                                          "--tokens", "25000000", "--lr", "1e-3", "--warmup_frac", "0.05",
-                                          "--eval_every", "500", "--ckpt_every", "500", "--max_minutes", "150",
-                                          *PAPER_FAST, "--out", f"/kaggle/working/run_lmm_d{dep}"]))
-    runs.append(("PPL theo độ dài (Hình 3)", ["roadmap.b4_pretrain.eval_ppl_length", "--data", "/tmp/data", "--ckpts",
-                                             *[f"/kaggle/working/run_lmm_d{d}/ckpt_best.pt" for d in (1, 2, 3, 4)],
-                                             "--split", "test", "--lens", "1024", "2048", "4096", "8192", "--n_windows", "32",
-                                             "--out", "/kaggle/working/paper_fig3_ppl.json"]))
+        lr = "1e-3" if dep <= 2 else "5e-4"
+        runs.append((f"LMM L_M = {dep} (lr {lr})",
+                     ["roadmap.b4_pretrain.pretrain", "--data", "/tmp/data", "--model", "lmm",
+                      "--mem_depth", str(dep), "--d_model", "256", "--n_layers", "4", "--heads", "8",
+                      "--n_persist", "32", "--seq_len", "2048", "--batch_tokens", "16384",
+                      "--tokens", "25000000", "--lr", lr, "--warmup_frac", "0.05",
+                      "--eval_every", "500", "--ckpt_every", "500",
+                      *PAPER_FAST, "--out", f"/kaggle/working/run_lmm_d{dep}"], "soft"))
+    runs.append(("PPL theo độ dài (Hình 3), bỏ qua độ sâu không có ckpt_best.pt", """
+import os
+ckpts = [f"/kaggle/working/run_lmm_d{d}/ckpt_best.pt" for d in (1, 2, 3, 4)]
+missing = [c for c in ckpts if not os.path.isfile(c)]
+print("thiếu checkpoint:", missing or "không")
+run("roadmap.b4_pretrain.eval_ppl_length", "--data", "/tmp/data", "--ckpts", *[c for c in ckpts if c not in missing],
+    "--split", "test", "--lens", "1024", "2048", "4096", "8192", "--n_windows", "32",
+    "--out", "/kaggle/working/paper_fig3_ppl.json")
+"""))
     build_generic("paper_fig3_depth", PAPER_FIG3_INTRO, files, runs)
 
 

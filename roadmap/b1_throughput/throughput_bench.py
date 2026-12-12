@@ -19,7 +19,7 @@ import time
 import torch
 
 from roadmap.common.env import DEVICE, default_out, dump_json, sync
-from roadmap.common.models import LMCfg, MemCfg, build_model, count_params, variant_cfg
+from roadmap.common.models import LMCfg, MemCfg, build_model, count_params, lm_loss, set_memory_saving, variant_cfg
 from roadmap.common.titans_patch import CALLS
 
 # Hình 10: các kiến trúc đầy đủ. Hình 8: chỉ bộ nhớ, độ sâu 1–4.
@@ -27,9 +27,9 @@ FIG10 = ["transformer", "swa", "lmm", "mal", "mag", "mac", "ttt_lmm", "ttt_mal",
 FIG8 = ["lmm_d1", "lmm_d2", "lmm_d3", "lmm_d4"]
 
 
-def bench_one(cfg: LMCfg, L: int, tokens: int, warmup: int, iters: int, amp=None):
+def bench_one(cfg: LMCfg, L: int, tokens: int, warmup: int, iters: int, amp=None, mem_saving: bool = False):
     torch.manual_seed(0)
-    model = build_model(cfg).to(DEVICE).train()
+    model = set_memory_saving(build_model(cfg).to(DEVICE).train(), mem_saving)
     opt = torch.optim.AdamW(model.parameters(), lr=1e-4)
     B = max(1, tokens // L)
     ids = torch.randint(0, cfg.vocab, (B, L), device=DEVICE)
@@ -38,8 +38,7 @@ def bench_one(cfg: LMCfg, L: int, tokens: int, warmup: int, iters: int, amp=None
 
     def step():
         with torch.autocast("cuda", dtype=amp, enabled=amp is not None and DEVICE == "cuda"):
-            logits = model(ids[:, :-1])
-        loss = torch.nn.functional.cross_entropy(logits.reshape(-1, logits.shape[-1]).float(), ids[:, 1:].reshape(-1))
+            loss = lm_loss(model, ids)
         opt.zero_grad(set_to_none=True)
         loss.backward()
         opt.step()
@@ -80,6 +79,7 @@ def main():
     ap.add_argument("--vocab", type=int, default=1024, help="paper: 32000 (Llama 2)")
     ap.add_argument("--n_persist", type=int, default=0)
     ap.add_argument("--iters", type=int, default=10)
+    ap.add_argument("--mem_saving", action="store_true", help="checkpoint từng block + loss chia đoạn (như pretrain)")
     ap.add_argument("--out", default=None)
     ap.add_argument("--smoke", action="store_true")
     a = ap.parse_args()
@@ -94,7 +94,8 @@ def main():
     for name in a.models:
         cfg = variant_cfg(base, name)
         for L in a.lens:
-            r = bench_one(cfg, L, a.tokens, a.warmup, a.iters, amp=torch.bfloat16 if a.amp == "bf16" else None)
+            r = bench_one(cfg, L, a.tokens, a.warmup, a.iters, amp=torch.bfloat16 if a.amp == "bf16" else None,
+                         mem_saving=a.mem_saving)
             r.update(model=name, L=L)
             rows.append(r)
             msg = f"{r['tok_per_s']:9.0f} tok/s" if r["status"] == "ok" else "OOM"

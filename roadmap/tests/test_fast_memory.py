@@ -78,3 +78,35 @@ def test_causal_and_backward():
     x = torch.randn(2, 40, 32, requires_grad=True)
     mem(x).sum().backward()
     assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in mem.parameters())
+
+
+def test_write_state_split_matches_full():
+    """Ghi hai nửa nối tiếp (mang trạng thái) cho cùng kết quả và trạng thái như ghi cả chuỗi (conv khởi tạo đồng nhất)."""
+    torch.manual_seed(2)
+    mem = FastNeuralMemory(32, heads=2, chunk=8).double()
+    x = torch.randn(2, 48, 32, dtype=torch.float64)
+    y_full, (W_full, _) = mem._forward(x, mem.init_state(2, torch.float64))
+    torch.testing.assert_close(y_full, mem._forward(x))
+    y1, s1 = mem.write(x[:, :24], mem.init_state(2, torch.float64))
+    y2, (W2, _) = mem.write(x[:, 24:], s1)
+    torch.testing.assert_close(torch.cat([y1, y2], 1), y_full)
+    for a, b in zip(W2, W_full):
+        torch.testing.assert_close(a, b)
+
+
+def test_mac_lm_causal_and_memory_crosses_segments():
+    from roadmap.common.models import LMCfg, MemCfg, build_model, variant_cfg
+    torch.manual_seed(0)
+    base = LMCfg(vocab=50, d_model=32, n_layers=1, n_heads=2, window=16, n_persist=4,
+                 mem=MemCfg(heads=2, conv=True, chunk=8, impl="fast"))
+    m = build_model(variant_cfg(base, "mac_lm")).double().eval()
+    torch.nn.init.normal_(m.blocks[0].gate_out.weight, std=0.1)
+    ids = torch.randint(0, 50, (1, 48))
+    for t in (3, 17, 40):
+        ids2 = ids.clone()
+        ids2[:, t] = (ids[:, t] + 1) % 50
+        with torch.no_grad():
+            d = (m(ids) - m(ids2)).abs().amax(-1)[0]
+        assert d[:t].max() == 0                      # nhân quả
+        if t == 3:
+            assert d[16:].max() > 1e-4               # attention chỉ trong segment: ảnh hưởng tới segment sau là qua bộ nhớ
