@@ -1,15 +1,17 @@
 """Bộ nhớ dài hạn Titans (LMM) cài lại theo dạng song song theo chunk của paper (mục 3.2, Hình 1), nhanh và ít bộ nhớ hơn
 NeuralMemory của titans-pytorch.
 
-Công thức (paper, phương trình 13–14), với chunk b token và gradient lấy tại trọng số đầu chunk M_{t'}:
-    M(x) = MLP(x) với residual trên các lớp ẩn vuông (0 < l < L_M − 1)
+Công thức (paper, phương trình 13–14, mục 3.3), với chunk b token và gradient lấy tại trọng số đầu chunk M_{t'}:
+    M(x) = x + MLP(x) với residual trên các lớp ẩn vuông (0 < l < L_M − 1)
     ℓ(M; x_t) = ‖M(k_t) − v_t‖²
     S_t = η_t·S_{t−1} − θ_t·∇ℓ(M_{t'}; x_t)          (surprise có momentum, η_t ≤ eta_cap)
     M_t = (1 − α_t)·M_{t−1} + S_t                    (quên có cổng)
     y_t = M_{t'}(q_t)                                (truy xuất, không cập nhật; dùng trạng thái đầu chunk nên nhân quả)
-Khi lan truyền ngược qua T/b chunk (BPTT), đạo hàm bên trong ∇ℓ dùng trọng số tách đồ thị M_{t'}.detach() (xấp xỉ bậc nhất
-kiểu FOMAML): forward giữ nguyên 100% (khớp cài đặt ngây thơ), q/k/v/W0/θ/η/α đều nhận đủ gradient, còn Jacobian qua các
-chunk chỉ còn tam giác trên với trị riêng ≤ 1 nên loại bỏ hoàn toàn hiện tượng nổ Hessian bậc 2 ở L_M = 3, 4.
+Cắt norm cứng RIÊNG TỪNG TẦNG (khớp titans-pytorch `grads.apply(...)`) để L_M = 2..4 không bị chia nhỏ bước cập nhật
+nội bộ theo độ sâu. Khi lan truyền ngược qua T/b chunk (BPTT), dùng W_grad = W0 + (W − W0).detach():
+  - Forward giữ nguyên 100% (W_grad == W), khớp cài đặt ngây thơ ở float64;
+  - Jacobian đệ quy ∂(W_{c+1}, S_{c+1})/∂(W_c, S_c) vẫn tam giác trên với trị riêng ≤ 1 (không nổ BPTT ở L_M = 3, 4);
+  - Trọng số khởi tạo W0 vẫn nhận ĐẦY ĐỦ meta-gradient bậc 2 qua đặc trưng ẩn h_l = GELU(W0 k) ở mọi chunk.
 Vì θ, η, α chỉ phụ thuộc x, hệ số của mọi token trong mọi chunk tính song song một lần (tích luỹ trong log). Gradient của bộ
 nhớ MLP là tổng các tích ngoài δ_i·h_iᵀ nên tổng có trọng số của cả chunk là một phép nhân ma trận; không tạo gradient riêng
 của từng token. Chỉ phần nối các chunk là tuần tự (T/b bước), giống paper.
@@ -66,8 +68,8 @@ def chunk_coeffs(theta, eta, beta, momentum: bool):
 
 def mlp_forward(Ws, x):
     """x (B,H,n,in); Ws[l] (B,H,out,in) hoặc (H,out,in).
-    MLP L_M lớp, GELU, có residual trên các lớp ẩn vuông (0 < l < L_M - 1) để L_M = 3, 4 không bị suy giảm tín hiệu và bao
-    hàm trực tiếp L_M = 2. Trả về (out, hs, zs)."""
+    M(x) = x + MLP(x) với residual trên các lớp ẩn vuông (0 < l < L_M - 1) để L_M = 2..4 giữ trọn tín hiệu và kế thừa
+    trực tiếp độ sâu nhỏ hơn (không đặt LayerNorm bên trong đệ quy vì đạo hàm bậc 2 O(1/r³) gây nổ BPTT)."""
     hs, zs = [], []
     h = x
     L = len(Ws)
@@ -81,17 +83,17 @@ def mlp_forward(Ws, x):
             h = F.gelu(z)
         else:
             h = h + F.gelu(z)
-    return h, hs, zs
+    return x + h, hs, zs
 
 
-def chunk_step(Ws, Ss, qc, kc, vc, Ac, a0c, wMc, eSc, wSc, max_grad_norm: float, momentum: bool):
-    """Một chunk của đệ quy: đọc bằng trọng số đầu chunk, gradient (cắt norm từng token) lấy tại trọng số đầu chunk, rồi cập
-    nhật M và S theo hệ số đóng. Ws/Ss: list trọng số / momentum (B,H,out,in). Trả về (đầu ra truy xuất, Ws mới, Ss mới)."""
+def chunk_step(Ws, Ss, W0s, qc, kc, vc, Ac, a0c, wMc, eSc, wSc, max_grad_norm: float, momentum: bool):
+    """Một chunk của đệ quy: đọc bằng trọng số đầu chunk, gradient (cắt norm riêng từng tầng cho từng token) lấy tại trọng
+    số đầu chunk, rồi cập nhật M và S theo hệ số đóng. Trả về (đầu ra truy xuất, Ws mới, Ss mới)."""
     out_q = mlp_forward(Ws, qc)[0]
-    # Tách Ws khi tính ∇ℓ(W; k, v) (xấp xỉ bậc nhất kiểu FOMAML): bỏ số hạng Hessian không lồi ∂(∇ℓ)/∂W gây nổ BPTT qua
-    # 128 chunk ở L_M = 3, 4, trong khi forward giống hệt 100% và mọi tham số (W0, q, k, v, θ, η, α) đều nhận đủ gradient.
-    Ws_det = [W.detach() for W in Ws]
-    out_k, hs, zs = mlp_forward(Ws_det, kc)
+    # W_g = W0 + (W - W0).detach(): forward giống hệt W (100%), ∂W_g/∂W_c = 0 (không nổ BPTT 128 chunk), nhưng ∂W_g/∂W0 = I
+    # nên W0 vẫn nhận đầy đủ meta-gradient bậc 2 qua đặc trưng ẩn h_l = GELU(W0 k) và deltas!
+    Ws_g = [W0 + (W - W0).detach() for W0, W in zip(W0s, Ws)]
+    out_k, hs, zs = mlp_forward(Ws_g, kc)
     g = 2.0 * (out_k - vc)
     L = len(Ws)
     deltas = [None] * L
@@ -100,28 +102,31 @@ def chunk_step(Ws, Ss, qc, kc, vc, Ac, a0c, wMc, eSc, wSc, max_grad_norm: float,
             delta_l = g
             deltas[l] = delta_l
             if l > 0:
-                g = delta_l @ Ws_det[l]
+                g = delta_l @ Ws_g[l]
         elif l == 0:
             deltas[0] = g * gelu_grad(zs[0])
         else:
             delta_l = g * gelu_grad(zs[l])
             deltas[l] = delta_l
-            g = g + delta_l @ Ws_det[l]
-    # ‖g_i‖_F = sqrt(sum_l (‖δ_l‖_2 · ‖h_l‖_2)^2); tránh bình phương trước sqrt để không tràn float32, detach scale khi BPTT
-    norms = [dl.norm(dim=-1) * hl.norm(dim=-1) for dl, hl in zip(deltas, hs)]
-    gnorm = torch.linalg.vector_norm(torch.stack(norms, dim=0), dim=0)
-    scale = (max_grad_norm / (gnorm + 1e-12)).clamp(max=1.0).detach() if max_grad_norm else torch.ones_like(gnorm)
-    wm = (wMc * scale).unsqueeze(-1)
+            g = g + delta_l @ Ws_g[l]
+    # Cắt norm cứng riêng từng tầng (khớp titans-pytorch grads.apply), detach scale khi BPTT
     newW = []
+    newS = []
     for l, W in enumerate(Ws):
-        Wn = Ac[:, :, None, None] * W - (deltas[l] * wm).transpose(-1, -2) @ hs[l]
+        dl, hl = deltas[l], hs[l]
+        if max_grad_norm:
+            nl = dl.norm(dim=-1) * hl.norm(dim=-1)                       # ‖g_{i,l}‖_F (B, H, b)
+            sl = (max_grad_norm / (nl + 1e-12)).clamp(max=1.0).detach()
+        else:
+            sl = torch.ones_like(wMc)
+        wm = (wMc * sl).unsqueeze(-1)
+        Wn = Ac[:, :, None, None] * W - (dl * wm).transpose(-1, -2) @ hl
         if momentum:
             Wn = Wn + a0c[:, :, None, None] * Ss[l]
+            ws = (wSc * sl).unsqueeze(-1)
+            newS.append(eSc[:, :, None, None] * Ss[l] - (dl * ws).transpose(-1, -2) @ hl)
         newW.append(Wn)
-    if momentum:
-        ws = (wSc * scale).unsqueeze(-1)
-        Ss = [eSc[:, :, None, None] * S - (dl * ws).transpose(-1, -2) @ hl for S, dl, hl in zip(Ss, deltas, hs)]
-    return out_q, newW, Ss
+    return out_q, newW, (newS if momentum else Ss)
 
 
 _COMPILED = None
@@ -167,8 +172,14 @@ class FastNeuralMemory(nn.Module):
         dims = [self.dh] + [int(self.dh * expansion)] * (depth - 1) + [self.dh]
         ws = []
         for l, (i, o) in enumerate(zip(dims[:-1], dims[1:])):
-            scale = (0.25 / math.sqrt(i * max(1, depth - 2))) if (0 < l < depth - 1) else (1.0 / math.sqrt(i))
-            ws.append(nn.Parameter(torch.randn(heads, o, i) * scale))
+            if 0 < l < depth - 1:
+                scale = 0.25 / math.sqrt(i * max(1, depth - 2))
+                w = torch.randn(heads, o, i) * scale
+            else:
+                # xavier_uniform (khớp MemoryMLP của titans-pytorch): cân bằng norm giữa L_M = 1 và L_M = 2..4
+                bound = math.sqrt(6.0 / (i + o))
+                w = torch.empty(heads, o, i).uniform_(-bound, bound)
+            ws.append(nn.Parameter(w))
         self.W0 = nn.ParameterList(ws)
         self.out_norm = nn.RMSNorm(self.dh)
         self.to_out = nn.Linear(d, d, bias=False)
@@ -226,6 +237,7 @@ class FastNeuralMemory(nn.Module):
         A, a0, wM, eS, wS = chunk_coeffs(theta.reshape(B, H, n, b), eta.reshape(B, H, n, b),
                                          beta.reshape(B, H, n, b), self.momentum)
         Ws, Ss = state if state is not None else self.init_state(B, q.dtype)
+        W0s = [W.to(q.dtype).unsqueeze(0).expand(B, -1, -1, -1).contiguous() for W in self.W0]
         global _COMPILE_FAILED
         step = chunk_step
         if q.is_cuda and self.compile_step and not _COMPILE_FAILED:
@@ -234,7 +246,7 @@ class FastNeuralMemory(nn.Module):
             step = _compiled_step()
         outs = []
         for c in range(n):
-            args = (Ws, Ss, q[:, :, c], k[:, :, c], v[:, :, c], A[:, :, c], a0[:, :, c], wM[:, :, c], eS[:, :, c], wS[:, :, c],
+            args = (Ws, Ss, W0s, q[:, :, c], k[:, :, c], v[:, :, c], A[:, :, c], a0[:, :, c], wM[:, :, c], eS[:, :, c], wS[:, :, c],
                     self.max_grad_norm, self.momentum)
             if step is chunk_step:
                 out, Ws, Ss = step(*args)

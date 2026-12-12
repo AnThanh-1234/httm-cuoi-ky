@@ -676,12 +676,14 @@ Paper train LMM với L_M = 1, 2, 3, 4 trên một phần The Pile rồi vẽ pe
 (vi phạm bản quyền Books3…), nên dùng `monology/pile-uncopyrighted` = The Pile bỏ các phần có bản quyền; đây là bản gần
 nhất còn phát hành công khai. Mamba (đối chứng trong hình) không có ở đây vì kernel mamba-ssm không hỗ trợ T4.
 
-Cỡ: d_model 256, 4 lớp, 8 head, chuỗi train 2048, 25M token mỗi mô hình, bộ nhớ song song theo chunk với residual trên các
-lớp ẩn vuông (L_M = 3, 4), xấp xỉ bậc nhất (FOMAML) cho cập nhật trọng số nội bộ (loại bỏ nổ Hessian qua 128 chunk trong
-khi giữ nguyên forward 100%), `inner_lr_cap = 0.01`, `eta_cap = 0.95`. Cùng `lr = 1e-3` cho cả L_M = 1..4 để so sánh công
-bằng; chia train / val / test theo hash; checkpoint chọn theo val (`ckpt_best.pt`); PPL ở 1K/2K/4K/8K trên tập test.
+Cỡ: d_model 256, 4 lớp, 8 head, chuỗi train 2048, 25M token mỗi mô hình, bộ nhớ song song theo chunk tối ưu (v3):
+- M(x) = x + MLP(x) + hidden residual trên lớp ẩn vuông (L_M = 3, 4), khởi tạo xavier_uniform như MemoryMLP;
+- Cắt norm cứng riêng từng tầng (khớp titans-pytorch, không phạt L_M = 2..4 theo độ sâu);
+- W_grad = W0 + (W - W0).detach(): giữ trọn meta-gradient bậc 2 vào W0 qua đặc trưng ẩn h_l = GELU(W0 k), đồng thời
+  giữ bán kính phổ đệ quy ≤ 1 qua 128 chunk (0 skips).
+Cùng `lr = 1e-3`, `inner_lr_cap = 0.01`, `eta_cap = 0.95` cho cả L_M = 1..4; PPL test đo trên `long_docs` ở 1K/2K/4K/8K.
 
-**Cài đặt:** GPU T4, bật Internet. Ước tính khoảng 3,5–4 giờ.
+**Cài đặt:** GPU T4, bật Internet. Ước tính khoảng 4 giờ.
 """
 
 

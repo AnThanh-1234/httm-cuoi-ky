@@ -37,10 +37,10 @@ def naive(mem: FastNeuralMemory, x):
             out = mlp_forward(Wp, k[:, :, t:t + 1].detach())[0]
             loss = (out - v[:, :, t:t + 1].detach()).square().sum()
             grads = torch.autograd.grad(loss, Wp)          # tổng trên batch/head độc lập nên grad từng phần tử đúng
-            n = torch.sqrt(sum(gr.square().sum((-1, -2)) for gr in grads))       # (B, H)
-            s = (mem.max_grad_norm / (n + 1e-12)).clamp(max=1.0) if mem.max_grad_norm else torch.ones_like(n)
             for l in range(len(Ws)):
-                gl = grads[l] * s[..., None, None]
+                nl = grads[l].square().sum((-1, -2)).sqrt()
+                sl = (mem.max_grad_norm / (nl + 1e-12)).clamp(max=1.0) if mem.max_grad_norm else torch.ones_like(nl)
+                gl = grads[l] * sl[..., None, None]
                 th = theta[:, :, t, None, None]
                 if mem.momentum:
                     Ss[l] = eta[:, :, t, None, None] * Ss[l] - th * gl
