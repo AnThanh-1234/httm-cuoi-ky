@@ -1,0 +1,471 @@
+[8.0s stderr] 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+[8.0s stderr] 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+[8.0s stderr] 0.00s - to python to disable frozen modules.
+[8.0s stderr] 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[8.6s stderr] 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+[8.6s stderr] 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+[8.6s stderr] 0.00s - to python to disable frozen modules.
+[8.6s stderr] 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[30.5s stdout] torch 2.11.0+cu130 | GPU: Tesla T4
+[30.6s stdout] Writing /kaggle/working/code/roadmap/__init__.py
+[30.7s stdout] Writing /kaggle/working/code/roadmap/common/__init__.py
+[30.7s stdout] Writing /kaggle/working/code/roadmap/common/env.py
+[30.7s stdout] Writing /kaggle/working/code/roadmap/common/titans_patch.py
+[30.7s stdout] Writing /kaggle/working/code/roadmap/common/stats.py
+[30.7s stdout] Writing /kaggle/working/code/roadmap/common/layers.py
+[30.8s stdout] Writing /kaggle/working/code/roadmap/common/fast_memory.py
+[30.8s stdout] Writing /kaggle/working/code/roadmap/common/memory.py
+[30.8s stdout] Writing /kaggle/working/code/roadmap/common/models.py
+[30.8s stdout] Writing /kaggle/working/code/roadmap/common/train_utils.py
+[30.8s stdout] Writing /kaggle/working/code/web/reference/ttt_core.py
+[30.9s stdout] Writing /kaggle/working/code/roadmap/tests/__init__.py
+[30.9s stdout] Writing /kaggle/working/code/roadmap/tests/test_fast_memory.py
+[30.9s stdout] Writing /kaggle/working/code/roadmap/b4_pretrain/prepare_data.py
+[30.9s stdout] Writing /kaggle/working/code/roadmap/b4_pretrain/pretrain.py
+[31.0s stdout] Writing /kaggle/working/code/roadmap/b4_pretrain/eval_ppl_length.py
+[31.0s stdout] >>> roadmap.tests.test_fast_memory
+[38.2s stdout] [verify_fast_memory] depth=1 seq_len=2048 OK | gnorms=[0.3592, 0.2889, 0.2413]
+[40.8s stdout] [verify_fast_memory] depth=2 seq_len=2048 OK | gnorms=[0.0528, 0.0485, 0.0445]
+[45.0s stdout] [verify_fast_memory] depth=3 seq_len=2048 OK | gnorms=[0.0508, 0.0477, 0.0432]
+[50.6s stdout] [verify_fast_memory] depth=4 seq_len=2048 OK | gnorms=[0.0523, 0.0475, 0.0434]
+[50.6s stdout] ALL FAST_MEMORY CHECKS PASSED
+[53.5s stdout] mã thoát 0 | 0.4 phút
+[53.5s stdout] 
+[53.5s stdout] >>> roadmap.b4_pretrain.prepare_data --smoke
+[57.4s stdout] train tokenizer trên 200 tài liệu đầu…
+[57.8s stdout] 
+[57.8s stdout] 
+[57.8s stdout] 
+[58.8s stdout] {"source": "synthetic", "mix_en_frac": 0.0, "vocab": 340, "eos": 1, "pad": 0, "tokenizer": null, "docs": 512, "train_tokens": 640615, "val_tokens": 79459, "test_tokens": 77728, "val_frac": 0.1, "test_frac": 0.1, "long_val_docs": 32, "long_val_tokens": 68178, "long_test_docs": 35, "long_test_tokens": 67536, "long_min": 1024, "split": "hash md5 200 ký tự đầu: val | test | train, không trùng nhau"}
+[58.9s stdout] mã thoát 0 | 0.1 phút
+[58.9s stdout] 
+[58.9s stdout] >>> roadmap.b4_pretrain.pretrain --smoke --model lmm --inner_lr_cap 0.01 --mem_impl fast
+[63.1s stdout] lmm: 0.06M tham số, 6 bước × 4×128 token
+[68.7s stdout] W1212 13:50:24.840000 82 torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode
+[79.1s stdout]   bước      0/6 loss=6.021 ppl=411.9 | 32 tok/s | 0.3 phút
+[83.9s stdout]   [val] bước 3: loss=5.923 ppl=373.62
+[83.9s stdout]   [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 3)
+[84.0s stdout] đã ghi /kaggle/working/run_lmm_smoke/log.json
+[84.2s stdout]   [val] bước 6: loss=5.887 ppl=360.31
+[84.2s stdout]   [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 6)
+[84.2s stdout] đã ghi /kaggle/working/run_lmm_smoke/log.json
+[86.1s stdout] mã thoát 0 | 0.5 phút
+[86.1s stdout] 
+[86.1s stdout] >>> roadmap.b4_pretrain.prepare_data --source pile_unc --hf_tokenizer llama2 --max_tokens 110000000 --val_frac 0.005 --test_frac 0.005 --long_min 8192 --out /tmp/data
+[90.7s stdout] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[90.8s stdout] dùng tokenizer NousResearch/Llama-2-7b-hf vocab 32000
+[136.7s stdout]   25600 tài liệu, 41.0M token train
+[177.3s stdout]   51200 tài liệu, 81.9M token train
+[204.0s stdout] {"source": "pile_unc", "mix_en_frac": 0.0, "vocab": 32000, "eos": 2, "pad": 0, "tokenizer": "NousResearch/Llama-2-7b-hf", "docs": 68352, "train_tokens": 110198026, "val_tokens": 546151, "test_tokens": 505675, "val_frac": 0.005, "test_frac": 0.005, "long_val_docs": 13, "long_val_tokens": 235698, "long_test_docs": 9, "long_test_tokens": 185990, "long_min": 8192, "split": "hash md5 200 ký tự đầu: val | test | train, không trùng nhau"}
+[204.1s stdout] mã thoát 0 | 2.0 phút
+[204.1s stdout] 
+[204.1s stdout] >>> roadmap.b4_pretrain.pretrain --data /tmp/data --model lmm --mem_depth 1 --d_model 256 --n_layers 4 --heads 8 --n_persist 32 --seq_len 2048 --batch_tokens 16384 --tokens 25000000 --lr 1e-3 --warmup_frac 0.05 --inner_lr_cap 0.01 --max_consecutive_skips 30 --eval_every 500 --ckpt_every 500 --mem_impl fast --out /kaggle/working/run_lmm_d1
+[208.3s stdout] lmm: 19.63M tham số, 1525 bước × 8×2048 token
+[211.2s stdout] W1212 13:52:47.399000 268 torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode
+[219.1s stdout]   bước      0/1525 loss=10.528 ppl=37355.5 | 1525 tok/s | 0.2 phút
+[246.0s stdout]   bước     20/1525 loss=9.561 ppl=14193.6 | 9126 tok/s | 0.6 phút
+[272.9s stdout]   bước     40/1525 loss=7.496 ppl=1800.8 | 10399 tok/s | 1.1 phút
+[300.0s stdout]   bước     60/1525 loss=6.725 ppl=832.7 | 10899 tok/s | 1.5 phút
+[327.4s stdout]   bước     80/1525 loss=6.360 ppl=578.0 | 11144 tok/s | 2.0 phút
+[355.0s stdout]   bước    100/1525 loss=6.570 ppl=713.3 | 11284 tok/s | 2.4 phút
+[382.3s stdout]   bước    120/1525 loss=6.359 ppl=577.6 | 11398 tok/s | 2.9 phút
+[409.7s stdout]   bước    140/1525 loss=6.480 ppl=651.9 | 11475 tok/s | 3.4 phút
+[437.0s stdout]   bước    160/1525 loss=5.567 ppl=261.5 | 11534 tok/s | 3.8 phút
+[464.3s stdout]   bước    180/1525 loss=6.269 ppl=527.7 | 11586 tok/s | 4.3 phút
+[491.5s stdout]   bước    200/1525 loss=6.233 ppl=509.5 | 11628 tok/s | 4.7 phút
+[518.9s stdout]   bước    220/1525 loss=5.670 ppl=290.1 | 11659 tok/s | 5.2 phút
+[546.2s stdout]   bước    240/1525 loss=5.646 ppl=283.1 | 11686 tok/s | 5.6 phút
+[573.6s stdout]   bước    260/1525 loss=5.997 ppl=402.1 | 11708 tok/s | 6.1 phút
+[600.9s stdout]   bước    280/1525 loss=5.176 ppl=176.9 | 11727 tok/s | 6.5 phút
+[628.2s stdout]   bước    300/1525 loss=5.845 ppl=345.4 | 11745 tok/s | 7.0 phút
+[655.6s stdout]   bước    320/1525 loss=5.480 ppl=239.9 | 11760 tok/s | 7.5 phút
+[683.0s stdout]   bước    340/1525 loss=5.447 ppl=232.2 | 11771 tok/s | 7.9 phút
+[710.3s stdout]   bước    360/1525 loss=5.978 ppl=394.6 | 11783 tok/s | 8.4 phút
+[737.6s stdout]   bước    380/1525 loss=5.663 ppl=288.1 | 11795 tok/s | 8.8 phút
+[764.9s stdout]   bước    400/1525 loss=5.326 ppl=205.7 | 11805 tok/s | 9.3 phút
+[792.3s stdout]   bước    420/1525 loss=5.361 ppl=212.9 | 11811 tok/s | 9.7 phút
+[819.9s stdout]   bước    440/1525 loss=5.036 ppl=153.8 | 11815 tok/s | 10.2 phút
+[847.2s stdout]   bước    460/1525 loss=5.320 ppl=204.4 | 11822 tok/s | 10.6 phút
+[874.6s stdout]   bước    480/1525 loss=4.843 ppl=126.8 | 11829 tok/s | 11.1 phút
+[906.4s stdout]   [val] bước 500: loss=5.206 ppl=182.40
+[906.5s stdout]   [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 500)
+[906.7s stdout] đã ghi /kaggle/working/run_lmm_d1/log.json
+[908.1s stdout]   bước    500/1525 loss=5.368 ppl=214.5 | 11731 tok/s | 11.7 phút
+[935.6s stdout]   bước    520/1525 loss=5.254 ppl=191.3 | 11738 tok/s | 12.1 phút
+[963.1s stdout]   bước    540/1525 loss=5.628 ppl=278.0 | 11744 tok/s | 12.6 phút
+[990.5s stdout]   bước    560/1525 loss=5.202 ppl=181.6 | 11752 tok/s | 13.0 phút
+[1017.9s stdout]   bước    580/1525 loss=5.426 ppl=227.1 | 11759 tok/s | 13.5 phút
+[1045.2s stdout]   bước    600/1525 loss=5.023 ppl=151.8 | 11766 tok/s | 13.9 phút
+[1072.7s stdout]   bước    620/1525 loss=5.175 ppl=176.8 | 11770 tok/s | 14.4 phút
+[1100.2s stdout]   bước    640/1525 loss=5.618 ppl=275.3 | 11776 tok/s | 14.9 phút
+[1127.6s stdout]   bước    660/1525 loss=5.139 ppl=170.6 | 11781 tok/s | 15.3 phút
+[1155.0s stdout]   bước    680/1525 loss=5.147 ppl=171.9 | 11786 tok/s | 15.8 phút
+[1182.5s stdout]   bước    700/1525 loss=5.260 ppl=192.4 | 11790 tok/s | 16.2 phút
+[1210.0s stdout]   bước    720/1525 loss=5.003 ppl=148.8 | 11793 tok/s | 16.7 phút
+[1237.3s stdout]   bước    740/1525 loss=5.601 ppl=270.8 | 11799 tok/s | 17.1 phút
+[1264.8s stdout]   bước    760/1525 loss=4.920 ppl=137.1 | 11802 tok/s | 17.6 phút
+[1292.3s stdout]   bước    780/1525 loss=5.316 ppl=203.6 | 11805 tok/s | 18.1 phút
+[1319.7s stdout]   bước    800/1525 loss=5.302 ppl=200.7 | 11809 tok/s | 18.5 phút
+[1347.0s stdout]   bước    820/1525 loss=5.090 ppl=162.3 | 11814 tok/s | 19.0 phút
+[1374.4s stdout]   bước    840/1525 loss=5.211 ppl=183.3 | 11816 tok/s | 19.4 phút
+[1401.9s stdout]   bước    860/1525 loss=5.185 ppl=178.5 | 11819 tok/s | 19.9 phút
+[1429.2s stdout]   bước    880/1525 loss=5.860 ppl=350.6 | 11823 tok/s | 20.3 phút
+[1456.6s stdout]   bước    900/1525 loss=5.136 ppl=170.1 | 11826 tok/s | 20.8 phút
+[1484.1s stdout]   bước    920/1525 loss=5.013 ppl=150.3 | 11828 tok/s | 21.3 phút
+[1511.5s stdout]   bước    940/1525 loss=5.088 ppl=162.0 | 11831 tok/s | 21.7 phút
+[1538.8s stdout]   bước    960/1525 loss=5.426 ppl=227.3 | 11834 tok/s | 22.2 phút
+[1566.3s stdout]   bước    980/1525 loss=4.662 ppl=105.9 | 11836 tok/s | 22.6 phút
+[1596.0s stdout]   [val] bước 1000: loss=4.792 ppl=120.58
+[1596.1s stdout]   [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 1000)
+[1596.4s stdout] đã ghi /kaggle/working/run_lmm_d1/log.json
+[1597.8s stdout]   bước   1000/1525 loss=4.893 ppl=133.4 | 11804 tok/s | 23.2 phút
+[1625.3s stdout]   bước   1020/1525 loss=5.033 ppl=153.5 | 11805 tok/s | 23.6 phút
+[1652.9s stdout]   bước   1040/1525 loss=4.908 ppl=135.4 | 11807 tok/s | 24.1 phút
+[1680.2s stdout]   bước   1060/1525 loss=4.198 ppl=66.5 | 11810 tok/s | 24.5 phút
+[1707.5s stdout]   bước   1080/1525 loss=4.834 ppl=125.7 | 11814 tok/s | 25.0 phút
+[1735.0s stdout]   bước   1100/1525 loss=5.079 ppl=160.7 | 11816 tok/s | 25.4 phút
+[1762.3s stdout]   bước   1120/1525 loss=5.483 ppl=240.5 | 11819 tok/s | 25.9 phút
+[1789.6s stdout]   bước   1140/1525 loss=4.641 ppl=103.6 | 11822 tok/s | 26.4 phút
+[1817.1s stdout]   bước   1160/1525 loss=5.056 ppl=156.9 | 11824 tok/s | 26.8 phút
+[1844.3s stdout]   bước   1180/1525 loss=4.659 ppl=105.5 | 11827 tok/s | 27.3 phút
+[1871.7s stdout]   bước   1200/1525 loss=4.800 ppl=121.5 | 11830 tok/s | 27.7 phút
+[1899.1s stdout]   bước   1220/1525 loss=4.832 ppl=125.5 | 11832 tok/s | 28.2 phút
+[1926.5s stdout]   bước   1240/1525 loss=4.642 ppl=103.8 | 11834 tok/s | 28.6 phút
+[1953.7s stdout]   bước   1260/1525 loss=4.310 ppl=74.4 | 11837 tok/s | 29.1 phút
+[1981.1s stdout]   bước   1280/1525 loss=4.821 ppl=124.1 | 11839 tok/s | 29.5 phút
+[2008.4s stdout]   bước   1300/1525 loss=5.041 ppl=154.6 | 11841 tok/s | 30.0 phút
+[2035.7s stdout]   bước   1320/1525 loss=5.141 ppl=170.9 | 11844 tok/s | 30.5 phút
+[2063.0s stdout]   bước   1340/1525 loss=4.949 ppl=141.1 | 11846 tok/s | 30.9 phút
+[2090.3s stdout]   bước   1360/1525 loss=5.051 ppl=156.1 | 11849 tok/s | 31.4 phút
+[2117.8s stdout]   bước   1380/1525 loss=4.734 ppl=113.7 | 11849 tok/s | 31.8 phút
+[2145.1s stdout]   bước   1400/1525 loss=4.084 ppl=59.4 | 11852 tok/s | 32.3 phút
+[2172.4s stdout]   bước   1420/1525 loss=5.033 ppl=153.4 | 11854 tok/s | 32.7 phút
+[2199.8s stdout]   bước   1440/1525 loss=4.793 ppl=120.7 | 11855 tok/s | 33.2 phút
+[2227.1s stdout]   bước   1460/1525 loss=5.053 ppl=156.5 | 11857 tok/s | 33.6 phút
+[2254.3s stdout]   bước   1480/1525 loss=5.087 ppl=161.9 | 11860 tok/s | 34.1 phút
+[2284.3s stdout]   [val] bước 1500: loss=4.656 ppl=105.20
+[2284.4s stdout]   [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 1500)
+[2284.7s stdout] đã ghi /kaggle/working/run_lmm_d1/log.json
+[2286.1s stdout]   bước   1500/1525 loss=4.397 ppl=81.2 | 11836 tok/s | 34.6 phút
+[2313.2s stdout]   bước   1520/1525 loss=4.864 ppl=129.6 | 11839 tok/s | 35.1 phút
+[2322.6s stdout]   [val] bước 1525: loss=4.655 ppl=105.11
+[2322.7s stdout]   [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 1525)
+[2322.9s stdout] đã ghi /kaggle/working/run_lmm_d1/log.json
+[2324.7s stdout] mã thoát 0 | 35.3 phút
+[2324.7s stdout] 
+[2324.8s stdout] >>> roadmap.b4_pretrain.pretrain --data /tmp/data --model lmm --mem_depth 2 --d_model 256 --n_layers 4 --heads 8 --n_persist 32 --seq_len 2048 --batch_tokens 16384 --tokens 25000000 --lr 1e-3 --warmup_frac 0.05 --inner_lr_cap 0.01 --max_consecutive_skips 30 --eval_every 500 --ckpt_every 500 --mem_impl fast --out /kaggle/working/run_lmm_d2
+[2329.1s stdout] lmm: 19.86M tham số, 1525 bước × 8×2048 token
+[2332.7s stdout] W1212 14:28:08.852000 377 torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode
+[2346.9s stdout]   bước      0/1525 loss=10.516 ppl=36896.5 | 922 tok/s | 0.3 phút
+[2387.0s stdout]   bước     20/1525 loss=9.996 ppl=21948.7 | 5950 tok/s | 1.0 phút
+[2427.4s stdout]   bước     40/1525 loss=7.693 ppl=2193.1 | 6838 tok/s | 1.6 phút
+[2467.4s stdout]   bước     60/1525 loss=6.729 ppl=836.6 | 7230 tok/s | 2.3 phút
+[2507.6s stdout]   bước     80/1525 loss=6.346 ppl=570.3 | 7438 tok/s | 3.0 phút
+[2547.5s stdout]   bước    100/1525 loss=6.505 ppl=668.8 | 7577 tok/s | 3.6 phút
+[2587.8s stdout]   bước    120/1525 loss=6.362 ppl=579.3 | 7665 tok/s | 4.3 phút
+[2627.7s stdout]   bước    140/1525 loss=6.455 ppl=636.1 | 7738 tok/s | 5.0 phút
+[2667.6s stdout]   bước    160/1525 loss=5.629 ppl=278.3 | 7794 tok/s | 5.6 phút
+[2708.1s stdout]   bước    180/1525 loss=6.248 ppl=517.0 | 7825 tok/s | 6.3 phút
+[2748.3s stdout]   bước    200/1525 loss=6.218 ppl=501.6 | 7857 tok/s | 7.0 phút
+[2788.9s stdout]   bước    220/1525 loss=5.666 ppl=288.8 | 7876 tok/s | 7.7 phút
+[2828.8s stdout]   bước    240/1525 loss=5.727 ppl=307.1 | 7902 tok/s | 8.3 phút
+[2868.7s stdout]   bước    260/1525 loss=6.030 ppl=415.5 | 7926 tok/s | 9.0 phút
+[2908.9s stdout]   bước    280/1525 loss=5.230 ppl=186.8 | 7942 tok/s | 9.7 phút
+[2948.8s stdout]   bước    300/1525 loss=5.825 ppl=338.6 | 7959 tok/s | 10.3 phút
+[2988.9s stdout]   bước    320/1525 loss=5.484 ppl=240.9 | 7972 tok/s | 11.0 phút
+[3028.9s stdout]   bước    340/1525 loss=5.481 ppl=240.1 | 7984 tok/s | 11.7 phút
+[3069.2s stdout]   bước    360/1525 loss=6.006 ppl=405.7 | 7993 tok/s | 12.3 phút
+[3109.0s stdout]   bước    380/1525 loss=5.695 ppl=297.2 | 8004 tok/s | 13.0 phút
+[3149.0s stdout]   bước    400/1525 loss=5.339 ppl=208.4 | 8013 tok/s | 13.7 phút
+[3189.2s stdout]   bước    420/1525 loss=5.405 ppl=222.5 | 8020 tok/s | 14.3 phút
+[3229.0s stdout]   bước    440/1525 loss=5.157 ppl=173.7 | 8029 tok/s | 15.0 phút
+[3269.3s stdout]   bước    460/1525 loss=5.434 ppl=229.0 | 8034 tok/s | 15.7 phút
+[3309.2s stdout]   bước    480/1525 loss=4.939 ppl=139.6 | 8041 tok/s | 16.3 phút
+[3357.7s stdout]   [val] bước 500: loss=5.356 ppl=211.80
+[3357.7s stdout]   [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 500)
+[3357.9s stdout] đã ghi /kaggle/working/run_lmm_d2/log.json
+[3360.1s stdout]   bước    500/1525 loss=5.438 ppl=230.1 | 7962 tok/s | 17.2 phút
+[3400.2s stdout]   bước    520/1525 loss=5.338 ppl=208.1 | 7970 tok/s | 17.9 phút
+[3440.0s stdout]   bước    540/1525 loss=5.724 ppl=306.2 | 7979 tok/s | 18.5 phút
+[3479.9s stdout]   bước    560/1525 loss=5.320 ppl=204.3 | 7987 tok/s | 19.2 phút
+[3519.8s stdout]   bước    580/1525 loss=5.537 ppl=254.0 | 7995 tok/s | 19.8 phút
+[3559.9s stdout]   bước    600/1525 loss=5.119 ppl=167.1 | 8001 tok/s | 20.5 phút
+[3599.7s stdout]   bước    620/1525 loss=5.320 ppl=204.3 | 8008 tok/s | 21.2 phút
+[3639.4s stdout]   bước    640/1525 loss=5.805 ppl=331.8 | 8015 tok/s | 21.8 phút
+[3679.1s stdout]   bước    660/1525 loss=5.305 ppl=201.3 | 8022 tok/s | 22.5 phút
+[3719.1s stdout]   bước    680/1525 loss=5.288 ppl=197.9 | 8028 tok/s | 23.2 phút
+[3758.8s stdout]   bước    700/1525 loss=5.453 ppl=233.5 | 8034 tok/s | 23.8 phút
+[3798.8s stdout]   bước    720/1525 loss=5.181 ppl=177.8 | 8038 tok/s | 24.5 phút
+[3838.5s stdout]   bước    740/1525 loss=5.801 ppl=330.7 | 8044 tok/s | 25.2 phút
+[3878.1s stdout]   bước    760/1525 loss=5.096 ppl=163.3 | 8049 tok/s | 25.8 phút
+[3917.8s stdout]   bước    780/1525 loss=5.466 ppl=236.5 | 8055 tok/s | 26.5 phút
+[3957.7s stdout]   bước    800/1525 loss=5.457 ppl=234.3 | 8059 tok/s | 27.1 phút
+[3997.6s stdout]   bước    820/1525 loss=5.252 ppl=190.9 | 8062 tok/s | 27.8 phút
+[4037.3s stdout]   bước    840/1525 loss=5.466 ppl=236.4 | 8067 tok/s | 28.5 phút
+[4077.3s stdout]   bước    860/1525 loss=5.363 ppl=213.3 | 8069 tok/s | 29.1 phút
+[4117.0s stdout]   bước    880/1525 loss=6.022 ppl=412.4 | 8074 tok/s | 29.8 phút
+[4156.6s stdout]   bước    900/1525 loss=5.340 ppl=208.5 | 8078 tok/s | 30.5 phút
+[4196.2s stdout]   bước    920/1525 loss=5.224 ppl=185.8 | 8082 tok/s | 31.1 phút
+[4235.9s stdout]   bước    940/1525 loss=5.270 ppl=194.4 | 8086 tok/s | 31.8 phút
+[4275.5s stdout]   bước    960/1525 loss=5.584 ppl=266.0 | 8090 tok/s | 32.4 phút
+[4315.5s stdout]   bước    980/1525 loss=4.905 ppl=135.0 | 8092 tok/s | 33.1 phút
+[4359.4s stdout]   [val] bước 1000: loss=5.036 ppl=153.87
+[4359.5s stdout]   [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 1000)
+[4359.7s stdout] đã ghi /kaggle/working/run_lmm_d2/log.json
+[4361.9s stdout]   bước   1000/1525 loss=5.119 ppl=167.2 | 8068 tok/s | 33.9 phút
+[4401.8s stdout]   bước   1020/1525 loss=5.267 ppl=193.9 | 8071 tok/s | 34.5 phút
+[4441.4s stdout]   bước   1040/1525 loss=5.114 ppl=166.4 | 8075 tok/s | 35.2 phút
+[4481.0s stdout]   bước   1060/1525 loss=4.552 ppl=94.8 | 8079 tok/s | 35.9 phút
+[4520.5s stdout]   bước   1080/1525 loss=5.025 ppl=152.1 | 8082 tok/s | 36.5 phút
+[4560.3s stdout]   bước   1100/1525 loss=5.263 ppl=193.0 | 8085 tok/s | 37.2 phút
+[4600.0s stdout]   bước   1120/1525 loss=5.685 ppl=294.5 | 8088 tok/s | 37.8 phút
+[4639.8s stdout]   bước   1140/1525 loss=4.873 ppl=130.8 | 8091 tok/s | 38.5 phút
+[4679.3s stdout]   bước   1160/1525 loss=5.218 ppl=184.7 | 8094 tok/s | 39.2 phút
+[4718.8s stdout]   bước   1180/1525 loss=4.890 ppl=132.9 | 8097 tok/s | 39.8 phút
+[4758.4s stdout]   bước   1200/1525 loss=5.047 ppl=155.5 | 8100 tok/s | 40.5 phút
+[4798.1s stdout]   bước   1220/1525 loss=5.055 ppl=156.8 | 8103 tok/s | 41.1 phút
+[4837.7s stdout]   bước   1240/1525 loss=4.866 ppl=129.9 | 8105 tok/s | 41.8 phút
+[4877.4s stdout]   bước   1260/1525 loss=4.594 ppl=98.9 | 8108 tok/s | 42.5 phút
+[4917.2s stdout]   bước   1280/1525 loss=5.029 ppl=152.8 | 8110 tok/s | 43.1 phút
+[4956.7s stdout]   bước   1300/1525 loss=5.232 ppl=187.2 | 8112 tok/s | 43.8 phút
+[4996.3s stdout]   bước   1320/1525 loss=5.321 ppl=204.6 | 8115 tok/s | 44.5 phút
+[5035.9s stdout]   bước   1340/1525 loss=5.159 ppl=174.1 | 8117 tok/s | 45.1 phút
+[5075.6s stdout]   bước   1360/1525 loss=5.243 ppl=189.3 | 8119 tok/s | 45.8 phút
+[5115.3s stdout]   bước   1380/1525 loss=4.930 ppl=138.4 | 8121 tok/s | 46.4 phút
+[5154.8s stdout]   bước   1400/1525 loss=4.362 ppl=78.4 | 8123 tok/s | 47.1 phút
+[5194.4s stdout]   bước   1420/1525 loss=5.239 ppl=188.5 | 8125 tok/s | 47.8 phút
+[5234.2s stdout]   bước   1440/1525 loss=5.030 ppl=152.9 | 8127 tok/s | 48.4 phút
+[5274.1s stdout]   bước   1460/1525 loss=5.229 ppl=186.6 | 8128 tok/s | 49.1 phút
+[5313.7s stdout]   bước   1480/1525 loss=5.301 ppl=200.6 | 8130 tok/s | 49.7 phút
+[5357.6s stdout]   [val] bước 1500: loss=4.936 ppl=139.24
+[5357.6s stdout]   [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 1500)
+[5357.9s stdout] đã ghi /kaggle/working/run_lmm_d2/log.json
+[5360.1s stdout]   bước   1500/1525 loss=4.662 ppl=105.9 | 8114 tok/s | 50.5 phút
+[5399.9s stdout]   bước   1520/1525 loss=5.176 ppl=177.0 | 8115 tok/s | 51.2 phút
+[5414.3s stdout]   [val] bước 1525: loss=4.937 ppl=139.42
+[5414.6s stdout] đã ghi /kaggle/working/run_lmm_d2/log.json
+[5416.5s stdout] mã thoát 0 | 51.5 phút
+[5416.5s stdout] 
+[5416.5s stdout] >>> roadmap.b4_pretrain.pretrain --data /tmp/data --model lmm --mem_depth 3 --d_model 256 --n_layers 4 --heads 8 --n_persist 32 --seq_len 2048 --batch_tokens 16384 --tokens 25000000 --lr 1e-3 --warmup_frac 0.05 --inner_lr_cap 0.01 --max_consecutive_skips 30 --eval_every 500 --ckpt_every 500 --mem_impl fast --out /kaggle/working/run_lmm_d3
+[5420.9s stdout] lmm: 20.38M tham số, 1525 bước × 8×2048 token
+[5425.0s stdout] W1212 15:19:41.156000 543 torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode
+[5449.0s stdout]   bước      0/1525 loss=10.520 ppl=37062.4 | 583 tok/s | 0.5 phút
+[5503.7s stdout]   bước     20/1525 loss=10.044 ppl=23012.8 | 4154 tok/s | 1.4 phút
+[5558.3s stdout]   bước     40/1525 loss=7.821 ppl=2492.4 | 4889 tok/s | 2.3 phút
+[5612.6s stdout]   bước     60/1525 loss=6.747 ppl=851.6 | 5212 tok/s | 3.2 phút
+[5667.0s stdout]   bước     80/1525 loss=6.349 ppl=571.9 | 5392 tok/s | 4.1 phút
+[5721.2s stdout]   bước    100/1525 loss=6.513 ppl=673.8 | 5511 tok/s | 5.0 phút
+[5775.7s stdout]   bước    120/1525 loss=6.336 ppl=564.6 | 5587 tok/s | 5.9 phút
+[5830.3s stdout]   bước    140/1525 loss=6.438 ppl=625.4 | 5643 tok/s | 6.8 phút
+[5884.7s stdout]   bước    160/1525 loss=5.607 ppl=272.4 | 5687 tok/s | 7.7 phút
+[5939.4s stdout]   bước    180/1525 loss=6.261 ppl=523.8 | 5719 tok/s | 8.6 phút
+[5993.9s stdout]   bước    200/1525 loss=6.219 ppl=502.1 | 5747 tok/s | 9.6 phút
+[6048.5s stdout]   bước    220/1525 loss=5.664 ppl=288.4 | 5769 tok/s | 10.5 phút
+[6103.0s stdout]   bước    240/1525 loss=5.728 ppl=307.4 | 5789 tok/s | 11.4 phút
+[6157.6s stdout]   bước    260/1525 loss=6.044 ppl=421.7 | 5804 tok/s | 12.3 phút
+[6212.4s stdout]   bước    280/1525 loss=5.227 ppl=186.2 | 5816 tok/s | 13.2 phút
+[6266.8s stdout]   bước    300/1525 loss=5.827 ppl=339.2 | 5830 tok/s | 14.1 phút
+[6321.4s stdout]   bước    320/1525 loss=5.495 ppl=243.4 | 5840 tok/s | 15.0 phút
+[6376.0s stdout]   bước    340/1525 loss=5.485 ppl=240.9 | 5849 tok/s | 15.9 phút
+[6430.5s stdout]   bước    360/1525 loss=6.008 ppl=406.8 | 5858 tok/s | 16.8 phút
+[6485.2s stdout]   bước    380/1525 loss=5.682 ppl=293.4 | 5865 tok/s | 17.7 phút
+[6539.8s stdout]   bước    400/1525 loss=5.340 ppl=208.4 | 5872 tok/s | 18.6 phút
+[6594.5s stdout]   bước    420/1525 loss=5.387 ppl=218.6 | 5877 tok/s | 19.6 phút
+[6649.1s stdout]   bước    440/1525 loss=5.108 ppl=165.3 | 5883 tok/s | 20.5 phút
+[6703.6s stdout]   bước    460/1525 loss=5.462 ppl=235.7 | 5888 tok/s | 21.4 phút
+[6758.2s stdout]   bước    480/1525 loss=4.955 ppl=141.8 | 5893 tok/s | 22.3 phút
+[6824.2s stdout]   [val] bước 500: loss=5.346 ppl=209.82
+[6824.3s stdout]   [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 500)
+[6824.5s stdout] đã ghi /kaggle/working/run_lmm_d3/log.json
+[6827.1s stdout]   bước    500/1525 loss=5.415 ppl=224.8 | 5837 tok/s | 23.4 phút
+[6882.0s stdout]   bước    520/1525 loss=5.336 ppl=207.6 | 5842 tok/s | 24.4 phút
+[6936.8s stdout]   bước    540/1525 loss=5.712 ppl=302.4 | 5847 tok/s | 25.3 phút
+[6991.5s stdout]   bước    560/1525 loss=5.334 ppl=207.3 | 5852 tok/s | 26.2 phút
+[7046.4s stdout]   bước    580/1525 loss=5.523 ppl=250.4 | 5856 tok/s | 27.1 phút
+[7101.3s stdout]   bước    600/1525 loss=5.116 ppl=166.7 | 5860 tok/s | 28.0 phút
+[7156.2s stdout]   bước    620/1525 loss=5.295 ppl=199.3 | 5863 tok/s | 28.9 phút
+[7210.9s stdout]   bước    640/1525 loss=5.796 ppl=329.0 | 5867 tok/s | 29.8 phút
+[7265.7s stdout]   bước    660/1525 loss=5.297 ppl=199.8 | 5871 tok/s | 30.7 phút
+[7320.1s stdout]   bước    680/1525 loss=5.264 ppl=193.3 | 5875 tok/s | 31.7 phút
+[7374.9s stdout]   bước    700/1525 loss=5.485 ppl=241.0 | 5878 tok/s | 32.6 phút
+[7429.6s stdout]   bước    720/1525 loss=5.187 ppl=178.9 | 5881 tok/s | 33.5 phút
+[7484.5s stdout]   bước    740/1525 loss=5.779 ppl=323.4 | 5883 tok/s | 34.4 phút
+[7539.0s stdout]   bước    760/1525 loss=5.093 ppl=162.9 | 5886 tok/s | 35.3 phút
+[7593.9s stdout]   bước    780/1525 loss=5.445 ppl=231.7 | 5888 tok/s | 36.2 phút
+[7648.7s stdout]   bước    800/1525 loss=5.451 ppl=233.1 | 5891 tok/s | 37.1 phút
+[7703.6s stdout]   bước    820/1525 loss=5.260 ppl=192.4 | 5893 tok/s | 38.0 phút
+[7758.1s stdout]   bước    840/1525 loss=5.417 ppl=225.2 | 5895 tok/s | 39.0 phút
+[7812.9s stdout]   bước    860/1525 loss=5.346 ppl=209.8 | 5897 tok/s | 39.9 phút
+[7867.3s stdout]   bước    880/1525 loss=6.004 ppl=405.0 | 5900 tok/s | 40.8 phút
+[7922.0s stdout]   bước    900/1525 loss=5.322 ppl=204.9 | 5902 tok/s | 41.7 phút
+[7976.3s stdout]   bước    920/1525 loss=5.202 ppl=181.7 | 5905 tok/s | 42.6 phút
+[8031.2s stdout]   bước    940/1525 loss=5.282 ppl=196.7 | 5906 tok/s | 43.5 phút
+[8085.9s stdout]   bước    960/1525 loss=5.586 ppl=266.6 | 5908 tok/s | 44.4 phút
+[8140.7s stdout]   bước    980/1525 loss=4.895 ppl=133.6 | 5909 tok/s | 45.3 phút
+[8200.7s stdout]   [val] bước 1000: loss=5.037 ppl=154.01
+[8200.8s stdout]   [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 1000)
+[8201.1s stdout] đã ghi /kaggle/working/run_lmm_d3/log.json
+[8203.9s stdout]   bước   1000/1525 loss=5.100 ppl=164.0 | 5893 tok/s | 46.4 phút
+[8259.1s stdout]   bước   1020/1525 loss=5.254 ppl=191.4 | 5894 tok/s | 47.3 phút
+[8313.8s stdout]   bước   1040/1525 loss=5.117 ppl=166.9 | 5896 tok/s | 48.2 phút
+[8368.9s stdout]   bước   1060/1525 loss=4.542 ppl=93.9 | 5897 tok/s | 49.1 phút
+[8423.7s stdout]   bước   1080/1525 loss=5.041 ppl=154.6 | 5898 tok/s | 50.0 phút
+[8478.6s stdout]   bước   1100/1525 loss=5.272 ppl=194.7 | 5900 tok/s | 51.0 phút
+[8533.2s stdout]   bước   1120/1525 loss=5.625 ppl=277.2 | 5901 tok/s | 51.9 phút
+[8588.0s stdout]   bước   1140/1525 loss=4.872 ppl=130.6 | 5903 tok/s | 52.8 phút
+[8642.6s stdout]   bước   1160/1525 loss=5.239 ppl=188.4 | 5904 tok/s | 53.7 phút
+[8697.3s stdout]   bước   1180/1525 loss=4.894 ppl=133.5 | 5906 tok/s | 54.6 phút
+[8751.8s stdout]   bước   1200/1525 loss=5.040 ppl=154.5 | 5907 tok/s | 55.5 phút
+[8806.6s stdout]   bước   1220/1525 loss=5.045 ppl=155.2 | 5909 tok/s | 56.4 phút
+[8861.1s stdout]   bước   1240/1525 loss=4.873 ppl=130.7 | 5910 tok/s | 57.3 phút
+[8915.7s stdout]   bước   1260/1525 loss=4.589 ppl=98.4 | 5912 tok/s | 58.2 phút
+[8970.1s stdout]   bước   1280/1525 loss=5.032 ppl=153.2 | 5913 tok/s | 59.2 phút
+[9024.6s stdout]   bước   1300/1525 loss=5.252 ppl=191.0 | 5915 tok/s | 60.1 phút
+[9078.8s stdout]   bước   1320/1525 loss=5.315 ppl=203.3 | 5917 tok/s | 61.0 phút
+[9133.5s stdout]   bước   1340/1525 loss=5.170 ppl=175.9 | 5918 tok/s | 61.9 phút
+[9187.8s stdout]   bước   1360/1525 loss=5.237 ppl=188.1 | 5920 tok/s | 62.8 phút
+[9242.5s stdout]   bước   1380/1525 loss=4.960 ppl=142.6 | 5921 tok/s | 63.7 phút
+[9297.2s stdout]   bước   1400/1525 loss=4.384 ppl=80.1 | 5922 tok/s | 64.6 phút
+[9351.8s stdout]   bước   1420/1525 loss=5.221 ppl=185.2 | 5923 tok/s | 65.5 phút
+[9406.4s stdout]   bước   1440/1525 loss=5.025 ppl=152.2 | 5924 tok/s | 66.4 phút
+[9461.1s stdout]   bước   1460/1525 loss=5.252 ppl=191.0 | 5925 tok/s | 67.3 phút
+[9515.7s stdout]   bước   1480/1525 loss=5.289 ppl=198.1 | 5926 tok/s | 68.2 phút
+[9576.0s stdout]   [val] bước 1500: loss=4.940 ppl=139.76
+[9576.1s stdout]   [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 1500)
+[9576.4s stdout] đã ghi /kaggle/working/run_lmm_d3/log.json
+[9579.2s stdout]   bước   1500/1525 loss=4.676 ppl=107.3 | 5914 tok/s | 69.3 phút
+[9633.8s stdout]   bước   1520/1525 loss=5.169 ppl=175.8 | 5915 tok/s | 70.2 phút
+[9653.0s stdout]   [val] bước 1525: loss=4.940 ppl=139.78
+[9653.3s stdout] đã ghi /kaggle/working/run_lmm_d3/log.json
+[9655.4s stdout] mã thoát 0 | 70.6 phút
+[9655.4s stdout] 
+[9655.5s stdout] >>> roadmap.b4_pretrain.pretrain --data /tmp/data --model lmm --mem_depth 4 --d_model 256 --n_layers 4 --heads 8 --n_persist 32 --seq_len 2048 --batch_tokens 16384 --tokens 25000000 --lr 1e-3 --warmup_frac 0.05 --inner_lr_cap 0.01 --max_consecutive_skips 30 --eval_every 500 --ckpt_every 500 --mem_impl fast --out /kaggle/working/run_lmm_d4
+[9659.9s stdout] lmm: 20.91M tham số, 1525 bước × 8×2048 token
+[9664.4s stdout] W1212 16:30:20.507000 784 torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode
+[9692.0s stdout]   bước      0/1525 loss=10.545 ppl=38001.5 | 510 tok/s | 0.5 phút
+[9761.4s stdout]   bước     20/1525 loss=9.960 ppl=21172.1 | 3390 tok/s | 1.7 phút
+[9829.9s stdout]   bước     40/1525 loss=7.697 ppl=2201.4 | 3952 tok/s | 2.8 phút
+[9898.9s stdout]   bước     60/1525 loss=6.754 ppl=857.9 | 4182 tok/s | 4.0 phút
+[9967.6s stdout]   bước     80/1525 loss=6.357 ppl=576.4 | 4313 tok/s | 5.1 phút
+[10036.5s stdout]   bước    100/1525 loss=6.572 ppl=714.9 | 4394 tok/s | 6.3 phút
+[10105.1s stdout]   bước    120/1525 loss=6.398 ppl=600.9 | 4452 tok/s | 7.4 phút
+[10174.1s stdout]   bước    140/1525 loss=6.486 ppl=655.8 | 4493 tok/s | 8.6 phút
+[10242.6s stdout]   bước    160/1525 loss=5.679 ppl=292.5 | 4526 tok/s | 9.7 phút
+[10311.6s stdout]   bước    180/1525 loss=6.292 ppl=540.1 | 4550 tok/s | 10.9 phút
+[10380.4s stdout]   bước    200/1525 loss=6.251 ppl=518.5 | 4571 tok/s | 12.0 phút
+[10449.2s stdout]   bước    220/1525 loss=5.705 ppl=300.5 | 4587 tok/s | 13.2 phút
+[10518.1s stdout]   bước    240/1525 loss=5.763 ppl=318.2 | 4601 tok/s | 14.3 phút
+[10586.7s stdout]   bước    260/1525 loss=6.053 ppl=425.5 | 4614 tok/s | 15.4 phút
+[10655.3s stdout]   bước    280/1525 loss=5.254 ppl=191.3 | 4625 tok/s | 16.6 phút
+[10724.2s stdout]   bước    300/1525 loss=5.854 ppl=348.7 | 4634 tok/s | 17.7 phút
+[10793.0s stdout]   bước    320/1525 loss=5.495 ppl=243.4 | 4641 tok/s | 18.9 phút
+[10861.4s stdout]   bước    340/1525 loss=5.513 ppl=247.8 | 4650 tok/s | 20.0 phút
+[10930.1s stdout]   bước    360/1525 loss=6.029 ppl=415.3 | 4656 tok/s | 21.2 phút
+[10998.8s stdout]   bước    380/1525 loss=5.701 ppl=299.3 | 4662 tok/s | 22.3 phút
+[11067.6s stdout]   bước    400/1525 loss=5.351 ppl=210.9 | 4667 tok/s | 23.5 phút
+[11136.4s stdout]   bước    420/1525 loss=5.420 ppl=225.9 | 4672 tok/s | 24.6 phút
+[11205.0s stdout]   bước    440/1525 loss=5.114 ppl=166.3 | 4676 tok/s | 25.8 phút
+[11273.6s stdout]   bước    460/1525 loss=5.407 ppl=222.9 | 4680 tok/s | 26.9 phút
+[11342.5s stdout]   bước    480/1525 loss=4.953 ppl=141.6 | 4684 tok/s | 28.0 phút
+[11425.1s stdout]   [val] bước 500: loss=5.352 ppl=211.13
+[11425.2s stdout]   [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 500)
+[11425.4s stdout] đã ghi /kaggle/working/run_lmm_d4/log.json
+[11428.7s stdout]   bước    500/1525 loss=5.435 ppl=229.4 | 4640 tok/s | 29.5 phút
+[11497.8s stdout]   bước    520/1525 loss=5.327 ppl=205.9 | 4644 tok/s | 30.6 phút
+[11566.5s stdout]   bước    540/1525 loss=5.730 ppl=308.0 | 4649 tok/s | 31.8 phút
+[11635.6s stdout]   bước    560/1525 loss=5.300 ppl=200.3 | 4652 tok/s | 32.9 phút
+[11704.3s stdout]   bước    580/1525 loss=5.543 ppl=255.4 | 4656 tok/s | 34.1 phút
+[11773.1s stdout]   bước    600/1525 loss=5.101 ppl=164.2 | 4660 tok/s | 35.2 phút
+[11842.2s stdout]   bước    620/1525 loss=5.309 ppl=202.1 | 4662 tok/s | 36.4 phút
+[11911.0s stdout]   bước    640/1525 loss=5.768 ppl=320.0 | 4665 tok/s | 37.5 phút
+[11979.5s stdout]   bước    660/1525 loss=5.302 ppl=200.7 | 4669 tok/s | 38.7 phút
+[12048.4s stdout]   bước    680/1525 loss=5.274 ppl=195.1 | 4671 tok/s | 39.8 phút
+[12117.2s stdout]   bước    700/1525 loss=5.431 ppl=228.3 | 4674 tok/s | 41.0 phút
+[12185.9s stdout]   bước    720/1525 loss=5.176 ppl=177.0 | 4677 tok/s | 42.1 phút
+[12254.8s stdout]   bước    740/1525 loss=5.782 ppl=324.4 | 4679 tok/s | 43.2 phút
+[12323.4s stdout]   bước    760/1525 loss=5.085 ppl=161.6 | 4681 tok/s | 44.4 phút
+[12392.2s stdout]   bước    780/1525 loss=5.467 ppl=236.7 | 4683 tok/s | 45.5 phút
+[12461.0s stdout]   bước    800/1525 loss=5.463 ppl=235.7 | 4685 tok/s | 46.7 phút
+[12529.7s stdout]   bước    820/1525 loss=5.234 ppl=187.5 | 4687 tok/s | 47.8 phút
+[12598.5s stdout]   bước    840/1525 loss=5.426 ppl=227.1 | 4689 tok/s | 49.0 phút
+[12667.6s stdout]   bước    860/1525 loss=5.343 ppl=209.1 | 4690 tok/s | 50.1 phút
+[12736.4s stdout]   bước    880/1525 loss=6.012 ppl=408.5 | 4692 tok/s | 51.3 phút
+[12805.3s stdout]   bước    900/1525 loss=5.304 ppl=201.1 | 4693 tok/s | 52.4 phút
+[12874.3s stdout]   bước    920/1525 loss=5.196 ppl=180.6 | 4694 tok/s | 53.6 phút
+[12942.9s stdout]   bước    940/1525 loss=5.246 ppl=189.7 | 4696 tok/s | 54.7 phút
+[13011.8s stdout]   bước    960/1525 loss=5.568 ppl=261.9 | 4697 tok/s | 55.9 phút
+[13080.8s stdout]   bước    980/1525 loss=4.890 ppl=132.9 | 4698 tok/s | 57.0 phút
+[13155.9s stdout]   [val] bước 1000: loss=5.010 ppl=149.87
+[13156.0s stdout]   [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 1000)
+[13156.3s stdout] đã ghi /kaggle/working/run_lmm_d4/log.json
+[13159.8s stdout]   bước   1000/1525 loss=5.088 ppl=162.1 | 4686 tok/s | 58.3 phút
+[13228.7s stdout]   bước   1020/1525 loss=5.237 ppl=188.1 | 4687 tok/s | 59.5 phút
+[13297.7s stdout]   bước   1040/1525 loss=5.105 ppl=164.9 | 4688 tok/s | 60.6 phút
+[13366.3s stdout]   bước   1060/1525 loss=4.493 ppl=89.4 | 4690 tok/s | 61.8 phút
+[13435.1s stdout]   bước   1080/1525 loss=5.018 ppl=151.1 | 4691 tok/s | 62.9 phút
+[13504.1s stdout]   bước   1100/1525 loss=5.242 ppl=189.0 | 4692 tok/s | 64.1 phút
+[13573.0s stdout]   bước   1120/1525 loss=5.779 ppl=323.5 | 4694 tok/s | 65.2 phút
+[13641.7s stdout]   bước   1140/1525 loss=4.857 ppl=128.7 | 4695 tok/s | 66.4 phút
+[13710.6s stdout]   bước   1160/1525 loss=5.217 ppl=184.4 | 4696 tok/s | 67.5 phút
+[13779.2s stdout]   bước   1180/1525 loss=4.865 ppl=129.7 | 4697 tok/s | 68.7 phút
+[13848.0s stdout]   bước   1200/1525 loss=5.031 ppl=153.0 | 4698 tok/s | 69.8 phút
+[13916.6s stdout]   bước   1220/1525 loss=5.026 ppl=152.4 | 4700 tok/s | 70.9 phút
+[13985.1s stdout]   bước   1240/1525 loss=4.861 ppl=129.1 | 4701 tok/s | 72.1 phút
+[14054.0s stdout]   bước   1260/1525 loss=4.568 ppl=96.4 | 4702 tok/s | 73.2 phút
+[14122.3s stdout]   bước   1280/1525 loss=5.008 ppl=149.6 | 4703 tok/s | 74.4 phút
+[14191.0s stdout]   bước   1300/1525 loss=5.213 ppl=183.7 | 4704 tok/s | 75.5 phút
+[14259.9s stdout]   bước   1320/1525 loss=5.308 ppl=202.0 | 4705 tok/s | 76.7 phút
+[14328.5s stdout]   bước   1340/1525 loss=5.148 ppl=172.1 | 4706 tok/s | 77.8 phút
+[14397.0s stdout]   bước   1360/1525 loss=5.218 ppl=184.5 | 4707 tok/s | 79.0 phút
+[14465.9s stdout]   bước   1380/1525 loss=4.913 ppl=136.0 | 4708 tok/s | 80.1 phút
+[14534.7s stdout]   bước   1400/1525 loss=4.355 ppl=77.8 | 4709 tok/s | 81.2 phút
+[14603.1s stdout]   bước   1420/1525 loss=5.236 ppl=188.0 | 4710 tok/s | 82.4 phút
+[14672.0s stdout]   bước   1440/1525 loss=5.007 ppl=149.4 | 4710 tok/s | 83.5 phút
+[14740.3s stdout]   bước   1460/1525 loss=5.229 ppl=186.6 | 4712 tok/s | 84.7 phút
+[14808.8s stdout]   bước   1480/1525 loss=5.289 ppl=198.1 | 4713 tok/s | 85.8 phút
+[14883.6s stdout]   [val] bước 1500: loss=4.910 ppl=135.61
+[14883.7s stdout]   [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 1500)
+[14884.0s stdout] đã ghi /kaggle/working/run_lmm_d4/log.json
+[14887.5s stdout]   bước   1500/1525 loss=4.651 ppl=104.7 | 4704 tok/s | 87.1 phút
+[14955.7s stdout]   bước   1520/1525 loss=5.123 ppl=167.8 | 4706 tok/s | 88.3 phút
+[14979.2s stdout]   [val] bước 1525: loss=4.909 ppl=135.46
+[14979.3s stdout]   [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 1525)
+[14979.6s stdout] đã ghi /kaggle/working/run_lmm_d4/log.json
+[14981.7s stdout] mã thoát 0 | 88.8 phút
+[14981.7s stdout] 
+[14981.8s stdout] thiếu checkpoint: không
+[14981.8s stdout] >>> roadmap.b4_pretrain.eval_ppl_length --data /tmp/data --ckpts /kaggle/working/run_lmm_d1/ckpt_best.pt /kaggle/working/run_lmm_d2/ckpt_best.pt /kaggle/working/run_lmm_d3/ckpt_best.pt /kaggle/working/run_lmm_d4/ckpt_best.pt --split test --lens 1024 2048 4096 8192 --n_windows 32 --out /kaggle/working/paper_fig3_ppl.json
+[14988.7s stdout] W1212 17:59:04.897000 1043 torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode
+[14991.0s stdout] run_lmm_d1   L=  1024 ppl=   81.34  ppl_25%_cuối=   70.40  (long_docs)
+[14993.7s stdout] run_lmm_d1   L=  2048 ppl=   86.75  ppl_25%_cuối=   79.98  (long_docs)
+[14998.4s stdout] run_lmm_d1   L=  4096 ppl=   78.86  ppl_25%_cuối=   78.77  (long_docs)
+[15009.1s stdout] run_lmm_d1   L=  8192 ppl=   91.72  ppl_25%_cuối=  101.04  (long_docs)
+[15014.4s stdout] run_lmm_d2   L=  1024 ppl=   99.30  ppl_25%_cuối=   86.27  (long_docs)
+[15019.9s stdout] run_lmm_d2   L=  2048 ppl=  110.67  ppl_25%_cuối=  102.59  (long_docs)
+[15028.2s stdout] run_lmm_d2   L=  4096 ppl=  101.93  ppl_25%_cuối=  103.93  (long_docs)
+[15046.0s stdout] run_lmm_d2   L=  8192 ppl=  117.08  ppl_25%_cuối=  129.79  (long_docs)
+[15052.6s stdout] run_lmm_d3   L=  1024 ppl=  101.80  ppl_25%_cuối=   89.56  (long_docs)
+[15060.2s stdout] run_lmm_d3   L=  2048 ppl=  112.13  ppl_25%_cuối=  103.98  (long_docs)
+[15070.4s stdout] run_lmm_d3   L=  4096 ppl=  103.74  ppl_25%_cuối=  106.23  (long_docs)
+[15093.1s stdout] run_lmm_d3   L=  8192 ppl=  119.10  ppl_25%_cuối=  131.70  (long_docs)
+[15101.5s stdout] run_lmm_d4   L=  1024 ppl=   99.70  ppl_25%_cuối=   86.97  (long_docs)
+[15111.4s stdout] run_lmm_d4   L=  2048 ppl=  109.99  ppl_25%_cuối=  102.19  (long_docs)
+[15123.5s stdout] run_lmm_d4   L=  4096 ppl=  100.89  ppl_25%_cuối=  102.15  (long_docs)
+[15150.8s stdout] run_lmm_d4   L=  8192 ppl=  115.50  ppl_25%_cuối=  127.38  (long_docs)
+[15150.9s stdout] đã ghi /kaggle/working/paper_fig3_ppl.json
+[15153.0s stdout] mã thoát 0 | 2.9 phút
+[15153.0s stdout] 
+[15153.0s stdout] /kaggle/working/paper_fig3_ppl.json | clip_calls: {'soft': 0, 'hard': 0} | hợp lệ: False
+[15153.0s stdout] /kaggle/working/run_lmm_d1/log.json | clip_calls: {'soft': 0, 'hard': 0} | hợp lệ: False
+[15153.0s stdout] /kaggle/working/run_lmm_d2/log.json | clip_calls: {'soft': 0, 'hard': 0} | hợp lệ: False
+[15153.0s stdout] /kaggle/working/run_lmm_d3/log.json | clip_calls: {'soft': 0, 'hard': 0} | hợp lệ: False
+[15153.0s stdout] /kaggle/working/run_lmm_d4/log.json | clip_calls: {'soft': 0, 'hard': 0} | hợp lệ: False
+[15153.0s stdout] /kaggle/working/run_lmm_smoke/log.json | clip_calls: {'soft': 0, 'hard': 0} | hợp lệ: False
+[15156.8s stderr] /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+[15156.8s stderr]   cells[i][c] = re.sub('\\\\\|', '|', cell)
+[15157.0s stderr] /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+[15157.0s stderr]   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[15157.8s stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[15158.0s stderr] [NbConvertApp] Writing 178954 bytes to __notebook__.ipynb
+[15160.5s stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to html
+[15161.5s stderr] [NbConvertApp] Writing 857221 bytes to __results__.html
