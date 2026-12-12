@@ -1,5 +1,13 @@
 """So FastNeuralMemory với cài đặt ngây thơ: gradient từng token bằng autograd, đệ quy S/M chạy từng token."""
-import pytest
+try:
+    import pytest
+except ImportError:  # cho phép chạy trực tiếp `python -m roadmap.tests.test_fast_memory` không cần pytest
+    class _Stub:
+        class mark:
+            @staticmethod
+            def parametrize(*_a, **_kw):
+                return lambda fn: fn
+    pytest = _Stub()
 import torch
 import torch.nn.functional as F
 
@@ -16,7 +24,7 @@ def naive(mem: FastNeuralMemory, x):
     q, k, v = qkv.view(B, T, 3, H, dh).permute(2, 0, 3, 1, 4)
     q, k = F.normalize(q, dim=-1), F.normalize(k, dim=-1)
     g = mem.to_gates(x).view(B, T, 3, H).permute(2, 0, 3, 1)
-    theta, eta = mem.lr_cap * torch.sigmoid(g[0]), torch.sigmoid(g[1])
+    theta, eta = mem.lr_cap * torch.sigmoid(g[0]), mem.eta_cap * torch.sigmoid(g[1])
     alpha = torch.sigmoid(g[2]) if mem.decay else torch.zeros_like(theta)
     Ws = [W.unsqueeze(0).expand(B, -1, -1, -1).clone() for W in mem.W0]
     Ss = [torch.zeros_like(W) for W in Ws]
@@ -27,10 +35,10 @@ def naive(mem: FastNeuralMemory, x):
             ys[:, :, t] = mlp_forward(W_start, q[:, :, t:t + 1])[0][:, :, 0]
             Wp = [W.detach().clone().requires_grad_(True) for W in W_start]
             out = mlp_forward(Wp, k[:, :, t:t + 1].detach())[0]
-            loss = (out - v[:, :, t:t + 1].detach()).square().sum()
+            loss = (out - v[:, :, t:t + 1].detach()).square().mean(dim=-1).sum()
             grads = torch.autograd.grad(loss, Wp)          # tổng trên batch/head độc lập nên grad từng phần tử đúng
             n = torch.sqrt(sum(gr.square().sum((-1, -2)) for gr in grads))       # (B, H)
-            s = (mem.max_grad_norm / n).clamp(max=1.0) if mem.max_grad_norm else torch.ones_like(n)
+            s = (mem.max_grad_norm / (n + 1e-12)).clamp(max=1.0) if mem.max_grad_norm else torch.ones_like(n)
             for l in range(len(Ws)):
                 gl = grads[l] * s[..., None, None]
                 th = theta[:, :, t, None, None]
@@ -45,7 +53,8 @@ def naive(mem: FastNeuralMemory, x):
 
 
 @pytest.mark.parametrize("depth,momentum,decay,clip,T", [
-    (2, True, True, 1.0, 40), (1, True, True, 0.0, 32), (3, False, True, 1.0, 37),
+    (1, True, True, 0.0, 32), (2, True, True, 1.0, 40), (3, True, True, 1.0, 37),
+    (4, True, True, 1.0, 32), (3, False, True, 1.0, 37),
     (2, True, False, 0.05, 48), (2, False, False, 0.0, 16),
 ])
 def test_matches_naive(depth, momentum, decay, clip, T):
@@ -110,3 +119,36 @@ def test_mac_lm_causal_and_memory_crosses_segments():
         assert d[:t].max() == 0                      # nhân quả
         if t == 3:
             assert d[16:].max() > 1e-4               # attention chỉ trong segment: ảnh hưởng tới segment sau là qua bộ nhớ
+
+
+def verify_depth_stability(device: str = "cpu"):
+    """Kiểm tra khớp giải tích với autograd và độ ổn định gradient cho L_M = 1..4 (kể cả seq_len=2048 trên GPU)."""
+    for depth in (1, 2, 3, 4):
+        test_matches_naive(depth, True, True, 1.0, 32)
+    test_causal_and_backward()
+    test_write_state_split_matches_full()
+    seq_len = 2048 if device == "cuda" else 128
+    for depth in (1, 2, 3, 4):
+        torch.manual_seed(0)
+        mem = FastNeuralMemory(256, heads=8, depth=depth, expansion=4.0, chunk=16, lr_cap=0.01,
+                               use_checkpoint=(device == "cuda"), compile_step=False).to(device)
+        opt = torch.optim.AdamW(mem.parameters(), lr=5e-4, weight_decay=0.1)
+        gnorms = []
+        for _ in range(3):
+            opt.zero_grad(set_to_none=True)
+            x = torch.randn(2, seq_len, 256, device=device)
+            y = mem(x)
+            loss = y.square().mean()
+            assert torch.isfinite(loss), f"depth={depth} loss không hữu hạn"
+            loss.backward()
+            gn = torch.nn.utils.clip_grad_norm_(mem.parameters(), 1.0).item()
+            assert torch.isfinite(torch.tensor(gn)), f"depth={depth} grad không hữu hạn"
+            gnorms.append(round(gn, 4))
+            opt.step()
+        print(f"[verify_fast_memory] depth={depth} seq_len={seq_len} OK | gnorms={gnorms}", flush=True)
+
+
+if __name__ == "__main__":
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    verify_depth_stability(dev)
+    print("ALL FAST_MEMORY CHECKS PASSED", flush=True)

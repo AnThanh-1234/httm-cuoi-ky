@@ -676,29 +676,33 @@ Paper train LMM với L_M = 1, 2, 3, 4 trên một phần The Pile rồi vẽ pe
 (vi phạm bản quyền Books3…), nên dùng `monology/pile-uncopyrighted` = The Pile bỏ các phần có bản quyền; đây là bản gần
 nhất còn phát hành công khai. Mamba (đối chứng trong hình) không có ở đây vì kernel mamba-ssm không hỗ trợ T4.
 
-Cỡ: d_model 256, 4 lớp, 8 head, chuỗi train 2048, 25M token mỗi mô hình, bộ nhớ song song theo chunk. Chia train / val /
-test theo hash; checkpoint chọn theo val (`ckpt_best.pt`); PPL ở 1K/2K/4K/8K báo cáo trên các tài liệu dài của tập test.
-lr 1e-3 cho L_M = 1, 2 và 5e-4 cho L_M = 3, 4 (lần chạy đầu, L_M = 4 với lr 1e-3 phân kỳ ra NaN).
+Cỡ: d_model 256, 4 lớp, 8 head, chuỗi train 2048, 25M token mỗi mô hình, bộ nhớ song song theo chunk có ResidualNorm +
+hidden residual (khớp MemoryMLP + ResidualNorm của paper / titans-pytorch), `inner_lr_cap = 0.01`, `eta_cap = 0.95`.
+Cùng `lr = 8e-4` cho cả L_M = 1..4 để so sánh công bằng; chia train / val / test theo hash; checkpoint chọn theo val
+(`ckpt_best.pt`); PPL ở 1K/2K/4K/8K báo cáo trên các tài liệu dài của tập test.
 
-**Cài đặt:** GPU T4, bật Internet. Ước tính khoảng 9–10 giờ.
+**Cài đặt:** GPU T4, bật Internet. Ước tính khoảng 4–4,5 giờ.
 """
 
 
 def build_paper_fig3():
-    files = ["roadmap/b4_pretrain/prepare_data.py", "roadmap/b4_pretrain/pretrain.py",
+    files = ["roadmap/tests/__init__.py", "roadmap/tests/test_fast_memory.py",
+             "roadmap/b4_pretrain/prepare_data.py", "roadmap/b4_pretrain/pretrain.py",
              "roadmap/b4_pretrain/eval_ppl_length.py"]
-    runs = [("Tạo dữ liệu giả cho smoke", ["roadmap.b4_pretrain.prepare_data", "--smoke"]),
-            ("Chạy thử (bắt lỗi trước)", ["roadmap.b4_pretrain.pretrain", "--smoke", "--model", "lmm", *PAPER_FAST]),
+    runs = [("Kiểm tra toán học & ổn định gradient bộ nhớ (L_M = 1..4)", ["roadmap.tests.test_fast_memory"]),
+            ("Tạo dữ liệu giả cho smoke", ["roadmap.b4_pretrain.prepare_data", "--smoke"]),
+            ("Chạy thử (bắt lỗi trước)", ["roadmap.b4_pretrain.pretrain", "--smoke", "--model", "lmm",
+                                          "--inner_lr_cap", "0.01", *PAPER_FAST]),
             prep_run("pile_unc", 110_000_000)]
-    # Lần 1 (lr 1e-3, mỗi mô hình tối đa 150 phút): L_M = 4 phân kỳ ra NaN, L_M = 3 bị cắt ở bước 1411/1525.
-    # Lần 2: L_M = 3, 4 dùng lr 5e-4; bỏ giới hạn phút để mọi độ sâu train đủ 25M token (tổng ước tính ~9,5 giờ).
+    # Bản sửa ổn định số học: ResidualNorm + hidden residual trong FastNeuralMemory, loss mean(-1), scale.detach(), eta_cap 0.95.
+    # Dùng cùng lr 8e-4 và inner_lr_cap 0.01 cho cả L_M = 1..4 để so sánh công bằng Hình 3.
     for dep in (1, 2, 3, 4):
-        lr = "1e-3" if dep <= 2 else "5e-4"
-        runs.append((f"LMM L_M = {dep} (lr {lr})",
+        runs.append((f"LMM L_M = {dep} (lr 8e-4, inner_lr_cap 0.01)",
                      ["roadmap.b4_pretrain.pretrain", "--data", "/tmp/data", "--model", "lmm",
                       "--mem_depth", str(dep), "--d_model", "256", "--n_layers", "4", "--heads", "8",
                       "--n_persist", "32", "--seq_len", "2048", "--batch_tokens", "16384",
-                      "--tokens", "25000000", "--lr", lr, "--warmup_frac", "0.05",
+                      "--tokens", "25000000", "--lr", "8e-4", "--warmup_frac", "0.05",
+                      "--inner_lr_cap", "0.01", "--max_consecutive_skips", "30",
                       "--eval_every", "500", "--ckpt_every", "500",
                       *PAPER_FAST, "--out", f"/kaggle/working/run_lmm_d{dep}"], "soft"))
     runs.append(("PPL theo độ dài (Hình 3), bỏ qua độ sâu không có ckpt_best.pt", """

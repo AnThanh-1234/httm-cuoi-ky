@@ -88,6 +88,10 @@ def get_args():
     ap.add_argument("--seq_len", type=int, default=2048)
     ap.add_argument("--mem_impl", choices=["lib", "fast"], default="lib", help="fast: bộ nhớ Titans song song theo chunk")
     ap.add_argument("--mem_depth", type=int, default=2, help="L_M của bộ nhớ (paper: 2)")
+    ap.add_argument("--inner_lr_cap", type=float, default=0.01,
+                    help="trần lr θ của bộ nhớ; 0,01 = mặc định titans-pytorch, ổn định hơn 0,1 ở L_M sâu")
+    ap.add_argument("--max_consecutive_skips", type=int, default=30,
+                    help="dừng sớm nếu loss/grad không hữu hạn liên tiếp quá N bước (0 = tắt)")
     ap.add_argument("--mem_saving", action="store_true",
                     help="checkpoint từng block + loss chia đoạn: micro-batch lớn hơn (bộ nhớ Titans nhanh hơn trên GPU lớn)")
     ap.add_argument("--micro_bsz", type=int, default=0, help="số chuỗi mỗi micro-batch (0: để MicroStepper tự dò)")
@@ -119,7 +123,7 @@ def main():
     base = LMCfg(vocab=meta["vocab"], arch="mal", d_model=a.d_model, n_layers=a.n_layers, n_heads=a.heads,
                  window=a.window, n_persist=a.n_persist, n_longterm=a.n_longterm,
                  mem=MemCfg(heads=a.heads, depth=a.mem_depth, expansion=4.0, chunk=16, batch=a.mem_batch, conv=a.conv,
-                            conv_mode=a.conv_mode, impl=a.mem_impl))
+                            conv_mode=a.conv_mode, impl=a.mem_impl, inner_lr_cap=a.inner_lr_cap))
     cfg = variant_cfg(base, a.model)
     torch.manual_seed(a.seed)
     model = set_memory_saving(build_model(cfg).to(DEVICE), a.mem_saving)
@@ -191,7 +195,12 @@ def main():
         tok_seen += B * a.seq_len
         out_of_time = (time.time() - t0) / 60 > a.max_minutes
         if info is None:
-            print("  loss không hữu hạn, bỏ batch")
+            reason = stepper.last_skip_reason or "loss"
+            print(f"  bỏ bước {step}: {reason} không hữu hạn (liên tiếp {stepper.consecutive_skips}, tổng {len(stepper.skipped)})",
+                  flush=True)
+            if a.max_consecutive_skips and stepper.consecutive_skips >= a.max_consecutive_skips:
+                print(f"dừng sớm ở bước {step}: {stepper.consecutive_skips} bước liên tiếp không hữu hạn", flush=True)
+                break
         elif step % 20 == 0:
             el = time.time() - t0
             log["train"].append(dict(step=step, loss=info["loss"], lr=sched.get_last_lr()[0], tok_per_s=tok_seen / el))
@@ -208,6 +217,7 @@ def main():
     if not (out / "ckpt_best.pt").exists() and step >= start:   # vd. vòng lặp thoát do mọi batch không hữu hạn
         eval_and_select(step + 1)
     log["oom"] += stepper.oom_events
+    log["skipped"] = len(stepper.skipped)
     session.update(end_step=step + 1, minutes=(time.time() - t0) / 60)
     log["sessions"].append(session)
     save(step + 1, step + 1 >= steps)

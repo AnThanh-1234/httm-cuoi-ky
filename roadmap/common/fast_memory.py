@@ -2,8 +2,9 @@
 NeuralMemory của titans-pytorch.
 
 Công thức (paper, phương trình 13–14), với chunk b token và gradient lấy tại trọng số đầu chunk M_{t'}:
-    ℓ(M; x_t) = ‖M(k_t) − v_t‖²
-    S_t = η_t·S_{t−1} − θ_t·∇ℓ(M_{t'}; x_t)          (surprise có momentum)
+    M(x) = x + LayerNorm(MLP(x))                     (ResidualNorm như mục 3.1 / titans-pytorch; ẩn vuông có residual)
+    ℓ(M; x_t) = mean((M(k_t) − v_t)²)                (trung bình theo chiều dh như default_loss_fn của titans-pytorch)
+    S_t = η_t·S_{t−1} − θ_t·∇ℓ(M_{t'}; x_t)          (surprise có momentum, η_t ≤ eta_cap)
     M_t = (1 − α_t)·M_{t−1} + S_t                    (quên có cổng)
     y_t = M_{t'}(q_t)                                (truy xuất, không cập nhật; dùng trạng thái đầu chunk nên nhân quả)
 Vì θ, η, α chỉ phụ thuộc x, hệ số của mọi token trong mọi chunk tính song song một lần (tích luỹ trong log). Gradient của bộ
@@ -60,33 +61,65 @@ def chunk_coeffs(theta, eta, beta, momentum: bool):
     return A, a0, wM, eS, wS
 
 
+_LN_EPS = 1e-5
+
+
 def mlp_forward(Ws, x):
-    """x (B,H,n,in); Ws[l] (B,H,out,in) hoặc (H,out,in). Trả về đầu ra, danh sách đầu vào từng lớp và tiền kích hoạt."""
+    """x (B,H,n,in); Ws[l] (B,H,out,in) hoặc (H,out,in).
+    MLP L_M lớp với residual trên các lớp ẩn vuông (0 < l < L_M - 1) và ResidualNorm ngoài cùng:
+        M(x) = x + LayerNorm(u)
+    Trả về (out, hs, zs, u_hat, r) để chunk_step tính backward giải tích chính xác."""
     hs, zs = [], []
     h = x
+    L = len(Ws)
     for l, W in enumerate(Ws):
         hs.append(h)
         z = h @ W.transpose(-1, -2)
         zs.append(z)
-        h = F.gelu(z) if l < len(Ws) - 1 else z
-    return h, hs, zs
+        if l == L - 1:
+            h = z
+        elif l == 0:
+            h = F.gelu(z)
+        else:
+            h = h + F.gelu(z)
+    ub = h - h.mean(-1, keepdim=True)
+    r = (ub.square().mean(-1, keepdim=True) + _LN_EPS).sqrt()
+    u_hat = ub / r
+    return x + u_hat, hs, zs, u_hat, r
 
 
 def chunk_step(Ws, Ss, qc, kc, vc, Ac, a0c, wMc, eSc, wSc, max_grad_norm: float, momentum: bool):
     """Một chunk của đệ quy: đọc bằng trọng số đầu chunk, gradient (cắt norm từng token) lấy tại trọng số đầu chunk, rồi cập
     nhật M và S theo hệ số đóng. Ws/Ss: list trọng số / momentum (B,H,out,in). Trả về (đầu ra truy xuất, Ws mới, Ss mới)."""
     b = qc.shape[2]
-    out, hs, zs = mlp_forward(Ws, torch.cat([qc, kc], 2))
+    dh = qc.shape[-1]
+    out, hs, zs, u_hat, r = mlp_forward(Ws, torch.cat([qc, kc], 2))
     hs = [h[:, :, b:] for h in hs]
     zs = [z[:, :, b:] for z in zs]
-    delta = 2 * (out[:, :, b:] - vc)
-    deltas = [None] * len(Ws)
-    for l in range(len(Ws) - 1, -1, -1):
-        deltas[l] = delta
-        if l:
-            delta = (delta @ Ws[l]) * gelu_grad(zs[l - 1])
-    sq = sum(dl.square().sum(-1) * hl.square().sum(-1) for dl, hl in zip(deltas, hs))      # ‖g_i‖² (B,H,b)
-    scale = (max_grad_norm / (sq + 1e-12).sqrt()).clamp(max=1.0) if max_grad_norm else torch.ones_like(sq)
+    u_hat_k = u_hat[:, :, b:]
+    r_k = r[:, :, b:]
+    # ℓ = mean((M(k) - v)^2) → ∂ℓ/∂M(k) = (2 / dh) * (M(k) - v)
+    g = (2.0 / dh) * (out[:, :, b:] - vc)
+    # backward qua M(k) = k + LayerNorm(u)
+    g = (g - g.mean(-1, keepdim=True) - (g * u_hat_k).mean(-1, keepdim=True) * u_hat_k) / r_k
+    L = len(Ws)
+    deltas = [None] * L
+    for l in range(L - 1, -1, -1):
+        if l == L - 1:
+            delta_l = g
+            deltas[l] = delta_l
+            if l > 0:
+                g = delta_l @ Ws[l]
+        elif l == 0:
+            deltas[0] = g * gelu_grad(zs[0])
+        else:
+            delta_l = g * gelu_grad(zs[l])
+            deltas[l] = delta_l
+            g = g + delta_l @ Ws[l]
+    # ‖g_i‖_F = sqrt(sum_l (‖δ_l‖_2 · ‖h_l‖_2)^2); tránh bình phương trước sqrt để không tràn float32, detach scale khi BPTT
+    norms = [dl.norm(dim=-1) * hl.norm(dim=-1) for dl, hl in zip(deltas, hs)]
+    gnorm = torch.linalg.vector_norm(torch.stack(norms, dim=0), dim=0)
+    scale = (max_grad_norm / (gnorm + 1e-12)).clamp(max=1.0).detach() if max_grad_norm else torch.ones_like(gnorm)
     wm = (wMc * scale).unsqueeze(-1)
     newW = []
     for l, W in enumerate(Ws):
@@ -124,13 +157,14 @@ _COMPILE_FAILED = False
 
 class FastNeuralMemory(nn.Module):
     def __init__(self, d: int, heads: int, depth: int = 2, expansion: float = 4.0, chunk: int = 16,
-                 momentum: bool = True, decay: bool = True, conv: bool = True, lr_cap: float = 0.1,
-                 init_decay_bias: float = -5.0, max_grad_norm: float = 1.0, use_checkpoint: bool = True,
-                 compile_step: bool = True):
+                 momentum: bool = True, decay: bool = True, conv: bool = True, lr_cap: float = 0.01,
+                 eta_cap: float = 0.95, init_decay_bias: float = -5.0, max_grad_norm: float = 1.0,
+                 use_checkpoint: bool = True, compile_step: bool = True):
         super().__init__()
         assert d % heads == 0
         self.h, self.dh, self.b = heads, d // heads, chunk
-        self.momentum, self.decay, self.lr_cap, self.max_grad_norm = momentum, decay, lr_cap, max_grad_norm
+        self.momentum, self.decay, self.lr_cap, self.eta_cap = momentum, decay, lr_cap, eta_cap
+        self.max_grad_norm = max_grad_norm
         self.use_checkpoint, self.compile_step = use_checkpoint, compile_step
         self.to_qkv = nn.Linear(d, 3 * d, bias=False)
         self.conv = CausalDepthwiseConv(3 * d, k=4) if conv else None
@@ -140,7 +174,11 @@ class FastNeuralMemory(nn.Module):
             self.to_gates.bias.zero_()
             self.to_gates.bias[2 * heads:] = init_decay_bias
         dims = [self.dh] + [int(self.dh * expansion)] * (depth - 1) + [self.dh]
-        self.W0 = nn.ParameterList([nn.Parameter(torch.randn(heads, o, i) / math.sqrt(i)) for i, o in zip(dims[:-1], dims[1:])])
+        ws = []
+        for l, (i, o) in enumerate(zip(dims[:-1], dims[1:])):
+            scale = (0.5 / math.sqrt(i * max(1, depth - 2))) if (0 < l < depth - 1) else (1.0 / math.sqrt(i))
+            ws.append(nn.Parameter(torch.randn(heads, o, i) * scale))
+        self.W0 = nn.ParameterList(ws)
         self.out_norm = nn.RMSNorm(self.dh)
         self.to_out = nn.Linear(d, d, bias=False)
 
@@ -241,7 +279,7 @@ class FastNeuralMemory(nn.Module):
         q, k = F.normalize(q, dim=-1), F.normalize(k, dim=-1)
         g = gates.view(B, Tp, 3, H).permute(2, 0, 3, 1)                 # (3, B, H, Tp)
         theta = self.lr_cap * torch.sigmoid(g[0])
-        eta = torch.sigmoid(g[1])
+        eta = self.eta_cap * torch.sigmoid(g[1])
         beta = 1 - torch.sigmoid(g[2]) if self.decay else torch.ones_like(theta)
         with torch.autocast(device_type=x.device.type, enabled=False):
             y, new_state = self._recur(q, k, v, theta, eta, beta, state)

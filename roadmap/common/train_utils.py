@@ -25,6 +25,9 @@ class MicroStepper:
         self.model, self.opt, self.sched, self.clip = model, opt, sched, clip
         self.n_micro, self.max_micro, self.scaler = 1, max_micro, scaler
         self.oom_events = []
+        self.skipped = []          # các bước bỏ qua: (step_idx, "loss" | "grad")
+        self.consecutive_skips = 0
+        self.last_skip_reason = None
 
     def step(self, tensors, loss_fn, step_idx=None):
         B = tensors[0].shape[0]
@@ -37,13 +40,23 @@ class MicroStepper:
                     loss, info = loss_fn(*chunk)
                     if not torch.isfinite(loss):
                         self.opt.zero_grad(set_to_none=True)
+                        self.skipped.append((step_idx, "loss"))
+                        self.consecutive_skips += 1
+                        self.last_skip_reason = "loss"
                         return None
                     scaled = loss * chunk[0].shape[0] / B
                     (self.scaler.scale(scaled) if self.scaler else scaled).backward()
                     stats.append((info, chunk[0].shape[0]))
                 if self.scaler:
                     self.scaler.unscale_(self.opt)
-                torch.nn.utils.clip_grad_norm_(self.model.parameters(), self.clip)
+                gnorm = torch.nn.utils.clip_grad_norm_(self.model.parameters(), self.clip)
+                if not self.scaler and not torch.isfinite(gnorm):
+                    # grad inf/NaN: clip nhân inf·0 = NaN rồi ghi vào tham số làm hỏng mô hình. Bỏ bước này.
+                    self.opt.zero_grad(set_to_none=True)
+                    self.skipped.append((step_idx, "grad"))
+                    self.consecutive_skips += 1
+                    self.last_skip_reason = "grad"
+                    return None
                 if self.scaler:
                     self.scaler.step(self.opt)
                     self.scaler.update()
@@ -51,6 +64,8 @@ class MicroStepper:
                     self.opt.step()
                 if self.sched:
                     self.sched.step()
+                self.consecutive_skips = 0
+                self.last_skip_reason = None
                 keys = stats[0][0].keys()
                 return {k: sum(s[k] * w for s, w in stats) / B for k in keys}
             except torch.cuda.OutOfMemoryError:
