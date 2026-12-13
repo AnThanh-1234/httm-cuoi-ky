@@ -112,68 +112,76 @@ Chúng chỉ khác nhau ở công thức quên:
 
 ![Cải tiến quên về M₀](../../results/charts/cai_tien_anchor.png)
 
-Dữ liệu gốc: [results/cai_tien/s0/](../../results/cai_tien/s0/) (JSON + log Kaggle).
+Dữ liệu gốc (JSON + log Kaggle): [results/cai_tien/s0/](../../results/cai_tien/s0/) và [results/cai_tien/s1/](../../results/cai_tien/s1/).
+Hai seed chạy cùng quy trình, chỉ khác seed (khởi tạo và thứ tự batch).
 
-**Seed 0: PPL test ↓**
+**PPL test ↓**
 
-| Biến thể | 1K | 2K | 4K | 8K |
-|---|---:|---:|---:|---:|
-| LMM gốc (quên về 0) | 130,76 | 131,44 | 119,27 | 138,44 |
-| **LMM + quên về M₀ (cải tiến)** | **123,96** | **121,45** | **109,28** | **118,52** |
-| −Decay (không quên) | 128,58 | 126,36 | 116,36 | 136,88 |
+| Biến thể | Seed | 1K | 2K | 4K | 8K |
+|---|---|---:|---:|---:|---:|
+| LMM gốc (quên về 0) | 0 | 130,76 | 131,44 | 119,27 | 138,44 |
+| | 1 | 131,58 | 132,00 | 120,90 | 144,48 |
+| **LMM + quên về M₀ (cải tiến)** | 0 | **123,96** | **121,45** | **109,28** | **118,52** |
+| | 1 | **123,41** | **122,71** | **109,55** | **119,13** |
+| −Decay (không quên) | 0 | 128,58 | 126,36 | 116,36 | 136,88 |
+| | 1 | 126,27 | 127,42 | 116,76 | 136,60 |
+| **Trung bình 2 seed: cải tiến so với LMM gốc** | | **−5,7%** | **−7,3%** | **−8,9%** | **−16,0%** |
 
-**Seed 0: chênh lệch NLL theo cặp cửa sổ (cải tiến − đối chứng), CI 95%**
+**Chênh lệch NLL theo cặp cửa sổ (cải tiến − đối chứng), CI 95%, số cửa sổ cải tiến thắng**
 
-| So với | 1K | 2K | 4K | 8K |
-|---|---|---|---|---|
-| LMM gốc | −0,053 [−0,062; −0,044], thắng 30/32 | −0,079 [−0,087; −0,071], 16/16 | −0,088 [−0,096; −0,080], 16/16 | −0,155 [−0,160; −0,150], 16/16 |
-| −Decay | −0,037 [−0,043; −0,030], thắng 31/32 | −0,040 [−0,049; −0,030], 16/16 | −0,063 [−0,067; −0,058], 16/16 | −0,144 [−0,153; −0,136], 16/16 |
+| So với | Seed | 1K | 2K | 4K | 8K |
+|---|---|---|---|---|---|
+| LMM gốc | 0 | −0,053 [−0,062; −0,044], 30/32 | −0,079 [−0,087; −0,071], 16/16 | −0,088 [−0,096; −0,080], 16/16 | −0,155 [−0,160; −0,150], 16/16 |
+| | 1 | −0,064 [−0,073; −0,056], 32/32 | −0,073 [−0,084; −0,063], 16/16 | −0,099 [−0,106; −0,091], 16/16 | −0,193 [−0,203; −0,182], 16/16 |
+| −Decay | 0 | −0,037 [−0,043; −0,030], 31/32 | −0,040 [−0,049; −0,030], 16/16 | −0,063 [−0,067; −0,058], 16/16 | −0,144 [−0,153; −0,136], 16/16 |
+| | 1 | −0,023 [−0,031; −0,014], 28/32 | −0,038 [−0,043; −0,032], 16/16 | −0,064 [−0,074; −0,055], 16/16 | −0,137 [−0,142; −0,131], 16/16 |
 
-**Thông tin train (seed 0)**
+**Thông tin train**
 
-| Biến thể | Val loss (checkpoint chọn) | Tốc độ train (token/s, T4) |
+| Biến thể | Val loss seed 0 / 1 | Tốc độ train seed 0 / 1 (token/s, T4) |
 |---|---:|---:|
-| LMM gốc | 4,566 | 9.457 |
-| LMM + quên về M₀ | **4,481** | 8.680 (chậm hơn 8%) |
-| −Decay | 4,523 | 9.562 |
+| LMM gốc | 4,566 / 4,551 | 9.457 / 9.220 |
+| LMM + quên về M₀ | **4,481 / 4,493** | 8.680 / 8.419 (chậm hơn khoảng 8–9%) |
+| −Decay | 4,523 / 4,513 | 9.562 / 9.307 |
 
-Không biến thể nào bị bỏ bước hay rollback trong lúc train.
+Không biến thể nào bị rollback trong lúc train. Checkpoint chọn theo val đều ở bước cuối hoặc sát cuối.
 
-**Cổng quên α học được** (trung bình theo token, từng khối, đo trên test ở 8K):
+**Cổng quên α học được** (trung bình theo token, từng khối, đo trên test ở 8K; seed 0 / seed 1):
 
 | Biến thể | Khối 0 | Khối 1 | Khối 2 | Khối 3 |
 |---|---:|---:|---:|---:|
-| LMM gốc | 0,005 | 0,010 | 0,133 | 0,034 |
-| LMM + quên về M₀ | 0,014 | 0,021 | 0,090 | 0,027 |
+| LMM gốc | 0,005 / 0,005 | 0,010 / 0,009 | 0,133 / 0,118 | 0,034 / 0,032 |
+| LMM + quên về M₀ | 0,014 / 0,010 | 0,021 / 0,030 | 0,090 / 0,120 | 0,027 / 0,026 |
 
 α gần như không đổi theo vị trí token (từ token 128 tới 8K) ở cả hai bản.
 
 ## 6. Kết luận
 
-1. **Seed 0 đạt tiêu chí đặt trước.** Quên về M₀ cho PPL thấp nhất ở cả 4 độ dài:
-   - so với LMM gốc: giảm 5,2% ở 1K, 7,6% ở 2K, 8,4% ở 4K, 14,4% ở 8K;
+1. **Cải tiến đạt tiêu chí đặt trước trên cả 2 seed.** Quên về M₀ cho PPL thấp nhất ở cả 4 độ dài, ở cả hai seed:
+   - so với LMM gốc: trung bình giảm 5,7% ở 1K, 7,3% ở 2K, 8,9% ở 4K, 16,0% ở 8K;
    - so với −Decay: tốt hơn ở mọi độ dài.
 
-   Khoảng tin cậy 95% của chênh lệch đều nằm hẳn dưới 0. Cải tiến thắng ở 30/32 cửa sổ 1K và 16/16 cửa sổ ở mỗi độ dài 2K–8K.
-2. **Lợi ích tăng theo độ dài ngữ cảnh.** Ở 8K (gấp 8 lần độ dài train), LMM gốc và −Decay tăng vọt lên khoảng 137–138, còn bản
-   cải tiến chỉ 118,5. Điều này khớp với giả thuyết: trên chuỗi dài, bản gốc phải chọn giữa dọn ngữ cảnh cũ và giữ M₀. Bản cải
-   tiến dọn được ngữ cảnh mà không mất kiến thức nền.
+   Cả 16 khoảng tin cậy 95% (2 seed × 4 độ dài × 2 đối chứng) đều nằm hẳn dưới 0. So với LMM gốc, cải tiến thắng ở 62/64 cửa
+   sổ 1K và ở mọi cửa sổ 2K–8K. Mức cải thiện của hai seed gần nhau (ví dụ ở 8K: −14,4% và −17,5%), nên kết quả không phụ thuộc
+   vào khởi tạo hay thứ tự dữ liệu.
+2. **Lợi ích tăng theo độ dài ngữ cảnh.** Ở 8K (gấp 8 lần độ dài train), LMM gốc và −Decay lên khoảng 137–144, còn bản cải tiến
+   chỉ khoảng 119. Điều này khớp với giả thuyết: trên chuỗi dài, bản gốc phải chọn giữa dọn ngữ cảnh cũ và giữ M₀. Bản cải tiến
+   dọn được ngữ cảnh mà không mất kiến thức nền.
 3. **Cải tiến thắng cả −Decay**, nên lợi ích không chỉ đến từ "quên ít hơn". Giữ cổng quên nhưng đổi điểm quên về M₀ tốt hơn cả
    việc bỏ hẳn cổng quên.
-4. **Giả thuyết về α đúng một phần.** Ở khối 0 và 1, bản cải tiến dùng α lớn gấp 2–3 lần (quên mạnh hơn mà không hại). Ở khối 2
-   và 3, nó lại dùng α nhỏ hơn. Vậy không thể nói gọn là "cải tiến cho phép quên mạnh hơn".
-5. **Chi phí:** không thêm tham số. Train chậm hơn khoảng 8%, vì mỗi bước đọc và cập nhật thêm một phép nhân với M₀.
+4. **Giả thuyết về α chỉ đúng một phần.** Ở khối 0 và 1, bản cải tiến dùng α lớn hơn bản gốc ở cả 2 seed (gấp khoảng 2–3 lần),
+   tức quên mạnh hơn mà không hại. Ở khối 3, α nhỏ hơn một chút. Ở khối 2, kết quả không nhất quán (seed 0 nhỏ hơn, seed 1 gần
+   bằng). Vậy không thể nói gọn là "cải tiến cho phép quên mạnh hơn" ở mọi khối.
+5. **Chi phí:** không thêm tham số. Train chậm hơn khoảng 8–9%, vì mỗi bước đọc và cập nhật thêm một phép nhân với M₀.
 
 **Hạn chế**
 
-- Mới có 1 seed. Seed 1 đang chạy cùng quy trình, khi có kết quả sẽ thêm vào `results/cai_tien/s1/`. Chạy lại
-  `ve_bieu_do.py` sẽ tự gộp seed 1 vào biểu đồ.
-- Mô hình nhỏ (19,9M tham số, 30M token). Chưa kiểm tra ở cỡ lớn hơn.
+- Mới có 2 seed, ở mô hình nhỏ (19,9M tham số, 30M token). Chưa kiểm tra ở cỡ lớn hơn.
 - Chỉ đo PPL ngôn ngữ, chưa đo tác vụ truy hồi (S-NIAH, MAD) hay suy luận.
 - Tập test không đủ tài liệu dài, nên cửa sổ 2K–8K lấy từ chuỗi test nối liền (`concatenated_test` trong JSON). Một cửa sổ dài có
   thể gồm nhiều tài liệu nối nhau. Đây đúng là tình huống cần dọn ngữ cảnh cũ, nhưng khác với đọc một tài liệu dài liền mạch.
-- Các cửa sổ test lấy từ cùng một tập nên không độc lập hẳn. CI cho biết độ chắc của phép đo trên seed này, không thay được việc
-  chạy thêm seed.
+- Các cửa sổ test lấy từ cùng một tập nên không độc lập hẳn. CI cho biết độ chắc của phép đo trong từng seed. Độ lặp lại giữa
+  các lần chạy dựa vào việc 2 seed cho kết quả giống nhau.
 
 ## Ý tưởng khác (chưa làm)
 

@@ -31,8 +31,8 @@ Số liệu và đồ thị đầy đủ: [results/KET_QUA.md](results/KET_QUA.m
 ## Cải tiến: bộ nhớ quên về M₀
 
 Nhóm đề xuất đổi cổng quên của bộ nhớ Titans từ quên về 0 (`M_t = (1 − α_t)·M_{t−1} + S_t`) sang quên về trạng thái khởi đầu
-học được (`M_t = M₀ + (1 − α_t)·(M_{t−1} − M₀) + S_t`). Cải tiến không thêm tham số. Cùng thiết lập TN2 (seed 0), PPL test giảm
-5,2% ở 1K và 14,4% ở 8K so với LMM gốc, và thấp hơn cả bản bỏ cổng quên ở mọi độ dài.
+học được (`M_t = M₀ + (1 − α_t)·(M_{t−1} − M₀) + S_t`). Cải tiến không thêm tham số. Cùng thiết lập TN2, trung bình 2 seed, PPL test
+giảm 5,7% ở 1K và 16,0% ở 8K so với LMM gốc, và thấp hơn cả bản bỏ cổng quên ở mọi độ dài, ở cả 2 seed.
 
 Mô tả, kết quả, biểu đồ và kết luận: [roadmap/cai_tien/README.md](roadmap/cai_tien/README.md). Kết quả gốc:
 [results/cai_tien/](results/cai_tien/). Notebook: `roadmap/kaggle/caitien_anchor_s0.ipynb`, `caitien_anchor_s1.ipynb`.
