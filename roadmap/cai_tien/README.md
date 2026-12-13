@@ -21,6 +21,41 @@ phải phục vụ hai mục tiêu ngược nhau:
 Bằng chứng từ TN2 (Bảng 4): bỏ hẳn cổng quên (−Decay) cho PPL tốt hơn LMM gốc ở 1K–4K. Nghĩa là cổng quên của paper đang xoá
 cả thứ đáng giữ.
 
+### Vì sao cần giữ M₀
+
+**M₀ là kiến thức nền, phần ghi từ ngữ cảnh mới là thứ nên quên.** Có thể viết bộ nhớ lúc chạy là M_t = M₀ + Δ_t:
+
+- **M₀** là điểm khởi đầu của bộ nhớ, học qua toàn bộ dữ liệu train (giống điểm khởi tạo trong meta-learning). Nhờ M₀, ngay từ
+  token đầu tiên, khi chưa đọc gì, bộ nhớ đã trả lời được các truy vấn phổ biến của ngôn ngữ. M₀ đúng với mọi văn bản, nên không
+  có lý do để quên.
+- **Δ_t** là phần ghi từ ngữ cảnh đang đọc. Phần này có thể đã cũ, sai chủ đề hoặc đầy nhiễu, nên cần quên.
+
+Cổng quên của paper không phân biệt hai phần này, nên xoá cả M₀.
+
+**Quên về 0 xoá sạch M₀ rất nhanh.** Phần M₀ còn lại sau t token là ∏(1 − α), xấp xỉ (1 − α)ᵗ. Bảng dưới thay α trung bình đo
+được ở LMM gốc (seed 0, mục 5). Vì dùng α trung bình nên các số chỉ là ước lượng:
+
+| Khối | α trung bình | M₀ còn một nửa sau | M₀ còn lại sau 1K token |
+|---|---:|---:|---:|
+| 0 | 0,005 | khoảng 144 token | khoảng 0,7% |
+| 1 | 0,010 | khoảng 67 token | khoảng 0,002% |
+| 2 | 0,133 | khoảng 5 token | ≈ 0 (sau 50 token còn 0,08%) |
+| 3 | 0,034 | khoảng 20 token | ≈ 0 |
+
+Như vậy ở bản gốc, sau vài trăm token bộ nhớ gần như không còn kiến thức nền, chỉ còn những gì ghi được từ ngữ cảnh. Với bộ nhớ
+là MLP, trọng số tiến về 0 thì đầu ra cũng tiến về 0. Lúc đó bộ nhớ gần như không đóng góp gì, chứ không chỉ quên chi tiết.
+
+**Một α không thể vừa dọn ngữ cảnh vừa giữ M₀.**
+
+- Muốn dọn Δ cũ trên chuỗi dài thì α phải lớn.
+- Muốn giữ M₀ thì α phải gần 0.
+
+Mô hình buộc phải chọn một α ở giữa, và cả hai mục tiêu đều kém đi. Quên về M₀ tách hai việc ra: α chỉ co Δ = M − M₀, còn M₀
+đứng yên. α được đặt theo nhu cầu dọn ngữ cảnh mà không phải đánh đổi.
+
+Ví dụ đời thường: sang bài mới thì nên quên nội dung bài trước (Δ), nhưng không nên quên luôn tiếng Việt (M₀). Paper quên cả
+hai, còn cải tiến chỉ quên bài trước.
+
 ## 2. Đề xuất
 
 ```
