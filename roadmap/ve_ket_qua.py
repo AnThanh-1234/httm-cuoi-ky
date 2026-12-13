@@ -79,12 +79,17 @@ TN1_COLOR = {"Transformer": "#257de0", "Titans LMM": "#f47230", "Titans (LMM)": 
              "SWA": "#f2a600", "TTT-LMM": "#ee7fac", "Gated DeltaNet": "#6a4ce2"}
 
 
-def grouped(ax, tasks, series, head, sub):
+# Màu nhạt cùng sắc cho cột paper, để mỗi panel phía trên đọc là "cùng một mô hình: của nhóm vs paper"
+TN1_LIGHT = {"Transformer": "#a8cdf5", "Titans LMM": "#f9bb9a"}
+
+
+def grouped(ax, tasks, series, head, sub, colors=None):
     n = len(series)
     width = 0.8 / n
     for i, (name, vals) in enumerate(series):
         xs = [t + (i - (n - 1) / 2) * width for t in range(len(tasks))]
-        ax.bar(xs, vals, width=width, color=TN1_COLOR[name], edgecolor="white", linewidth=1.2, label=name)
+        ax.bar(xs, vals, width=width, color=(colors or [TN1_COLOR[m] for m, _ in series])[i], edgecolor="white",
+               linewidth=1.2, label=name)
     ax.set_xticks(range(len(tasks)), tasks)
     ax.set_ylim(0, 105)
     ax.set_ylabel("Độ chính xác (%)")
@@ -95,15 +100,25 @@ def grouped(ax, tasks, series, head, sub):
 
 
 def chart_tn1(ours):
+    """Trên: từng mô hình có trong Bảng 10, của nhóm so với paper. Dưới: Titans LMM so với các mô hình nhóm chạy thêm."""
     tasks6 = ["Compression", "ICR", "Noisy ICR", "Fuzzy ICR", "Selective\nCopy", "Memorization"]
-    tasks5 = ["Compression", "(Noisy) ICR", "Fuzzy ICR", "Selective\nCopy", "Memorization"]
+    paper = {"Transformer": T10_PAPER["Transformer"], "Titans LMM": T10_PAPER["Titans (LMM)"]}
     with plt.rc_context(TN1_RC):
-        fig, (a, b) = plt.subplots(1, 2, figsize=(14, 4.4), gridspec_kw={"width_ratios": [6, 5]})
-        grouped(a, tasks6, list(ours.items()), "Của mình",
-                "Bản tốt nhất mỗi mô hình (LMM/MAL đọc theo token; LMM/TTT-LMM 200 epoch)")
-        grouped(b, tasks5, [(m, [v[i] for i in (0, 1, 3, 4, 5)]) for m, v in T10_PAPER.items()],
-                "Paper (Table 10)", "Trung bình mọi mức khó")
-        fig.tight_layout(w_pad=3)
+        fig = plt.figure(figsize=(14, 9.6))
+        gs = fig.add_gridspec(2, 2, hspace=0.62, wspace=0.16)
+        for k, m in enumerate(("Transformer", "Titans LMM")):
+            ax = fig.add_subplot(gs[0, k])
+            grouped(ax, tasks6, [(f"{m} (của nhóm)", ours[m]), (f"{m} (paper)", paper[m])],
+                    f"{'(a)' if k == 0 else '(b)'} {m}: của nhóm vs paper",
+                    "Paper gộp ICR và Noisy ICR thành một cột (100%)", colors=[TN1_COLOR[m], TN1_LIGHT[m]])
+        ax = fig.add_subplot(gs[1, :])
+        extra = ["Titans LMM", "MAL", "SWA", "TTT-LMM"]
+        grouped(ax, tasks6, [(m, ours[m]) for m in extra],
+                "(c) Titans LMM so với các mô hình nhóm chạy thêm (không có trong Bảng 10)",
+                "Cùng giao thức của nhóm; LMM/MAL đọc theo token, LMM/TTT-LMM 200 epoch")
+        fig.suptitle("Của nhóm: mức baseline của mỗi tác vụ (d_model 128 × 2 lớp). "
+                     "Paper: trung bình mọi mức khó. Gated DeltaNet trong Bảng 10 nhóm không chạy.",
+                     x=0.125, y=0.955, ha="left", fontsize=9, color="#666666")
         fig.savefig(CHARTS / "tn1_mad.png")
         plt.close(fig)
 
