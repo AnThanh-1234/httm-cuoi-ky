@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Tên học phần** | `<điền tên học phần>` |
-| **Lớp học phần** | `<điền mã lớp HP>` |
+| **Tên học phần** | Các Hệ Thống Thông Minh |
+| **Lớp học phần** | 22Nh10 |
 | **Đề tài (bài báo)** | *Titans: Learning to Memorize at Test Time*, Ali Behrouz, Peilin Zhong, Vahab Mirrokni (Google Research), NeurIPS 2025 — [bản PDF](https://proceedings.neurips.cc/paper_files/paper/2025/file/a4ca07aa108036f80cbb5b82285fd4b1-Paper-Conference.pdf) |
 | **Đơn vị** | Khoa Công nghệ thông tin, Trường Đại học Bách khoa – Đại học Đà Nẵng |
 
