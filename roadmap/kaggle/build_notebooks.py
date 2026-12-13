@@ -116,67 +116,46 @@ def build_generic(name, intro, files, runs, pre=None):
     print("đã tạo", out.relative_to(ROOT), f"({len(cells)} ô)")
 
 
-B4_DATASET = "titans-b4-wiki-vi-en"
-B4_FIND_DATA = """
-import glob, os
-# Kaggle gắn dataset ở /kaggle/input/<slug> hoặc /kaggle/input/datasets/<user>/<slug>; tìm theo tokenizer.json
-hits = [p for p in glob.glob("/kaggle/input/**/tokenizer.json", recursive=True) if "%s" in p]
-assert hits, "không thấy dataset %s, kiểm tra mục Input của notebook"
-src = os.path.dirname(hits[0])
-if not os.path.exists("/tmp/data"):
-    os.symlink(src, "/tmp/data")
-print("dữ liệu:", src, sorted(os.listdir(src)))
-""" % (B4_DATASET, B4_DATASET)
+# ---------------- TN2: Bảng 4, ablation trên LM (dữ liệu FineWeb-Edu + tokenizer Llama 2 như paper) ----------------
+PAPER_T4_INTRO = """
+# TN2: tái hiện Bảng 4 (ablation), phần {part}: dữ liệu FineWeb-Edu + tokenizer Llama 2 như paper
 
+Dữ liệu FineWeb-Edu sample-10BT, tokenizer Llama 2 32K, bộ nhớ Titans song song theo chunk (`--mem_impl fast`,
+roadmap/common/fast_memory.py). Bảng 4 có 3 cột (PPL ngôn ngữ, suy luận, BABILong); ở cỡ mô hình T4 chỉ cột PPL có ý nghĩa
+nên chỉ đo cột này, ở 1K/2K/4K. Dữ liệu chia train / val / test theo hash: train để học, val để chọn checkpoint, PPL báo cáo
+trên test. Bộ nhớ: θ ≤ 0,01, clip grad trạng thái bộ nhớ 1,0, đọc bộ nhớ theo token trong chunk (paper mục 3.2).
 
-# ---------------- TN3: Bảng 4, ablation trên LM ----------------
-B3_LM_V3_INTRO = """
-# Bước 3 v3 (Phần {part}): Ablation Bảng 4 trên Language Modeling (15M tok, window=256, MAC chuẩn LM, đánh giá 1K/4K/8K)
+Biến thể: {variants}. Cỡ: d_model 256, 4 lớp, 8 head, chuỗi train 1024, 30M token, persistent 32, window 256.
 
-Nâng cấp từ Bước 3 v2 để đưa 12 biến thể vào vùng hội tụ ngôn ngữ chín muồi (PPL ~150–300 thay vì ~900 ở 366 bước) và xử lý 4 lệch còn lại so với Bảng 4 của paper:
-1. **Thay `MACLM` (titans-pytorch bị sập PPL 1.472) bằng `mac_lm`** cài trực tiếp trong khung `LM` (cùng `emb`, `RMSNorm`, `RoPE`, `SwiGLU`, `head` và `conv qkv` với `LMM/MAL/MAG`), thực hiện đúng Hình 2 paper + kiểm tra tính nhân quả chặt trong smoke test.
-2. **Tăng ngân sách lên 15M token (~1.831 bước × 8.192 tok, `lr=8e-4`, `warmup=10%`)** và mở rộng cửa sổ SWA/MAC lên **`window=256`** (25% chiều dài train `1024`, gấp 4 lần v2).
-3. **Đánh giá dài 1K → 4K → 8K** (64 → 256 → 512 lần cập nhật bộ nhớ) để đo đúng vai trò của **Weight Decay** (quên chủ đề cũ khi vượt ngữ cảnh train) và **Momentum** / **Deep MLP ($L_M=2$)**.
-4. Biến thể phần {part}: `{variants}`.
-
-**Cài đặt:** GPU T4, bật Internet, thêm dataset `titans-b4-wiki-vi-en`. Ước tính {hours}.
+**Cài đặt:** GPU T4, bật Internet. Ước tính {hours}.
 """
 
+MEM_ARGS = ["--mem_impl", "fast", "--inner_lr_cap", "0.01", "--mem_grad_clip", "1.0", "--mem_token_read"]
 
-def build_b3_lm_v3():
-    files = [
-        "roadmap/tn3_pretrain/prepare_data.py",
-        "roadmap/tn3_pretrain/pretrain.py",
-        "roadmap/tn3_pretrain/eval_ppl_length.py",
-        "roadmap/tn2_ablation/ablation_lm.py",
-    ]
-    common = [
-        "--data", "/tmp/data", "--seeds", "0",
-        "--d_model", "128", "--n_layers", "2", "--heads", "4",
-        "--window", "256", "--n_persist", "16", "--n_longterm", "16", "--mem_batch", "16",
-        "--conv_mode", "qkv", "--seq_len", "1024", "--batch_tokens", "8192", "--tokens", "15000000",
-        "--lr", "8e-4", "--warmup_frac", "0.1",
-        "--eval_split", "val", "--eval_lens", "1024", "4096", "8192", "--n_windows", "32", "--eval_tokens", "4096",
-    ]
-    parts = {
-        "p1": (["lmm", "lmm_linear", "lmm_noconv", "lmm_nomom", "lmm_nodecay", "lmm_nopersist"], "khoảng 5,5–6,5 giờ"),
-        "p2": (["mac_lm", "mag", "mal", "ttt_lmm", "swa", "transformer"], "khoảng 4–5 giờ"),
-    }
+
+def build_paper_t4():
+    files = ["roadmap/tn3_pretrain/prepare_data.py", "roadmap/tn3_pretrain/pretrain.py",
+             "roadmap/tn3_pretrain/eval_ppl_length.py", "roadmap/tn2_ablation/ablation_lm.py"]
+    common = ["--data", "/tmp/data", "--seeds", "0", "--d_model", "256", "--n_layers", "4", "--heads", "8",
+              "--window", "256", "--n_persist", "32", "--n_longterm", "32", "--conv_mode", "qkv", "--seq_len", "1024",
+              "--batch_tokens", "16384", "--tokens", "30000000", "--lr", "1e-3", "--warmup_frac", "0.05",
+              "--eval_lens", "1024", "2048", "4096", "--n_windows", "32", "--eval_tokens", "8192", *MEM_ARGS]
+    prep = ("Tải và token hoá FineWeb-Edu bằng tokenizer Llama 2 32K (40M token)",
+            ["roadmap.tn3_pretrain.prepare_data", "--source", "fineweb_edu", "--hf_tokenizer", "llama2",
+             "--max_tokens", "40000000", "--val_frac", "0.005", "--test_frac", "0.005", "--long_min", "8192",
+             "--out", "/tmp/data"])
+    # Chia 2 notebook cho vừa giới hạn 12 giờ của Kaggle; Bảng 4 lấy LMM từ p1t, MAG/MAL/MAC từ p2t
+    parts = {"p1t": (["lmm", "lmm_linear", "lmm_noconv", "lmm_nomom", "lmm_nodecay"], "khoảng 6–8 giờ"),
+             "p2t": (["lmm_nopersist", "mac_lm", "mag", "mal"], "khoảng 6–8 giờ")}
     for part, (variants, hours) in parts.items():
-        runs = [
-            ("Tạo dữ liệu giả cho smoke", ["roadmap.tn3_pretrain.prepare_data", "--smoke"]),
-            (f"Chạy thử Bước 3 v3 ({part} + kiểm tra nhân quả chặt)",
-             ["roadmap.tn2_ablation.ablation_lm", "--smoke", "--variants", *variants]),
-            (f"Bước 3 v3 ({part}): {len(variants)} biến thể × 15M token (window=256, eval 1K/4K/8K)",
-             ["roadmap.tn2_ablation.ablation_lm", *common, "--variants", *variants,
-              "--out", f"/kaggle/working/ablation_lm_v3_{part}.json"]),
-        ]
-        build_generic(
-            f"b3_ablation_lm_v3_{part}",
-            B3_LM_V3_INTRO.format(part=part.upper(), variants=", ".join(variants), hours=hours),
-            files, runs, pre=("Tìm dữ liệu", B4_FIND_DATA),
-        )
-
+        runs = [("Tạo dữ liệu giả cho smoke", ["roadmap.tn3_pretrain.prepare_data", "--smoke"]),
+                ("Chạy thử (bắt lỗi trước)", ["roadmap.tn2_ablation.ablation_lm", "--smoke", *MEM_ARGS,
+                                              "--variants", *variants]),
+                prep,
+                (f"Ablation {part}", ["roadmap.tn2_ablation.ablation_lm", *common, "--variants", *variants,
+                                      "--out", f"/kaggle/working/paper_table4_{part}.json"])]
+        build_generic(f"paper_table4_{part}", PAPER_T4_INTRO.format(part=part.upper(), variants=", ".join(variants),
+                                                                    hours=hours), files, runs)
 
 
 # ---------------- TN1: Bảng 10, MAD (dữ liệu mad-lab chính thức) ----------------
@@ -293,7 +272,7 @@ def build_paper_t10_tr():
 
 
 if __name__ == "__main__":
-    build_b3_lm_v3()        # TN3
+    build_paper_t4()        # TN2: Bảng 4 (p1t: LMM, p2t: MAG/MAL/MAC)
     build_paper_t10()       # TN1: Transformer, SWA (50 epoch)
     build_paper_t10_200()   # TN1: TTT-LMM 200 epoch
     build_paper_t10_tr()    # TN1: LMM (200 epoch), MAL (50 epoch) đọc theo token

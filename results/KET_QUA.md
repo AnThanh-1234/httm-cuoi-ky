@@ -27,14 +27,14 @@ Paper (Bảng 10):
 
 ![TN2](charts/tn2_ablation.png)
 
-Perplexity ↓ trên tài liệu dài của tập val. Dữ liệu: Wikipedia tiếng Việt + 20% tiếng Anh (dataset Kaggle `titans-b4-wiki-vi-en`), không phải FineWeb-Edu như paper.
+Perplexity ↓ trên tập test (checkpoint chọn theo val). Dữ liệu như paper: FineWeb-Edu sample-10BT, tokenizer Llama 2 32K, 30M token train. Mô hình d_model 256 × 4 lớp, chuỗi train 1024; bộ nhớ θ ≤ 0,01, clip grad trạng thái bộ nhớ, đọc bộ nhớ theo token. Notebook `paper_table4_p1t` (LMM) và `paper_table4_p2t` (MAG, MAL, MAC).
 
-| Biến thể | 1K | 4K | 8K | Paper |
+| Biến thể | 1K | 2K | 4K | Paper |
 |---|---:|---:|---:|---:|
-| MAG | 200,0 | 199,0 | 235,7 | 25,70 |
-| MAL | 194,5 | 196,9 | 236,1 | 25,91 |
-| MAC | 197,2 | 196,3 | 234,3 | 26,67 |
-| LMM | 215,0 | 215,3 | 259,1 | 27,01 |
+| MAG | 114,4 | 120,0 | 114,8 | 25,70 |
+| MAL | 115,6 | 121,2 | 116,8 | 25,91 |
+| MAC | 118,8 | 122,8 | 119,2 | 26,67 |
+| LMM | 127,6 | 133,2 | 129,1 | 27,01 |
 
 ## TN3. Bảng 1: pretrain mô hình ngôn ngữ (Modal H100)
 

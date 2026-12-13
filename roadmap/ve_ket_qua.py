@@ -1,7 +1,7 @@
 """Vẽ đồ thị và bảng số cho 3 thí nghiệm của nhóm, đọc từ results/tn*/.
 
 - TN1: Bảng 10 (MAD). Mỗi mô hình lấy bản tốt nhất (LMM/MAL đọc theo token; LMM/TTT-LMM 200 epoch).
-- TN2: Bảng 4 (ablation LM). MAG, MAL, MAC và LMM (bộ nhớ đơn thuần) ở 1K/4K/8K.
+- TN2: Bảng 4 (ablation LM). MAG, MAL, MAC và LMM (bộ nhớ đơn thuần) ở 1K/2K/4K, FineWeb-Edu + tokenizer Llama 2.
 - TN3: Bảng 1 (pretrain LM trên Modal). PPL test theo độ dài 1K–16K và 9 tác vụ suy luận zero-shot.
 
 Chạy: python -m roadmap.ve_ket_qua
@@ -119,16 +119,19 @@ def chart_tn1(ours):
 # ================= TN3: Bảng 4 (ablation LM) =================
 T4_VARIANTS = [("mag", "MAG"), ("mal", "MAL"), ("mac_lm", "MAC"), ("lmm", "LMM")]
 T4_PAPER = {"mag": 25.70, "mal": 25.91, "mac_lm": 26.67, "lmm": 27.01}
-T4_LENS = ["1024", "4096", "8192"]
+T4_LENS = ["1024", "2048", "4096"]
 
 
 def t4_ours():
-    rows = {r["variant"]: r for r in load(RES / "tn2_ablation" / "ablation_lm_v3.json")["summary"]}
+    # p1t: các biến thể LMM; p2t: MAG, MAL, MAC (cùng dữ liệu, cùng cấu hình, chỉ chia 2 notebook cho vừa 12 giờ Kaggle)
+    rows = {}
+    for part in ("p1t", "p2t"):
+        rows.update({r["variant"]: r for r in load(RES / "tn2_ablation" / part / f"paper_table4_{part}.json")["summary"]})
     return {v: [rows[v]["by_len"][L]["ppl_all"] for L in T4_LENS] for v, _ in T4_VARIANTS}
 
 
-TN2_LEN_COLOR = ["#173a6e", "#2560ae", "#138a7a"]                 # 1K, 4K, 8K
-TN2_PAPER_COLOR = "#e8772e"   # một màu cam cho cả panel paper: không trùng màu 1K/4K/8K bên trái
+TN2_LEN_COLOR = ["#173a6e", "#2560ae", "#138a7a"]                 # 1K, 2K, 4K
+TN2_PAPER_COLOR = "#e8772e"   # một màu cam cho cả panel paper: không trùng màu 1K/2K/4K bên trái
 TN2_BG, TN2_EDGE, TN2_TITLE = "#f6f8fc", "#d5dce8", "#173a6e"
 
 
@@ -149,16 +152,16 @@ def chart_tn2(ours):
     names = [n for _, n in T4_VARIANTS]
     fig, (a, b) = plt.subplots(1, 2, figsize=(13, 4.6), gridspec_kw={"width_ratios": [1.45, 1]})
     w = 0.25
-    for j, (L, c) in enumerate(zip(("1K", "4K", "8K"), TN2_LEN_COLOR)):
+    for j, (L, c) in enumerate(zip(("1K", "2K", "4K"), TN2_LEN_COLOR)):
         xs = [g + (j - 1) * (w + 0.02) for g in range(len(T4_VARIANTS))]
         vals = [ours[v][j] for v, _ in T4_VARIANTS]
         a.bar(xs, vals, width=w, color=c, label=L, zorder=3)
         for x, y in zip(xs, vals):                          # như ảnh: làm tròn từ số 2 chữ số của báo cáo
-            a.text(x, y + 1.2, f"{round(y, 2):.1f}", ha="center", va="bottom", fontsize=8.5, fontweight="bold",
+            a.text(x, y + 0.4, f"{round(y, 2):.1f}", ha="center", va="bottom", fontsize=8.5, fontweight="bold",
                    color="#1f1f1f")
     a.set_xticks(range(len(names)), names)
-    a.set_ylim(160, 272)
-    a.set_yticks(range(160, 261, 20))
+    a.set_ylim(105, 138)
+    a.set_yticks(range(105, 136, 5))
     tn2_axes(a)
     a.set_title("Kết quả tái hiện (PPL ↓)", loc="center", fontsize=11, fontweight="bold", color=TN2_TITLE, pad=24)
     a.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, fontsize=9, handlelength=1.2, frameon=False)
@@ -257,9 +260,10 @@ def write_md(t10, t4, ppl, t1):
     L += md_table(["Mô hình", "Compression", "(Noisy) ICR", "Fuzzy ICR", "Selective Copy", "Memorization"],
                   [[m, *[vn(v[i]) for i in (0, 1, 3, 4, 5)]] for m, v in T10_PAPER.items()])
     L += ["", "## TN2. Bảng 4: ablation trên mô hình ngôn ngữ (Kaggle T4)", "", "![TN2](charts/tn2_ablation.png)", "",
-          "Perplexity ↓ trên tài liệu dài của tập val. Dữ liệu: Wikipedia tiếng Việt + 20% tiếng Anh "
-          "(dataset Kaggle `titans-b4-wiki-vi-en`), không phải FineWeb-Edu như paper.", ""]
-    L += md_table(["Biến thể", "1K", "4K", "8K", "Paper"],
+          "Perplexity ↓ trên tập test (checkpoint chọn theo val). Dữ liệu như paper: FineWeb-Edu sample-10BT, tokenizer "
+          "Llama 2 32K, 30M token train. Mô hình d_model 256 × 4 lớp, chuỗi train 1024; bộ nhớ θ ≤ 0,01, clip grad trạng "
+          "thái bộ nhớ, đọc bộ nhớ theo token. Notebook `paper_table4_p1t` (LMM) và `paper_table4_p2t` (MAG, MAL, MAC).", ""]
+    L += md_table(["Biến thể", "1K", "2K", "4K", "Paper"],
                   [[n, *[vn(round(x, 2)) for x in t4[v]], vn(T4_PAPER[v], 2)] for v, n in T4_VARIANTS])
     L += ["", "## TN3. Bảng 1: pretrain mô hình ngôn ngữ (Modal H100)", "", "![TN3](charts/tn3_ppl_do_dai.png)", "",
           "Perplexity ↓ trên tập test FineWeb-Edu theo độ dài ngữ cảnh:", ""]
