@@ -20,7 +20,7 @@ def test_decaycap_fp16_finite():
 
 
 def test_fuzzy_recall_keys_unambiguous():
-    from roadmap.b3b_mad import mad_tasks
+    from roadmap.tn1_mad import mad_tasks
     k0, k1, _, _ = mad_tasks._kv_vocab(8)
     rng = np.random.default_rng(0)
     for _ in range(200):

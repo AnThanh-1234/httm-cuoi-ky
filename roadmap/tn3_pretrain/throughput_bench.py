@@ -8,9 +8,9 @@ So với paper chỉ so XU HƯỚNG: paper dùng kernel tối ưu (FlashAttentio
 ttt_core là PyTorch thuần. Paper nói tốc độ gần như không đổi theo độ dài và giảm tuyến tính theo độ sâu bộ nhớ.
 
 Chạy:
-  python -m roadmap.b4_pretrain.throughput_bench                      # cấu hình đầy đủ (GPU)
-  python -m roadmap.b4_pretrain.throughput_bench --smoke              # kiểm tra nhanh trên CPU
-  python -m roadmap.b4_pretrain.throughput_bench --d_model 512 --n_layers 4
+  python -m roadmap.tn3_pretrain.throughput_bench                      # cấu hình đầy đủ (GPU)
+  python -m roadmap.tn3_pretrain.throughput_bench --smoke              # kiểm tra nhanh trên CPU
+  python -m roadmap.tn3_pretrain.throughput_bench --d_model 512 --n_layers 4
 """
 from __future__ import annotations
 

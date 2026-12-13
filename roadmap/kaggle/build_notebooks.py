@@ -145,10 +145,10 @@ Nâng cấp từ Bước 3 v2 để đưa 12 biến thể vào vùng hội tụ 
 
 def build_b3_lm_v3():
     files = [
-        "roadmap/b4_pretrain/prepare_data.py",
-        "roadmap/b4_pretrain/pretrain.py",
-        "roadmap/b4_pretrain/eval_ppl_length.py",
-        "roadmap/b3_ablation/ablation_lm.py",
+        "roadmap/tn3_pretrain/prepare_data.py",
+        "roadmap/tn3_pretrain/pretrain.py",
+        "roadmap/tn3_pretrain/eval_ppl_length.py",
+        "roadmap/tn2_ablation/ablation_lm.py",
     ]
     common = [
         "--data", "/tmp/data", "--seeds", "0",
@@ -164,11 +164,11 @@ def build_b3_lm_v3():
     }
     for part, (variants, hours) in parts.items():
         runs = [
-            ("Tạo dữ liệu giả cho smoke", ["roadmap.b4_pretrain.prepare_data", "--smoke"]),
+            ("Tạo dữ liệu giả cho smoke", ["roadmap.tn3_pretrain.prepare_data", "--smoke"]),
             (f"Chạy thử Bước 3 v3 ({part} + kiểm tra nhân quả chặt)",
-             ["roadmap.b3_ablation.ablation_lm", "--smoke", "--variants", *variants]),
+             ["roadmap.tn2_ablation.ablation_lm", "--smoke", "--variants", *variants]),
             (f"Bước 3 v3 ({part}): {len(variants)} biến thể × 15M token (window=256, eval 1K/4K/8K)",
-             ["roadmap.b3_ablation.ablation_lm", *common, "--variants", *variants,
+             ["roadmap.tn2_ablation.ablation_lm", *common, "--variants", *variants,
               "--out", f"/kaggle/working/ablation_lm_v3_{part}.json"]),
         ]
         build_generic(
@@ -200,11 +200,11 @@ os.environ["MADLAB_DIR"] = "/kaggle/working/mad-lab"
 
 
 def build_paper_t10():
-    files = ["roadmap/b3b_mad/mad_tasks.py", "roadmap/b3b_mad/run_mad.py", "roadmap/b3b_mad/madlab_suite.py",
-             "roadmap/b3b_mad/run_madlab.py"]
+    files = ["roadmap/tn1_mad/mad_tasks.py", "roadmap/tn1_mad/run_mad.py", "roadmap/tn1_mad/madlab_suite.py",
+             "roadmap/tn1_mad/run_madlab.py"]
     for m, hours in [("transformer", "2–3 giờ"), ("swa", "2–3 giờ")]:
-        runs = [("Chạy thử (bắt lỗi trước)", ["roadmap.b3b_mad.run_madlab", "--smoke"]),
-                (f"MAD, {m}", ["roadmap.b3b_mad.run_madlab", "--models", m, "--epochs", "50", "--lrs", "5e-4", "1e-3",
+        runs = [("Chạy thử (bắt lỗi trước)", ["roadmap.tn1_mad.run_madlab", "--smoke"]),
+                (f"MAD, {m}", ["roadmap.tn1_mad.run_madlab", "--models", m, "--epochs", "50", "--lrs", "5e-4", "1e-3",
                                "--wds", "0.0", "0.1", "--out", f"/kaggle/working/paper_table10_{m}.json"])]
         build_generic(f"paper_table10_{m}", PAPER_T10_INTRO.format(model=m, hours=hours), files, runs,
                       pre=("Tải mad-lab (code chính thức của benchmark)", MADLAB_CLONE))
@@ -227,11 +227,11 @@ T10_200_PARTS = {  # tên job: (mô hình, tác vụ, giờ)
 
 
 def build_paper_t10_200():
-    files = ["roadmap/b3b_mad/mad_tasks.py", "roadmap/b3b_mad/run_mad.py", "roadmap/b3b_mad/madlab_suite.py",
-             "roadmap/b3b_mad/run_madlab.py"]
+    files = ["roadmap/tn1_mad/mad_tasks.py", "roadmap/tn1_mad/run_mad.py", "roadmap/tn1_mad/madlab_suite.py",
+             "roadmap/tn1_mad/run_madlab.py"]
     for name, (m, tasks, hours) in T10_200_PARTS.items():
-        runs = [("Chạy thử (bắt lỗi trước)", ["roadmap.b3b_mad.run_madlab", "--smoke"]),
-                (f"MAD 200 epoch, {m}", ["roadmap.b3b_mad.run_madlab", "--models", m, "--tasks", *tasks, "--epochs", "200",
+        runs = [("Chạy thử (bắt lỗi trước)", ["roadmap.tn1_mad.run_madlab", "--smoke"]),
+                (f"MAD 200 epoch, {m}", ["roadmap.tn1_mad.run_madlab", "--models", m, "--tasks", *tasks, "--epochs", "200",
                                          "--lrs", "1e-3", "--wds", "0.0", "0.1", "--out", f"/kaggle/working/{name}.json"])]
         build_generic(name, PAPER_T10_200_INTRO.format(model=m, tasks=", ".join(tasks), hours=hours), files, runs,
                       pre=("Tải mad-lab (code chính thức của benchmark)", MADLAB_CLONE))
@@ -268,12 +268,12 @@ toàn bộ lưới lr × wd.
 
 
 def build_paper_fuzzy_lr():
-    files = ["roadmap/b3b_mad/mad_tasks.py", "roadmap/b3b_mad/run_mad.py", "roadmap/b3b_mad/madlab_suite.py",
-             "roadmap/b3b_mad/run_madlab.py"]
+    files = ["roadmap/tn1_mad/mad_tasks.py", "roadmap/tn1_mad/run_mad.py", "roadmap/tn1_mad/madlab_suite.py",
+             "roadmap/tn1_mad/run_madlab.py"]
     for tag, lr in (("1e4", "1e-4"), ("5e4", "5e-4")):
         name = f"paper_table10_fuzzy_lr{tag}"
-        runs = [("Chạy thử (bắt lỗi trước)", ["roadmap.b3b_mad.run_madlab", "--smoke", "--mem_token_read"]),
-                (f"Fuzzy ICR, LMM đọc theo token, lr {lr}", ["roadmap.b3b_mad.run_madlab", "--models", "lmm", "--tasks",
+        runs = [("Chạy thử (bắt lỗi trước)", ["roadmap.tn1_mad.run_madlab", "--smoke", "--mem_token_read"]),
+                (f"Fuzzy ICR, LMM đọc theo token, lr {lr}", ["roadmap.tn1_mad.run_madlab", "--models", "lmm", "--tasks",
                                                              "fuzzy_recall", "--epochs", "200", "--lrs", lr, "--wds", "0.0",
                                                              "0.1", "--mem_token_read", "--out", f"/kaggle/working/{name}.json"])]
         build_generic(name, PAPER_FUZZY_LR_INTRO.format(lr=lr), files, runs,
@@ -281,11 +281,11 @@ def build_paper_fuzzy_lr():
 
 
 def build_paper_t10_tr():
-    files = ["roadmap/b3b_mad/mad_tasks.py", "roadmap/b3b_mad/run_mad.py", "roadmap/b3b_mad/madlab_suite.py",
-             "roadmap/b3b_mad/run_madlab.py"]
+    files = ["roadmap/tn1_mad/mad_tasks.py", "roadmap/tn1_mad/run_mad.py", "roadmap/tn1_mad/madlab_suite.py",
+             "roadmap/tn1_mad/run_madlab.py"]
     for name, (m, tasks, ep, hours) in T10_TR_PARTS.items():
-        runs = [("Chạy thử (bắt lỗi trước)", ["roadmap.b3b_mad.run_madlab", "--smoke", "--mem_token_read"]),
-                (f"MAD {ep} epoch, {m}, đọc theo token", ["roadmap.b3b_mad.run_madlab", "--models", m, "--tasks", *tasks,
+        runs = [("Chạy thử (bắt lỗi trước)", ["roadmap.tn1_mad.run_madlab", "--smoke", "--mem_token_read"]),
+                (f"MAD {ep} epoch, {m}, đọc theo token", ["roadmap.tn1_mad.run_madlab", "--models", m, "--tasks", *tasks,
                                                           "--epochs", str(ep), "--lrs", "1e-3", "--wds", "0.0", "0.1",
                                                           "--mem_token_read", "--out", f"/kaggle/working/{name}.json"])]
         build_generic(name, PAPER_T10_TR_INTRO.format(model=m, tasks=", ".join(tasks), epochs=ep, hours=hours), files, runs,

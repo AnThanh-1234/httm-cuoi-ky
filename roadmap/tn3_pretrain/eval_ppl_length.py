@@ -8,8 +8,8 @@ dùng để chọn checkpoint (pretrain.py lưu ckpt_best.pt theo val). Dữ li�
 Mọi mô hình dùng cùng các cửa sổ (seed cố định), nên so sánh được theo cặp.
 
 Chạy:
-  python -m roadmap.b4_pretrain.eval_ppl_length --data data/wiki_vi --ckpts out/run_lmm_d1/ckpt.pt out/run_lmm_d2/ckpt.pt
-  python -m roadmap.b4_pretrain.eval_ppl_length --smoke
+  python -m roadmap.tn3_pretrain.eval_ppl_length --data data/wiki_vi --ckpts out/run_lmm_d1/ckpt.pt out/run_lmm_d2/ckpt.pt
+  python -m roadmap.tn3_pretrain.eval_ppl_length --smoke
 """
 from __future__ import annotations
 
@@ -109,7 +109,7 @@ def main():
     ap.add_argument("--smoke", action="store_true")
     a = ap.parse_args()
     if a.smoke:
-        root = default_out("b4_pretrain")
+        root = default_out("tn3_pretrain")
         a.data = a.data or str(root / "data_smoke")
         a.ckpts = a.ckpts or [str(p) for p in sorted(root.glob("run_*_smoke/ckpt.pt"))]
         a.lens, a.n_windows, a.eval_tokens = [128, 256], 4, 1024
@@ -137,7 +137,7 @@ def main():
             torch.cuda.empty_cache()
     names = unique_names([(r["model"], r["mem_depth"], r["ckpt"]) for r in rows])
     res = dict(zip(names, rows))
-    out = a.out or default_out("b4_pretrain") / ("ppl_length_smoke.json" if a.smoke else "ppl_length.json")
+    out = a.out or default_out("tn3_pretrain") / ("ppl_length_smoke.json" if a.smoke else "ppl_length.json")
     dump_json(dict(paper_ref="Hình 3/7, Bảng 1/6 (bản PDF NeurIPS)", lens=a.lens, n_windows=a.n_windows, split=a.split, amp=a.amp,
                    clip_calls=dict(CALLS), results=res), out)
 

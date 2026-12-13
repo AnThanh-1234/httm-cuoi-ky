@@ -24,9 +24,9 @@ Số liệu và đồ thị đầy đủ: [results/KET_QUA.md](results/KET_QUA.m
 
 | | Thí nghiệm | Đối chiếu paper | Chạy trên | Code | Kết quả |
 |---|---|---|---|---|---|
-| **TN1** | Benchmark tổng hợp MAD: Titans LMM, MAL so với Transformer, SWA, TTT-LMM | Bảng 10 | Kaggle T4 | [roadmap/b3b_mad/](roadmap/b3b_mad/), notebook `roadmap/kaggle/paper_table10_*.ipynb` | [results/tn1_mad/](results/tn1_mad/) |
-| **TN2** | Ablation trên mô hình ngôn ngữ: MAG, MAL, MAC và LMM | Bảng 4 | Kaggle T4 | [roadmap/b3_ablation/ablation_lm.py](roadmap/b3_ablation/ablation_lm.py), notebook `roadmap/kaggle/b3_ablation_lm_v3_p*.ipynb` | [results/tn3_ablation/](results/tn3_ablation/) |
-| **TN3** | Pretrain mô hình ngôn ngữ trên FineWeb-Edu, PPL theo độ dài 1K–16K và 9 tác vụ suy luận zero-shot; đối chứng Transformer++, Mamba-2, DeltaNet, Gated DeltaNet | Bảng 1 | Modal H100 | [roadmap/modal_app.py](roadmap/modal_app.py), [roadmap/b4_pretrain/](roadmap/b4_pretrain/), [roadmap/paper_eval/lm_harness.py](roadmap/paper_eval/lm_harness.py) | [results/tn5_pretrain/](results/tn5_pretrain/) |
+| **TN1** | Benchmark tổng hợp MAD: Titans LMM, MAL so với Transformer, SWA, TTT-LMM | Bảng 10 | Kaggle T4 | [roadmap/tn1_mad/](roadmap/tn1_mad/), notebook `roadmap/kaggle/paper_table10_*.ipynb` | [results/tn1_mad/](results/tn1_mad/) |
+| **TN2** | Ablation trên mô hình ngôn ngữ: MAG, MAL, MAC và LMM | Bảng 4 | Kaggle T4 | [roadmap/tn2_ablation/ablation_lm.py](roadmap/tn2_ablation/ablation_lm.py), notebook `roadmap/kaggle/b3_ablation_lm_v3_p*.ipynb` | [results/tn2_ablation/](results/tn2_ablation/) |
+| **TN3** | Pretrain mô hình ngôn ngữ trên FineWeb-Edu, PPL theo độ dài 1K–16K và 9 tác vụ suy luận zero-shot; đối chứng Transformer++, Mamba-2, DeltaNet, Gated DeltaNet | Bảng 1 | Modal H100 | [roadmap/modal_app.py](roadmap/modal_app.py), [roadmap/tn3_pretrain/](roadmap/tn3_pretrain/), [roadmap/paper_eval/lm_harness.py](roadmap/paper_eval/lm_harness.py) | [results/tn3_pretrain/](results/tn3_pretrain/) |
 
 ## Cấu trúc thư mục
 
@@ -58,5 +58,5 @@ modal run --detach roadmap/modal_app.py --stage eval  --preset tiny --models tra
 ```
 
 TN2 cần dataset Kaggle `titans-b4-wiki-vi-en`, tạo bằng
-`python -m roadmap.b4_pretrain.prepare_data --source wiki_vi --mix_en_frac 0.2 --out data/wiki_vi_en`.
+`python -m roadmap.tn3_pretrain.prepare_data --source wiki_vi --mix_en_frac 0.2 --out data/wiki_vi_en`.
 

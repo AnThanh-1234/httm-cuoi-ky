@@ -26,7 +26,7 @@ Paper (Bảng 10):
 
 ## TN2. Bảng 4: ablation trên mô hình ngôn ngữ (Kaggle T4)
 
-![TN2](charts/tn3_ablation.png)
+![TN2](charts/tn2_ablation.png)
 
 Perplexity ↓ trên tài liệu dài của tập val. Dữ liệu: Wikipedia tiếng Việt + 20% tiếng Anh (dataset Kaggle `titans-b4-wiki-vi-en`), không phải FineWeb-Edu như paper.
 
@@ -39,7 +39,7 @@ Perplexity ↓ trên tài liệu dài của tập val. Dữ liệu: Wikipedia ti
 
 ## TN3. Bảng 1: pretrain mô hình ngôn ngữ (Modal H100)
 
-![TN3](charts/tn5_ppl_do_dai.png)
+![TN3](charts/tn3_ppl_do_dai.png)
 
 Perplexity ↓ trên tập test FineWeb-Edu theo độ dài ngữ cảnh:
 

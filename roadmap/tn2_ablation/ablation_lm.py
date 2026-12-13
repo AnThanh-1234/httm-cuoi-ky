@@ -7,8 +7,8 @@ Khắc phục 3 lệch giao thức của Bước 3 v1 (S-NIAH tổng hợp):
 3. Dùng đúng `mem_batch=16` như paper và chạy đa seed (mặc định 2 seed), so sánh theo cặp NLL từng cửa sổ validation.
 
 Chạy:
-  python -m roadmap.b3_ablation.ablation_lm --data /tmp/data --out /kaggle/working/ablation_lm_v2.json
-  python -m roadmap.b3_ablation.ablation_lm --smoke
+  python -m roadmap.tn2_ablation.ablation_lm --data /tmp/data --out /kaggle/working/ablation_lm_v2.json
+  python -m roadmap.tn2_ablation.ablation_lm --smoke
 """
 from __future__ import annotations
 
@@ -22,8 +22,8 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from roadmap.b4_pretrain.eval_ppl_length import windows_for
-from roadmap.b4_pretrain.pretrain import Windows, lm_loss
+from roadmap.tn3_pretrain.eval_ppl_length import windows_for
+from roadmap.tn3_pretrain.pretrain import Windows, lm_loss
 from roadmap.common.env import DEVICE, default_out, dump_json
 from roadmap.common.models import LMCfg, MemCfg, build_model, count_params, variant_cfg
 from roadmap.common.stats import paired_diff
@@ -187,12 +187,12 @@ def main():
     a = ap.parse_args()
 
     if a.merge:
-        out = Path(a.out) if a.out else default_out("b3_ablation") / "ablation_lm_merged.json"
+        out = Path(a.out) if a.out else default_out("tn2_ablation") / "ablation_lm_merged.json"
         merge_files(a.merge, out)
         return
 
     if a.smoke:
-        root = default_out("b4_pretrain")
+        root = default_out("tn3_pretrain")
         a.data = a.data or str(root / "data_smoke")
         a.d_model, a.heads, a.window, a.n_persist, a.n_longterm = 32, 2, 16, 4, 4
         a.seq_len, a.batch_tokens, a.tokens = 128, 512, 512 * 4
@@ -206,7 +206,7 @@ def main():
     eval_sets = {L: windows_for(data_dir, L, a.n_windows if L <= a.seq_len else max(4, a.n_windows // 2), split=a.eval_split)
                  for L in a.eval_lens}
     val_set = windows_for(data_dir, a.seq_len, a.val_windows, seed=777, split="val")[0]   # chỉ để chọn checkpoint
-    out = Path(a.out) if a.out else default_out("b3_ablation") / ("ablation_lm_smoke.json" if a.smoke else "ablation_lm_v2.json")
+    out = Path(a.out) if a.out else default_out("tn2_ablation") / ("ablation_lm_smoke.json" if a.smoke else "ablation_lm_v2.json")
 
     base = LMCfg(vocab=meta["vocab"], arch="lmm", d_model=a.d_model, n_layers=a.n_layers, n_heads=a.heads,
                  window=a.window, n_persist=a.n_persist, n_longterm=a.n_longterm,

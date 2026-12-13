@@ -115,33 +115,33 @@ T4_LENS = ["1024", "4096", "8192"]
 
 
 def t4_ours():
-    rows = {r["variant"]: r for r in load(RES / "tn3_ablation" / "ablation_lm_v3.json")["summary"]}
+    rows = {r["variant"]: r for r in load(RES / "tn2_ablation" / "ablation_lm_v3.json")["summary"]}
     return {v: [rows[v]["by_len"][L]["ppl_all"] for L in T4_LENS] for v, _ in T4_VARIANTS}
 
 
-TN3_LEN_COLOR = ["#173a6e", "#2560ae", "#138a7a"]                 # 1K, 4K, 8K
-TN3_PAPER_COLOR = {"mag": "#138a7a", "mal": "#2560ae", "mac_lm": "#6d2bd9", "lmm": "#64748b"}
-TN3_BG, TN3_EDGE, TN3_TITLE = "#f6f8fc", "#d5dce8", "#173a6e"
+TN2_LEN_COLOR = ["#173a6e", "#2560ae", "#138a7a"]                 # 1K, 4K, 8K
+TN2_PAPER_COLOR = {"mag": "#138a7a", "mal": "#2560ae", "mac_lm": "#6d2bd9", "lmm": "#64748b"}
+TN2_BG, TN2_EDGE, TN2_TITLE = "#f6f8fc", "#d5dce8", "#173a6e"
 
 
-def tn3_axes(ax):
-    ax.set_facecolor(TN3_BG)
+def tn2_axes(ax):
+    ax.set_facecolor(TN2_BG)
     for sp in ax.spines.values():
         sp.set_visible(True)
-        sp.set_color(TN3_EDGE)
+        sp.set_color(TN2_EDGE)
     ax.grid(axis="y", color="#dfe4ee", lw=0.8)
     ax.grid(axis="x", visible=False)
     ax.tick_params(axis="x", length=0, labelsize=11)
     for t in ax.get_xticklabels():
         t.set_fontweight("bold")
-        t.set_color(TN3_TITLE)
+        t.set_color(TN2_TITLE)
 
 
-def chart_tn3(ours):
+def chart_tn2(ours):
     names = [n for _, n in T4_VARIANTS]
     fig, (a, b) = plt.subplots(1, 2, figsize=(13, 4.6), gridspec_kw={"width_ratios": [1.45, 1]})
     w = 0.25
-    for j, (L, c) in enumerate(zip(("1K", "4K", "8K"), TN3_LEN_COLOR)):
+    for j, (L, c) in enumerate(zip(("1K", "4K", "8K"), TN2_LEN_COLOR)):
         xs = [g + (j - 1) * (w + 0.02) for g in range(len(T4_VARIANTS))]
         vals = [ours[v][j] for v, _ in T4_VARIANTS]
         a.bar(xs, vals, width=w, color=c, label=L, zorder=3)
@@ -151,58 +151,58 @@ def chart_tn3(ours):
     a.set_xticks(range(len(names)), names)
     a.set_ylim(160, 272)
     a.set_yticks(range(160, 261, 20))
-    tn3_axes(a)
-    a.set_title("Kết quả tái hiện (PPL ↓)", loc="center", fontsize=11, fontweight="bold", color=TN3_TITLE, pad=24)
+    tn2_axes(a)
+    a.set_title("Kết quả tái hiện (PPL ↓)", loc="center", fontsize=11, fontweight="bold", color=TN2_TITLE, pad=24)
     a.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, fontsize=9, handlelength=1.2, frameon=False)
     pv = [T4_PAPER[v] for v, _ in T4_VARIANTS]
-    b.bar(range(len(names)), pv, width=0.62, color=[TN3_PAPER_COLOR[v] for v, _ in T4_VARIANTS], zorder=3)
+    b.bar(range(len(names)), pv, width=0.62, color=[TN2_PAPER_COLOR[v] for v, _ in T4_VARIANTS], zorder=3)
     for x, y in enumerate(pv):
         b.text(x, y + 0.04, f"{y:.2f}", ha="center", va="bottom", fontsize=9, fontweight="bold", color="#1f1f1f")
     b.set_xticks(range(len(names)), names)
     b.set_ylim(24, 27.6)
     b.set_yticks([24, 24.5, 25, 25.5, 26, 26.5, 27, 27.5], ["24", "24.5", "25", "25.5", "26", "26.5", "27", "27.5"])
-    tn3_axes(b)
-    b.set_title("Paper Bảng 4 (PPL ↓)", loc="center", fontsize=11, fontweight="bold", color=TN3_TITLE, pad=24)
+    tn2_axes(b)
+    b.set_title("Paper Bảng 4 (PPL ↓)", loc="center", fontsize=11, fontweight="bold", color=TN2_TITLE, pad=24)
     fig.subplots_adjust(left=0.05, right=0.99, top=0.84, bottom=0.08, wspace=0.12)   # hai panel cùng chiều cao
-    fig.savefig(CHARTS / "tn3_ablation.png")
+    fig.savefig(CHARTS / "tn2_ablation.png")
     plt.close(fig)
 
 
-# ================= TN5: Bảng 1 (pretrain LM) =================
-TN5 = RES / "tn5_pretrain"
-# Thứ tự, màu và kiểu đường theo hình TN5 của nhóm: Titans và Transformer++ nổi bật, các đối chứng còn lại màu nhạt
-TN5_MODELS = [("transformer", "Transformer++", "#d62728"), ("mag", "Titans (MAG)", "#1f77b4"),
+# ================= TN3: Bảng 1 (pretrain LM) =================
+TN3 = RES / "tn3_pretrain"
+# Thứ tự, màu và kiểu đường theo hình TN3 của nhóm: Titans và Transformer++ nổi bật, các đối chứng còn lại màu nhạt
+TN3_MODELS = [("transformer", "Transformer++", "#d62728"), ("mag", "Titans (MAG)", "#1f77b4"),
               ("lmm", "Titans (LMM)", "#009e73"), ("mamba2", "Mamba-2", "#9a9a9a"),
               ("deltanet", "DeltaNet", "#b0b0b0"), ("gated_deltanet", "Gated DeltaNet", "#bcbd22")]
-TN5_STYLE = {"transformer": dict(ls="-", marker="s", lw=2.2), "mag": dict(ls="-", marker="o", lw=2.2),
+TN3_STYLE = {"transformer": dict(ls="-", marker="s", lw=2.2), "mag": dict(ls="-", marker="o", lw=2.2),
              "lmm": dict(ls="--", marker="^", lw=2.2), "mamba2": dict(ls=":", marker="d", lw=1.4),
              "deltanet": dict(ls="-.", marker="v", lw=1.4), "gated_deltanet": dict(ls=":", marker="x", lw=1.4)}
-TN5_LABEL = {"lmm": "Titans LMM", "mag": "Titans MAG", "transformer": "Transformer++"}   # nhãn cuối đường ở panel (b)
-TN5_LENS = ["1024", "2048", "4096", "8192", "16384"]
+TN3_LABEL = {"lmm": "Titans LMM", "mag": "Titans MAG", "transformer": "Transformer++"}   # nhãn cuối đường ở panel (b)
+TN3_LENS = ["1024", "2048", "4096", "8192", "16384"]
 TABLE1_COLS = ["Wiki. ppl", "LMB. ppl", "LMB. acc", "PIQA", "Hella.", "Wino.", "ARC-e", "ARC-c", "SIQA", "BoolQ", "Avg."]
 
 
-def tn5_ppl():
+def tn3_ppl():
     out = {}
-    for m, *_ in TN5_MODELS:
-        r = next(iter(load(TN5 / f"test_ppl_{m}.json")["results"].values()))
-        out[m] = [r["by_len"][L]["ppl_all"] for L in TN5_LENS]
+    for m, *_ in TN3_MODELS:
+        r = next(iter(load(TN3 / f"test_ppl_{m}.json")["results"].values()))
+        out[m] = [r["by_len"][L]["ppl_all"] for L in TN3_LENS]
     return out
 
 
-def tn5_table1():
-    return {m: load(TN5 / f"table1_{m}.json")["table1"] for m, *_ in TN5_MODELS}
+def tn3_table1():
+    return {m: load(TN3 / f"table1_{m}.json")["table1"] for m, *_ in TN3_MODELS}
 
 
-def chart_tn5(ppl):
-    xs = list(range(len(TN5_LENS)))
+def chart_tn3(ppl):
+    xs = list(range(len(TN3_LENS)))
     labels = ["1K", "2K", "4K", "8K", "16K"]
     fig, (a, b) = plt.subplots(1, 2, figsize=(14, 5))
     for ax in (a, b):
         ax.grid(True, ls="--", color="#d9d9d9", lw=0.8)
         ax.spines[["top", "right"]].set_visible(True)
-    for m, name, c in TN5_MODELS:
-        a.plot(xs, ppl[m], color=c, ms=6, label=name, **TN5_STYLE[m])
+    for m, name, c in TN3_MODELS:
+        a.plot(xs, ppl[m], color=c, ms=6, label=name, **TN3_STYLE[m])
     a.axvline(1, color="#9a9a9a", ls="--", lw=1)
     a.text(1.08, a.get_ylim()[0] + 0.07 * (a.get_ylim()[1] - a.get_ylim()[0]), "Mốc 2K\n(đáy PPL)", fontsize=8.5,
            color=INK2, va="bottom")
@@ -211,11 +211,11 @@ def chart_tn5(ppl):
     a.set_ylabel("Perplexity (thấp hơn là tốt hơn ↓)")
     a.set_title("(a) FineWeb Test PPL gốc theo độ dài ngữ cảnh", fontsize=11, fontweight="bold", color=INK)
     k = 1                                                   # chuẩn hoá tại 2K
-    for m, name, c in TN5_MODELS:
+    for m, name, c in TN3_MODELS:
         rel = [100 * (ppl[m][k] - p) / ppl[m][k] for p in ppl[m][k:]]   # âm = PPL tăng so với 2K
-        b.plot(xs[k:], rel, color=c, ms=6, label=name, **TN5_STYLE[m])
-        if m in TN5_LABEL:
-            b.text(xs[-1] + 0.08, rel[-1], f"{TN5_LABEL[m]} ({vn(rel[-1])}%)", va="center", fontsize=9,
+        b.plot(xs[k:], rel, color=c, ms=6, label=name, **TN3_STYLE[m])
+        if m in TN3_LABEL:
+            b.text(xs[-1] + 0.08, rel[-1], f"{TN3_LABEL[m]} ({vn(rel[-1])}%)", va="center", fontsize=9,
                    fontweight="bold", color=c)
     b.axhline(0, color="#9a9a9a", ls="--", lw=1)
     b.set_xticks(xs[k:], labels[k:])
@@ -227,7 +227,7 @@ def chart_tn5(ppl):
     handles, names = a.get_legend_handles_labels()
     fig.legend(handles, names, loc="lower center", ncol=6, bbox_to_anchor=(0.5, -0.04), fontsize=9.5)
     fig.tight_layout(w_pad=3, rect=(0, 0.04, 1, 1))
-    fig.savefig(CHARTS / "tn5_ppl_do_dai.png")
+    fig.savefig(CHARTS / "tn3_ppl_do_dai.png")
     plt.close(fig)
 
 
@@ -248,28 +248,28 @@ def write_md(t10, t4, ppl, t1):
     L += ["", "Paper (Bảng 10):", ""]
     L += md_table(["Mô hình", "Compression", "(Noisy) ICR", "Fuzzy ICR", "Selective Copy", "Memorization"],
                   [[m, *[vn(v[i]) for i in (0, 1, 3, 4, 5)]] for m, v in T10_PAPER.items()])
-    L += ["", "## TN2. Bảng 4: ablation trên mô hình ngôn ngữ (Kaggle T4)", "", "![TN2](charts/tn3_ablation.png)", "",
+    L += ["", "## TN2. Bảng 4: ablation trên mô hình ngôn ngữ (Kaggle T4)", "", "![TN2](charts/tn2_ablation.png)", "",
           "Perplexity ↓ trên tài liệu dài của tập val. Dữ liệu: Wikipedia tiếng Việt + 20% tiếng Anh "
           "(dataset Kaggle `titans-b4-wiki-vi-en`), không phải FineWeb-Edu như paper.", ""]
     L += md_table(["Biến thể", "1K", "4K", "8K", "Paper"],
                   [[n, *[vn(round(x, 2)) for x in t4[v]], vn(T4_PAPER[v], 2)] for v, n in T4_VARIANTS])
-    L += ["", "## TN3. Bảng 1: pretrain mô hình ngôn ngữ (Modal H100)", "", "![TN3](charts/tn5_ppl_do_dai.png)", "",
+    L += ["", "## TN3. Bảng 1: pretrain mô hình ngôn ngữ (Modal H100)", "", "![TN3](charts/tn3_ppl_do_dai.png)", "",
           "Perplexity ↓ trên tập test FineWeb-Edu theo độ dài ngữ cảnh:", ""]
     L += md_table(["Mô hình", "1K", "2K", "4K", "8K", "16K"],
-                  [[n, *[vn(x, 2) for x in ppl[m]]] for m, n, _ in TN5_MODELS])
+                  [[n, *[vn(x, 2) for x in ppl[m]]] for m, n, _ in TN3_MODELS])
     L += ["", "Zero-shot trên 9 tác vụ (lm-evaluation-harness). Cột accuracy và Avg. tính theo %, Avg. là trung bình "
           "8 cột accuracy:", ""]
     L += md_table(["Mô hình", *TABLE1_COLS],
-                  [[n, *[vn(t1[m][c], 2) for c in TABLE1_COLS]] for m, n, _ in TN5_MODELS])
+                  [[n, *[vn(t1[m][c], 2) for c in TABLE1_COLS]] for m, n, _ in TN3_MODELS])
     (RES / "KET_QUA.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
 def main():
     CHARTS.mkdir(parents=True, exist_ok=True)
-    t10, t4, ppl, t1 = t10_ours(), t4_ours(), tn5_ppl(), tn5_table1()
+    t10, t4, ppl, t1 = t10_ours(), t4_ours(), tn3_ppl(), tn3_table1()
     chart_tn1(t10)
-    chart_tn3(t4)
-    chart_tn5(ppl)
+    chart_tn2(t4)
+    chart_tn3(ppl)
     write_md(t10, t4, ppl, t1)
     print("đã ghi", ", ".join(str(p.relative_to(ROOT)) for p in sorted(CHARTS.glob("*.png"))), "và results/KET_QUA.md")
 
