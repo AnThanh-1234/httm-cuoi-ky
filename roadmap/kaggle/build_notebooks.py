@@ -657,10 +657,22 @@ def build_paper_t4(only=None):
              # segment trước); cùng dữ liệu và cấu hình với p2 để so trực tiếp với LMM/MAG/MAL đã có.
              "mac": (["mac_lm"], "khoảng 1,5–2 giờ"),
              # 12/12: bản sao p1 với θ ≤ 0,01 (p1 gốc đang chạy với 0,1), để cả Bảng 4 cùng một thiết lập.
-             "p1c": (["lmm", "lmm_linear", "lmm_noconv", "lmm_nomom", "lmm_nodecay"], "khoảng 6–8 giờ")}
+             "p1c": (["lmm", "lmm_linear", "lmm_noconv", "lmm_nomom", "lmm_nodecay"], "khoảng 6–8 giờ"),
+             # 12/12 tối: p1c/p2 thêm clip grad trạng thái bộ nhớ theo chunk (paper_grad_depth: grad qua vòng cập nhật
+             # bộ nhớ nổ 1e10–1e19 khi L_M ≥ 2, kể cả θ 0,01), để LMM sâu được so công bằng với bản Linear.
+             "p1k": (["lmm", "lmm_linear", "lmm_noconv", "lmm_nomom", "lmm_nodecay"], "khoảng 6–8 giờ"),
+             "p2k": (["lmm_nopersist", "mac_lm", "mag", "mal"], "khoảng 6–8 giờ"),
+             # 13/12: thêm đọc bộ nhớ theo token trong chunk (paper mục 3.2); bản cũ đọc bằng trọng số đầu chunk nên token cùng
+             # chunk không thấy nhau qua bộ nhớ (LMM kẹt 52,8% ở Selective Copy).
+             "p1t": (["lmm", "lmm_linear", "lmm_noconv", "lmm_nomom", "lmm_nodecay"], "khoảng 6–8 giờ"),
+             "p2t": (["lmm_nopersist", "mac_lm", "mag", "mal"], "khoảng 6–8 giờ")}
     # 12/12: MAC bản viết lại ra NaN với θ ≤ 0,1 (grad qua vòng cập nhật bộ nhớ nổ). Chạy lại MAC và p2 với θ ≤ 0,01
     # (mặc định titans-pytorch) để Bảng 4 so cùng một thiết lập; p1 đang chạy với 0,1 nên giữ nguyên.
-    extra = {"p2": ["--inner_lr_cap", "0.01"], "mac": ["--inner_lr_cap", "0.01"], "p1c": ["--inner_lr_cap", "0.01"]}
+    extra = {"p2": ["--inner_lr_cap", "0.01"], "mac": ["--inner_lr_cap", "0.01"], "p1c": ["--inner_lr_cap", "0.01"],
+             "p1k": ["--inner_lr_cap", "0.01", "--mem_grad_clip", "1.0"],
+             "p2k": ["--inner_lr_cap", "0.01", "--mem_grad_clip", "1.0"],
+             "p1t": ["--inner_lr_cap", "0.01", "--mem_grad_clip", "1.0", "--mem_token_read"],
+             "p2t": ["--inner_lr_cap", "0.01", "--mem_grad_clip", "1.0", "--mem_token_read"]}
     for part, (variants, hours) in parts.items():
         if only and part not in only:
             continue
@@ -689,10 +701,14 @@ lr 1e-3 cho L_M = 1, 2 và 5e-4 cho L_M = 3, 4 (lần chạy đầu, L_M = 4 v�
 """
 
 
-def build_paper_fig3(cap=None, name="paper_fig3_depth"):
+def build_paper_fig3(cap=None, name="paper_fig3_depth", grad_clip=None, token_read=False):
     """cap: trần lr θ của bộ nhớ. Bản cap=0.01 (paper_fig3_depth_c, 12/12) dùng lr 1e-3 cho mọi độ sâu: lr 5e-4 cho L_M 3–4
     chỉ là cách né NaN do θ ≤ 0,1 gây ra."""
     cap_args = ["--inner_lr_cap", str(cap)] if cap else []
+    if grad_clip:
+        cap_args += ["--mem_grad_clip", str(grad_clip)]
+    if token_read:
+        cap_args += ["--mem_token_read"]
     files = ["roadmap/b4_pretrain/prepare_data.py", "roadmap/b4_pretrain/pretrain.py",
              "roadmap/b4_pretrain/eval_ppl_length.py"]
     runs = [("Tạo dữ liệu giả cho smoke", ["roadmap.b4_pretrain.prepare_data", "--smoke"]),
@@ -723,6 +739,12 @@ run("roadmap.b4_pretrain.eval_ppl_length", "--data", "/tmp/data", "--ckpts", *[c
     if cap:
         intro += (f"\n**Bản θ ≤ {cap}:** trần lr của bộ nhớ {cap} (mặc định titans-pytorch) thay cho 0,1 — với 0,1 grad lan ngược qua "
                   "vòng cập nhật bộ nhớ nổ ra NaN. Mọi độ sâu dùng lr 1e-3.\n")
+    if grad_clip:
+        intro += (f"\n**Clip grad trạng thái bộ nhớ ở mỗi chunk = {grad_clip}:** chẩn đoán paper-grad-depth cho thấy grad lan ngược "
+                  "qua vòng cập nhật bộ nhớ nổ 1e10–1e19 khi L_M ≥ 2; có clip thì hết bước NaN và loss các độ sâu ngang nhau.\n")
+    if token_read:
+        intro += ("\n**Đọc bộ nhớ theo token (`--mem_token_read`):** token t đọc bằng M_t đã cộng dồn cập nhật của các token trước "
+                  "nó trong chunk (paper mục 3.2), thay vì trọng số đầu chunk (token cùng chunk không thấy nhau qua bộ nhớ).\n")
     build_generic(name, intro, files, runs)
 
 
@@ -813,6 +835,174 @@ không học lúc chạy (`no_ttl`). Trên CPU: LMM 50 epoch 3,9%, `no_ttl` 4,1%
 """
 
 
+PAPER_GRAD_DEPTH_INTRO = """
+# Chẩn đoán Hình 3: vì sao bộ nhớ càng sâu càng tệ
+
+paper-fig3-depth (θ ≤ 0,1) ra ppl 80 / 94 / 273 / 285 cho L_M = 1..4, ngược paper. Notebook này train 200 bước mỗi cấu hình
+(cùng kiến trúc với fig3, dữ liệu tự sinh) và đo grad norm trước clip, số bước grad không hữu hạn, loss:
+θ ≤ 0,1 với L_M 1–4 cùng lr 1e-3 (và L_M 4 với lr 5e-4 như lần chạy thật), θ ≤ 0,01 với L_M 1–4.
+
+**Cài đặt:** GPU T4. Không cần Internet cho dữ liệu. Ước tính khoảng 1–1,5 giờ.
+"""
+
+
+def build_paper_grad_depth():
+    files = ["roadmap/b4_pretrain/prepare_data.py", "roadmap/b4_pretrain/pretrain.py",
+             "roadmap/b4_pretrain/eval_ppl_length.py", "roadmap/b4_pretrain/grad_depth_probe.py"]
+    runs = [("Chạy thử (bắt lỗi trước)", ["roadmap.b4_pretrain.grad_depth_probe", "--smoke", "--out",
+                                          "/kaggle/working/grad_depth_smoke.json"]),
+            ("Grad norm theo độ sâu L_M và trần lr θ", ["roadmap.b4_pretrain.grad_depth_probe", "--steps", "200",
+                                                        "--out", "/kaggle/working/paper_grad_depth.json"])]
+    build_generic("paper_grad_depth", PAPER_GRAD_DEPTH_INTRO, files, runs)
+    runs_clip = [runs[0], ("Grad norm theo L_M với clip grad trạng thái bộ nhớ = 1", [
+        "roadmap.b4_pretrain.grad_depth_probe", "--steps", "200", "--grad_clip", "1.0",
+        "--out", "/kaggle/working/paper_grad_depth_clip.json"])]
+    build_generic("paper_grad_depth_clip", PAPER_GRAD_DEPTH_INTRO + "\n**Bản có clip grad theo chunk (`--mem_grad_clip 1.0`).**\n",
+                  files, runs_clip)
+
+
+PAPER_T10_200_INTRO = """
+# Bảng 10 (MAD) chạy lại 200 epoch như mad-lab, mô hình `{model}`, tác vụ: {tasks}
+
+Lần 50 epoch cho LMM chỉ 9,7% ở Memorization; chẩn đoán (paper_mem_probe) cho thấy 200 epoch (đúng mad-lab) → 100%. Bản này
+chạy 200 epoch, lr 1e-3 (lr thắng ở mọi tác vụ của lần 50 epoch), quét wd 0 / 0,1; chọn epoch và wd theo val, báo cáo test.
+Chia nhiều kernel theo tác vụ để vừa giới hạn 12 giờ của Kaggle.
+
+**Cài đặt:** GPU T4, bật Internet. Ước tính {hours}.
+"""
+
+T10_200_PARTS = {  # tên job: (mô hình, tác vụ, giờ)
+    "paper_table10_lmm200a": ("lmm", ["compression", "in_context_recall", "memorization"], "khoảng 5–6 giờ"),
+    "paper_table10_lmm200b": ("lmm", ["noisy_recall", "fuzzy_recall"], "khoảng 6 giờ"),
+    "paper_table10_lmm200c": ("lmm", ["selective_copy"], "khoảng 4–5 giờ"),
+    "paper_table10_ttt_lmm200": ("ttt_lmm", ["compression", "in_context_recall", "noisy_recall", "fuzzy_recall",
+                                             "selective_copy", "memorization"], "khoảng 6 giờ"),
+}
+
+
+def build_paper_t10_200():
+    files = ["roadmap/b3b_mad/mad_tasks.py", "roadmap/b3b_mad/run_mad.py", "roadmap/b3b_mad/madlab_suite.py",
+             "roadmap/b3b_mad/run_madlab.py"]
+    for name, (m, tasks, hours) in T10_200_PARTS.items():
+        runs = [("Chạy thử (bắt lỗi trước)", ["roadmap.b3b_mad.run_madlab", "--smoke"]),
+                (f"MAD 200 epoch, {m}", ["roadmap.b3b_mad.run_madlab", "--models", m, "--tasks", *tasks, "--epochs", "200",
+                                         "--lrs", "1e-3", "--wds", "0.0", "0.1", "--out", f"/kaggle/working/{name}.json"])]
+        build_generic(name, PAPER_T10_200_INTRO.format(model=m, tasks=", ".join(tasks), hours=hours), files, runs,
+                      pre=("Tải mad-lab (code chính thức của benchmark)", MADLAB_CLONE))
+
+
+PAPER_SELCOPY_TR_INTRO = """
+# Bảng 10 — Selective Copy với bộ nhớ đọc theo từng token trong chunk (`--mem_token_read`)
+
+LMM (đọc bằng trọng số đầu chunk, như titans-pytorch) kẹt ở 52,8% cả với 50 lẫn 200 epoch: 16 vị trí trả lời có input giống hệt
+nhau (blank) và nằm trong cùng một chunk 16 token nên nhận cùng một đầu ra; chỉ vài vị trí đầu được conv phân biệt (trần ≈ 56%).
+Paper (mục 3.2) cho mỗi token đọc bằng M_t đã cộng dồn cập nhật của các token trước nó trong chunk; bản này cài đúng như vậy
+(khớp phép cập nhật tuần tự từng token, xem roadmap/tests/test_token_read.py). So với LMM 52,8%, TTT-LMM 99,8%, MAL 100%.
+
+**Cài đặt:** GPU T4, bật Internet. 100 epoch, lr 1e-3, wd 0 / 0,1. Ước tính khoảng 2 giờ.
+"""
+
+
+def build_paper_selcopy_tr():
+    files = ["roadmap/b3b_mad/mad_tasks.py", "roadmap/b3b_mad/run_mad.py", "roadmap/b3b_mad/madlab_suite.py",
+             "roadmap/b3b_mad/run_madlab.py"]
+    runs = [("Chạy thử (bắt lỗi trước)", ["roadmap.b3b_mad.run_madlab", "--smoke", "--mem_token_read"]),
+            ("Selective Copy, LMM đọc theo token", ["roadmap.b3b_mad.run_madlab", "--models", "lmm", "--tasks", "selective_copy",
+                                                   "--epochs", "100", "--lrs", "1e-3", "--wds", "0.0", "0.1",
+                                                   "--mem_token_read", "--out", "/kaggle/working/paper_selcopy_tr.json"])]
+    build_generic("paper_selcopy_tr", PAPER_SELCOPY_TR_INTRO, files, runs,
+                  pre=("Tải mad-lab (code chính thức của benchmark)", MADLAB_CLONE))
+
+
+PAPER_T10_TR_INTRO = """
+# Bảng 10 (MAD) với bộ nhớ đọc theo token trong chunk — mô hình `{model}`, tác vụ: {tasks}
+
+Từ 13/12 bộ nhớ mặc định đọc bằng M_t đã cộng dồn cập nhật của các token trước nó trong chunk (paper mục 3.2). Bản cũ đọc bằng
+trọng số đầu chunk nên token cùng chunk không thấy nhau qua bộ nhớ (LMM kẹt 52,8% ở Selective Copy). {epochs} epoch, lr 1e-3,
+wd 0 / 0,1; chọn epoch và wd theo val, báo cáo test.
+
+**Cài đặt:** GPU T4, bật Internet. Ước tính {hours}.
+"""
+
+T10_TR_PARTS = {  # tên job: (mô hình, tác vụ, epoch, giờ)
+    "paper_table10_lmm_tr_a": ("lmm", ["compression", "in_context_recall", "memorization"], 200, "khoảng 5–6 giờ"),
+    "paper_table10_lmm_tr_b": ("lmm", ["noisy_recall", "fuzzy_recall"], 200, "khoảng 6 giờ"),
+    "paper_table10_lmm_tr_c": ("lmm", ["selective_copy"], 200, "khoảng 4 giờ"),
+    "paper_table10_mal_tr": ("mal", ["compression", "in_context_recall", "noisy_recall", "fuzzy_recall", "selective_copy",
+                                     "memorization"], 50, "khoảng 6–8 giờ"),
+}
+
+
+PAPER_FUZZY_LR_INTRO = """
+# Bảng 10 — Fuzzy ICR, LMM đọc theo token: quét thêm lr {lr} (giao thức mad-lab: lr 1e-4 / 5e-4 / 1e-3)
+
+Lần chạy lr 1e-3 (200 epoch): wd 0 → 59,6%, wd 0,1 → 83,8% (val), đều đạt đỉnh ở epoch 40 rồi tụt — LMM nhạy với
+regularization và có thể cần lr nhỏ hơn. Bản này chạy lr {lr} × wd 0 / 0,1, 200 epoch; STATUS.md chọn cấu hình theo val trên
+toàn bộ lưới lr × wd.
+
+**Cài đặt:** GPU T4, bật Internet. Ước tính khoảng 3 giờ.
+"""
+
+
+def build_paper_fuzzy_lr():
+    files = ["roadmap/b3b_mad/mad_tasks.py", "roadmap/b3b_mad/run_mad.py", "roadmap/b3b_mad/madlab_suite.py",
+             "roadmap/b3b_mad/run_madlab.py"]
+    for tag, lr in (("1e4", "1e-4"), ("5e4", "5e-4")):
+        name = f"paper_table10_fuzzy_lr{tag}"
+        runs = [("Chạy thử (bắt lỗi trước)", ["roadmap.b3b_mad.run_madlab", "--smoke", "--mem_token_read"]),
+                (f"Fuzzy ICR, LMM đọc theo token, lr {lr}", ["roadmap.b3b_mad.run_madlab", "--models", "lmm", "--tasks",
+                                                             "fuzzy_recall", "--epochs", "200", "--lrs", lr, "--wds", "0.0",
+                                                             "0.1", "--mem_token_read", "--out", f"/kaggle/working/{name}.json"])]
+        build_generic(name, PAPER_FUZZY_LR_INTRO.format(lr=lr), files, runs,
+                      pre=("Tải mad-lab (code chính thức của benchmark)", MADLAB_CLONE))
+
+
+def build_paper_t10_tr():
+    files = ["roadmap/b3b_mad/mad_tasks.py", "roadmap/b3b_mad/run_mad.py", "roadmap/b3b_mad/madlab_suite.py",
+             "roadmap/b3b_mad/run_madlab.py"]
+    for name, (m, tasks, ep, hours) in T10_TR_PARTS.items():
+        runs = [("Chạy thử (bắt lỗi trước)", ["roadmap.b3b_mad.run_madlab", "--smoke", "--mem_token_read"]),
+                (f"MAD {ep} epoch, {m}, đọc theo token", ["roadmap.b3b_mad.run_madlab", "--models", m, "--tasks", *tasks,
+                                                          "--epochs", str(ep), "--lrs", "1e-3", "--wds", "0.0", "0.1",
+                                                          "--mem_token_read", "--out", f"/kaggle/working/{name}.json"])]
+        build_generic(name, PAPER_T10_TR_INTRO.format(model=m, tasks=", ".join(tasks), epochs=ep, hours=hours), files, runs,
+                      pre=("Tải mad-lab (code chính thức của benchmark)", MADLAB_CLONE))
+
+
+PAPER_T4_SCALE_INTRO = """
+# Bảng 4 — kiểm chứng quy mô: LMM, Linear, −Decay với 90M token (gấp 3 lần) và đánh giá tới 8K
+
+Ở 30M token (θ ≤ 0,01), Linear và −Decay tốt hơn LMM đầy đủ — ngược paper. Giả thuyết: bộ nhớ sâu và decay cần nhiều dữ liệu
+và chuỗi dài mới có lợi. Bản này train 3 biến thể với 90M token, cùng cấu hình còn lại, đo PPL ở 1K/2K/4K/8K (test).
+Có chốt chống phân kỳ (bỏ bước hỏng, hỏng liên tiếp thì nạp lại trạng thái tốt và giảm lr) và clip grad của trạng thái bộ nhớ
+ở mỗi chunk (`--mem_grad_clip 1.0`): chẩn đoán paper-grad-depth cho thấy grad lan ngược qua vòng cập nhật bộ nhớ nổ tới 1e10–1e19
+khi L_M ≥ 2 (L_M = 1 thì không).
+
+**Cài đặt:** GPU T4, bật Internet. Ước tính khoảng 7–8 giờ.
+"""
+
+
+def build_paper_t4_scale(name="paper_table4_scale", token_read=False):
+    files = ["roadmap/b4_pretrain/prepare_data.py", "roadmap/b4_pretrain/pretrain.py",
+             "roadmap/b4_pretrain/eval_ppl_length.py", "roadmap/b3_ablation/ablation_lm.py"]
+    variants = ["lmm", "lmm_linear", "lmm_nodecay"]
+    args = ["--data", "/tmp/data", "--seeds", "0", "--d_model", "256", "--n_layers", "4", "--heads", "8",
+            "--window", "256", "--n_persist", "32", "--n_longterm", "32", "--conv_mode", "qkv", "--seq_len", "1024",
+            "--batch_tokens", "16384", "--tokens", "90000000", "--lr", "1e-3", "--warmup_frac", "0.05",
+            "--eval_lens", "1024", "2048", "4096", "8192", "--n_windows", "32", "--eval_tokens", "8192",
+            *PAPER_FAST, "--inner_lr_cap", "0.01", "--mem_grad_clip", "1.0"]
+    tr = ["--mem_token_read" if token_read else "--no-mem_token_read"]
+    args += tr
+    runs = [("Tạo dữ liệu giả cho smoke", ["roadmap.b4_pretrain.prepare_data", "--smoke"]),
+            ("Chạy thử (bắt lỗi trước)", ["roadmap.b3_ablation.ablation_lm", "--smoke", *PAPER_FAST,
+                                          "--inner_lr_cap", "0.01", "--mem_grad_clip", "1.0", *tr, "--variants", *variants]),
+            prep_run("fineweb_edu", 110_000_000),
+            ("Ablation 90M token", ["roadmap.b3_ablation.ablation_lm", *args, "--variants", *variants,
+                                    "--out", f"/kaggle/working/{name}.json"])]
+    intro = PAPER_T4_SCALE_INTRO + ("\n**Bộ nhớ đọc theo token trong chunk (`--mem_token_read`, paper mục 3.2).**\n" if token_read else "")
+    build_generic(name, intro, files, runs)
+
+
 def build_paper_mem_probe():
     files = ["roadmap/b3b_mad/mad_tasks.py", "roadmap/b3b_mad/run_mad.py", "roadmap/b3b_mad/madlab_suite.py",
              "roadmap/b3b_mad/run_madlab.py", "roadmap/b3b_mad/memorization_probe.py"]
@@ -824,6 +1014,48 @@ def build_paper_mem_probe():
               "ttt_lmm:200:1e-3", "ttt_lmm:50:1e-3:conv_rand", "mal:200:1e-3", "mal:50:1e-3:conv_rand",
               "transformer:50:1e-3", "--out", "/kaggle/working/paper_mem_probe.json"])]
     build_generic("paper_mem_probe", PAPER_MEM_PROBE_INTRO, files, runs)
+
+
+PAPER_CAPACITY_INTRO = """
+# Ép dung lượng bộ nhớ — biến thể: {variants}
+
+Kiểm chứng mục 3.1 của paper: bộ nhớ sâu (LMM, MLP 2 lớp) lưu được nhiều liên kết hơn bộ nhớ tuyến tính. Ở Bảng 4 (PPL, ~20M
+tham số) Linear lại tốt hơn LMM; bài này đo trực tiếp dung lượng nhớ thay vì PPL.
+
+**Giả thuyết ghi trước khi chạy** (báo cáo mọi kết quả, kể cả khi ngược):
+- H1 — truy hồi N cặp key-value (kiểu MQAR), N = 16, 32, 64, 128, 256: d_h = 128/4 = 32 nên bộ nhớ tuyến tính chỉ lưu sạch
+  khoảng 32 cặp mỗi head; khi N vượt xa 32, Linear phải sụp nhanh hơn LMM.
+- H2 — ghi đè (32 key, 256 lần ghi, hỏi giá trị mới nhất): −Decay không quên được liên kết cũ nên kém LMM.
+- H3 — MAC / MAL / MAG ≥ LMM (thêm attention cửa sổ 32 token, ngắn hơn chuỗi nên vẫn phải dựa vào bộ nhớ).
+
+Dữ liệu sinh mới ở mỗi bước (không học thuộc được), 5000 bước × batch 32, lr 1e-3, wd 0,1; val/test cố định 1024 mẫu, chọn
+checkpoint theo val, báo test. Cùng định nghĩa biến thể với Bảng 4 (variant_cfg), d_model 128 × 2 khối, θ ≤ 0,1, clip grad
+trạng thái bộ nhớ 1,0, đọc bộ nhớ theo token. Đoán mò = 1/64 ≈ 1,6%.
+
+**Cài đặt:** GPU T4, bật Internet. Ước tính {hours}.
+"""
+
+CAPACITY_PARTS = {
+    "paper_capacity_a": (["lmm", "lmm_linear"], "khoảng 4–6 giờ"),
+    "paper_capacity_b": (["lmm_nodecay", "lmm_nomom"], "khoảng 4–6 giờ"),
+}
+# 13/12 10:15: key, key_2, key_4 chỉ còn ~5 giờ quota → tách thành job 1 biến thể, ngân sách 4,2 giờ
+CAPACITY_SINGLE = {f"paper_capacity_{v.split('_')[0] if v == 'mac_lm' else v.replace('lmm_', '')}": v
+                   for v in ("mac_lm", "mal", "mag", "lmm_noconv", "lmm_nopersist", "transformer")}
+
+
+def build_paper_capacity():
+    files = ["roadmap/b3b_mad/capacity_recall.py"]
+    for name, (variants, hours) in CAPACITY_PARTS.items():
+        runs = [("Chạy thử (bắt lỗi trước)", ["roadmap.b3b_mad.capacity_recall", "--smoke", "--variants", *variants]),
+                ("Ép dung lượng bộ nhớ", ["roadmap.b3b_mad.capacity_recall", "--variants", *variants, "--budget_h", "10",
+                                          "--out", f"/kaggle/working/{name}.json"])]
+        build_generic(name, PAPER_CAPACITY_INTRO.format(variants=", ".join(variants), hours=hours), files, runs)
+    for name, v in CAPACITY_SINGLE.items():
+        runs = [("Chạy thử (bắt lỗi trước)", ["roadmap.b3b_mad.capacity_recall", "--smoke", "--variants", v]),
+                ("Ép dung lượng bộ nhớ", ["roadmap.b3b_mad.capacity_recall", "--variants", v, "--budget_h", "4.2",
+                                          "--out", f"/kaggle/working/{name}.json"])]
+        build_generic(name, PAPER_CAPACITY_INTRO.format(variants=v, hours="khoảng 2–4 giờ (chốt 4,2 giờ)"), files, runs)
 
 
 if __name__ == "__main__":
