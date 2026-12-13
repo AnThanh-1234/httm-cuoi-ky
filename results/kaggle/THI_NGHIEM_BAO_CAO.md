@@ -8,7 +8,7 @@ Tổng hợp ngày **13/12/2026** từ [trạng thái hiện tại](STATUS.md), 
 |---|---|---|
 | 1 | Selective Copy trước và sau khi sửa cách đọc bộ nhớ | Bằng chứng rõ nhất về lỗi cài đặt. Giữ cùng ngân sách 200 epoch và lưới siêu tham số, accuracy tăng từ **52,79% lên 99,90%**. |
 | 2 | MAD theo Bảng 10 | LMM hơn Transformer ở Compression, gần ngang ở bốn tác vụ và thua rõ ở Fuzzy ICR. Tách riêng kết quả đối chứng MAL, SWA và TTT-LMM. |
-| 3 | Ablation theo Bảng 4 | Tái hiện đúng thứ tự **MAG → MAL → MAC → LMM** theo PPL từ thấp đến cao. Bỏ convolution hoặc momentum làm PPL tăng. Một số ablation còn ngược paper. |
+| 3 | Ablation theo Bảng 4, bản cũ có clip | **27/36 cặp** cùng thứ tự tại 1K. MAG, MAL và MAC đều tốt hơn LMM đầy đủ. Bỏ convolution làm PPL tăng rõ. |
 | 4 | Memorization và ngân sách huấn luyện | LMM đọc đầu chunk tăng từ **9,7% lên khoảng 100%** khi nâng ngân sách 50 → 200 epoch. Probe riêng kiểm tra thêm khởi tạo convolution. |
 | 5 | Độ sâu bộ nhớ và chẩn đoán gradient | Clip xử lý bước NaN/inf trong probe, nhưng kết quả tái hiện Hình 3 vẫn ngược paper. Phù hợp cho phần phân tích sai khác. |
 | 6 | Kiểm chứng 90M token và ngữ cảnh 8K | Kết luận LMM sâu vượt Linear ở 8K đổi chiều theo cách đọc bộ nhớ. Đưa vào phần thảo luận hoặc phụ lục. |
@@ -42,17 +42,17 @@ flowchart LR
 
 ## 2. MAD — tái hiện Bảng 10 ở quy mô nhỏ
 
-**Thiết lập.** Test trên mức cơ sở `level=0`, seed 0, chiều rộng 128, 2 lớp. Dùng validation để chọn checkpoint và siêu tham số. LMM chạy tối đa 200 epoch, Transformer và SWA chạy 50 epoch. Vì ngân sách huấn luyện khác nhau và bảng của paper tổng hợp theo giao thức khác, kết quả dưới đây mô tả hiệu năng trong các cấu hình đã chạy. [Giao thức và cấu hình MAD](../../roadmap/b3b_mad/madlab_suite.py) · [Bảng 10 của paper, trang 38](https://proceedings.neurips.cc/paper_files/paper/2025/file/a4ca07aa108036f80cbb5b82285fd4b1-Paper-Conference.pdf#page=38)
+**Thiết lập.** Test trên mức cơ sở `level=0`, seed 0, chiều rộng 128, 2 lớp. Dùng validation để chọn checkpoint và siêu tham số. LMM chạy tối đa 200 epoch, Transformer và SWA chạy 50 epoch. Vì ngân sách huấn luyện khác nhau và bảng của paper tổng hợp theo giao thức khác, kết quả dưới đây mô tả hiệu năng trong các cấu hình đã chạy. [Giao thức và cấu hình MAD](../../roadmap/b3b_mad/madlab_suite.py) · [Bảng 10 của paper, trang 38](../../docs/5479_Titans_Learning_to_Memori.pdf#page=38)
 
 | Mô hình | Compression | ICR | Noisy ICR | Fuzzy ICR | Selective Copy | Memorization |
 |---|---:|---:|---:|---:|---:|---:|
 | Transformer, 50 epoch | 66,9 | 100,0 | 100,0 | **95,6** | 100,0 | 100,0 |
 | SWA, 50 epoch | 66,9 | 99,3 | 98,5 | 16,7 | 29,1 | 100,0 |
-| **Titans LMM, 200 epoch** | **85,8** | 100,0 | 100,0 | 84,8 | 99,9 | 100,0 |
-| MAL, 50 epoch | 74,6 | 100,0 | 100,0 | 59,0 | 100,0 | 100,0 |
+| **Titans LMM, 200 epoch, đọc theo token** | **85,8** | 100,0 | 100,0 | 84,8 | 99,9 | 100,0 |
+| MAL, 50 epoch, đọc theo token | 74,6 | 100,0 | 100,0 | 59,0 | 100,0 | 100,0 |
 | TTT-LMM, 200 epoch | 81,4 | 100,0 | 100,0 | 58,0 | 99,9 | 99,9 |
 
-- **Khớp xu hướng ở Compression và Selective Copy.** LMM hơn Transformer 18,91 điểm % ở Compression và gần như ngang ở Selective Copy, nơi cả hai đã sát 100%. ICR, Noisy ICR và Memorization cũng gần ngang. Theo số gốc, LMM thấp hơn Transformer **0,098 điểm %** ở Selective Copy và **0,015 điểm %** ở Memorization. Paper cũng ghi LMM thấp hơn Transformer ở Memorization, 83,5 so với 83,8. [JSON LMM phần A](paper_table10_lmm_tr_a/paper_table10_lmm_tr_a.json) · [Phần B](paper_table10_lmm_tr_b/paper_table10_lmm_tr_b.json) · [Phần C](paper_table10_lmm_tr_c/paper_table10_lmm_tr_c.json) · [JSON Transformer](paper_table10_transformer/paper_table10_transformer.json)
+- **Khớp xu hướng ở Compression và Selective Copy.** LMM hơn Transformer 18,91 điểm % ở Compression (lưu ý: LMM train 200 epoch, Transformer 50 epoch, nên một phần chênh lệch có thể do ngân sách) và gần như ngang ở Selective Copy, nơi cả hai đã sát 100%. ICR, Noisy ICR và Memorization cũng gần ngang. Theo số gốc, LMM thấp hơn Transformer **0,098 điểm %** ở Selective Copy và **0,015 điểm %** ở Memorization. Paper cũng ghi LMM thấp hơn Transformer ở Memorization, 83,5 so với 83,8. [JSON LMM phần A](paper_table10_lmm_tr_a/paper_table10_lmm_tr_a.json) · [Phần B](paper_table10_lmm_tr_b/paper_table10_lmm_tr_b.json) · [Phần C](paper_table10_lmm_tr_c/paper_table10_lmm_tr_c.json) · [JSON Transformer](paper_table10_transformer/paper_table10_transformer.json)
 - **Đối chứng bổ sung.** SWA thấp rõ ở Fuzzy ICR và Selective Copy. MAL đạt gần 100% ở Selective Copy với 50 epoch. LMM và TTT-LMM đều đạt gần 100% ở Noisy ICR tại mức này, nên lượt chạy chưa phân biệt được độ bền khi tăng nhiễu. [JSON SWA](paper_table10_swa/paper_table10_swa.json) · [JSON MAL](paper_table10_mal_tr/paper_table10_mal_tr.json) · [JSON TTT-LMM](paper_table10_ttt_lmm200/paper_table10_ttt_lmm200.json)
 
 > **Điểm lệch so với paper.** Thứ tự Fuzzy ICR đổi chiều. LMM **84,8%** dưới Transformer **95,6%**, trong khi paper ghi **49,7%** và **48,2%** tương ứng.
@@ -65,22 +65,61 @@ flowchart LR
 
 ## 3. Ablation — tái hiện một phần Bảng 4
 
-**Thiết lập.** FineWeb-Edu, 30M token, khoảng 20–22M tham số, seed 0. Train ở 1K, đánh giá PPL test ở 1K, 2K và 4K. Dùng bản đọc theo token, có clip gradient trạng thái bộ nhớ và trần learning rate cập nhật bộ nhớ θ ≤ 0,01. PPL thấp hơn là tốt hơn. [JSON phần 1](paper_table4_p1t/paper_table4_p1t.json) · [JSON phần 2](paper_table4_p2t/paper_table4_p2t.json)
+**Thiết lập.** Dùng bản cũ **đọc trạng thái bộ nhớ đầu chunk**, có clip gradient trạng thái bộ nhớ và trần learning rate cập nhật bộ nhớ θ ≤ 0,01. Hai lượt p1k và p2k dùng FineWeb-Edu, 30M token, khoảng 20–22M tham số và seed 0. Huấn luyện ở 1K, đo PPL test ở 1K, 2K và 4K. PPL thấp hơn là tốt hơn. [Lịch sử Bảng 4](STATUS_OLD.md) · [JSON p1k](paper_table4_p1k/paper_table4_p1k.json) · [JSON p2k](paper_table4_p2k/paper_table4_p2k.json)
 
-| Thành phần cần kiểm tra | Kết quả tại 1K | Đối chiếu |
-|---|---|---|
-| Thêm attention vào bộ nhớ | MAG 114,4 < MAL 115,6 < MAC 118,8 < LMM 127,6 | Trùng thứ tự paper, cũng giữ thứ tự ở 2K và 4K. |
-| Bỏ convolution hoặc momentum | LMM 127,6 < −Momentum 132,6 < −Conv 145,2 | Cùng chiều tác động của từng thành phần. |
-| Bộ nhớ tuyến tính hoặc bỏ cơ chế quên | Linear 113,6 và −Decay 123,3, đều thấp hơn LMM 127,6 | Ngược paper ở cả ba độ dài đánh giá. |
-| Bỏ persistent memory | −Persistent 127,3, LMM 127,6 | Gần nhau, thứ tự đổi chiều ở 2K và 4K. |
+**Cách trình bày ngắn ở mốc 1K**
 
-> **Điểm lệch so với paper.** Ở 1K, **25/36 cặp** cùng thứ tự. Linear và −Decay có PPL thấp hơn LMM đầy đủ ở cả ba độ dài. Chênh lệch với −Persistent nhỏ và đổi dấu ở 1K so với 2K–4K. Nhóm tái hiện cột PPL. Hai cột suy luận và độ chính xác ngữ cảnh dài của paper chưa có kết quả tương ứng trong thí nghiệm này.
+> Nhóm thay đổi từng thành phần để xem PPL thay đổi thế nào. PPL càng thấp thì mô hình dự đoán token tiếp theo càng tốt. Ba bản kết hợp attention với bộ nhớ đều tốt hơn LMM thuần, theo thứ tự MAG, MAL rồi MAC, giống bài báo. Khi bỏ tích chập, PPL tăng từ 137 lên 177, cũng cùng chiều bài báo. Điểm khác là bộ nhớ tuyến tính đạt 126, tốt hơn LMM đầy đủ. Thứ tự này đổi ở một số lượt thử chuỗi dài, nên nhóm chỉ kết luận trong điều kiện đã chạy.
+
+| Biến thể | PPL 1K | PPL 2K | PPL 4K |
+|---|---:|---:|---:|
+| MAG | 114,4 | 120,0 | 115,2 |
+| MAL | 116,2 | 121,1 | 116,3 |
+| MAC | 117,7 | 121,8 | 116,8 |
+| LMM đầy đủ | 137,2 | 143,1 | 140,4 |
+| Linear | 126,1 | 132,2 | 130,3 |
+| −Conv | 177,3 | 184,8 | 177,1 |
+| −Momentum | 133,7 | 139,7 | 146,0 |
+| −Decay | 128,7 | 133,3 | 129,5 |
+| −Persistent | 133,3 | 139,9 | 138,2 |
+
+Ở cả ba độ dài, **MAG < MAL < MAC < LMM** về PPL, cùng thứ tự với paper. Bỏ convolution làm PPL tăng rõ, cũng cùng chiều với paper. Ví dụ, ở 1K PPL tăng từ 137,2 lên 177,3.
+
+> **Điểm lệch so với paper.** Ở 1K, **27/36 cặp** cùng thứ tự. Linear, −Decay và −Persistent có PPL thấp hơn LMM đầy đủ ở cả ba độ dài. −Momentum tốt hơn nhẹ ở 1K–2K nhưng kém hơn ở 4K, cùng chiều paper tại 4K. Bài thử này đo PPL. Paper còn đo suy luận và độ chính xác trên tác vụ ngữ cảnh dài.
 >
-> **Giải thích được một phần.** Kết quả Linear vượt LMM vẫn xuất hiện khi hạ trần learning rate của bộ nhớ, ở cả các bản đọc đầu chunk 30M lẫn bản đọc theo token. Bản 90M đọc theo token vẫn giữ thứ tự này, nên sự đảo hạng chưa được giải thích chỉ bằng trần LR cao hay ngân sách 30M. Quy mô mô hình, cách tối ưu và độ dài chuỗi train vẫn là giả thuyết. Riêng −Persistent, một seed và mức chênh nhỏ chưa đủ để kết luận ổn định. [Lịch sử Bảng 4](STATUS_OLD.md) · [Bảng 4 của paper, trang 10](https://proceedings.neurips.cc/paper_files/paper/2025/file/a4ca07aa108036f80cbb5b82285fd4b1-Paper-Conference.pdf#page=10)
+> **Giải thích được một phần.** Khi giữ nguyên cách đọc đầu chunk và tăng ngân sách lên 90M token, LMM vượt Linear ở 4K–8K trong lượt kiểm tra riêng. Khi đổi sang đọc theo token ở 90M token, Linear lại tốt hơn ở cả bốn độ dài. Kết quả cho thấy thứ tự nhạy với cách đọc và điều kiện huấn luyện. Chưa có phép thử cô lập được nguyên nhân của từng kết quả ngược ở −Decay, −Persistent và −Momentum. [Lượt 90M đọc đầu chunk](paper_table4_scale/paper_table4_scale.json) · [Lượt 90M đọc theo token](paper_table4_scale_t/paper_table4_scale_t.json) · [Bảng 4 của paper, trang 10](../../docs/5479_Titans_Learning_to_Memori.pdf#page=10)
 
-![Ablation 30M token, so PPL của các biến thể](charts/t4.png)
+**Ba cách ghép bộ nhớ với attention** (theo paper và [cài đặt trong models.py](../../roadmap/common/models.py)). Cả ba đều có thêm attention cửa sổ trượt (SWA), nên bắt được quan hệ gần chính xác hơn LMM đơn; đó là lý do hybrid có PPL thấp hơn LMM ở cả paper lẫn lượt chạy này.
 
-[Mã thí nghiệm ablation](../../roadmap/b3_ablation/ablation_lm.py) · [Cấu hình các biến thể](../../roadmap/common/models.py) · [Notebook phần 1](../../roadmap/kaggle/paper_table4_p1t.ipynb) · [Notebook phần 2](../../roadmap/kaggle/paper_table4_p2t.ipynb)
+```mermaid
+flowchart TB
+    subgraph MAC["MAC — bộ nhớ làm ngữ cảnh"]
+        direction LR
+        c1["Segment hiện tại"] --> c2["Đọc bộ nhớ M*(q)"]
+        c2 --> c3["Attention trên [persistent ‖ M*(q) ‖ segment]"]
+        c3 --> c4["Ghi đầu ra attention vào M"]
+        c4 --> c5["Đầu ra ⊗ cổng M(y)"]
+    end
+    subgraph MAG["MAG — hai nhánh song song, trộn bằng cổng"]
+        direction LR
+        g0["Đầu vào"] --> g1["SWA"]
+        g0 --> g2["Bộ nhớ M"]
+        g1 --> g3["y ⊗ σ(M)"]
+        g2 --> g3
+    end
+    subgraph MAL["MAL — bộ nhớ làm một lớp"]
+        direction LR
+        l0["Đầu vào"] --> l1["Bộ nhớ M"] --> l2["SWA"]
+    end
+    subgraph LMM["LMM — chỉ có bộ nhớ"]
+        direction LR
+        m0["Đầu vào"] --> m1["Bộ nhớ M (MLP L_M lớp)"]
+    end
+```
+
+![Ablation 30M token, đọc đầu chunk và có clip gradient](charts/old_t4_2.png)
+
+[Mã thí nghiệm ablation](../../roadmap/b3_ablation/ablation_lm.py) · [Cấu hình các biến thể](../../roadmap/common/models.py) · [Notebook p1k](../../roadmap/kaggle/paper_table4_p1k.ipynb) · [Notebook p2k](../../roadmap/kaggle/paper_table4_p2k.ipynb)
 
 ## 4. Memorization — kiểm tra vì sao bản 50 epoch thấp
 
@@ -88,7 +127,7 @@ Trong MAD bản đọc đầu chunk, tăng ngân sách LMM từ 50 lên 200 epoc
 
 > **Điểm lệch so với paper.** LMM ở 50 epoch chỉ đạt 9,7%, thấp xa mức 83,5% của paper. Ở 200 epoch, LMM và Transformer của nhóm đều gần 100% tại mức cơ sở.
 >
-> **Giải thích có kiểm tra.** Điểm thấp biến mất khi tăng ngân sách epoch. Thử nghiệm đổi khởi tạo convolution cũng phục hồi điểm trong probe riêng. Cả hai cho thấy điểm 9,7% phụ thuộc cấu hình huấn luyện. Mức gần 100% chỉ mô tả bài test cơ sở của nhóm. [Bảng 10 của paper, trang 38](https://proceedings.neurips.cc/paper_files/paper/2025/file/a4ca07aa108036f80cbb5b82285fd4b1-Paper-Conference.pdf#page=38)
+> **Giải thích có kiểm tra.** Điểm thấp biến mất khi tăng ngân sách epoch. Thử nghiệm đổi khởi tạo convolution cũng phục hồi điểm trong probe riêng. Cả hai cho thấy điểm 9,7% phụ thuộc cấu hình huấn luyện. Mức gần 100% chỉ mô tả bài test cơ sở của nhóm. [Bảng 10 của paper, trang 38](../../docs/5479_Titans_Learning_to_Memori.pdf#page=38)
 
 ![Probe Memorization theo số epoch và cách khởi tạo convolution](charts/mem_probe.png)
 
@@ -98,11 +137,25 @@ Trong MAD bản đọc đầu chunk, tăng ngân sách LMM từ 50 lên 200 epoc
 
 **Probe ổn định.** Trên dữ liệu tổng hợp, 200 bước, θ ≤ 0,01 và LR ngoài 0,001, cấu hình sâu 4 lớp bộ nhớ có **117 bước NaN/inf** khi chưa clip gradient trạng thái qua các chunk, và **0 bước** khi có clip. Gradient norm lớn nhất hữu hạn đo trên tham số, trước global clipping, giảm từ khoảng **1,71 × 10¹⁹** xuống **1,82 × 10³**. Trên lượt The Pile đọc đầu chunk, PPL@1K của độ sâu 4 giảm từ **3.629,6** xuống **94,7** sau khi thêm clip. Đây là bằng chứng về tính ổn định của bản cài đặt. [JSON probe gốc](paper_grad_depth/paper_grad_depth.json) · [JSON probe có clip](paper_grad_depth_clip/paper_grad_depth_clip.json) · [PPL trước clip](paper_fig3_depth_c/paper_fig3_ppl.json) · [PPL sau clip](paper_fig3_depth_r/paper_fig3_ppl.json)
 
+```mermaid
+flowchart LR
+    X["Chuỗi chia thành các chunk 16 token"] --> M1["Trạng thái bộ nhớ M (chunk 1)"]
+    M1 -->|"cập nhật bằng gradient nội bộ"| M2["M (chunk 2)"]
+    M2 -->|"..."| Mn["M (chunk n)"]
+    Mn --> L["Loss"]
+    L -.->|"lan ngược qua mọi chunk"| M1
+    L -.-> G{"L_M ≥ 2?"}
+    G -->|"Có: tích Jacobian của MLP nhân dồn"| E["Grad nổ 1e10–1e19, bước NaN/inf"]
+    G -->|"Không (L_M = 1)"| S["Grad ổn định ≤ 0,4"]
+    E --> C["Sửa: clip grad trạng thái bộ nhớ tại mỗi ranh giới chunk (--mem_grad_clip 1.0)"]
+    C --> R["0 bước NaN/inf; L_M 4: PPL 3.629,6 → 94,7"]
+```
+
 ![Gradient norm và độ sâu trước và sau clipping](charts/grad_depth.png)
 
 > **Điểm lệch so với paper.** Bản đọc theo token có clip, train 25M token The Pile, đủ 1.525 bước mỗi độ sâu, cho PPL@1K **69,9 / 82,6 / 95,5 / 101,0** ở độ sâu 1–4. Ở các độ dài cùng có trong paper là 2K, 4K và 8K, độ sâu 1 vẫn cho PPL thấp nhất. Paper quan sát bộ nhớ sâu có lợi hơn.
 >
-> **Giải thích được một phần.** Probe và lượt chạy lại xác nhận bùng nổ gradient góp phần vào điểm rất xấu của bản độ sâu 4 cũ. Sau khi clip và chuyển sang đọc theo token, lợi thế của bộ nhớ sâu vẫn chưa xuất hiện. Bộ nhớ sâu có thể cần quy mô hoặc lịch tối ưu khác. Các lượt đã chạy chưa cô lập được yếu tố đó. [JSON đánh giá](paper_fig3_depth_t/paper_fig3_ppl.json) · [Log train độ sâu 4](paper_fig3_depth_t/run_lmm_d4/log.json) · [Hình 3 của paper, trang 9](https://proceedings.neurips.cc/paper_files/paper/2025/file/a4ca07aa108036f80cbb5b82285fd4b1-Paper-Conference.pdf#page=9)
+> **Giải thích được một phần.** Probe và lượt chạy lại xác nhận bùng nổ gradient góp phần vào điểm rất xấu của bản độ sâu 4 cũ. Sau khi clip và chuyển sang đọc theo token, lợi thế của bộ nhớ sâu vẫn chưa xuất hiện. Bộ nhớ sâu có thể cần quy mô hoặc lịch tối ưu khác. Các lượt đã chạy chưa cô lập được yếu tố đó. [JSON đánh giá](paper_fig3_depth_t/paper_fig3_ppl.json) · [Log train độ sâu 4](paper_fig3_depth_t/run_lmm_d4/log.json) · [Hình 3 của paper, trang 9](../../docs/5479_Titans_Learning_to_Memori.pdf#page=9)
 
 ![Xu hướng PPL theo độ sâu trong lượt tái hiện và paper](charts/fig3.png)
 
@@ -129,6 +182,6 @@ Trong MAD bản đọc đầu chunk, tăng ngân sách LMM từ 50 lên 200 epoc
 
 ## Các mục chỉ dùng làm bằng chứng bổ sung
 
-- **MAC từng ra NaN.** Lượt lỗi có PPL@1K khoảng 44.721. Sau khi hạ trần LR bộ nhớ xuống 0,01 và thêm xử lý gradient không hữu hạn, lượt chạy lại đạt 117,9. Dùng như ví dụ gỡ lỗi huấn luyện; lấy MAC từ lượt p2t để lập bảng ablation cùng cấu hình. [JSON lỗi](paper_table4_mac/nan_cap0.1/paper_table4_mac.json) · [JSON chạy lại](paper_table4_mac/paper_table4_mac.json) · [Notebook MAC](../../roadmap/kaggle/paper_table4_mac.ipynb)
+- **MAC từng ra NaN.** Lượt lỗi có PPL@1K khoảng 44.721. Sau khi hạ trần LR bộ nhớ xuống 0,01 và thêm xử lý gradient không hữu hạn, lượt chạy lại đạt 117,9. Đây là ví dụ gỡ lỗi huấn luyện. Bảng ablation dùng MAC từ p2k để đồng nhất cấu hình với p1k. [JSON lỗi](paper_table4_mac/nan_cap0.1/paper_table4_mac.json) · [JSON chạy lại](paper_table4_mac/paper_table4_mac.json) · [Notebook MAC](../../roadmap/kaggle/paper_table4_mac.ipynb)
 - **Quét LR cho Fuzzy ICR.** Ở các lượt bổ sung, LR 0,0001 và 0,0005 lần lượt cho 34,2% và 54,8%, so với 84,8% ở 0,001. Có thể dùng để minh họa độ nhạy trong phạm vi quét, chưa đủ để giải thích khoảng cách với Transformer. [JSON 0,0001](paper_table10_fuzzy_lr1e4/paper_table10_fuzzy_lr1e4.json) · [JSON 0,0005](paper_table10_fuzzy_lr5e4/paper_table10_fuzzy_lr5e4.json) · [Notebook 0,0001](../../roadmap/kaggle/paper_table10_fuzzy_lr1e4.ipynb) · [Notebook 0,0005](../../roadmap/kaggle/paper_table10_fuzzy_lr5e4.ipynb)
 - **MQAR ép dung lượng bộ nhớ.** Snapshot dùng để tổng hợp chưa có JSON kết quả. Chỉ đưa thiết kế vào mục công việc tiếp theo nếu cần. [Mã thí nghiệm](../../roadmap/b3b_mad/capacity_recall.py) · [Trạng thái](STATUS.md)

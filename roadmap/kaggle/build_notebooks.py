@@ -1058,6 +1058,37 @@ def build_paper_capacity():
         build_generic(name, PAPER_CAPACITY_INTRO.format(variants=v, hours="khoảng 2–4 giờ (chốt 4,2 giờ)"), files, runs)
 
 
+PAPER_CAPACITY40K_INTRO = """
+# Ép dung lượng bộ nhớ, 40.000 bước — {variant} (chỉ kiểm H1: LMM so với Linear)
+
+Bản 5.000 bước chưa học xong: Transformer (full attention) chỉ đạt 20% ở N = 16 và 3% ở N = 256, val còn đang tăng.
+Bản này train 40.000 bước (gấp 8) trên 2 mức N = 32 (đúng bằng d_h) và N = 128 (gấp 4 lần d_h).
+
+**Giả thuyết H1 (ghi trước khi chạy):** bộ nhớ tuyến tính (L_M = 1) là ma trận d_h × d_h mỗi head (d_h = 32) nên chỉ lưu
+sạch khoảng 32 cặp; ở N = 128 Linear phải kém LMM (MLP 2 lớp) rõ hơn ở N = 32. Transformer là mốc trên (thấy cả chuỗi).
+Báo cáo mọi kết quả, kể cả khi ngược.
+
+Dữ liệu sinh mới mỗi bước, batch 32, lr 1e-3, wd 0,1; val/test cố định 1024 mẫu, chọn checkpoint theo val (20 lần đo).
+d_model 128 × 2 khối, θ ≤ 0,1, clip grad trạng thái bộ nhớ 1,0, đọc bộ nhớ theo token. Đoán mò = 1/64 ≈ 1,6%.
+
+**Cài đặt:** GPU T4, bật Internet. Ước tính {hours}.
+"""
+
+CAPACITY40K = {"paper_capacity40k_lmm": ("lmm", "khoảng 4–5 giờ"),
+               "paper_capacity40k_linear": ("lmm_linear", "khoảng 3–5 giờ"),
+               "paper_capacity40k_transformer": ("transformer", "khoảng 30–60 phút")}
+
+
+def build_paper_capacity40k():
+    files = ["roadmap/b3b_mad/capacity_recall.py"]
+    for name, (v, hours) in CAPACITY40K.items():
+        runs = [("Chạy thử (bắt lỗi trước)", ["roadmap.b3b_mad.capacity_recall", "--smoke", "--variants", v]),
+                ("Ép dung lượng bộ nhớ, 40k bước", ["roadmap.b3b_mad.capacity_recall", "--variants", v, "--levels", "cap32",
+                                                    "cap128", "--steps", "40000", "--n_val_checks", "20", "--budget_h", "9",
+                                                    "--out", f"/kaggle/working/{name}.json"])]
+        build_generic(name, PAPER_CAPACITY40K_INTRO.format(variant=v, hours=hours), files, runs)
+
+
 if __name__ == "__main__":
     build_paper_mem_probe()
     build_b7()

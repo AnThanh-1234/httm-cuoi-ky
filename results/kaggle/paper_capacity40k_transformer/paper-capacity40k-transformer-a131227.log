@@ -1,0 +1,50 @@
+[{"stream_name":"stderr","time":7.507116051,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.507156331,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.507162161,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.507166202,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.079165075,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.079194031,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.079199044,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.079203288,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":29.097384765,"data":"torch 2.11.0+cu130 | GPU: Tesla T4\n"}
+,{"stream_name":"stdout","time":29.132065109,"data":"Writing /kaggle/working/code/roadmap/__init__.py\n"}
+,{"stream_name":"stdout","time":29.144873057,"data":"Writing /kaggle/working/code/roadmap/common/__init__.py\n"}
+,{"stream_name":"stdout","time":29.159556368,"data":"Writing /kaggle/working/code/roadmap/common/env.py\n"}
+,{"stream_name":"stdout","time":29.173520843,"data":"Writing /kaggle/working/code/roadmap/common/titans_patch.py\n"}
+,{"stream_name":"stdout","time":29.187968993,"data":"Writing /kaggle/working/code/roadmap/common/stats.py\n"}
+,{"stream_name":"stdout","time":29.20427781,"data":"Writing /kaggle/working/code/roadmap/common/layers.py\n"}
+,{"stream_name":"stdout","time":29.224848082,"data":"Writing /kaggle/working/code/roadmap/common/fast_memory.py\n"}
+,{"stream_name":"stdout","time":29.24061628,"data":"Writing /kaggle/working/code/roadmap/common/memory.py\n"}
+,{"stream_name":"stdout","time":29.26012387,"data":"Writing /kaggle/working/code/roadmap/common/models.py\n"}
+,{"stream_name":"stdout","time":29.275706854,"data":"Writing /kaggle/working/code/roadmap/common/train_utils.py\n"}
+,{"stream_name":"stdout","time":29.292995143,"data":"Writing /kaggle/working/code/web/reference/ttt_core.py\n"}
+,{"stream_name":"stdout","time":29.311429015,"data":"Writing /kaggle/working/code/roadmap/b3b_mad/capacity_recall.py\n"}
+,{"stream_name":"stdout","time":29.444881697,"data":"\u003e\u003e\u003e roadmap.b3b_mad.capacity_recall --smoke --variants transformer\n"}
+,{"stream_name":"stdout","time":35.424276973,"data":"cap16      transformer    test=  0.4% val=  0.0% (bước 3/3, 0.0 phút; tổng 0 phút)\n"}
+,{"stream_name":"stdout","time":35.425120222,"data":"đã ghi /kaggle/working/capacity_smoke.json\n"}
+,{"stream_name":"stdout","time":35.464364584,"data":"ow8x32     transformer    test=  0.0% val=  0.0% (bước 3/3, 0.0 phút; tổng 0 phút)\n"}
+,{"stream_name":"stdout","time":35.465443298,"data":"đã ghi /kaggle/working/capacity_smoke.json\n"}
+,{"stream_name":"stdout","time":35.466524428,"data":"\n"}
+,{"stream_name":"stdout","time":35.467549116,"data":"biến thể           cap16    ow8x32\n"}
+,{"stream_name":"stdout","time":35.468580848,"data":"transformer          0.4       0.0\n"}
+,{"stream_name":"stdout","time":38.398726653,"data":"mã thoát 0 | 0.1 phút\n"}
+,{"stream_name":"stdout","time":38.398782639,"data":"\n"}
+,{"stream_name":"stdout","time":38.42333516,"data":"\u003e\u003e\u003e roadmap.b3b_mad.capacity_recall --variants transformer --levels cap32 cap128 --steps 40000 --n_val_checks 20 --budget_h 9 --out /kaggle/working/paper_capacity40k_transformer.json\n"}
+,{"stream_name":"stdout","time":470.376622082,"data":"cap32      transformer    test= 17.4% val= 17.3% (bước 40000/40000, 7.1 phút; tổng 7 phút)\n"}
+,{"stream_name":"stdout","time":470.377647304,"data":"đã ghi /kaggle/working/paper_capacity40k_transformer.json\n"}
+,{"stream_name":"stdout","time":1715.538157391,"data":"cap128     transformer    test=  5.0% val=  5.1% (bước 40000/40000, 20.8 phút; tổng 28 phút)\n"}
+,{"stream_name":"stdout","time":1715.539034698,"data":"đã ghi /kaggle/working/paper_capacity40k_transformer.json\n"}
+,{"stream_name":"stdout","time":1715.539817669,"data":"\n"}
+,{"stream_name":"stdout","time":1715.540495538,"data":"biến thể           cap32    cap128\n"}
+,{"stream_name":"stdout","time":1715.541304985,"data":"transformer         17.4       5.0\n"}
+,{"stream_name":"stdout","time":1716.452230304,"data":"mã thoát 0 | 28.0 phút\n"}
+,{"stream_name":"stdout","time":1716.452266911,"data":"\n"}
+,{"stream_name":"stderr","time":1719.988148358,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1719.98818138,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1720.128560541,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1720.128586256,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1720.87770031,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1720.966703259,"data":"[NbConvertApp] Writing 107658 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1723.469987909,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1724.210294855,"data":"[NbConvertApp] Writing 694970 bytes to __results__.html\n"}
+]
