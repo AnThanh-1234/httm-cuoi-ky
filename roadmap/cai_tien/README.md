@@ -1,0 +1,147 @@
+# Cải tiến Titans: bộ nhớ quên về M₀ (anchored forgetting)
+
+Phần này là đề xuất của nhóm, tách khỏi phần tái hiện paper (TN1–TN3). Code tái hiện giữ nguyên. Cải tiến chỉ thay phép cập nhật
+bộ nhớ, bật bằng biến thể có hậu tố `_anchor`.
+
+## 1. Vấn đề
+
+Paper cập nhật bộ nhớ dài hạn bằng cổng quên (phương trình 13–14):
+
+```
+M_t = (1 − α_t)·M_{t−1} + S_t
+```
+
+Khi α_t > 0, bộ nhớ bị kéo dần **về 0**. Nhưng trạng thái khởi đầu M₀ của bộ nhớ là trọng số **học được** (`FastNeuralMemory.W0`).
+Nó chứa kiến thức nền học từ toàn bộ dữ liệu train, và bị co cùng hệ số ∏(1 − α) với phần mới ghi từ ngữ cảnh. Vì vậy một α
+phải phục vụ hai mục tiêu ngược nhau:
+
+- chuỗi dài cần α > 0 để dọn ngữ cảnh cũ;
+- chuỗi ngắn cần α ≈ 0 để giữ M₀.
+
+Bằng chứng từ TN2 (Bảng 4): bỏ hẳn cổng quên (−Decay) cho PPL tốt hơn LMM gốc ở 1K–4K. Nghĩa là cổng quên của paper đang xoá
+cả thứ đáng giữ.
+
+## 2. Đề xuất
+
+```
+M_t = M₀ + (1 − α_t)·(M_{t−1} − M₀) + S_t
+```
+
+Cổng quên chỉ co phần ghi từ ngữ cảnh (M − M₀), còn M₀ không bị đụng tới. Bộ nhớ quên về kiến thức nền thay vì quên về 0.
+
+- **Không thêm tham số**, cùng số tham số với LMM gốc (19,86M ở cỡ thí nghiệm).
+- Tắt cổng quên (α = 0) thì hai công thức trùng nhau.
+- Giữ nguyên dạng song song theo chunk của paper. Trong chunk, với A = ∏β (β = 1 − α):
+  `W_mới = A·W + (1 − A)·W₀ + (momentum) − Σ (gradient có trọng số)`. Gradient vẫn lấy tại trọng số đầu chunk như bản gốc.
+
+## 3. Code
+
+| File | Nội dung |
+|---|---|
+| [anchored_memory.py](anchored_memory.py) | `AnchoredMemory`: lớp con của `FastNeuralMemory`, chỉ đổi phép cập nhật; `anchor_model(model)` đổi mọi bộ nhớ trong mô hình |
+| [run_ablation.py](run_ablation.py) | Chạy `roadmap/tn2_ablation/ablation_lm.py` nguyên vẹn, thêm biến thể `*_anchor`, ghi α trung bình theo khối và vị trí token |
+| [ve_bieu_do.py](ve_bieu_do.py) | Vẽ `results/charts/cai_tien_anchor.png` và in bảng kết quả từ `results/cai_tien/s*/` |
+| [../tests/test_anchored_memory.py](../tests/test_anchored_memory.py) | Bản song song theo chunk phải khớp cập nhật tuần tự từng token, và trùng bản gốc khi tắt decay |
+| [../kaggle/caitien_anchor_s0.ipynb](../kaggle/caitien_anchor_s0.ipynb), [s1](../kaggle/caitien_anchor_s1.ipynb) | Notebook Kaggle (sinh bằng `roadmap/kaggle/build_notebooks.py`) |
+
+Chạy:
+
+```bash
+python -m pytest -q roadmap/tests/test_anchored_memory.py
+python -m roadmap.tn1_pretrain.prepare_data --smoke
+python -m roadmap.cai_tien.run_ablation --smoke --variants lmm lmm_anchor lmm_nodecay
+python -m roadmap.cai_tien.ve_bieu_do        # vẽ lại biểu đồ từ results/cai_tien
+```
+
+## 4. Thí nghiệm
+
+Cùng thiết lập TN2 (Bảng 4, bản p1t). Ba biến thể chạy trong cùng một notebook, cùng seed, cùng dữ liệu và cùng thứ tự batch.
+Chúng chỉ khác nhau ở công thức quên:
+
+| Biến thể | Cập nhật bộ nhớ |
+|---|---|
+| LMM gốc | quên về 0 (paper) |
+| LMM + quên về M₀ | quên về M₀ (cải tiến) |
+| −Decay | không quên (α = 0) |
+
+- **Dữ liệu:** FineWeb-Edu sample-10BT, tokenizer Llama 2 32K, 60M token. Chia train / val / test theo hash tài liệu (val, test mỗi
+  tập 0,5%).
+- **Mô hình:** d_model 256, 4 lớp, 8 head, bộ nhớ MLP 2 lớp. θ ≤ 0,01, clip gradient trạng thái bộ nhớ 1,0, đọc bộ nhớ theo token.
+- **Train:** chuỗi 1.024 token, 30M token (1.831 bước), lr 1e-3. Chọn checkpoint theo val loss (cả 3 biến thể đều chọn bước cuối).
+- **Đánh giá:** PPL trên tập test ở 1K / 2K / 4K / 8K (32 / 16 / 16 / 16 cửa sổ). Cả 3 biến thể được chấm trên đúng cùng các
+  cửa sổ, nên so được theo từng cặp cửa sổ (CI 95% bootstrap).
+- **Tiêu chí (ghi trước khi chạy):** cải tiến có ích nếu PPL thấp hơn LMM gốc ở mọi độ dài, và không cao hơn −Decay ở 1K–4K,
+  trên cả 2 seed.
+
+## 5. Kết quả
+
+![Cải tiến quên về M₀](../../results/charts/cai_tien_anchor.png)
+
+Dữ liệu gốc: [results/cai_tien/s0/](../../results/cai_tien/s0/) (JSON + log Kaggle).
+
+**Seed 0: PPL test ↓**
+
+| Biến thể | 1K | 2K | 4K | 8K |
+|---|---:|---:|---:|---:|
+| LMM gốc (quên về 0) | 130,76 | 131,44 | 119,27 | 138,44 |
+| **LMM + quên về M₀ (cải tiến)** | **123,96** | **121,45** | **109,28** | **118,52** |
+| −Decay (không quên) | 128,58 | 126,36 | 116,36 | 136,88 |
+
+**Seed 0: chênh lệch NLL theo cặp cửa sổ (cải tiến − đối chứng), CI 95%**
+
+| So với | 1K | 2K | 4K | 8K |
+|---|---|---|---|---|
+| LMM gốc | −0,053 [−0,062; −0,044], thắng 30/32 | −0,079 [−0,087; −0,071], 16/16 | −0,088 [−0,096; −0,080], 16/16 | −0,155 [−0,160; −0,150], 16/16 |
+| −Decay | −0,037 [−0,043; −0,030], thắng 31/32 | −0,040 [−0,049; −0,030], 16/16 | −0,063 [−0,067; −0,058], 16/16 | −0,144 [−0,153; −0,136], 16/16 |
+
+**Thông tin train (seed 0)**
+
+| Biến thể | Val loss (checkpoint chọn) | Tốc độ train (token/s, T4) |
+|---|---:|---:|
+| LMM gốc | 4,566 | 9.457 |
+| LMM + quên về M₀ | **4,481** | 8.680 (chậm hơn 8%) |
+| −Decay | 4,523 | 9.562 |
+
+Không biến thể nào bị bỏ bước hay rollback trong lúc train.
+
+**Cổng quên α học được** (trung bình theo token, từng khối, đo trên test ở 8K):
+
+| Biến thể | Khối 0 | Khối 1 | Khối 2 | Khối 3 |
+|---|---:|---:|---:|---:|
+| LMM gốc | 0,005 | 0,010 | 0,133 | 0,034 |
+| LMM + quên về M₀ | 0,014 | 0,021 | 0,090 | 0,027 |
+
+α gần như không đổi theo vị trí token (từ token 128 tới 8K) ở cả hai bản.
+
+## 6. Kết luận
+
+1. **Seed 0 đạt tiêu chí đặt trước.** Quên về M₀ cho PPL thấp nhất ở cả 4 độ dài:
+   - so với LMM gốc: giảm 5,2% ở 1K, 7,6% ở 2K, 8,4% ở 4K, 14,4% ở 8K;
+   - so với −Decay: tốt hơn ở mọi độ dài.
+
+   Khoảng tin cậy 95% của chênh lệch đều nằm hẳn dưới 0. Cải tiến thắng ở 30/32 cửa sổ 1K và 16/16 cửa sổ ở mỗi độ dài 2K–8K.
+2. **Lợi ích tăng theo độ dài ngữ cảnh.** Ở 8K (gấp 8 lần độ dài train), LMM gốc và −Decay tăng vọt lên khoảng 137–138, còn bản
+   cải tiến chỉ 118,5. Điều này khớp với giả thuyết: trên chuỗi dài, bản gốc phải chọn giữa dọn ngữ cảnh cũ và giữ M₀. Bản cải
+   tiến dọn được ngữ cảnh mà không mất kiến thức nền.
+3. **Cải tiến thắng cả −Decay**, nên lợi ích không chỉ đến từ "quên ít hơn". Giữ cổng quên nhưng đổi điểm quên về M₀ tốt hơn cả
+   việc bỏ hẳn cổng quên.
+4. **Giả thuyết về α đúng một phần.** Ở khối 0 và 1, bản cải tiến dùng α lớn gấp 2–3 lần (quên mạnh hơn mà không hại). Ở khối 2
+   và 3, nó lại dùng α nhỏ hơn. Vậy không thể nói gọn là "cải tiến cho phép quên mạnh hơn".
+5. **Chi phí:** không thêm tham số. Train chậm hơn khoảng 8%, vì mỗi bước đọc và cập nhật thêm một phép nhân với M₀.
+
+**Hạn chế**
+
+- Mới có 1 seed. Seed 1 đang chạy cùng quy trình, khi có kết quả sẽ thêm vào `results/cai_tien/s1/`. Chạy lại
+  `ve_bieu_do.py` sẽ tự gộp seed 1 vào biểu đồ.
+- Mô hình nhỏ (19,9M tham số, 30M token). Chưa kiểm tra ở cỡ lớn hơn.
+- Chỉ đo PPL ngôn ngữ, chưa đo tác vụ truy hồi (S-NIAH, MAD) hay suy luận.
+- Tập test không đủ tài liệu dài, nên cửa sổ 2K–8K lấy từ chuỗi test nối liền (`concatenated_test` trong JSON). Một cửa sổ dài có
+  thể gồm nhiều tài liệu nối nhau. Đây đúng là tình huống cần dọn ngữ cảnh cũ, nhưng khác với đọc một tài liệu dài liền mạch.
+- Các cửa sổ test lấy từ cùng một tập nên không độc lập hẳn. CI cho biết độ chắc của phép đo trên seed này, không thay được việc
+  chạy thêm seed.
+
+## Ý tưởng khác (chưa làm)
+
+1. Quên có điều kiện theo mức đầy của bộ nhớ: α_t = σ(w·x_t)·g(‖M_{t−1} − M₀‖).
+2. Quên chọn lọc theo key (kiểu delta rule): W_t = W_{t−1}(I − α_t k_t k_tᵀ) + S_t cho lớp đầu của MLP.
+3. Hai tầng thời gian: bộ nhớ nhanh có decay và bộ nhớ chậm không decay, trộn bằng cổng học được.
