@@ -27,6 +27,8 @@ import argparse
 import hashlib
 import itertools
 import json
+import os
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -193,15 +195,22 @@ def main():
     for f in (*f_main.values(), *f_long.values()):
         f.close()
     for sp in ("val", "test"):
-        json.dump(long_index[sp], open(out / f"long_{sp}.json", "w"))
+        with (out / f"long_{sp}.json").open("w", encoding="utf-8") as f:
+            json.dump(long_index[sp], f)
     meta = dict(source=a.source, mix_en_frac=a.mix_en_frac, vocab=tok.get_vocab_size(), eos=eos, pad=pad_id, tokenizer=tok_name,
                 docs=n_docs, train_tokens=n_tok["train"], val_tokens=n_tok["val"], test_tokens=n_tok["test"],
                 val_frac=a.val_frac, test_frac=a.test_frac, long_val_docs=len(long_index["val"]),
                 long_val_tokens=n_long["val"], long_test_docs=len(long_index["test"]), long_test_tokens=n_long["test"],
                 long_min=a.long_min, split="hash md5 200 ký tự đầu: val | test | train, không trùng nhau")
-    json.dump(meta, open(out / "meta.json", "w"), indent=1)
-    print(json.dumps(meta, ensure_ascii=False))
+    with (out / "meta.json").open("w", encoding="utf-8") as f:
+        json.dump(meta, f, indent=1)
+    print(json.dumps(meta, ensure_ascii=False), flush=True)
+    return a.source in ("wiki_vi", "fineweb_edu", "pile_unc") or (a.source != "synthetic" and a.mix_en_frac > 0)
 
 
 if __name__ == "__main__":
-    main()
+    if main():
+        # Sau khi đóng file output, thoát CLI trước khi luồng streaming HF đụng vào Python đang finalizing.
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os._exit(0)

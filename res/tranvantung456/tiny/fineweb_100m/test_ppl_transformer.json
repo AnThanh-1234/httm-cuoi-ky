@@ -1,0 +1,53 @@
+{
+ "paper_ref": "Hình 3/7, Bảng 1/6 (bản PDF NeurIPS)",
+ "lens": [
+  1024,
+  2048,
+  4096,
+  8192,
+  16384
+ ],
+ "n_windows": 32,
+ "split": "test",
+ "amp": "bf16",
+ "clip_calls": {
+  "soft": 0,
+  "hard": 0
+ },
+ "results": {
+  "transformer": {
+   "ckpt": "/vol/runs/tiny/fineweb_100m/transformer/ckpt_best.pt",
+   "model": "transformer",
+   "mem_depth": 2,
+   "step": 3050,
+   "done": false,
+   "by_len": {
+    "1024": {
+     "ppl_all": 216.4978556339011,
+     "ppl_tail": 214.73512022139968,
+     "source": "concatenated_test"
+    },
+    "2048": {
+     "ppl_all": 209.3328305726549,
+     "ppl_tail": 203.88534708106965,
+     "source": "concatenated_test"
+    },
+    "4096": {
+     "ppl_all": 212.01722441574682,
+     "ppl_tail": 208.93802518273722,
+     "source": "concatenated_test"
+    },
+    "8192": {
+     "ppl_all": 226.94964283400424,
+     "ppl_tail": 233.32134311419117,
+     "source": "concatenated_test"
+    },
+    "16384": {
+     "ppl_all": 250.012316790632,
+     "ppl_tail": 279.3273577944608,
+     "source": "concatenated_test"
+    }
+   }
+  }
+ }
+}

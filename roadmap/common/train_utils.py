@@ -43,7 +43,12 @@ class MicroStepper:
                     stats.append((info, chunk[0].shape[0]))
                 if self.scaler:
                     self.scaler.unscale_(self.opt)
-                torch.nn.utils.clip_grad_norm_(self.model.parameters(), self.clip)
+                grad_norm = torch.nn.utils.clip_grad_norm_(self.model.parameters(), self.clip)
+                if not torch.isfinite(grad_norm):
+                    self.opt.zero_grad(set_to_none=True)
+                    if self.scaler:
+                        self.scaler.update()
+                    return None
                 if self.scaler:
                     self.scaler.step(self.opt)
                     self.scaler.update()

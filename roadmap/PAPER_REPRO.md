@@ -27,7 +27,7 @@ mới kiểm tra trên CPU ở cấu hình tí hon (xem mục 5).*
 | Bảng 1 (LM và suy luận) | FineWeb-Edu, tokenizer Llama 2 32K, train 4K token | FineWeb-Edu `sample-10BT`, tokenizer Llama 2 32K, train 4K | **Có** | — |
 | | 15B token, 170M–1,3B tham số, batch 0,5M | Cỡ 170M (Bảng 5), khoảng 10^8 token, batch 64K | Không | Ngân sách 30 USD ≈ 7 giờ H100; paper cần hàng nghìn giờ GPU. Tự chia token theo tốc độ đo được (`--stage probe`); lr 3e-3 (Bảng 5) × √(64K/512K) ≈ 1e-3 |
 | | Đánh giá Wiki, LMB, PIQA, Hella, Wino, ARC-e/c, SIQA, BoolQ | lm-eval với đúng 9 tác vụ đó, zero-shot | **Có** | — |
-| | Đối chứng RetNet, GLA, Mamba, Mamba2, DeltaNet, TTT, Gated DeltaNet, Samba | Transformer++, LMM, MAC, MAG, MAL (TTT tuỳ chọn) | Một phần | Thêm mỗi đối chứng là thêm khoảng 1 giờ H100. Giải pháp nếu có thêm ngân sách: dùng thư viện `fla` (có Gated DeltaNet, Mamba2, DeltaNet) |
+| | Đối chứng Bảng 1 | Transformer++, LMM, MAC, MAG, MAL, TTT-Linear, Mamba-2, DeltaNet, Gated DeltaNet | Một phần | Chọn từng đối chứng bằng `--models`. Tốc độ phụ thuộc GPU và cấu hình, cần đo trước bằng `probe`. |
 | Bảng 2 (S-NIAH) | RULER `niah_single_1/2/3`, essay Paul Graham | Cùng 3 tác vụ, mẫu câu RULER, essay Paul Graham (repo NIAH gốc) | **Có** | Chấm greedy-EM bằng teacher forcing, chặt hơn RULER một chút (RULER chấp nhận đáp án ở bất kỳ đâu trong đầu ra) |
 | Bảng 3 (RULER đầy đủ) | RULER, các mô hình hybrid lớn | Không làm | — | Cần mô hình lớn đã pretrain dài |
 | Bảng 4 (ablation) | Không ghi rõ dữ liệu (có lẽ như Bảng 1); 3 cột PPL / suy luận / BABILong | FineWeb-Edu và Llama 2, cỡ d256, 30M token, chỉ cột PPL (Kaggle) | Một phần | Cỡ T4 không đủ để cột suy luận và BABILong khác mức ngẫu nhiên |
@@ -114,7 +114,40 @@ Nếu dùng checkpoint nhỏ cho Figure 9, lấy `mac_lm/ckpt_best.pt` và `mal/
 Preset `tiny` dùng 6 block, chiều 128, 4 head, chuỗi 4.096 token, batch 65.536 token và tập train FineWeb-Edu 100M token.
 Mặc định mỗi mô hình chạy 1.525 step, xử lý 99.942.400 token. Chạy probe với `--preset tiny` trước khi train.
 Dữ liệu nằm ở `data/fineweb_llama2/tiny/`, checkpoint ở `runs/tiny/fineweb_100m/<model>/` và kết quả eval ở
-`results/tiny/fineweb_100m/`. Cả sáu lệnh train, gồm TTT-Linear, được liệt kê trong `run.txt` ở thư mục cha của repo.
+`results/tiny/fineweb_100m/`. Các lệnh trong `run.txt` ở thư mục cha đặt `--steps 3050`, tương ứng
+199.884.800 token lấy mẫu trên tập train 100M.
+
+### Đối chứng Bảng 1 trên Modal
+
+| Tên trong CLI | Tham số với preset tiny | Cấu trúc |
+|---|---:|---|
+| `mamba2` | 9.602.320 | 12 khối SSD, 4 head, state 64, expand 2, một nhóm B/C |
+| `deltanet` | 9.391.936 | 6 khối DeltaNet + SwiGLU, chiều Q/K/V mỗi head là 32 |
+| `gated_deltanet` | 9.791.536 | 6 khối Gated DeltaNet + SwiGLU, chiều Q/K là 32, chiều V là 64 mỗi head |
+
+Đây là các cấu hình thu nhỏ, cùng tokenizer Llama 2 32K, không dùng token persistent của Titans.
+Mỗi cặp khối Mamba-2 thay cho một khối attention + MLP để giữ số tham số gần nhau.
+`common/recurrent.py` dùng kernel Triton của [fla-core](https://pypi.org/project/fla-core/0.6.1/) trên GPU.
+Phần SSD dùng `chunk_simple_gla` với Q=C, K=B, V=Δx, log hệ số quên AΔ và scale 1.
+Trên H100 với Triton từ 3.4.0 đến trước 3.7.1, Mamba-2 dùng `fused_chunk_simple_gla` có kernel backward
+riêng để tránh [lỗi FLA #640](https://github.com/fla-org/flash-linear-attention/issues/640).
+Probe so đầu ra và gradient của phép quét với bản CPU trước khi đo tốc độ.
+Hai biến thể Delta dùng `chunk_delta_rule` và `chunk_gated_delta_rule`. Bản CPU chỉ dành cho kiểm thử chuỗi ngắn.
+
+Chạy từng lệnh, đợi lệnh trước hoàn tất. Giữ nguyên workspace Modal, GPU và preset.
+Chọn model theo tốc độ đo được. Ví dụ dưới đây train và chấm riêng Mamba-2.
+
+```powershell
+modal run --detach roadmap/modal_app.py --stage probe --preset tiny --models mamba2
+modal run --detach roadmap/modal_app.py --stage train --preset tiny --steps 3050 --models mamba2
+modal run --detach roadmap/modal_app.py --stage table1 --preset tiny --models mamba2
+```
+
+Khi truyền `--models`, probe chỉ đo các tên đã chọn và giữ các model khác trong `results/tiny/probe_H100.json`
+trên H100. Stage `train` tự kiểm tra và chuẩn bị dữ liệu nếu thiếu. Stage `table1` dùng `ckpt_best.pt` và
+ghi `results/tiny/fineweb_100m/table1_<model>.json`. Dùng `--stage eval` để chấm cả PPL theo độ dài và Bảng 2.
+Để đo thêm ở các độ dài 2K, 4K, 8K và 16K, dùng `--stage throughput --preset tiny --models mamba2`.
+Lệnh này ghi `results/tiny/throughput_mamba2.json` riêng và không thay thế bước `probe`.
 
 ## 7. Đã kiểm tra và chưa kiểm tra
 

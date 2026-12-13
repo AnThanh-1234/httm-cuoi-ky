@@ -1,0 +1,78 @@
+{
+ "paper_ref": "Bảng 1 (bản PDF NeurIPS), zero-shot lm-eval",
+ "model": "transformer",
+ "ckpt": "/vol/runs/tiny/fineweb_100m/transformer/ckpt_best.pt",
+ "limit": null,
+ "minutes": 1.7226522048314412,
+ "table1": {
+  "Wiki. ppl": 2053.5872020417605,
+  "LMB. ppl": 1681236.1611593894,
+  "LMB. acc": 0.0,
+  "PIQA": 52.720348204570186,
+  "Hella.": 25.204142601075485,
+  "Wino.": 52.09155485398579,
+  "ARC-e": 28.28282828282828,
+  "ARC-c": 23.208191126279864,
+  "SIQA": 34.03275332650972,
+  "BoolQ": 37.82874617737003,
+  "Avg.": 31.67107057157742
+ },
+ "results": {
+  "wikitext": {
+   "sample_len": 62,
+   "word_perplexity,none": 2053.5872020417605,
+   "byte_perplexity,none": 4.163480330450505,
+   "bits_per_byte,none": 2.057790008246148
+  },
+  "lambada_openai": {
+   "sample_len": 5153,
+   "perplexity,none": 1681236.1611593894,
+   "perplexity_stderr,none": 128015.60228610096,
+   "acc,none": 0.0,
+   "acc_stderr,none": 0.0
+  },
+  "piqa": {
+   "sample_len": 1838,
+   "acc,none": 0.5272034820457019,
+   "acc_stderr,none": 0.011648545262429021,
+   "acc_norm,none": 0.4967355821545158,
+   "acc_norm_stderr,none": 0.01166557553076037
+  },
+  "hellaswag": {
+   "sample_len": 10042,
+   "acc,none": 0.2531368253335989,
+   "acc_stderr,none": 0.004339200363454455,
+   "acc_norm,none": 0.25204142601075485,
+   "acc_norm_stderr,none": 0.00433297569542888
+  },
+  "winogrande": {
+   "sample_len": 1267,
+   "acc,none": 0.5209155485398579,
+   "acc_stderr,none": 0.01404018549421294
+  },
+  "arc_easy": {
+   "sample_len": 2376,
+   "acc,none": 0.2828282828282828,
+   "acc_stderr,none": 0.009241472775328224,
+   "acc_norm,none": 0.2845117845117845,
+   "acc_norm_stderr,none": 0.009258050925618821
+  },
+  "arc_challenge": {
+   "sample_len": 1172,
+   "acc,none": 0.1885665529010239,
+   "acc_stderr,none": 0.01143089764767581,
+   "acc_norm,none": 0.23208191126279865,
+   "acc_norm_stderr,none": 0.012336718284948854
+  },
+  "social_iqa": {
+   "sample_len": 1954,
+   "acc,none": 0.34032753326509724,
+   "acc_stderr,none": 0.010721649367740352
+  },
+  "boolq": {
+   "sample_len": 3270,
+   "acc,none": 0.3782874617737003,
+   "acc_stderr,none": 0.008482001133931
+  }
+ }
+}

@@ -2,6 +2,7 @@
 
 Nhóm A (Bảng 1), khoảng 25M tham số với từ vựng 16K (d 384, 6 lớp):
   --model mal | mac | mag | ttt_mal | swa | transformer
+  --model mamba2 | deltanet | gated_deltanet (GPU dùng fla-core và --amp bf16)
 Nhóm B (Hình 3), chỉ có bộ nhớ, độ sâu 1–4 (paper so với Mamba; ở đây dùng TTT-Linear vì mamba-ssm khó cài trên Kaggle):
   --model lmm_d1 | lmm_d2 | lmm_d3 | lmm_d4 | ttt_lmm
 
@@ -28,7 +29,7 @@ import torch
 import torch.nn.functional as F
 
 from roadmap.common.env import DEVICE, default_out, dump_json
-from roadmap.common.models import LMCfg, MemCfg, build_model, count_params, set_memory_saving, variant_cfg
+from roadmap.common.models import LMCfg, MemCfg, adamw_params, build_model, count_params, set_memory_saving, variant_cfg
 from roadmap.common.models import lm_loss as model_lm_loss
 from roadmap.common.titans_patch import CALLS
 from roadmap.common.train_utils import MicroStepper, cosine_lambda
@@ -88,6 +89,8 @@ def get_args():
     ap.add_argument("--seq_len", type=int, default=2048)
     ap.add_argument("--mem_impl", choices=["lib", "fast"], default="lib", help="fast: bộ nhớ Titans song song theo chunk")
     ap.add_argument("--mem_depth", type=int, default=2, help="L_M của bộ nhớ (paper: 2)")
+    ap.add_argument("--inner_lr_cap", type=float, default=MemCfg.inner_lr_cap,
+                    help="trần learning rate của cập nhật bộ nhớ Titans")
     ap.add_argument("--mem_saving", action="store_true",
                     help="checkpoint từng block + loss chia đoạn: micro-batch lớn hơn (bộ nhớ Titans nhanh hơn trên GPU lớn)")
     ap.add_argument("--micro_bsz", type=int, default=0, help="số chuỗi mỗi micro-batch (0: để MicroStepper tự dò)")
@@ -106,6 +109,8 @@ def get_args():
     ap.add_argument("--out", default=None)
     ap.add_argument("--smoke", action="store_true")
     a = ap.parse_args()
+    if not math.isfinite(a.inner_lr_cap) or a.inner_lr_cap <= 0:
+        ap.error("--inner_lr_cap phải là số dương hữu hạn")
     if a.smoke:
         a.data = a.data or str(default_out("b4_pretrain") / "data_smoke")
         a.d_model, a.n_layers, a.heads, a.window, a.n_persist, a.n_longterm = 32, 2, 2, 32, 4, 4
@@ -119,13 +124,13 @@ def main():
     base = LMCfg(vocab=meta["vocab"], arch="mal", d_model=a.d_model, n_layers=a.n_layers, n_heads=a.heads,
                  window=a.window, n_persist=a.n_persist, n_longterm=a.n_longterm,
                  mem=MemCfg(heads=a.heads, depth=a.mem_depth, expansion=4.0, chunk=16, batch=a.mem_batch, conv=a.conv,
-                            conv_mode=a.conv_mode, impl=a.mem_impl))
+                            conv_mode=a.conv_mode, impl=a.mem_impl, inner_lr_cap=a.inner_lr_cap))
     cfg = variant_cfg(base, a.model)
     torch.manual_seed(a.seed)
     model = set_memory_saving(build_model(cfg).to(DEVICE), a.mem_saving)
     steps = max(1, a.tokens // a.batch_tokens)
     B = max(1, a.batch_tokens // a.seq_len)
-    opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=a.wd, betas=(0.9, 0.95))
+    opt = torch.optim.AdamW(adamw_params(model), lr=a.lr, weight_decay=a.wd, betas=(0.9, 0.95))
     sched = torch.optim.lr_scheduler.LambdaLR(opt, cosine_lambda(int(a.warmup_frac * steps), steps, min_ratio=0.1))
     scaler = torch.amp.GradScaler("cuda") if a.amp == "fp16" and DEVICE == "cuda" else None
     stepper = MicroStepper(model, opt, sched, scaler=scaler, max_micro=256)
@@ -137,6 +142,10 @@ def main():
     start, log = 0, dict(train=[], val=[], oom=[], sessions=[])
     if a.resume:
         ck = torch.load(a.resume, map_location=DEVICE, weights_only=False)
+        saved_cap = ck.get("cfg", {}).get("mem", {}).get("inner_lr_cap", MemCfg.inner_lr_cap)
+        if cfg.arch in ("mac_lm", "mal") and cfg.mem.kind == "titans" and saved_cap != cfg.mem.inner_lr_cap:
+            raise ValueError(f"Checkpoint {a.model} dùng inner_lr_cap={saved_cap}, lần chạy này dùng "
+                             f"{cfg.mem.inner_lr_cap}. Hãy dùng thư mục output mới để train từ đầu.")
         model.load_state_dict(ck["model"])
         opt.load_state_dict(ck["opt"])
         sched.load_state_dict(ck["sched"])
@@ -149,6 +158,7 @@ def main():
             print("checkpoint đã train xong, không làm gì thêm")
             return
 
+    skipped_steps = log.setdefault("skipped_steps", [])
     train = Windows(Path(a.data) / "train.bin", a.seq_len, seed=a.seed + start)
     val = Windows(Path(a.data) / "val.bin", a.seq_len, seed=1)
     print(f"{a.model}: {count_params(model) / 1e6:.2f}M tham số, {steps} bước × {B}×{a.seq_len} token", flush=True)
@@ -177,9 +187,11 @@ def main():
         if log["val"] and log["val"][-1]["step"] == at and best_path.is_file():
             return
         v = val_loss(model, val, 2 if a.smoke else 16, max(1, B // 4), dtype)
+        if not math.isfinite(v):
+            raise RuntimeError(f"Validation loss không hữu hạn ở bước {at}. Dừng train trước khi lưu checkpoint.")
         log["val"].append(dict(step=at, loss=v, ppl=math.exp(min(20, v))))
         print(f"  [val] bước {at}: loss={v:.3f} ppl={math.exp(min(20, v)):.2f}", flush=True)
-        if math.isfinite(v) and (not best_path.is_file() or v < log.get("best_val", {}).get("loss", float("inf"))):
+        if not best_path.is_file() or v < log.get("best_val", {}).get("loss", float("inf")):
             save_best(at, v)
             print(f"  [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước {at})", flush=True)
 
@@ -191,7 +203,8 @@ def main():
         tok_seen += B * a.seq_len
         out_of_time = (time.time() - t0) / 60 > a.max_minutes
         if info is None:
-            print("  loss không hữu hạn, bỏ batch")
+            skipped_steps.append(step + 1)
+            print(f"  Bỏ bước {step + 1}: loss hoặc gradient không hữu hạn", flush=True)
         elif step % 20 == 0:
             el = time.time() - t0
             log["train"].append(dict(step=step, loss=info["loss"], lr=sched.get_last_lr()[0], tok_per_s=tok_seen / el))

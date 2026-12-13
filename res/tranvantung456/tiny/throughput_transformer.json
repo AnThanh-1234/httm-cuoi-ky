@@ -1,0 +1,102 @@
+{
+ "paper_ref": "Hình 10, Hình 8 (bản PDF NeurIPS)",
+ "device": "cuda",
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "config": {
+  "d_model": 128,
+  "n_layers": 6,
+  "heads": 4,
+  "window": 2048,
+  "mem_batch": 16,
+  "lens": [
+   2048,
+   4096,
+   8192,
+   16384
+  ],
+  "tokens": 32768,
+  "models": [
+   "transformer"
+  ],
+  "warmup": 2,
+  "mem_impl": "fast",
+  "amp": "bf16",
+  "vocab": 32000,
+  "n_persist": 0,
+  "iters": 4,
+  "mem_saving": false,
+  "out": "/vol/results/tiny/throughput_transformer.json",
+  "smoke": false
+ },
+ "base_cfg": {
+  "vocab": 32000,
+  "arch": "lmm",
+  "d_model": 128,
+  "n_layers": 6,
+  "n_heads": 4,
+  "window": 2048,
+  "n_persist": 0,
+  "n_longterm": 16,
+  "mem": {
+   "kind": "titans",
+   "heads": 4,
+   "depth": 2,
+   "expansion": 4.0,
+   "chunk": 16,
+   "batch": 16,
+   "momentum": true,
+   "decay": true,
+   "conv": true,
+   "conv_mode": "pre",
+   "inner_lr_cap": 0.1,
+   "init_decay_bias": -5.0,
+   "impl": "fast"
+  }
+ },
+ "clip_calls": {
+  "soft": 0,
+  "hard": 0
+ },
+ "results": [
+  {
+   "status": "ok",
+   "tok_per_s": 1036809.7602881267,
+   "sec_per_step": 0.031604640750000135,
+   "batch": 16,
+   "peak_gb": 13.05082654953003,
+   "params": 9379456,
+   "model": "transformer",
+   "L": 2048
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 980178.3326012896,
+   "sec_per_step": 0.03343065124999978,
+   "batch": 8,
+   "peak_gb": 13.04069471359253,
+   "params": 9379456,
+   "model": "transformer",
+   "L": 4096
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 881293.5828813987,
+   "sec_per_step": 0.03718170725000025,
+   "batch": 4,
+   "peak_gb": 13.04362440109253,
+   "params": 9379456,
+   "model": "transformer",
+   "L": 8192
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 745139.9066518341,
+   "sec_per_step": 0.04397563424999973,
+   "batch": 2,
+   "peak_gb": 13.04948377609253,
+   "params": 9379456,
+   "model": "transformer",
+   "L": 16384
+  }
+ ]
+}
