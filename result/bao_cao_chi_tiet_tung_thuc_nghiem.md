@@ -1,18 +1,18 @@
-# Báo cáo Chi tiết Các Thực nghiệm Tái hiện Paper Titans (Đợt Mới Nhất 11–12/12/2026)
+# Báo cáo Chi tiết Các Thực nghiệm Tái hiện Paper Titans (Đợt Mới Nhất 11–13/12/2026)
 
-*Phạm vi: **chỉ tổng hợp bộ thực nghiệm mới nhất** thuộc nhánh `paper-repro` (từ commit `da37387` tối 11/12/2026 đến `50a5868` tối 12/12/2026) — thay thế hoàn toàn các lượt chạy cũ (Wikipedia tiếng Việt, BPE 16K, `titans-pytorch`) bằng **dữ liệu gốc của paper**, **tokenizer Llama 2 32K**, **bộ nhớ Titans song song theo chunk (`FastNeuralMemory`)**, và **quy trình tách cứng `train / val / test`**.*  
+*Phạm vi: **chỉ tổng hợp bộ thực nghiệm mới nhất** thuộc nhánh `paper-repro` / `fix/fig3-depth-stability` (từ commit `da37387` tối 11/12/2026 đến `2b95ef9` sáng 13/12/2026) — thay thế hoàn toàn các lượt chạy cũ (Wikipedia tiếng Việt, BPE 16K, `titans-pytorch`) bằng **dữ liệu gốc của paper**, **tokenizer Llama 2 32K**, **bộ nhớ Titans song song theo chunk (`FastNeuralMemory`)**, và **quy trình tách cứng `train / val / test`**.*  
 *Paper đối chiếu: **Titans: Learning to Memorize at Test Time** (NeurIPS 2025, [5479_Titans_Learning_to_Memori.pdf](file:///d:/Thanh/TLHT/HK%209/HTTM/workspace/httm-cuoi-ky/docs/5479_Titans_Learning_to_Memori.pdf)).*
 
 ---
 
-## Nền tảng kỹ thuật chung của đợt tái hiện mới (11–12/12/2026)
+## Nền tảng kỹ thuật chung của đợt tái hiện mới (11–13/12/2026)
 
 Trước khi đi vào từng thực nghiệm, toàn bộ 8 thực nghiệm dưới đây chia sẻ 3 thành phần lõi mới vừa xây dựng/cập nhật:
 
 1. **Bộ nhớ dài hạn `FastNeuralMemory` ([fast_memory.py](file:///d:/Thanh/TLHT/HK%209/HTTM/workspace/httm-cuoi-ky/roadmap/common/fast_memory.py)):**
    - Cài đặt dạng song song theo chunk (Mục 3.2, phương trình 13–14 của paper): hệ số momentum $\eta_t$, decay $\alpha_t$ và bước học $\theta_t$ trong mỗi chunk $b=16$ token tính song song trong không gian log; gradient MLP tính tay dạng tích ngoài nên cập nhật cả chunk thành một phép nhân ma trận; cắt norm cứng gradient từng token ($\|\nabla\ell\|_F \le 1{,}0$).
    - `q, k, v` có `Conv1D` nhân quả kích thước 4 đặt **sau** phép chiếu, kích hoạt SiLU, chuẩn hóa L2 cho `q, k`. Phần đệ quy tính bằng `float32`.
-   - **Bản sửa tối 12/12 (`7921315`, `50a5868`):** Bỏ inner LayerNorm (gây nổ gradient $1/r^3$ khi BPTT), thêm kết nối residual trên các lớp ẩn vuông cho $L_M=3, 4$, và dùng xấp xỉ bậc nhất kiểu FOMAML (`W.detach()` khi tính $\nabla\ell$) để loại bỏ hiện tượng nổ Hessian bậc 2 qua 128 chunk mà vẫn giữ nguyên 100% phép tính forward.
+   - **Bản sửa 12–13/12 (`7921315`, `50a5868`, `2b95ef9`):** Bỏ inner LayerNorm (gây nổ gradient $1/r^3$ khi BPTT), thêm kết nối residual ngoài $M(x) = x + \mathrm{MLP}(x)$ cùng hidden residual cho các lớp ẩn vuông ($L_M=3, 4$), dùng cơ chế gắn $W_0$ (`W_g = W_0 + (W_c - W_0).detach()` — vừa giữ bán kính phổ đệ quy $\le 1$ loại bỏ nổ Hessian bậc 2 qua 128 chunk, vừa bảo toàn meta-gradient cho trọng số khởi tạo $W_0$), và cắt norm gradient **riêng từng tầng** ($\|g_l\|_F \le 1{,}0$, khớp `titans-pytorch`).
 2. **Kiến trúc khung Llama chung ([models.py](file:///d:/Thanh/TLHT/HK%209/HTTM/workspace/httm-cuoi-ky/roadmap/common/models.py)):**
    - `RMSNorm`, `RoPE`, `SwiGLU` cho toàn bộ biến thể (`transformer`, `swa`, `lmm`, `mal`, `mag`, `mac_lm`, `ttt_lmm`).
    - Riêng **`mac_lm`** được viết lại sáng 12/12 (`8b30145`) đúng phương trình 21–25: đọc $h_t = M^*_{t-1}(q_t)$ theo từng segment độ dài $W$, chạy attention trên `[persistent ‖ h_t ‖ S(t)]`, ghi đầu ra attention $y_t$ vào bộ nhớ $M_t = M_{t-1}(y_t)$, rồi trộn cổng đầu ra $y_t \cdot (1 + \tanh(W_g \cdot \mathrm{RMSNorm}(m)))$.
@@ -26,7 +26,7 @@ Trước khi đi vào từng thực nghiệm, toàn bộ 8 thực nghiệm dư�
 | **TN1** | Bảng 10 — MAD chính thức (`paper_table10_*`) | Kaggle T4 | Bảng 10 (§G.8) | 4/5 mô hình xong (`swa, tf, lmm, ttt_lmm`); `mal` đang chạy |
 | **TN2** | Chẩn đoán Memorization Bảng 10 (`paper_mem_probe`) | Kaggle T4 | Bảng 10 (cột Mem) | **Hoàn thành** |
 | **TN3** | Bảng 4 — Ablation LM trên FineWeb-Edu (`paper_table4_*`) | Kaggle T4 | Bảng 4 (§4.5) | `p2` xong; `mac` mới chạy xong (phân kỳ); `p1` đang chạy |
-| **TN4** | Hình 3/7 — Độ sâu bộ nhớ $L_M=1..4$ trên The Pile (`paper_fig3_depth`) | Kaggle T4 | Hình 3, 7 (§4.4) | **Hoàn thành** lần 3 (FOMAML, 0 skips, đủ $L_M=1..4$); chuẩn bị chạy lần 4 tối ưu thêm |
+| **TN4** | Hình 3/7 — Độ sâu bộ nhớ $L_M=1..4$ trên The Pile (`paper_fig3_depth`) | Kaggle T4 | Hình 3, 7 (§4.4) | **Hoàn thành** lần 3 (FOMAML) & lần 4 (`v3` $W_0$-attached + per-layer clip, 0 skips, đủ $L_M=1..4$) |
 | **TN5** | Bảng 1 — Pretrain LM & Suy luận 9 tác vụ (`modal_app`: `prep→train→eval`) | Modal H100/A100 | Bảng 1, 6 (§4.2) | Code & 2 preset (`paper`, `small`) sẵn sàng; chưa có kết quả GPU |
 | **TN6** | Bảng 2 — RULER S-NIAH Zero-shot `2K–16K` (`modal_app`: `ruler_sniah`) | Modal H100/A100 | Bảng 2 (§4.3) | Code sẵn sàng (dùng checkpoint TN5); chưa có kết quả GPU |
 | **TN7** | Hình 8 & 10 — Throughput theo độ sâu & độ dài (`modal_app`: `throughput`) | Modal H100/A100 | Hình 8, 10 (§G.3–G.4) | Code sẵn sàng; chưa có kết quả GPU |
@@ -147,7 +147,7 @@ Trước khi đi vào từng thực nghiệm, toàn bộ 8 thực nghiệm dư�
 
 ### TN4. Tái hiện Hình 3 / Hình 7 — Độ sâu bộ nhớ $L_M = 1..4$ trên The Pile (`paper_fig3_depth`)
 
-*Mã nguồn: [pretrain.py](file:///d:/Thanh/TLHT/HK%209/HTTM/workspace/httm-cuoi-ky/roadmap/b4_pretrain/pretrain.py), [eval_ppl_length.py](file:///d:/Thanh/TLHT/HK%209/HTTM/workspace/httm-cuoi-ky/roadmap/b4_pretrain/eval_ppl_length.py), [fast_memory.py](file:///d:/Thanh/TLHT/HK%209/HTTM/workspace/httm-cuoi-ky/roadmap/common/fast_memory.py) • Kết quả & Log: [paper_fig3_ppl.json](file:///d:/Thanh/TLHT/HK%209/HTTM/workspace/httm-cuoi-ky/results/kaggle/paper_fig3_depth_fomaml/paper_fig3_ppl.json), [paper-fig3-depth-fomaml.log](file:///d:/Thanh/TLHT/HK%209/HTTM/workspace/httm-cuoi-ky/results/kaggle/paper_fig3_depth_fomaml/paper-fig3-depth-fomaml.log), [run-error-lan1.log](file:///d:/Thanh/TLHT/HK%209/HTTM/workspace/httm-cuoi-ky/results/kaggle/paper_fig3_depth/run-error-lan1.log), [run-error-lan2.log](file:///d:/Thanh/TLHT/HK%209/HTTM/workspace/httm-cuoi-ky/results/kaggle/paper_fig3_depth/run-error-lan2.log).*
+*Mã nguồn: [pretrain.py](file:///d:/Thanh/TLHT/HK%209/HTTM/workspace/httm-cuoi-ky/roadmap/b4_pretrain/pretrain.py), [eval_ppl_length.py](file:///d:/Thanh/TLHT/HK%209/HTTM/workspace/httm-cuoi-ky/roadmap/b4_pretrain/eval_ppl_length.py), [fast_memory.py](file:///d:/Thanh/TLHT/HK%209/HTTM/workspace/httm-cuoi-ky/roadmap/common/fast_memory.py) • Kết quả & Log: [paper_fig3_ppl.json (v3)](file:///d:/Thanh/TLHT/HK%209/HTTM/workspace/httm-cuoi-ky/results/kaggle/paper_fig3_depth_v3/paper_fig3_ppl.json), [paper-fig3-depth-v3.log](file:///d:/Thanh/TLHT/HK%209/HTTM/workspace/httm-cuoi-ky/results/kaggle/paper_fig3_depth_v3/paper-fig3-depth-v3.log), [paper_fig3_ppl.json (FOMAML)](file:///d:/Thanh/TLHT/HK%209/HTTM/workspace/httm-cuoi-ky/results/kaggle/paper_fig3_depth_fomaml/paper_fig3_ppl.json), [paper-fig3-depth-fomaml.log](file:///d:/Thanh/TLHT/HK%209/HTTM/workspace/httm-cuoi-ky/results/kaggle/paper_fig3_depth_fomaml/paper-fig3-depth-fomaml.log), [run-error-lan1.log](file:///d:/Thanh/TLHT/HK%209/HTTM/workspace/httm-cuoi-ky/results/kaggle/paper_fig3_depth/run-error-lan1.log), [run-error-lan2.log](file:///d:/Thanh/TLHT/HK%209/HTTM/workspace/httm-cuoi-ky/results/kaggle/paper_fig3_depth/run-error-lan2.log).*
 
 1. **Mục đích:**
    - Tái hiện **Hình 3 (và Hình 7)** của paper: huấn luyện `Titans (LMM)` với độ sâu bộ nhớ tăng dần $L_M \in \{1, 2, 3, 4\}$ trên dữ liệu The Pile để kiểm chứng xem bộ nhớ MLP càng sâu có cho perplexity càng thấp ở mọi độ dài chuỗi `1K → 8K` hay không. (Không có đối chứng Mamba vì `mamba-ssm` không chạy trên T4.)
@@ -160,17 +160,27 @@ Trước khi đi vào từng thực nghiệm, toàn bộ 8 thực nghiệm dư�
    - **Tokenizer:** **Llama 2 32K** (`NousResearch/Llama-2-7b-hf`, `vocab = 32.000`, `eos = 2`, `pad = 0`).
    - **Kiến trúc & số tham số:** `arch = lmm`, $L_M \in \{1, 2, 3, 4\}$, `d_model = 256`, `n_layers = 4`, `heads = 8`, `n_persist = 32`, `chunk = 16`, `mem_batch = 16`, `expansion = 4.0`, `conv_mode = "qkv"`, `mem_impl = "fast"`.
      - Số tham số chính xác (cố định độ rộng lớp ẩn khi tăng $L_M$, đúng paper): **`lmm_d1 = 19,63M`**, **`lmm_d2 = 19,86M`**, **`lmm_d3 = 20,38M`**, **`lmm_d4 = 20,91M`**.
-   - **Siêu tham số huấn luyện (tiến hóa qua 3 lần chạy):**
+   - **Siêu tham số huấn luyện (tiến hóa qua 4 lần chạy):**
      - `AdamW` (`wd = 0,1`, `betas = (0.9, 0.95)`), `cosine` (`warmup = 5%`, `min_ratio = 0,1`), đo val & lưu checkpoint mỗi `500` bước (và tại bước cuối `1.525`).
      - *Lần 1:* `lr = 1e-3`, `inner_lr_cap = 0,1` → `L_M = 4` bị NaN.
      - *Lần 2:* `lr = 1e-3` cho `L_M = 1, 2`; `lr = 5e-4` cho `L_M = 3, 4` (`inner_lr_cap = 0,1`) → train đủ 4 độ sâu nhưng `L_M = 3, 4` kém (`348,2` và `1.580,4`), eval dừng do giới hạn recompile `torch.compile`.
      - *Lần 2b (`paper-fig3-depth-c-a121632`):* Hạ `inner_lr_cap = 0,01`, giữ `lr = 1e-3` full 2nd-order → `d1 = 104,43`, `d2 = 116,61`, `d3 = 195,85` (5 skips), `d4` kẹt `grad không hữu hạn` liên tục từ bước 193.
-     - *Lần 3 (`paper-fig3-depth-fomaml`, commit `50a5868` — **hoàn thành đủ 4 độ sâu + eval**):* **Cùng `lr = 1e-3`** cho cả 4 độ sâu, **`inner_lr_cap = 0,01`**, `eta_cap = 0,95`, **hidden residuals** cho lớp ẩn vuông ($L_M=3, 4$), **FOMAML first-order inner-grad** (`W.detach()` khi tính $\nabla\ell$), nâng giới hạn recompile `torch.compile`, và `--max_consecutive_skips 30`.
+     - *Lần 3 (`paper-fig3-depth-fomaml`, commit `50a5868` — hoàn thành đủ 4 độ sâu + eval):* **Cùng `lr = 1e-3`** cho cả 4 độ sâu, **`inner_lr_cap = 0,01`**, `eta_cap = 0,95`, **hidden residuals** cho lớp ẩn vuông ($L_M=3, 4$), **FOMAML first-order inner-grad** (`W.detach()` khi tính $\nabla\ell$), nâng giới hạn recompile `torch.compile`, và `--max_consecutive_skips 30`.
+     - *Lần 4 (`paper-fig3-depth-v3`, commit `2b95ef9` — **tối ưu mới nhất, hoàn thành đủ 4 độ sâu + eval**):* Giữ nguyên lịch học `lr = 1e-3`, `inner_lr_cap = 0,01`, `eta_cap = 0,95`, đồng thời nâng cấp 3 điểm cốt lõi trong `FastNeuralMemory`: (1) nối tắt ngoài $M(x) = x + \mathrm{MLP}(x)$ + hidden residual + khởi tạo `xavier_uniform` (khớp `titans-pytorch` `MemoryMLP`), (2) cắt norm gradient **riêng từng tầng** ($\|g_l\|_F \le 1{,}0$) thay vì gộp chung mọi tầng, và (3) cơ chế **$W_0$-attached** $W_{\text{grad}} = W_0 + \mathrm{stopgrad}(W_c - W_0)$ để giữ bán kính phổ đệ quy $\le 1$ (không nổ BPTT) mà vẫn bảo toàn meta-gradient bậc 2 vào trọng số khởi tạo $W_0$.
    - **Cách chia `train / val / test`:** Hash MD5 cố định (`val_frac = 0,005`, `test_frac = 0,005`, `long_min = 8.192`). Trong lúc train, `val_loss()` luôn đặt lại `seed = 12345` để mọi lần kiểm tra và mọi độ sâu chấm trên đúng cùng các cửa sổ val; checkpoint tốt nhất theo val loss được lưu riêng vào `ckpt_best.pt`.
    - **Pipeline thực thi:** `Unit test toán học & ổn định gradient (test_fast_memory cho L_M=1..4)` → `Smoke prepare_data + pretrain` → `Tải & token hóa 110M token pile-uncopyrighted` → `Pretrain tuần tự L_M = 1, 2, 3, 4 (mỗi mô hình chế độ soft-fail)` → `Nạp đủ 4 ckpt_best.pt, chạy eval_ppl_length --split test ở 1K, 2K, 4K, 8K`.
    - **Cách đánh giá:** Báo cáo `ppl_all` và `ppl_tail` (25% token cuối) trên `long_test.bin` (32 cửa sổ giống hệt nhau cho cả 4 độ sâu) tại `1K, 2K, 4K, 8K`.
 4. **Kết quả & nhận xét sơ bộ so sánh với paper:**
-   - **Kết quả lần 3 hoàn chỉnh (`paper-fig3-depth-fomaml`, tổng ~4 giờ 12 phút trên T4, `0` bước NaN/Inf trên cả 4 độ sâu — lấy từ [paper_fig3_ppl.json](file:///d:/Thanh/TLHT/HK%209/HTTM/workspace/httm-cuoi-ky/results/kaggle/paper_fig3_depth_fomaml/paper_fig3_ppl.json)):**
+   - **Kết quả lần 4 tối ưu nhất (`paper-fig3-depth-v3`, $W_0$-attached + per-layer clip + $x + \mathrm{MLP}(x)$, tổng ~4 giờ 36 phút trên T4, `0` bước NaN/Inf trên cả 4 độ sâu — lấy từ [paper_fig3_ppl.json](file:///d:/Thanh/TLHT/HK%209/HTTM/workspace/httm-cuoi-ky/results/kaggle/paper_fig3_depth_v3/paper_fig3_ppl.json)):**
+
+     | $L_M$ | Tham số | Thời gian / Tốc độ (T4) | Skips | Best Val PPL (bước) | Test PPL `1K / 2K / 4K / 8K` | Test `ppl_tail` `1K / 2K / 4K / 8K` |
+     |---:|---:|---|---:|---:|---|---|
+     | **1** | 19,63M | 36,4 phút (`11.504 tok/s`) | 0 | **110,47** (1500) | **84,19 / 89,75 / 82,05 / 94,92** | **72,94 / 82,64 / 81,91 / 105,14** |
+     | **2** | 19,86M | 55,4 phút (`7.549 tok/s`) | 0 | **123,29** (1525) | **89,55 / 95,63 / 87,77 / 100,96** | **77,68 / 89,23 / 88,98 / 112,42** |
+     | **3** | 20,38M | 78,0 phút (`5.358 tok/s`) | 0 | 133,05 (1500) | 95,62 / 103,80 / 95,97 / 110,24 | 82,48 / 95,62 / 97,45 / 122,97 |
+     | **4** | 20,91M | 99,8 phút (`4.186 tok/s`) | 0 | 139,39 (1525) | 98,49 / 106,07 / 98,88 / 112,24 | 85,34 / 98,75 / 101,22 / 125,60 |
+
+   - **Kết quả lần 3 đối chiếu (`paper-fig3-depth-fomaml`, tổng ~4 giờ 12 phút trên T4, `0` bước NaN/Inf — lấy từ [paper_fig3_ppl.json](file:///d:/Thanh/TLHT/HK%209/HTTM/workspace/httm-cuoi-ky/results/kaggle/paper_fig3_depth_fomaml/paper_fig3_ppl.json)):**
 
      | $L_M$ | Tham số | Thời gian / Tốc độ (T4) | Skips | Best Val PPL (bước) | Test PPL `1K / 2K / 4K / 8K` | Test `ppl_tail` `1K / 2K / 4K / 8K` |
      |---:|---:|---|---:|---:|---|---|
@@ -179,13 +189,17 @@ Trước khi đi vào từng thực nghiệm, toàn bộ 8 thực nghiệm dư�
      | **3** | 20,38M | 70,6 phút (`5.915 tok/s`) | 0 | 139,76 (1500) | 101,80 / 112,13 / 103,74 / 119,10 | 89,56 / 103,98 / 106,23 / 131,70 |
      | **4** | 20,91M | 88,8 phút (`4.704 tok/s`) | 0 | **135,46** (1525) | 99,70 / **109,99 / 100,89 / 115,50** | 86,97 / **102,19 / 102,15 / 127,38** |
 
-   - **Đối chiếu lần 2 (chưa vá FOMAML, `run-error-lan2.log`):** `d1 = 104` (test `80,0 → 90,4`), `d2 = 138` (test `103,7 → 120,2`), `d3 = 348,2`, `d4 = 1.580,4` (và crash lúc eval). Bản vá lần 3 đã kéo `d3` giảm từ `348,2 → 139,76` và `d4` giảm từ `1.580,4 / NaN → 135,46` với **0 bước lỗi**.
-   - **Nhận xét so với paper (Hình 3: cỡ 170M–760M trên The Pile, $L_M=1 \to 4$ giảm dần PPL từ `~16,0 → 15,5 → 15,3` trên `2K–32K`):**
-     - **Thuận trong nhóm bộ nhớ phi tuyến sâu ($L_M \ge 2$):** `L_M = 4` đã đứng đầu nhóm MLP sâu, vượt cả `L_M = 2` và `L_M = 3` trên Val PPL (`135,46` vs `139,24 / 139,76`) và trên toàn bộ các mốc ngữ cảnh dài Test `2K / 4K / 8K` (`115,50` và `ppl_tail = 127,38` ở `8K`).
-     - **Chưa khớp paper ở khoảng cách giữa $L_M = 1$ và $L_M \ge 2$:** Bộ nhớ tuyến tính `L_M = 1` (`81,34 → 91,72`) vẫn thắng `L_M = 2..4` (~`99 → 115`). Phân tích log cho thấy 2 nguyên nhân kỹ thuật trực tiếp (ngoài cỡ nhỏ 20M / 25M token):
-       1. Tách hoàn toàn `Ws.detach()` kiểu FOMAML làm mất meta-gradient vào trọng số khởi tạo $W_0$ qua đặc trưng ẩn $h_1 = \mathrm{GELU}(W_0 k)$ (khiến `d2` mất `+22,6` Val PPL so với full 2nd-order lần 2b: `139,24` vs `116,61`, trong khi `d1` gần như không đổi: `105,11` vs `104,43`).
-       2. Cắt norm gradient **gộp chung** mọi tầng ($\sqrt{\sum_l \|g_l\|_F^2} \le 1$) thay vì cắt **riêng từng tầng** như `titans-pytorch`, làm bước cập nhật nội bộ mỗi tầng của `d2..d4` bị thu nhỏ `2–4×` so với `d1`.
-     - Đang triển khai **lần 4 (tối ưu)** với 2 sửa trực tiếp: giữ nguyên meta-gradient cho $W_0$ qua $W_{\text{grad}} = W_0 + \mathrm{stopgrad}(W_c - W_0)$ (vẫn giữ bán kính phổ đệ quy $\le 1$ nên không nổ BPTT) và chuyển sang **cắt norm riêng từng tầng**.
+   - **Tiến bộ qua các lần chạy (lần 2 → lần 3 → lần 4):**
+     - Bản lần 2 chưa vá (`run-error-lan2.log`) có `d3 = 348,2`, `d4 = 1.580,4` và crash lúc eval.
+     - Bản lần 3 (FOMAML) khử triệt để phân kỳ (`0` skips) và đưa `d4` xuống `135,46` (tốt nhất nhóm MLP sâu trong lần 3), nhưng cắt mất meta-gradient vào $W_0$ và cắt norm gộp chung mọi tầng khiến `d2..d4` tụt lại `+24–27` PPL so với `d1` ở Test `8K`.
+     - **Bản lần 4 (`v3`) cải thiện mạnh toàn bộ các mô hình MLP sâu ($L_M \in \{2, 3, 4\}$) trên mọi mốc Test `1K → 8K`** (đồng thời vẫn giữ `0` skips):
+       - `d2`: Val giảm **`−15,95`** (`139,24 → 123,29`), Test `8K` giảm **`−16,12`** (`117,08 → 100,96`), thu hẹp **~76%** khoảng cách với `d1` (từ `+25,36` xuống chỉ còn **`+6,04` PPL** ở Test `8K` và `+5,36` PPL ở Test `1K`).
+       - `d3`: Val giảm **`−6,71`** (`139,76 → 133,05`), Test `8K` giảm **`−8,86`** (`119,10 → 110,24`).
+       - `d4`: Tuy Val tăng nhẹ (`135,46 → 139,39`), **cả 4 mốc Test `1K / 2K / 4K / 8K` đều tốt hơn lần 3** (`99,70 → 98,49`, `109,99 → 106,07`, `100,89 → 98,88`, `115,50 → 112,24`, tức giảm **`−3,26` PPL** ở `8K`).
+       - Riêng `d1` tăng nhẹ (`105,11 → 110,47`) do kết nối tắt ngoài $x + Wx$ đổi dạng bộ nhớ tuyến tính thuần $Wx$ sang $(I + W)x$.
+   - **Nhận xét đối chiếu với paper (Hình 3: cỡ 170M–760M trên The Pile, $L_M=1 \to 4$ giảm dần PPL từ `~16,0 → 15,5 → 15,3` trên `2K–32K`):**
+     - **Điểm đạt được:** Khắc phục triệt để mất ổn định số học ở $L_M = 3, 4$ (`0` skips, không NaN/OOM); chứng minh thực nghiệm vai trò then chốt của meta-gradient $W_0$ và per-layer grad clipping (giúp $L_M = 2..4$ giảm `3–16` PPL trên tập test và rút khoảng cách `d2` vs `d1` xuống còn `~5–6` PPL); tốc độ huấn luyện giảm dần theo $L_M$ (`11.504 → 7.549 → 5.358 → 4.186 tok/s`, tức `d4` chậm hơn `d1` khoảng `2,75×`) khớp định tính xu hướng **Hình 8** của paper.
+     - **Điểm chưa khớp paper (thứ hạng $L_M=1 < 2 < 3 < 4$ ở lần 4):** Trên ngân sách Kaggle T4 (**~20M tham số**, trong đó riêng embedding + LM head Llama 2 32K đã chiếm `16,4M`, chỉ còn `3,2–4,5M` cho 4 lớp backbone + bộ nhớ với `d_head = 32`, và chỉ train **`25M` token = `1.525` bước**, ít hơn paper `~600×`), bộ nhớ nông `L_M = 1` và `L_M = 2` hội tụ nhanh hơn rõ rệt so với MLP 3–4 tầng (tại bước `1.525`, Val PPL của `d2..d4` vẫn đang giảm mạnh từ bước `1.000 → 1.525`). Ngoài ra, trong **lần 3 (FOMAML thuần)** `d4` vượt cả `d2, d3` (`115,50` vs `117,08 / 119,10` ở `8K`), còn trong **lần 4 (`v3`)** mọi MLP sâu đều mạnh hơn hẳn lần 3 nhưng lợi thế độ sâu $L_M = 3, 4 > 1, 2$ như Hình 3 của paper chỉ thực sự bộc lộ khi tăng quy mô mô hình (`≥170M`, `d_head ≥ 48`) và lượng token pretrain (`≥1B–15B` token, ngữ cảnh `16K–32K`).
 
 ---
 

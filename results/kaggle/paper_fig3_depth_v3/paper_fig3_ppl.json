@@ -1,0 +1,134 @@
+{
+ "paper_ref": "Hình 3/7, Bảng 1/6 (bản PDF NeurIPS)",
+ "lens": [
+  1024,
+  2048,
+  4096,
+  8192
+ ],
+ "n_windows": 32,
+ "split": "test",
+ "amp": "none",
+ "clip_calls": {
+  "soft": 0,
+  "hard": 0
+ },
+ "results": {
+  "lmm_d1": {
+   "ckpt": "/kaggle/working/run_lmm_d1/ckpt_best.pt",
+   "model": "lmm",
+   "mem_depth": 1,
+   "step": 1500,
+   "done": false,
+   "by_len": {
+    "1024": {
+     "ppl_all": 84.18524244908807,
+     "ppl_tail": 72.94197546902164,
+     "source": "long_docs"
+    },
+    "2048": {
+     "ppl_all": 89.75163390061967,
+     "ppl_tail": 82.63564365567967,
+     "source": "long_docs"
+    },
+    "4096": {
+     "ppl_all": 82.05022714326734,
+     "ppl_tail": 81.90704859468,
+     "source": "long_docs"
+    },
+    "8192": {
+     "ppl_all": 94.9155072699547,
+     "ppl_tail": 105.13791459733146,
+     "source": "long_docs"
+    }
+   }
+  },
+  "lmm_d2": {
+   "ckpt": "/kaggle/working/run_lmm_d2/ckpt_best.pt",
+   "model": "lmm",
+   "mem_depth": 2,
+   "step": 1525,
+   "done": false,
+   "by_len": {
+    "1024": {
+     "ppl_all": 89.55432194965513,
+     "ppl_tail": 77.68013957834762,
+     "source": "long_docs"
+    },
+    "2048": {
+     "ppl_all": 95.62523270082848,
+     "ppl_tail": 89.22577270328186,
+     "source": "long_docs"
+    },
+    "4096": {
+     "ppl_all": 87.76549110710852,
+     "ppl_tail": 88.98403436590058,
+     "source": "long_docs"
+    },
+    "8192": {
+     "ppl_all": 100.96324346983161,
+     "ppl_tail": 112.41795864209283,
+     "source": "long_docs"
+    }
+   }
+  },
+  "lmm_d3": {
+   "ckpt": "/kaggle/working/run_lmm_d3/ckpt_best.pt",
+   "model": "lmm",
+   "mem_depth": 3,
+   "step": 1500,
+   "done": false,
+   "by_len": {
+    "1024": {
+     "ppl_all": 95.62427515467422,
+     "ppl_tail": 82.4769203840382,
+     "source": "long_docs"
+    },
+    "2048": {
+     "ppl_all": 103.8034748811943,
+     "ppl_tail": 95.61682030183302,
+     "source": "long_docs"
+    },
+    "4096": {
+     "ppl_all": 95.9690286588453,
+     "ppl_tail": 97.44987984287815,
+     "source": "long_docs"
+    },
+    "8192": {
+     "ppl_all": 110.24148264227064,
+     "ppl_tail": 122.9663802734292,
+     "source": "long_docs"
+    }
+   }
+  },
+  "lmm_d4": {
+   "ckpt": "/kaggle/working/run_lmm_d4/ckpt_best.pt",
+   "model": "lmm",
+   "mem_depth": 4,
+   "step": 1525,
+   "done": false,
+   "by_len": {
+    "1024": {
+     "ppl_all": 98.48843375060929,
+     "ppl_tail": 85.3448083219097,
+     "source": "long_docs"
+    },
+    "2048": {
+     "ppl_all": 106.07432058647794,
+     "ppl_tail": 98.74518551511927,
+     "source": "long_docs"
+    },
+    "4096": {
+     "ppl_all": 98.8819100665852,
+     "ppl_tail": 101.22278456419482,
+     "source": "long_docs"
+    },
+    "8192": {
+     "ppl_all": 112.23635752470685,
+     "ppl_tail": 125.6000713746913,
+     "source": "long_docs"
+    }
+   }
+  }
+ }
+}
