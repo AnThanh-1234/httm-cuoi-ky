@@ -22,7 +22,6 @@ Paper (Bảng 10):
 |---|---:|---:|---:|---:|---:|
 | Transformer | 49,4 | 100,0 | 48,2 | 95,9 | 83,8 |
 | Titans (LMM) | 49,6 | 100,0 | 49,7 | 99,4 | 83,5 |
-| Gated DeltaNet | 44,8 | 100,0 | 32,5 | 96,2 | 81,7 |
 
 ## TN2. Bảng 4: ablation trên mô hình ngôn ngữ (Kaggle T4)
 
