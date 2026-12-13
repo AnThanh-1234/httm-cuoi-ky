@@ -4,3 +4,4 @@ __pycache__/
 models/*.pt
 frontend/node_modules/
 backend/static/
+*.tsbuildinfo

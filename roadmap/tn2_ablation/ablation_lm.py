@@ -27,7 +27,6 @@ from roadmap.tn1_pretrain.pretrain import Windows, lm_loss
 from roadmap.common.env import DEVICE, default_out, dump_json
 from roadmap.common.models import LMCfg, MemCfg, build_model, count_params, variant_cfg
 from roadmap.common.stats import paired_diff
-from roadmap.common.titans_patch import CALLS
 from roadmap.common.train_utils import MicroStepper, cosine_lambda
 
 ALL_VARIANTS = [
@@ -125,20 +124,18 @@ def check_causality(model, vocab: int, seq_len: int = 48):
 
 
 def merge_files(paths: list[str], out: Path):
-    raw, info, calls, cfg0, eval_lens = {}, {}, {"soft": 0, "hard": 0}, None, None
+    raw, info, cfg0, eval_lens = {}, {}, None, None
     for p in paths:
         d = json.load(open(p, encoding="utf-8"))
         cfg0 = cfg0 or d.get("config")
         eval_lens = eval_lens or d["config"]["eval_lens"]
-        for k, v in d.get("clip_calls", {}).items():
-            calls[k] = calls.get(k, 0) + v
         for name, seeds in d["raw"].items():
             raw.setdefault(name, {}).update(seeds)
         for name, seeds in d["train_info"].items():
             info.setdefault(name, {}).update(seeds)
     summary = summarize(raw, info, eval_lens)
     dump_json(dict(paper_ref="Bảng 4 Cột 1 — Language Modeling PPL ↓ (bản PDF NeurIPS)",
-                   config=cfg0, merged_from=paths, clip_calls=calls,
+                   config=cfg0, merged_from=paths,
                    summary=summary, raw=raw, train_info=info), out)
     print(f"Đã gộp {len(paths)} file → {out} ({len(summary)} biến thể)")
     return summary, eval_lens
@@ -156,7 +153,7 @@ def main():
     ap.add_argument("--n_persist", type=int, default=16)
     ap.add_argument("--n_longterm", type=int, default=16)
     ap.add_argument("--mem_batch", type=int, default=16)
-    ap.add_argument("--mem_impl", choices=["lib", "fast"], default="lib")
+    ap.add_argument("--mem_impl", choices=["fast"], default="fast")
     ap.add_argument("--conv_mode", choices=["pre", "qkv"], default="qkv")
     ap.add_argument("--mem_grad_clip", type=float, default=0.0,
                     help="chặn norm grad của trạng thái bộ nhớ ở mỗi chunk (clip theo thời gian; 0: tắt); chống grad inf với bộ nhớ sâu")
@@ -288,7 +285,7 @@ def main():
             # Ghi kết quả sau mỗi (biến thể, seed) để không mất tiến độ nếu phiên dừng sớm
             summary = summarize(raw, info, a.eval_lens)
             dump_json(dict(paper_ref="Bảng 4 Cột 1 — Language Modeling PPL ↓ (bản PDF NeurIPS)",
-                           config=vars(a), clip_calls=dict(CALLS), summary=summary, raw=raw, train_info=info), out)
+                           config=vars(a), summary=summary, raw=raw, train_info=info), out)
 
     print(f"\n{'biến thể':16s}" + "".join(f"{'PPL@' + str(L):>12s}" for L in a.eval_lens) + f"  so với {BASE}@{a.eval_lens[0]}")
     for r in summarize(raw, info, a.eval_lens):

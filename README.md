@@ -57,7 +57,7 @@ Cần Python 3.10+. GPU không bắt buộc cho test và vẽ đồ thị.
 
 ```bash
 git clone https://github.com/AnThanh-1234/httm-cuoi-ky.git && cd httm-cuoi-ky
-pip install torch numpy matplotlib pytest titans-pytorch==0.6.0 datasets tokenizers
+pip install torch numpy matplotlib pytest datasets tokenizers
 pytest roadmap/tests                       # kiểm tra code (test cần GPU tự bỏ qua)
 python -m roadmap.ve_ket_qua               # vẽ lại results/charts/*.png và results/KET_QUA.md từ results/tn*/
 ```

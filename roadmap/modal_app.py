@@ -27,20 +27,17 @@ Hoặc từng bước:
   modal run --detach roadmap/modal_app.py --stage train --budget-usd 20
   modal run --detach roadmap/modal_app.py --stage train --steps 100   # hoặc đặt số bước trực tiếp, không cần ngân sách
   modal run --detach roadmap/modal_app.py --stage eval
-  modal volume get titans-paper results result/paper_repro            # tải kết quả về máy
+  modal volume get titans-paper results <thư mục>                    # tải kết quả về máy (chép JSON vào results/tn1_pretrain/)
 
 Cấu hình nhỏ (33–40M tham số, 458 bước ~30M token mỗi mô hình):
   modal run --detach roadmap/modal_app.py --stage probe --preset small
   modal run --detach roadmap/modal_app.py --stage train --preset small --steps 458
   Train tự chuẩn bị tập FineWeb-Edu 30M token. Dùng --preset small khi chạy eval.
 
-Cấu hình tiny (9,38–10,30M tham số, tập train 100M token):
-  modal run --detach roadmap/modal_app.py --stage probe --preset tiny
-  modal run --detach roadmap/modal_app.py --stage train --preset tiny --tokens 100000000
-Đối chứng bổ sung (chỉ chạy khi chọn tên, không thêm vào danh sách train mặc định):
-  modal run --detach roadmap/modal_app.py --stage probe --preset tiny --models mamba2,deltanet,gated_deltanet
-  modal run --detach roadmap/modal_app.py --stage train --preset tiny --steps 3050 --models mamba2
-  modal run --detach roadmap/modal_app.py --stage table1 --preset tiny --models mamba2
+Cấu hình tiny (khoảng 10M tham số, tập train 100M token), đúng lần chạy của TN1 (Transformer++ và Titans MAG, 3.050 bước):
+  modal run --detach roadmap/modal_app.py --stage probe --preset tiny --models transformer,mag
+  modal run --detach roadmap/modal_app.py --stage train --preset tiny --steps 3050 --models transformer,mag
+  modal run --detach roadmap/modal_app.py --stage eval  --preset tiny --models transformer,mag
 """
 from __future__ import annotations
 
@@ -77,8 +74,8 @@ BATCH_TOKENS = 524_288        # paper E.1: batch 0,5M token (= 128 chuỗi 4K)
 PAPER_LR = 3e-3               # paper Bảng 5: lr đỉnh của cỡ 170M
 DEFAULT_PRESET = "paper"
 WINDOW = {"mac_lm": 512}   # MAC: segment 512; SWA của MAL/MAG: 2048 (paper E.1)
-PERSIST = dict.fromkeys(("transformer", "swa", "mamba2", "deltanet", "gated_deltanet"), 0)
-DEFAULT_MODELS = ["transformer", "lmm", "mac_lm", "mag", "mal"]
+PERSIST = dict.fromkeys(("transformer", "swa"), 0)
+DEFAULT_MODELS = ["transformer", "mag"]   # TN1: Transformer++ và Titans (MAG)
 
 
 @dataclass(frozen=True)
@@ -111,9 +108,8 @@ vol = modal.Volume.from_name(APP, create_if_missing=True)
 # datasets < 4: datasets 4 bỏ hẳn dataset script, mà vài tác vụ lm-eval của Bảng 1 (piqa, siqa…) vẫn tải bằng script
 image = (
     modal.Image.debian_slim(python_version="3.11")
-    .pip_install("torch>=2.9,<2.10", "numpy<2.3", "titans-pytorch==0.6.0", "datasets>=3.0,<4.0", "tokenizers>=0.20",
+    .pip_install("torch>=2.9,<2.10", "numpy<2.3", "datasets>=3.0,<4.0", "tokenizers>=0.20",
                  "lm_eval==0.4.13", "huggingface_hub", "einops")
-    .pip_install("fla-core==0.6.1")
     .env({"TITANS_GPU": GPU, "PYTHONIOENCODING": "utf-8", "HF_HUB_ENABLE_HF_TRANSFER": "0", "TOKENIZERS_PARALLELISM": "true"})
     .add_local_dir(ROOT / "roadmap", "/root/roadmap",
                    ignore=["**/out/**", "**/__pycache__/**", "kaggle/*.ipynb", "report_charts/**"])
@@ -488,8 +484,6 @@ def main(stage: str = "all", models: str = "", budget_usd: float | None = None,
     elif stage == "prep":
         job, args = prep, ()
     elif stage in ("probe", "bench"):
-        if stage == "probe" and not models:
-            ms.append("ttt_lmm")
         job, args = probe, (ms,)
     elif stage in ("train", "eval", "table1"):
         job, args = run_model_stage, (stage, ms, budget_usd, tokens, lr)

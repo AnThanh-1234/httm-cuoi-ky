@@ -56,7 +56,7 @@ Notebook dùng tài khoản và dataset của người chạy. Các tệp QA, t�
 
 ## Notebook S-NIAH v3 (Bước A, Bước B)
 
-Mã nguồn notebook nằm ở `notebooks/src/`; `python notebooks/build.py` dựng `.ipynb` và chép vào thư mục kernel Kaggle.
+Mã nguồn các notebook này không còn trên nhánh main (main chỉ giữ code của 3 thí nghiệm); bản đầy đủ nằm ở thư mục [`notebooks/`](https://github.com/AnThanh-1234/httm-cuoi-ky/tree/backup/main-truoc-gon-3tn/notebooks) của nhánh `backup/main-truoc-gon-3tn`: `notebooks/src/` là mã nguồn, `python notebooks/build.py` dựng `.ipynb` và chép vào thư mục kernel Kaggle.
 
 1. **Bước A** · `titans_sniah_mechanism`: memory Titans đứng riêng (không Qwen) trên S-NIAH-PK/N/W và MK-NIAH ở 1K–16K token, có ablation như bảng 4 của paper (memory tuyến tính, bỏ momentum, bỏ weight decay, TTT-Linear, chỉ SWA). Output: `sniah_results.json`, `mech_trace.json`.
 2. **Bước B** · `titans_qwen_sniah_v3` và `ttt_qwen_sniah_v3`: adapter v3 trên Qwen đóng băng, train trên mọi khoảng cách 0–7 segment, đánh giá S-NIAH tiếng Việt bằng top-1 và exact match. Output: `titans_v3.pt` / `ttt_linear_v3.pt` và `eval_{kind}_v3.json`.

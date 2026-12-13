@@ -1,15 +1,8 @@
 """TN1 (Bảng 1): pretrain mô hình ngôn ngữ nhỏ, chạy trên Modal qua roadmap/modal_app.py; TN2 dùng lại phần dữ liệu và đánh giá.
 
-Nhóm A (Bảng 1), khoảng 25M tham số với từ vựng 16K (d 384, 6 lớp):
-  --model mal | mac | mag | ttt_mal | swa | transformer
-  --model mamba2 | deltanet | gated_deltanet (GPU dùng fla-core và --amp bf16)
-Nhóm B (Hình 3), chỉ có bộ nhớ, độ sâu 1–4 (paper so với Mamba; ở đây dùng TTT-Linear vì mamba-ssm khó cài trên Kaggle):
-  --model lmm_d1 | lmm_d2 | lmm_d3 | lmm_d4 | ttt_lmm
-
-Thiết lập thu nhỏ theo paper (Phụ lục E.1): chunk 16, cập nhật bộ nhớ mỗi 16 token, cửa sổ SWA 512 (paper 2048), segment MAC
-256 (paper 512), persistent memory 32 (paper 128), ngữ cảnh train 2K (paper 4K), AdamW + cosine, weight decay 0,1.
-
-Kaggle giới hạn 12 giờ mỗi phiên: --max_minutes dừng và lưu checkpoint; chạy lại với --resume để tiếp tục.
+--model: tên biến thể (roadmap/common/models.py, variant_cfg), TN1 dùng transformer (Transformer++) và mag (Titans MAG).
+Cấu hình mô hình, dữ liệu và số bước của TN1 do roadmap/modal_app.py truyền vào (preset tiny). AdamW + cosine, weight decay
+0,1; checkpoint tốt nhất chọn theo val (ckpt_best.pt). --max_minutes dừng và lưu checkpoint; chạy lại với --resume để tiếp tục.
 
 Chạy:
   python -m roadmap.tn1_pretrain.pretrain --data data/wiki_vi --model mal --tokens 200000000
@@ -29,9 +22,8 @@ import torch
 import torch.nn.functional as F
 
 from roadmap.common.env import DEVICE, default_out, dump_json
-from roadmap.common.models import LMCfg, MemCfg, adamw_params, build_model, count_params, set_memory_saving, variant_cfg
+from roadmap.common.models import LMCfg, MemCfg, build_model, count_params, set_memory_saving, variant_cfg
 from roadmap.common.models import lm_loss as model_lm_loss
-from roadmap.common.titans_patch import CALLS
 from roadmap.common.train_utils import MicroStepper, cosine_lambda
 
 
@@ -87,7 +79,7 @@ def get_args():
     ap.add_argument("--conv", action=argparse.BooleanOptionalAction, default=True, help="--no-conv để tắt")
     ap.add_argument("--conv_mode", choices=["pre", "qkv"], default="pre", help="vị trí Conv1D: pre (cũ) hoặc qkv (sau chiếu q,k,v như paper)")
     ap.add_argument("--seq_len", type=int, default=2048)
-    ap.add_argument("--mem_impl", choices=["lib", "fast"], default="lib", help="fast: bộ nhớ Titans song song theo chunk")
+    ap.add_argument("--mem_impl", choices=["fast"], default="fast", help="fast: bộ nhớ Titans song song theo chunk")
     ap.add_argument("--mem_depth", type=int, default=2, help="L_M của bộ nhớ (paper: 2)")
     ap.add_argument("--mem_token_read", action=argparse.BooleanOptionalAction, default=True,
                     help="bộ nhớ fast: token đọc bằng M_t cộng dồn trong chunk (paper mục 3.2; mặc định). "
@@ -138,7 +130,7 @@ def main():
     model = set_memory_saving(build_model(cfg).to(DEVICE), a.mem_saving)
     steps = max(1, a.tokens // a.batch_tokens)
     B = max(1, a.batch_tokens // a.seq_len)
-    opt = torch.optim.AdamW(adamw_params(model), lr=a.lr, weight_decay=a.wd, betas=(0.9, 0.95))
+    opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=a.wd, betas=(0.9, 0.95))
     sched = torch.optim.lr_scheduler.LambdaLR(opt, cosine_lambda(int(a.warmup_frac * steps), steps, min_ratio=0.1))
     scaler = torch.amp.GradScaler("cuda") if a.amp == "fp16" and DEVICE == "cuda" else None
     stepper = MicroStepper(model, opt, sched, scaler=scaler, max_micro=256)
@@ -187,7 +179,7 @@ def main():
                         args=vars(a), n_micro=stepper.n_micro, done=done), out / "ckpt.pt")
         dump_json(dict(paper_ref="Bảng 1/6, Hình 3, Hình 8 (bản PDF NeurIPS)", model=a.model, cfg=cfg.to_dict(),
                        args=vars(a), params=count_params(model), step=step, steps=steps, done=done,
-                       clip_calls=dict(CALLS), log=log), out / "log.json")
+                       log=log), out / "log.json")
 
     def eval_and_select(at):
         best_path = out / "ckpt_best.pt"

@@ -24,7 +24,6 @@ import torch.nn.functional as F
 
 from roadmap.common.env import DEVICE, default_out, dump_json
 from roadmap.common.models import LMCfg, build_model
-from roadmap.common.titans_patch import CALLS
 
 
 def load_model(path):
@@ -139,7 +138,7 @@ def main():
     res = dict(zip(names, rows))
     out = a.out or default_out("tn1_pretrain") / ("ppl_length_smoke.json" if a.smoke else "ppl_length.json")
     dump_json(dict(paper_ref="Hình 3/7, Bảng 1/6 (bản PDF NeurIPS)", lens=a.lens, n_windows=a.n_windows, split=a.split, amp=a.amp,
-                   clip_calls=dict(CALLS), results=res), out)
+                   results=res), out)
 
 
 if __name__ == "__main__":

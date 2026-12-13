@@ -2,7 +2,6 @@
 
 - ttt_core.py lấy từ web/reference (không sửa file đó, theo web/AGENTS.md). Trên Kaggle, chép ttt_core.py vào cạnh thư mục
   roadmap/ hoặc đặt biến ROADMAP_TTT_DIR.
-- Import module này sẽ áp bản vá cắt norm cứng (titans_patch) trước khi tạo bất kỳ NeuralMemory nào.
 """
 from __future__ import annotations
 
@@ -29,8 +28,6 @@ except Exception:  # noqa: BLE001
     pass
 
 import torch  # noqa: E402
-
-from roadmap.common import titans_patch  # noqa: E402,F401  (áp bản vá ngay khi import)
 
 ON_KAGGLE = os.path.exists("/kaggle")
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"

@@ -18,13 +18,39 @@ import time
 
 import numpy as np
 import torch
+import torch.nn as nn
 import torch.nn.functional as F
 
 from roadmap.tn3_mad.madlab_suite import CONFIGS, LRS, WDS, MadlabTask, levels
-from roadmap.tn3_mad.run_mad import CompressionDecoder, WithHidden
 from roadmap.common.env import DEVICE, default_out, dump_json
 from roadmap.common.models import LMCfg, MemCfg, build_model, count_params, variant_cfg
 from roadmap.common.train_utils import cosine_lambda
+
+
+class WithHidden(nn.Module):
+    """Lấy trạng thái ẩn cuối (sau RMSNorm cuối) bằng hook, dùng cho tác vụ nén."""
+
+    def __init__(self, model):
+        super().__init__()
+        self.model = model
+        self._h = None
+        model.norm.register_forward_hook(lambda m, i, o: setattr(self, "_h", o))
+
+    def forward(self, ids):
+        logits = self.model(ids)
+        return logits, self._h
+
+
+class CompressionDecoder(nn.Module):
+    """MLP giải mã: (trạng thái ẩn tại COMPRESS, vị trí i) → token thứ i."""
+
+    def __init__(self, d, length, vocab):
+        super().__init__()
+        self.pos = nn.Embedding(length, d)
+        self.mlp = nn.Sequential(nn.Linear(d, 4 * d), nn.GELU(), nn.Linear(4 * d, vocab))
+
+    def forward(self, h):  # h: (B, d)
+        return self.mlp(h[:, None] + self.pos.weight[None])
 
 
 def task_chunk(a, seq_len):
@@ -119,7 +145,7 @@ def main():
     ap.add_argument("--n_persist", type=int, default=16)
     ap.add_argument("--chunk", type=int, default=16)
     ap.add_argument("--short_chunk", type=int, default=4, help="chunk cho chuỗi ≤ 4×chunk (compression: 32 token)")
-    ap.add_argument("--mem_impl", choices=["lib", "fast"], default="fast")
+    ap.add_argument("--mem_impl", choices=["fast"], default="fast")
     ap.add_argument("--mem_token_read", action=argparse.BooleanOptionalAction, default=True,
                     help="bộ nhớ fast: token đọc bằng M_t cộng dồn trong chunk (paper mục 3.2; mặc định). "
                          "--no-mem_token_read: đọc bằng trọng số đầu chunk như titans-pytorch (kết quả trước 13/12)")

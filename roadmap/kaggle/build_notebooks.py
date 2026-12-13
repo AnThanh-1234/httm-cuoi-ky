@@ -41,7 +41,6 @@ COMMON_FILES = [
     "roadmap/__init__.py",
     "roadmap/common/__init__.py",
     "roadmap/common/env.py",
-    "roadmap/common/titans_patch.py",
     "roadmap/common/stats.py",
     "roadmap/common/layers.py",
     "roadmap/common/fast_memory.py",
@@ -52,9 +51,7 @@ COMMON_FILES = [
 ]
 
 GENERIC_INSTALL = """
-import subprocess, sys
-subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "titans-pytorch==0.6.0"])
-import torch, titans_pytorch
+import torch
 print("torch", torch.__version__, "| GPU:", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "KHÔNG CÓ GPU")
 """
 
@@ -77,23 +74,10 @@ def run(*args, check=True):
     return p.returncode
 """
 
-GENERIC_CHECK = """
-import glob, json, os
-for f in sorted(glob.glob("/kaggle/working/**/*.json", recursive=True)):
-    if "/code/" in f or not os.path.isfile(f):
-        continue
-    R = json.load(open(f, encoding="utf-8"))
-    if not isinstance(R, dict) or not ({"clip_calls", "titans_clip_calls"} & set(R)):
-        continue
-    cc = R.get("clip_calls") or R.get("titans_clip_calls")
-    print(f, "| clip_calls:", cc, "| hợp lệ:" , bool(cc) and cc.get("soft", 0) == 0 and cc.get("hard", 0) > 0)
-"""
-
-
 def build_generic(name, intro, files, runs, pre=None):
     """runs: danh sách (tiêu đề, [module, *args]). Bản --smoke nên đứng đầu để bắt lỗi trước khi tốn giờ GPU.
     pre: (tiêu đề, code) chạy trước các lệnh, ví dụ tìm thư mục dataset Kaggle."""
-    cells = [md(intro), md("## 1. Cài thư viện"), code(GENERIC_INSTALL),
+    cells = [md(intro), md("## 1. Kiểm tra môi trường"), code(GENERIC_INSTALL),
              md("## 2. Ghi code từ repo ra `/kaggle/working/code`")]
     cells += writefile_cells(COMMON_FILES + files)
     cells += [md("## 3. Chạy"), code(GENERIC_RUNNER)]
@@ -106,7 +90,6 @@ def build_generic(name, intro, files, runs, pre=None):
         soft = ", check=False" if opt and opt[0] == "soft" else ""
         cells += [md(f"### {title}"),
                   code("run(" + ", ".join(json.dumps(x, ensure_ascii=False) for x in argv) + soft + ")")]
-    cells += [md("## 4. Kiểm tra bản vá cắt norm cứng trong mọi file kết quả"), code(GENERIC_CHECK)]
     for i, c in enumerate(cells):
         c["id"] = f"c{i:02d}"
     nb = {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
@@ -179,7 +162,7 @@ os.environ["MADLAB_DIR"] = "/kaggle/working/mad-lab"
 
 
 def build_paper_t10():
-    files = ["roadmap/tn3_mad/mad_tasks.py", "roadmap/tn3_mad/run_mad.py", "roadmap/tn3_mad/madlab_suite.py",
+    files = ["roadmap/tn3_mad/madlab_suite.py",
              "roadmap/tn3_mad/run_madlab.py"]
     for m, hours in [("transformer", "2–3 giờ"), ("swa", "2–3 giờ")]:
         runs = [("Chạy thử (bắt lỗi trước)", ["roadmap.tn3_mad.run_madlab", "--smoke"]),
@@ -192,7 +175,7 @@ def build_paper_t10():
 PAPER_T10_200_INTRO = """
 # Bảng 10 (MAD) chạy lại 200 epoch như mad-lab, mô hình `{model}`, tác vụ: {tasks}
 
-Lần 50 epoch cho LMM chỉ 9,7% ở Memorization; chẩn đoán (paper_mem_probe) cho thấy 200 epoch (đúng mad-lab) → 100%. Bản này
+Lần 50 epoch cho LMM chỉ 9,7% ở Memorization; chẩn đoán riêng cho thấy 200 epoch (đúng mad-lab) → 100%. Bản này
 chạy 200 epoch, lr 1e-3 (lr thắng ở mọi tác vụ của lần 50 epoch), quét wd 0 / 0,1; chọn epoch và wd theo val, báo cáo test.
 Chia nhiều kernel theo tác vụ để vừa giới hạn 12 giờ của Kaggle.
 
@@ -206,7 +189,7 @@ T10_200_PARTS = {  # tên job: (mô hình, tác vụ, giờ)
 
 
 def build_paper_t10_200():
-    files = ["roadmap/tn3_mad/mad_tasks.py", "roadmap/tn3_mad/run_mad.py", "roadmap/tn3_mad/madlab_suite.py",
+    files = ["roadmap/tn3_mad/madlab_suite.py",
              "roadmap/tn3_mad/run_madlab.py"]
     for name, (m, tasks, hours) in T10_200_PARTS.items():
         runs = [("Chạy thử (bắt lỗi trước)", ["roadmap.tn3_mad.run_madlab", "--smoke"]),
@@ -239,7 +222,7 @@ PAPER_FUZZY_LR_INTRO = """
 # Bảng 10 — Fuzzy ICR, LMM đọc theo token: quét thêm lr {lr} (giao thức mad-lab: lr 1e-4 / 5e-4 / 1e-3)
 
 Lần chạy lr 1e-3 (200 epoch): wd 0 → 59,6%, wd 0,1 → 83,8% (val), đều đạt đỉnh ở epoch 40 rồi tụt — LMM nhạy với
-regularization và có thể cần lr nhỏ hơn. Bản này chạy lr {lr} × wd 0 / 0,1, 200 epoch; STATUS.md chọn cấu hình theo val trên
+regularization và có thể cần lr nhỏ hơn. Bản này chạy lr {lr} × wd 0 / 0,1, 200 epoch; roadmap/ve_ket_qua.py chọn cấu hình theo val trên
 toàn bộ lưới lr × wd.
 
 **Cài đặt:** GPU T4, bật Internet. Ước tính khoảng 3 giờ.
@@ -247,7 +230,7 @@ toàn bộ lưới lr × wd.
 
 
 def build_paper_fuzzy_lr():
-    files = ["roadmap/tn3_mad/mad_tasks.py", "roadmap/tn3_mad/run_mad.py", "roadmap/tn3_mad/madlab_suite.py",
+    files = ["roadmap/tn3_mad/madlab_suite.py",
              "roadmap/tn3_mad/run_madlab.py"]
     for tag, lr in (("1e4", "1e-4"), ("5e4", "5e-4")):
         name = f"paper_table10_fuzzy_lr{tag}"
@@ -260,7 +243,7 @@ def build_paper_fuzzy_lr():
 
 
 def build_paper_t10_tr():
-    files = ["roadmap/tn3_mad/mad_tasks.py", "roadmap/tn3_mad/run_mad.py", "roadmap/tn3_mad/madlab_suite.py",
+    files = ["roadmap/tn3_mad/madlab_suite.py",
              "roadmap/tn3_mad/run_madlab.py"]
     for name, (m, tasks, ep, hours) in T10_TR_PARTS.items():
         runs = [("Chạy thử (bắt lỗi trước)", ["roadmap.tn3_mad.run_madlab", "--smoke", "--mem_token_read"]),
