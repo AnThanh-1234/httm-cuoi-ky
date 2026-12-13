@@ -49,7 +49,7 @@ python -m roadmap.ve_ket_qua               # vẽ lại đồ thị và results/
 python roadmap/kaggle/build_notebooks.py   # tạo lại notebook TN1, TN3 rồi tải lên Kaggle (GPU T4, bật Internet)
 ```
 
-TN5 chạy trên Modal (cần `pip install modal` rồi `modal setup`), preset `tiny`; chi tiết ở đầu file `roadmap/modal_app.py`:
+TN3 chạy trên Modal (cần `pip install modal` rồi `modal setup`), preset `tiny`; chi tiết ở đầu file `roadmap/modal_app.py`:
 
 ```bash
 modal run --detach roadmap/modal_app.py --stage probe --preset tiny --models transformer,lmm,mag,mamba2,deltanet,gated_deltanet
@@ -57,7 +57,6 @@ modal run --detach roadmap/modal_app.py --stage train --preset tiny --tokens 100
 modal run --detach roadmap/modal_app.py --stage eval  --preset tiny --models transformer,lmm,mag,mamba2,deltanet,gated_deltanet
 ```
 
-TN3 cần dataset Kaggle `titans-b4-wiki-vi-en`, tạo bằng
+TN2 cần dataset Kaggle `titans-b4-wiki-vi-en`, tạo bằng
 `python -m roadmap.b4_pretrain.prepare_data --source wiki_vi --mix_en_frac 0.2 --out data/wiki_vi_en`.
 
-Bản đầy đủ trước khi rút gọn còn ở nhánh `backup/main-truoc-gon-3tn`, gồm các thí nghiệm khác, báo cáo và tài liệu.
