@@ -1,14 +1,14 @@
-"""Tái hiện Bảng 1, Bảng 2, Hình 8, Hình 10 của paper Titans trên Modal (GPU H100, hoặc A100 qua TITANS_GPU), trong ngân sách nhỏ (mặc định 30 USD).
+"""TN3: tái hiện Bảng 1 của paper Titans trên Modal (GPU H100, hoặc A100 qua TITANS_GPU), trong ngân sách nhỏ (mặc định 30 USD).
 
 Khớp paper (mục 4.1, Phụ lục E.1, Bảng 5 dòng 170M):
 - Dữ liệu FineWeb-Edu (sample-10BT), tokenizer Llama 2 32K, độ dài train 4K.
 - Cỡ 170M: 12 khối, d_model 768, 16 head. Persistent memory 128 token, chunk 16, SWA window 2048, segment MAC 512.
 - AdamW, weight decay 0,1, cosine, warmup. bf16.
-- Đánh giá: lm-evaluation-harness (Wiki, LMB, PIQA, Hella, Wino, ARC-e/c, SIQA, BoolQ), RULER S-NIAH 2K–16K zero-shot.
+- Đánh giá: PPL test FineWeb-Edu theo độ dài 1K–16K và lm-evaluation-harness (Wiki, LMB, PIQA, Hella, Wino, ARC-e/c, SIQA,
+  BoolQ).
 Chia dữ liệu: FineWeb-Edu tách theo hash thành train / val / test (0,2% / 0,2%). Train để học; val để chọn checkpoint
 (pretrain.py lưu ckpt_best.pt theo val loss); mọi con số báo cáo lấy trên test: PPL FineWeb trên test.bin, các tác vụ lm-eval
-trên split đánh giá chuẩn của từng bộ (test nếu có nhãn công khai, nếu không thì validation, giống các paper được trích),
-RULER sinh mẫu test mới.
+trên split đánh giá chuẩn của từng bộ (test nếu có nhãn công khai, nếu không thì validation, giống các paper được trích).
 Lệch paper (do ngân sách, ghi vào kết quả):
 - Số token: paper 15B; ở đây tự tính từ tốc độ đo được để tổng chi phí ≤ --budget_usd (cỡ 10^8 token).
 - Batch 0,5M token và lr đỉnh 3e-3 như paper (E.1, Bảng 5); ít token nên số bước tối ưu ít hơn paper nhiều.
@@ -18,7 +18,7 @@ Lệch paper (do ngân sách, ghi vào kết quả):
 Chạy (cần `pip install modal` và token: `modal setup`, hoặc đặt MODAL_TOKEN_ID / MODAL_TOKEN_SECRET):
   Với `--detach`, đợi in Function Call ID rồi có thể đóng terminal. Theo dõi bằng lệnh `modal app logs` được in kèm.
   modal run --detach roadmap/modal_app.py --stage all --budget-usd 20  # CHẠY HẾT trên Modal, đóng terminal vẫn chạy:
-      prep ‖ probe ‖ throughput → chia token theo ngân sách → train 5 mô hình song song (tự resume) → đánh giá từng mô hình
+      prep ‖ probe → chia token theo ngân sách → train 5 mô hình song song (tự resume) → đánh giá từng mô hình
       theo dõi: modal volume get titans-paper results/pipeline_status.json - ; log từng bước ở /logs trên volume
 Hoặc từng bước:
   modal run roadmap/modal_app.py --stage prep                         # CPU, tải + token hoá FineWeb-Edu (~1 USD)
@@ -27,13 +27,12 @@ Hoặc từng bước:
   modal run --detach roadmap/modal_app.py --stage train --budget-usd 20
   modal run --detach roadmap/modal_app.py --stage train --steps 100   # hoặc đặt số bước trực tiếp, không cần ngân sách
   modal run --detach roadmap/modal_app.py --stage eval
-  modal run roadmap/modal_app.py --stage throughput
   modal volume get titans-paper results result/paper_repro            # tải kết quả về máy
 
 Cấu hình nhỏ (33–40M tham số, 458 bước ~30M token mỗi mô hình):
   modal run --detach roadmap/modal_app.py --stage probe --preset small
   modal run --detach roadmap/modal_app.py --stage train --preset small --steps 458
-  Train tự chuẩn bị tập FineWeb-Edu 30M token. Dùng --preset small khi chạy eval hoặc throughput.
+  Train tự chuẩn bị tập FineWeb-Edu 30M token. Dùng --preset small khi chạy eval.
 
 Cấu hình tiny (9,38–10,30M tham số, tập train 100M token):
   modal run --detach roadmap/modal_app.py --stage probe --preset tiny
@@ -261,7 +260,7 @@ def probe(models: list[str], micro_list: tuple | None = None, preset: str = DEFA
         for mb in micro_list:
             f = str(Path(gettempdir()) / f"probe_{preset}_{m}_{mb}.json")
             try:
-                sh(["roadmap.b1_throughput.throughput_bench", "--models", m, *cfg.arch_args(),
+                sh(["roadmap.b4_pretrain.throughput_bench", "--models", m, *cfg.arch_args(),
                     "--window", str(WINDOW.get(m, 2048)), "--n_persist", str(PERSIST.get(m, 128)),
                     "--lens", str(cfg.seq_len), "--tokens", str(mb * cfg.seq_len), "--warmup", "2", "--iters", "4",
                     "--mem_impl", "fast", "--amp", "bf16", "--vocab", "32000", "--mem_saving", "--out", f], log=log)
@@ -316,7 +315,7 @@ def train(model: str, tokens: int, max_minutes: float, lr: float | None = None, 
 
 
 @app.function(image=image, volumes={VOL: vol}, gpu=GPU, timeout=3 * 3600, env={"TORCHDYNAMO_DISABLE": "1"})
-def evaluate(model: str, ruler_n: int = 100, preset: str = DEFAULT_PRESET, table1_only: bool = False):
+def evaluate(model: str, preset: str = DEFAULT_PRESET, table1_only: bool = False):
     vol.reload()
     data = str(preset_dir(DATA, preset))
     run_name, _ = model_training_run(preset, model)
@@ -331,35 +330,6 @@ def evaluate(model: str, ruler_n: int = 100, preset: str = DEFAULT_PRESET, table
         vol.commit()
     sh(["roadmap.paper_eval.lm_harness", "--ckpt", ck, "--tokenizer", f"{data}/tokenizer.json",
         "--out", str(res / f"table1_{model}.json")], log=log)
-    vol.commit()
-    if table1_only:
-        return
-    sh(["roadmap.paper_eval.ruler_sniah", "--ckpts", ck, "--tokenizer", f"{data}/tokenizer.json", "--n", str(ruler_n),
-        "--batch_tokens", "65536", "--cache", f"{VOL}/cache/ruler", "--out", str(res / f"table2_{model}.json")], log=log)
-    vol.commit()
-
-
-@app.function(image=image, volumes={VOL: vol}, gpu=GPU, timeout=3600)
-def throughput(preset: str = DEFAULT_PRESET, models: list[str] | None = None):
-    """Hình 8 (bộ nhớ L_M = 1..4) và Hình 10 (các mô hình) theo độ dài chuỗi, cố định 32K token mỗi batch."""
-    res = preset_dir(RES, preset)
-    res.mkdir(parents=True, exist_ok=True)
-    common = [*PRESETS[preset].arch_args(), "--lens", "2048", "4096", "8192", "16384", "--tokens", "32768", "--warmup", "2",
-              "--iters", "4", "--mem_impl", "fast", "--amp", "bf16", "--vocab", "32000"]
-    log = str(preset_dir(LOGS, preset) / "throughput.log")
-    if models:
-        for m in models:
-            sh(["roadmap.b1_throughput.throughput_bench", "--models", m, "--window", str(WINDOW.get(m, 2048)),
-                "--n_persist", str(PERSIST.get(m, 128)), *common, "--out", str(res / f"throughput_{m}.json")], log=log)
-            vol.commit()
-        return
-    sh(["roadmap.b1_throughput.throughput_bench", "--models", "lmm_d1", "lmm_d2", "lmm_d3", "lmm_d4", "--window", "2048",
-        *common, "--out", str(res / "fig8_throughput.json")], log=log)
-    vol.commit()
-    sh(["roadmap.b1_throughput.throughput_bench", "--models", "transformer", "swa", "lmm", "mag", "mal", "ttt_lmm",
-        "--window", "2048", *common, "--out", str(res / "fig10_throughput.json")], log=log)
-    sh(["roadmap.b1_throughput.throughput_bench", "--models", "mac_lm", "--window", "512", *common,
-        "--out", str(res / "fig10_throughput_mac.json")], log=log)
     vol.commit()
 
 
@@ -381,10 +351,10 @@ def plan_tokens(rates: dict, budget_usd: float, tokens: int = 0, batch_tokens: i
 
 @app.function(image=image, volumes={VOL: vol}, cpu=1, memory=2048, timeout=24 * 3600)
 def pipeline(models: list[str], budget_usd: float = 20.0, tokens: int = 0, lr: float | None = None,
-             ruler_n: int = 100, prep_tokens: int = PREP_TOKENS, preset: str = DEFAULT_PRESET):
+             prep_tokens: int = PREP_TOKENS, preset: str = DEFAULT_PRESET):
     """Điều phối toàn bộ trên Modal (chạy được với `modal run --detach`, tắt máy local vẫn chạy tiếp):
-    prep ‖ probe ‖ throughput → lập kế hoạch token → train song song (tự resume nếu chạm giới hạn giờ) → mô hình
-    nào train xong thì đánh giá ngay (PPL test, Bảng 1, Bảng 2). Trạng thái ghi vào thư mục kết quả của preset."""
+    prep ‖ probe → lập kế hoạch token → train song song (tự resume nếu chạm giới hạn giờ) → mô hình
+    nào train xong thì đánh giá ngay (PPL test, Bảng 1). Trạng thái ghi vào thư mục kết quả của preset."""
     from concurrent.futures import ThreadPoolExecutor
 
     import threading
@@ -407,7 +377,6 @@ def pipeline(models: list[str], budget_usd: float = 20.0, tokens: int = 0, lr: f
 
     c_prep = prep.spawn(prep_tokens, preset=preset)
     c_probe = probe.spawn(models, preset=preset)
-    c_thr = throughput.spawn(preset, models=None if models == DEFAULT_MODELS else models)
     pr = c_probe.get()
     note("probe", pr)
     rates = {m: pr[m]["tok_per_s"] for m in models}
@@ -432,18 +401,13 @@ def pipeline(models: list[str], budget_usd: float = 20.0, tokens: int = 0, lr: f
             note(f"eval_{m}", "Chờ train đủ số bước")
             return
         try:
-            evaluate.remote(m, ruler_n, preset)
+            evaluate.remote(m, preset)
             note(f"eval_{m}", "xong")
         except Exception as e:                                # lỗi đánh giá một mô hình không làm dừng mô hình khác
             note(f"eval_{m}", f"LỖI {type(e).__name__}: {e}")
 
     with ThreadPoolExecutor(len(rates)) as ex:
         list(ex.map(run_model, list(rates)))
-    try:
-        c_thr.get()
-        note("throughput", "xong")
-    except Exception as e:
-        note("throughput", f"LỖI {type(e).__name__}: {e}")
     note("kết thúc", time.strftime("%Y-%m-%d %H:%M:%S"))
 
 
@@ -455,7 +419,7 @@ def read_probe(preset: str = DEFAULT_PRESET):
 
 @app.function(image=image, volumes={VOL: vol}, cpu=1, memory=2048, timeout=(TRAIN_TIMEOUT_MIN + 60) * 60)
 def run_model_stage(stage: str, models: list[str], budget_usd: float, tokens: int, lr: float | None,
-                    ruler_n: int, preset: str = DEFAULT_PRESET):
+                    preset: str = DEFAULT_PRESET):
     """Gửi và chờ các job theo mô hình từ một hàm điều phối trên Modal."""
     if stage == "train":
         batch_tokens = PRESETS[preset].batch_tokens
@@ -488,7 +452,7 @@ def run_model_stage(stage: str, models: list[str], budget_usd: float, tokens: in
             print(m, "xong ở bước", c.get(), flush=True)
         return
 
-    calls = [evaluate.spawn(m, ruler_n, preset, table1_only=stage == "table1") for m in models]
+    calls = [evaluate.spawn(m, preset, table1_only=stage == "table1") for m in models]
     for m, c in zip(models, calls):
         c.get()
         print(m, "đánh giá xong", flush=True)
@@ -496,7 +460,7 @@ def run_model_stage(stage: str, models: list[str], budget_usd: float, tokens: in
 
 @app.local_entrypoint()
 def main(stage: str = "all", models: str = "", budget_usd: float | None = None,
-         tokens: int = 0, lr: float | None = None, ruler_n: int = 100, steps: int | None = None,
+         tokens: int = 0, lr: float | None = None, steps: int | None = None,
          preset: str = DEFAULT_PRESET):
     from click import get_current_context
 
@@ -520,7 +484,7 @@ def main(stage: str = "all", models: str = "", budget_usd: float | None = None,
         raise SystemExit("--models cần danh sách tên model cách nhau bằng dấu phẩy.")
     kwargs = {"preset": preset}
     if stage == "all":
-        job, args = pipeline, (ms, budget_usd, tokens, lr, ruler_n)
+        job, args = pipeline, (ms, budget_usd, tokens, lr)
     elif stage == "prep":
         job, args = prep, ()
     elif stage in ("probe", "bench"):
@@ -528,11 +492,7 @@ def main(stage: str = "all", models: str = "", budget_usd: float | None = None,
             ms.append("ttt_lmm")
         job, args = probe, (ms,)
     elif stage in ("train", "eval", "table1"):
-        job, args = run_model_stage, (stage, ms, budget_usd, tokens, lr, ruler_n)
-    elif stage == "throughput":
-        job, args = throughput, ()
-        if models:
-            kwargs["models"] = ms
+        job, args = run_model_stage, (stage, ms, budget_usd, tokens, lr)
     else:
         raise SystemExit(f"stage không hợp lệ: {stage}")
 

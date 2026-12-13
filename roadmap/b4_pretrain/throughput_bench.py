@@ -1,4 +1,5 @@
-"""Bước 1: đo throughput khi train. Đối chiếu Hình 10 (so với đối chứng) và Hình 8 (theo độ sâu bộ nhớ) của paper (bản PDF).
+"""Đo throughput khi train. TN3 dùng ở bước probe của modal_app.py để chọn micro-batch nhanh nhất không OOM cho mỗi mô hình
+và ước lượng thời gian train.
 
 Cách làm: với mỗi mô hình và mỗi độ dài L, giữ cố định số token mỗi batch (B = tokens / L), chạy `--warmup` bước khởi động
 rồi đo `--iters` bước forward + backward + AdamW. Ghi token/giây và bộ nhớ GPU đỉnh; lần nào hết bộ nhớ thì ghi "OOM".
@@ -7,9 +8,9 @@ So với paper chỉ so XU HƯỚNG: paper dùng kernel tối ưu (FlashAttentio
 ttt_core là PyTorch thuần. Paper nói tốc độ gần như không đổi theo độ dài và giảm tuyến tính theo độ sâu bộ nhớ.
 
 Chạy:
-  python -m roadmap.b1_throughput.throughput_bench                      # cấu hình đầy đủ (GPU)
-  python -m roadmap.b1_throughput.throughput_bench --smoke              # kiểm tra nhanh trên CPU
-  python -m roadmap.b1_throughput.throughput_bench --d_model 512 --n_layers 4
+  python -m roadmap.b4_pretrain.throughput_bench                      # cấu hình đầy đủ (GPU)
+  python -m roadmap.b4_pretrain.throughput_bench --smoke              # kiểm tra nhanh trên CPU
+  python -m roadmap.b4_pretrain.throughput_bench --d_model 512 --n_layers 4
 """
 from __future__ import annotations
 

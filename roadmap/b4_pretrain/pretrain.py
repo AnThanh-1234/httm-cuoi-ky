@@ -1,4 +1,4 @@
-"""Bước 4b: pretrain mô hình ngôn ngữ nhỏ. Đối chiếu Bảng 1/6 (perplexity), Hình 3 (độ sâu bộ nhớ), Hình 8 (throughput).
+"""TN3 (Bảng 1): pretrain mô hình ngôn ngữ nhỏ, chạy trên Modal qua roadmap/modal_app.py; TN2 dùng lại phần dữ liệu và đánh giá.
 
 Nhóm A (Bảng 1), khoảng 25M tham số với từ vựng 16K (d 384, 6 lớp):
   --model mal | mac | mag | ttt_mal | swa | transformer
