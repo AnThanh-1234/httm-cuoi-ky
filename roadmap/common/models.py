@@ -3,6 +3,9 @@
 | arch          | Mỗi khối                                         | Tương ứng trong paper                     |
 |---------------|--------------------------------------------------|-------------------------------------------|
 | transformer   | full attention → SwiGLU                          | Transformer++                             |
+| mamba2        | hai khối SSD có residual, không có SwiGLU        | Mamba-2                                   |
+| deltanet      | DeltaNet → SwiGLU                                | DeltaNet                                  |
+| gated_deltanet| Gated DeltaNet → SwiGLU                          | Gated DeltaNet                            |
 | swa           | SWA → SwiGLU                                     | đối chứng không có bộ nhớ dài hạn         |
 | lmm           | bộ nhớ → SwiGLU                                  | Titans (LMM), chỉ có bộ nhớ               |
 | mal           | bộ nhớ → SWA → SwiGLU                            | Titans (MAL), Hình 6 (kiểu Samba)         |
@@ -28,7 +31,8 @@ from roadmap.common.layers import MACAttention, SWA, FullAttention, SwiGLU
 from roadmap.common.memory import MemCfg, MemoryMixer, add_qkv_conv, make_neural_memory  # noqa: F401
 from roadmap.common.titans_patch import disable_decay, fix_memory_params
 
-ARCHS = ("transformer", "swa", "lmm", "mal", "mag", "mac", "mac_lm")
+RECURRENT_ARCHS = ("mamba2", "deltanet", "gated_deltanet")
+ARCHS = ("transformer", "swa", "lmm", "mal", "mag", "mac", "mac_lm", *RECURRENT_ARCHS)
 
 
 @dataclass
@@ -61,11 +65,21 @@ class Block(nn.Module):
         super().__init__()
         d, a = cfg.d_model, cfg.arch
         self.arch = a
-        self.n1, self.n3 = nn.RMSNorm(d), nn.RMSNorm(d)
+        self.n1 = nn.RMSNorm(d)
+        if a == "mamba2":
+            from roadmap.common.recurrent import Mamba2Mixer
+
+            self.mem = Mamba2Mixer(d, cfg.n_heads)
+            return
+        self.n3 = nn.RMSNorm(d)
         self.n2 = nn.RMSNorm(d) if a == "mal" else None  # MAL: chuẩn hoá lại giữa bộ nhớ và SWA
         self.attn = self.mem = None
         if a == "transformer":
             self.attn = FullAttention(d, cfg.n_heads)
+        elif a in ("deltanet", "gated_deltanet"):
+            from roadmap.common.recurrent import DeltaMixer
+
+            self.mem = DeltaMixer(d, cfg.n_heads, gated=a == "gated_deltanet")
         elif a in ("swa", "mal", "mag"):
             self.attn = SWA(d, cfg.n_heads, cfg.window)
         elif a == "mac_lm":
@@ -85,6 +99,8 @@ class Block(nn.Module):
 
     def forward(self, x, n_prefix):
         h = self.n1(x)
+        if self.arch == "mamba2":
+            return x + self.mem(h)
         if self.arch == "mag":
             y = self.attn(h, n_prefix)
             m = self.mem(h)
@@ -129,6 +145,11 @@ class LM(nn.Module):
     def __init__(self, cfg: LMCfg):
         super().__init__()
         assert cfg.arch in ARCHS and cfg.arch != "mac"
+        if cfg.arch in RECURRENT_ARCHS:
+            if cfg.n_heads <= 0 or cfg.d_model % cfg.n_heads:
+                raise ValueError("d_model phải chia hết cho số head dương.")
+            if cfg.n_persist:
+                raise ValueError(f"{cfg.arch} cần n_persist=0.")
         self.cfg = cfg
         self.emb = nn.Embedding(cfg.vocab, cfg.d_model)
         self.persist = nn.Parameter(torch.randn(cfg.n_persist, cfg.d_model) * 0.02) if cfg.n_persist else None
@@ -230,14 +251,34 @@ def count_params(model: nn.Module) -> int:
     return sum(p.numel() for p in model.parameters())
 
 
+def adamw_params(model: nn.Module):
+    """Tách tham số động lực học có cờ miễn weight decay, giữ nhóm cũ cho các checkpoint khác."""
+    if not isinstance(model, LM) or model.cfg.arch not in RECURRENT_ARCHS:
+        return model.parameters()
+    decay, no_decay = [], []
+    for p in model.parameters():
+        (no_decay if getattr(p, "_no_weight_decay", False) else decay).append(p)
+    groups = [{"params": decay}]
+    if no_decay:
+        groups.append({"params": no_decay, "weight_decay": 0.0})
+    return groups
+
+
 # Các biến thể có tên dùng chung cho bước 1, 3, 3b, 4 (đều tạo từ một LMCfg gốc).
 def variant_cfg(base: LMCfg, name: str) -> LMCfg:
     """Tạo cấu hình theo tên biến thể. Tên gồm phần kiến trúc và các hậu tố ablation, ví dụ:
     lmm, lmm_linear, lmm_noconv, lmm_nomom, lmm_nodecay, lmm_nopersist, lmm_d3 (L_M = 3), mal, mag, mac,
-    ttt_lmm (bộ nhớ TTT-Linear), ttt_mal, tttmlp_lmm, swa, transformer.
+    ttt_lmm (bộ nhớ TTT-Linear), ttt_mal, tttmlp_lmm, swa, transformer, mamba2, deltanet, gated_deltanet.
     """
     d = base.to_dict()
     cfg = LMCfg.from_dict(d)
+    if name in RECURRENT_ARCHS:
+        cfg.arch, cfg.n_persist = name, 0
+        # Mỗi cặp khối Mamba-2 thay cho một cặp attention + MLP.
+        # Lưu độ sâu thực trong cfg để eval nạp trực tiếp mà không nhân đôi lần nữa.
+        if name == "mamba2":
+            cfg.n_layers *= 2
+        return cfg
     parts = name.split("_")
     if parts[0] in ("ttt", "tttmlp"):
         cfg.mem.kind = "ttt_linear" if parts[0] == "ttt" else "ttt_mlp"
@@ -249,6 +290,8 @@ def variant_cfg(base: LMCfg, name: str) -> LMCfg:
         cfg.arch = parts[0]
         parts = parts[1:]
     assert cfg.arch in ARCHS, name
+    if cfg.arch in RECURRENT_ARCHS:
+        raise ValueError(f"{name} không hỗ trợ biến thể bộ nhớ Titans/TTT.")
     for p in parts:
         if p == "linear":
             cfg.mem.depth = 1

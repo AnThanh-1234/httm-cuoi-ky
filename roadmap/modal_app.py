@@ -33,17 +33,28 @@ Hoặc từng bước:
 Cấu hình nhỏ (33–40M tham số, 458 bước ~30M token mỗi mô hình):
   modal run --detach roadmap/modal_app.py --stage probe --preset small
   modal run --detach roadmap/modal_app.py --stage train --preset small --steps 458
-  Dùng --preset small khi chạy eval hoặc throughput. Dữ liệu dùng chung, kết quả ghi ở results/small.
+  Train tự chuẩn bị tập FineWeb-Edu 30M token. Dùng --preset small khi chạy eval hoặc throughput.
+
+Cấu hình tiny (9,38–10,30M tham số, tập train 100M token):
+  modal run --detach roadmap/modal_app.py --stage probe --preset tiny
+  modal run --detach roadmap/modal_app.py --stage train --preset tiny --tokens 100000000
+Đối chứng bổ sung (chỉ chạy khi chọn tên, không thêm vào danh sách train mặc định):
+  modal run --detach roadmap/modal_app.py --stage probe --preset tiny --models mamba2,deltanet,gated_deltanet
+  modal run --detach roadmap/modal_app.py --stage train --preset tiny --steps 3050 --models mamba2
+  modal run --detach roadmap/modal_app.py --stage table1 --preset tiny --models mamba2
 """
 from __future__ import annotations
 
 import json
+import math
 import os
+import shutil
 import subprocess
 import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
+from tempfile import TemporaryDirectory, gettempdir
 
 import modal
 
@@ -67,7 +78,7 @@ BATCH_TOKENS = 524_288        # paper E.1: batch 0,5M token (= 128 chuỗi 4K)
 PAPER_LR = 3e-3               # paper Bảng 5: lr đỉnh của cỡ 170M
 DEFAULT_PRESET = "paper"
 WINDOW = {"mac_lm": 512}   # MAC: segment 512; SWA của MAL/MAG: 2048 (paper E.1)
-PERSIST = {"transformer": 0, "swa": 0}  # Transformer++ không có persistent memory; Titans: 128
+PERSIST = dict.fromkeys(("transformer", "swa", "mamba2", "deltanet", "gated_deltanet"), 0)
 DEFAULT_MODELS = ["transformer", "lmm", "mac_lm", "mag", "mal"]
 
 
@@ -82,6 +93,7 @@ class TrainingPreset:
     warmup_frac: float
     seq_len: int = 4096
     default_steps: int = 0
+    train_data_tokens: int = 0
 
     def arch_args(self) -> list[str]:
         return ["--d_model", str(self.d_model), "--n_layers", str(self.n_layers), "--heads", str(self.heads)]
@@ -89,7 +101,10 @@ class TrainingPreset:
 
 PRESETS = {
     "paper": TrainingPreset(768, 12, 16, BATCH_TOKENS, (64, 32, 16), PAPER_LR, 0.05),
-    "small": TrainingPreset(384, 5, 8, 65_536, (16, 8, 4), 3e-4, 0.1, default_steps=458),
+    "small": TrainingPreset(384, 5, 8, 65_536, (16, 8, 4), 3e-4, 0.1,
+                            default_steps=458, train_data_tokens=30_000_000),
+    "tiny": TrainingPreset(128, 6, 4, 65_536, (16, 8, 4), 3e-4, 0.1,
+                           default_steps=1525, train_data_tokens=100_000_000),
 }
 
 app = modal.App(APP)
@@ -99,6 +114,7 @@ image = (
     modal.Image.debian_slim(python_version="3.11")
     .pip_install("torch>=2.9,<2.10", "numpy<2.3", "titans-pytorch==0.6.0", "datasets>=3.0,<4.0", "tokenizers>=0.20",
                  "lm_eval==0.4.13", "huggingface_hub", "einops")
+    .pip_install("fla-core==0.6.1")
     .env({"TITANS_GPU": GPU, "PYTHONIOENCODING": "utf-8", "HF_HUB_ENABLE_HF_TRANSFER": "0", "TOKENIZERS_PARALLELISM": "true"})
     .add_local_dir(ROOT / "roadmap", "/root/roadmap",
                    ignore=["**/out/**", "**/__pycache__/**", "kaggle/*.ipynb", "report_charts/**"])
@@ -136,13 +152,85 @@ def preset_dir(base: str, preset: str) -> Path:
     return Path(base) if preset == DEFAULT_PRESET else Path(base, preset)
 
 
+def training_dir(base: str, preset: str) -> Path:
+    path = preset_dir(base, preset)
+    count = PRESETS[preset].train_data_tokens
+    return path / f"fineweb_{count // 1_000_000}m" if count else path
+
+
+def model_training_run(preset: str, model: str) -> tuple[str, list[str]]:
+    if preset == "tiny" and model == "mal":
+        # Tách checkpoint của lần chạy cap=0.01 khỏi lần chạy cap=0.1.
+        return "mal_cap001", ["--inner_lr_cap", "0.01"]
+    if model == "mac_lm":
+        return model, ["--inner_lr_cap", "0.01"]
+    return model, []
+
+
 PREP_TOKENS = 800_000_000   # đủ cho ngân sách train tới ~60 USD trên H100 mà không lặp dữ liệu; tăng nếu có thêm tiền
 
 
+def prepare_fineweb(out: Path, max_tokens: int, log: str):
+    sh(["roadmap.b4_pretrain.prepare_data", "--source", "fineweb_edu", "--hf_tokenizer", "llama2",
+        "--max_tokens", str(max_tokens), "--val_frac", "0.002", "--test_frac", "0.002", "--long_min", "16384",
+        "--out", str(out)], log=log)
+
+
+def prepare_subset_data(preset: str):
+    """Tạo một tập train uint16 theo preset và giữ các tập val/test tách riêng."""
+    count = PRESETS[preset].train_data_tokens
+    out = preset_dir(DATA, preset)
+    meta = out / "meta.json"
+    train_bytes = 2 * count
+    files = ("tokenizer.json", "val.bin", "test.bin", "long_val.bin", "long_test.bin", "long_val.json", "long_test.json")
+    if all((out / name).is_file() for name in (*files, "train.bin", "meta.json")):
+        info = json.loads(meta.read_text(encoding="utf-8"))
+        if info.get("train_tokens") == count and (out / "train.bin").stat().st_size == train_bytes:
+            return info
+
+    log = str(preset_dir(LOGS, preset) / "prep.log")
+    with TemporaryDirectory() as tmp:
+        source = Path(DATA)
+        if (not all((source / name).is_file() for name in (*files, "train.bin", "meta.json"))
+                or (source / "train.bin").stat().st_size < train_bytes):
+            source = Path(tmp) / "source"
+            prepare_fineweb(source, count, log)
+
+        info = json.loads((source / "meta.json").read_text(encoding="utf-8"))
+        info["source_train_tokens"] = info["train_tokens"]
+        info["train_tokens"] = count
+        info["train_subset"] = "first_tokens"
+        info.pop("docs", None)  # số tài liệu gốc không phải của tập train đã cắt
+
+        out.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=out) as staging:
+            staged = Path(staging)
+            with (source / "train.bin").open("rb") as src, (staged / "train.bin").open("wb") as dst:
+                remaining = train_bytes
+                while remaining:
+                    chunk = src.read(min(remaining, 8 * 1024 * 1024))
+                    if not chunk:
+                        raise RuntimeError(f"{source / 'train.bin'} không đủ {count:,} token.")
+                    dst.write(chunk)
+                    remaining -= len(chunk)
+            for name in files:
+                shutil.copyfile(source / name, staged / name)
+            (staged / "meta.json").write_text(json.dumps(info, indent=1), encoding="utf-8")
+            for name in ("train.bin", *files, "meta.json"):
+                (staged / name).replace(out / name)
+        print(f"Tập {preset}: {count:,} token train ở {out}", flush=True)
+    return info
+
+
 @app.function(image=image, volumes={VOL: vol}, cpu=16, memory=32768, timeout=6 * 3600)
-def prep(max_tokens: int = PREP_TOKENS):
+def prep(max_tokens: int = PREP_TOKENS, preset: str = DEFAULT_PRESET):
     """Tải FineWeb-Edu (sample-10BT) + token hoá bằng tokenizer Llama 2, chia train/val/test, ghi thẳng lên volume."""
     vol.reload()
+    if PRESETS[preset].train_data_tokens:
+        info = prepare_subset_data(preset)
+        vol.commit()
+        return info
+
     meta = Path(DATA, "meta.json")
     if meta.exists():
         have = json.loads(meta.read_text()).get("train_tokens", 0)
@@ -150,9 +238,7 @@ def prep(max_tokens: int = PREP_TOKENS):
             print("dữ liệu đã có trên volume:", meta.read_text())
             return json.loads(meta.read_text())
         print(f"dữ liệu trên volume chỉ có {have} token < {max_tokens}: chuẩn bị lại")
-    sh(["roadmap.b4_pretrain.prepare_data", "--source", "fineweb_edu", "--hf_tokenizer", "llama2",
-        "--max_tokens", str(max_tokens), "--val_frac", "0.002", "--test_frac", "0.002", "--long_min", "16384",
-        "--out", DATA], log=f"{LOGS}/prep.log")
+    prepare_fineweb(Path(DATA), max_tokens, f"{LOGS}/prep.log")
     vol.commit()
     return json.loads(meta.read_text())
 
@@ -167,29 +253,37 @@ def probe(models: list[str], micro_list: tuple | None = None, preset: str = DEFA
     res = preset_dir(RES, preset)
     log = str(preset_dir(LOGS, preset) / "probe.log")
     vol.reload()
-    sh(["roadmap.tests.gpu_check_fast_memory"], log=log)
+    if any(m.startswith(("lmm", "mal", "mag", "mac_lm")) for m in models):
+        sh(["roadmap.tests.gpu_check_fast_memory"], log=log)
     out = {}
     for m in models:
         best = dict(tok_per_s=0.0, status="OOM", micro_bsz=None)
         for mb in micro_list:
-            f = f"/tmp/probe_{preset}_{m}_{mb}.json"
+            f = str(Path(gettempdir()) / f"probe_{preset}_{m}_{mb}.json")
             try:
                 sh(["roadmap.b1_throughput.throughput_bench", "--models", m, *cfg.arch_args(),
                     "--window", str(WINDOW.get(m, 2048)), "--n_persist", str(PERSIST.get(m, 128)),
                     "--lens", str(cfg.seq_len), "--tokens", str(mb * cfg.seq_len), "--warmup", "2", "--iters", "4",
                     "--mem_impl", "fast", "--amp", "bf16", "--vocab", "32000", "--mem_saving", "--out", f], log=log)
-                r = json.load(open(f))["results"][0]
+                r = json.loads(Path(f).read_text(encoding="utf-8"))["results"][0]
             except Exception as e:                                  # một cấu hình lỗi không làm hỏng cả lần đo
-                r = dict(status=f"lỗi {type(e).__name__}")
+                r = dict(status=f"lỗi {type(e).__name__}: {e}")
+                if not best["tok_per_s"]:
+                    best["status"] = r["status"]
             print(m, mb, r, flush=True)
             if r.get("tok_per_s", 0.0) > best["tok_per_s"]:
                 best = dict(tok_per_s=r["tok_per_s"], status=r["status"], peak_gb=r.get("peak_gb"), params=r.get("params"),
                             micro_bsz=mb)
         out[m] = best
         print(m, "→", best, flush=True)
+    # Probe một nhóm nhỏ vẫn giữ các model đã đo trên cùng GPU và preset.
+    previous = read_probe(preset)
     res.mkdir(parents=True, exist_ok=True)
-    (res / f"probe_{GPU}.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    path = res / f"probe_{GPU}.json"
+    path.write_text(json.dumps({**previous, **out}, indent=1), encoding="utf-8")
     vol.commit()
+    if not any(r["tok_per_s"] > 0 for r in out.values()):
+        raise RuntimeError(f"Không đo được model nào. Xem {log} để kiểm tra lỗi. Kết quả: {out}")
     return out
 
 
@@ -200,50 +294,65 @@ def train(model: str, tokens: int, max_minutes: float, lr: float | None = None, 
     cfg = PRESETS[preset]
     lr = cfg.lr if lr is None else lr
     vol.reload()
-    out = preset_dir(RUNS, preset) / model
+    data = str(preset_dir(DATA, preset))
+    run_name, memory_args = model_training_run(preset, model)
+    out = training_dir(RUNS, preset) / run_name
     out.mkdir(parents=True, exist_ok=True)
     resume = ["--resume", str(out / "ckpt.pt")] if (out / "ckpt.pt").exists() else []
     try:
-        sh(["roadmap.b4_pretrain.pretrain", "--data", DATA, *model_args(model), *cfg.arch_args(),
-            "--seq_len", str(cfg.seq_len), "--n_longterm", "256", "--mem_impl", "fast",
+        sh(["roadmap.b4_pretrain.pretrain", "--data", data, *model_args(model), *cfg.arch_args(),
+            "--seq_len", str(cfg.seq_len), "--n_longterm", "256", "--mem_impl", "fast", *memory_args,
+            "--no-mem_token_read",   # TN5 (res/) chạy trước khi có token_read: giữ cách đọc trọng số đầu chunk để tái lập
             "--amp", "bf16", "--tokens", str(tokens), "--batch_tokens", str(cfg.batch_tokens), "--micro_bsz", str(micro_bsz),
             "--mem_saving", "--lr", str(lr), "--warmup_frac", str(cfg.warmup_frac), "--wd", "0.1", "--eval_every", "25",
             "--ckpt_every", "25",
             "--max_minutes", str(min(max_minutes, MAX_TRAIN_MIN)), "--out", str(out), *resume],
-           log=str(preset_dir(LOGS, preset) / f"train_{model}.log"))
+           log=str(training_dir(LOGS, preset) / f"train_{run_name}.log"))
     finally:
         vol.commit()
     lg = json.load(open(out / "log.json"))
-    return dict(step=lg["step"], steps=lg["steps"], done=lg["done"], best_val=lg["log"].get("best_val"))
+    return dict(step=lg["step"], steps=lg["steps"], done=lg["done"], best_val=lg["log"].get("best_val"),
+                skipped_steps=len(lg["log"].get("skipped_steps", [])))
 
 
-@app.function(image=image, volumes={VOL: vol}, gpu=GPU, timeout=3 * 3600)
-def evaluate(model: str, ruler_n: int = 100, preset: str = DEFAULT_PRESET):
+@app.function(image=image, volumes={VOL: vol}, gpu=GPU, timeout=3 * 3600, env={"TORCHDYNAMO_DISABLE": "1"})
+def evaluate(model: str, ruler_n: int = 100, preset: str = DEFAULT_PRESET, table1_only: bool = False):
     vol.reload()
-    ck = str(preset_dir(RUNS, preset) / model / "ckpt_best.pt")
-    res = preset_dir(RES, preset)
+    data = str(preset_dir(DATA, preset))
+    run_name, _ = model_training_run(preset, model)
+    ck = str(training_dir(RUNS, preset) / run_name / "ckpt_best.pt")
+    res = training_dir(RES, preset)
     res.mkdir(parents=True, exist_ok=True)
-    log = str(preset_dir(LOGS, preset) / f"eval_{model}.log")
-    sh(["roadmap.b4_pretrain.eval_ppl_length", "--data", DATA, "--ckpts", ck, "--split", "test",
-        "--lens", "1024", "2048", "4096", "8192", "16384", "--n_windows", "32", "--eval_tokens", "65536",
-        "--amp", "bf16", "--out", str(res / f"test_ppl_{model}.json")], log=log)
-    vol.commit()
-    sh(["roadmap.paper_eval.lm_harness", "--ckpt", ck, "--tokenizer", f"{DATA}/tokenizer.json",
+    log = str(training_dir(LOGS, preset) / f"eval_{run_name}.log")
+    if not table1_only:
+        sh(["roadmap.b4_pretrain.eval_ppl_length", "--data", data, "--ckpts", ck, "--split", "test",
+            "--lens", "1024", "2048", "4096", "8192", "16384", "--n_windows", "32", "--eval_tokens", "65536",
+            "--amp", "bf16", "--out", str(res / f"test_ppl_{model}.json")], log=log)
+        vol.commit()
+    sh(["roadmap.paper_eval.lm_harness", "--ckpt", ck, "--tokenizer", f"{data}/tokenizer.json",
         "--out", str(res / f"table1_{model}.json")], log=log)
     vol.commit()
-    sh(["roadmap.paper_eval.ruler_sniah", "--ckpts", ck, "--tokenizer", f"{DATA}/tokenizer.json", "--n", str(ruler_n),
+    if table1_only:
+        return
+    sh(["roadmap.paper_eval.ruler_sniah", "--ckpts", ck, "--tokenizer", f"{data}/tokenizer.json", "--n", str(ruler_n),
         "--batch_tokens", "65536", "--cache", f"{VOL}/cache/ruler", "--out", str(res / f"table2_{model}.json")], log=log)
     vol.commit()
 
 
 @app.function(image=image, volumes={VOL: vol}, gpu=GPU, timeout=3600)
-def throughput(preset: str = DEFAULT_PRESET):
+def throughput(preset: str = DEFAULT_PRESET, models: list[str] | None = None):
     """Hình 8 (bộ nhớ L_M = 1..4) và Hình 10 (các mô hình) theo độ dài chuỗi, cố định 32K token mỗi batch."""
     res = preset_dir(RES, preset)
     res.mkdir(parents=True, exist_ok=True)
     common = [*PRESETS[preset].arch_args(), "--lens", "2048", "4096", "8192", "16384", "--tokens", "32768", "--warmup", "2",
               "--iters", "4", "--mem_impl", "fast", "--amp", "bf16", "--vocab", "32000"]
     log = str(preset_dir(LOGS, preset) / "throughput.log")
+    if models:
+        for m in models:
+            sh(["roadmap.b1_throughput.throughput_bench", "--models", m, "--window", str(WINDOW.get(m, 2048)),
+                "--n_persist", str(PERSIST.get(m, 128)), *common, "--out", str(res / f"throughput_{m}.json")], log=log)
+            vol.commit()
+        return
     sh(["roadmap.b1_throughput.throughput_bench", "--models", "lmm_d1", "lmm_d2", "lmm_d3", "lmm_d4", "--window", "2048",
         *common, "--out", str(res / "fig8_throughput.json")], log=log)
     vol.commit()
@@ -281,7 +390,7 @@ def pipeline(models: list[str], budget_usd: float = 20.0, tokens: int = 0, lr: f
     import threading
 
     batch_tokens = PRESETS[preset].batch_tokens
-    res = preset_dir(RES, preset)
+    res = training_dir(RES, preset)
     lock = threading.Lock()
     status = dict(gpu=GPU, preset=preset, models=models, budget_usd=None if tokens else budget_usd,
                   started=time.strftime("%Y-%m-%d %H:%M:%S"), stages={})
@@ -296,9 +405,9 @@ def pipeline(models: list[str], budget_usd: float = 20.0, tokens: int = 0, lr: f
             )
             vol.commit()
 
-    c_prep = prep.spawn(prep_tokens)
-    c_probe = probe.spawn(models + (["ttt_lmm"] if "ttt_lmm" not in models else []), preset=preset)
-    c_thr = throughput.spawn(preset)
+    c_prep = prep.spawn(prep_tokens, preset=preset)
+    c_probe = probe.spawn(models, preset=preset)
+    c_thr = throughput.spawn(preset, models=None if models == DEFAULT_MODELS else models)
     pr = c_probe.get()
     note("probe", pr)
     rates = {m: pr[m]["tok_per_s"] for m in models}
@@ -340,11 +449,8 @@ def pipeline(models: list[str], budget_usd: float = 20.0, tokens: int = 0, lr: f
 
 def read_probe(preset: str = DEFAULT_PRESET):
     vol.reload()
-    try:
-        data = (preset_dir(RES, preset) / f"probe_{GPU}.json").read_text(encoding="utf-8")
-    except FileNotFoundError as error:
-        raise RuntimeError(f"Chạy --stage probe --preset {preset} với TITANS_GPU={GPU} trước khi train.") from error
-    return json.loads(data)
+    path = preset_dir(RES, preset) / f"probe_{GPU}.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
 @app.function(image=image, volumes={VOL: vol}, cpu=1, memory=2048, timeout=(TRAIN_TIMEOUT_MIN + 60) * 60)
@@ -354,8 +460,14 @@ def run_model_stage(stage: str, models: list[str], budget_usd: float, tokens: in
     if stage == "train":
         batch_tokens = PRESETS[preset].batch_tokens
         pr = read_probe(preset)
-        rates = {m: pr[m]["tok_per_s"] for m in models}
-        assert all(r > 0 for r in rates.values()), f"có mô hình OOM/chưa đo: {rates}"
+        rates = {m: pr.get(m, {}).get("tok_per_s") or 0 for m in models}
+        bad = [m for m, rate in rates.items() if not math.isfinite(rate) or rate <= 0]
+        if bad:
+            raise RuntimeError(f"Thiếu kết quả probe hợp lệ trên {GPU}. Chạy lại trong cùng workspace: "
+                               f"modal run --detach roadmap/modal_app.py --stage probe --preset {preset} "
+                               f"--models {','.join(bad)}")
+        if PRESETS[preset].train_data_tokens:
+            prep.remote(preset=preset)
         T, gpu_min, plan = plan_tokens(rates, budget_usd, tokens, batch_tokens)
         steps = T // batch_tokens
         for m in models:
@@ -376,14 +488,14 @@ def run_model_stage(stage: str, models: list[str], budget_usd: float, tokens: in
             print(m, "xong ở bước", c.get(), flush=True)
         return
 
-    calls = [evaluate.spawn(m, ruler_n, preset) for m in models]
+    calls = [evaluate.spawn(m, ruler_n, preset, table1_only=stage == "table1") for m in models]
     for m, c in zip(models, calls):
         c.get()
         print(m, "đánh giá xong", flush=True)
 
 
 @app.local_entrypoint()
-def main(stage: str = "all", models: str = ",".join(DEFAULT_MODELS), budget_usd: float | None = None,
+def main(stage: str = "all", models: str = "", budget_usd: float | None = None,
          tokens: int = 0, lr: float | None = None, ruler_n: int = 100, steps: int | None = None,
          preset: str = DEFAULT_PRESET):
     from click import get_current_context
@@ -403,21 +515,24 @@ def main(stage: str = "all", models: str = ",".join(DEFAULT_MODELS), budget_usd:
         tokens = cfg.default_steps * cfg.batch_tokens
     budget_usd = 20.0 if budget_usd is None else budget_usd
 
-    ms = [m.strip() for m in models.split(",") if m.strip()]
+    ms = list(dict.fromkeys(m.strip() for m in models.split(",") if m.strip())) if models else DEFAULT_MODELS.copy()
+    if not ms or any(not m.isidentifier() for m in ms):
+        raise SystemExit("--models cần danh sách tên model cách nhau bằng dấu phẩy.")
     kwargs = {"preset": preset}
     if stage == "all":
         job, args = pipeline, (ms, budget_usd, tokens, lr, ruler_n)
     elif stage == "prep":
         job, args = prep, ()
-        kwargs = {}  # hai preset dùng chung dữ liệu và tokenizer
     elif stage in ("probe", "bench"):
-        if stage == "probe" and "ttt_lmm" not in ms:
+        if stage == "probe" and not models:
             ms.append("ttt_lmm")
         job, args = probe, (ms,)
-    elif stage in ("train", "eval"):
+    elif stage in ("train", "eval", "table1"):
         job, args = run_model_stage, (stage, ms, budget_usd, tokens, lr, ruler_n)
     elif stage == "throughput":
         job, args = throughput, ()
+        if models:
+            kwargs["models"] = ms
     else:
         raise SystemExit(f"stage không hợp lệ: {stage}")
 

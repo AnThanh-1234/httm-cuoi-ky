@@ -1,0 +1,44 @@
+{
+ "transformer": {
+  "tok_per_s": 723797.8178212537,
+  "status": "ok",
+  "peak_gb": 3.398106575012207,
+  "params": 9379456,
+  "micro_bsz": 16
+ },
+ "lmm": {
+  "tok_per_s": 17963.06116582885,
+  "status": "ok",
+  "peak_gb": 3.408784866333008,
+  "params": 9613448,
+  "micro_bsz": 16
+ },
+ "mac_lm": {
+  "tok_per_s": 15395.20329126218,
+  "status": "ok",
+  "peak_gb": 3.9417548179626465,
+  "params": 10303112,
+  "micro_bsz": 16
+ },
+ "mag": {
+  "tok_per_s": 18529.062712902094,
+  "status": "ok",
+  "peak_gb": 3.682943820953369,
+  "params": 10106504,
+  "micro_bsz": 16
+ },
+ "mal": {
+  "tok_per_s": 18194.001383302922,
+  "status": "ok",
+  "peak_gb": 3.5112051963806152,
+  "params": 10007432,
+  "micro_bsz": 16
+ },
+ "ttt_lmm": {
+  "tok_per_s": 8787.195822534713,
+  "status": "ok",
+  "peak_gb": 3.404780387878418,
+  "params": 9430424,
+  "micro_bsz": 16
+ }
+}

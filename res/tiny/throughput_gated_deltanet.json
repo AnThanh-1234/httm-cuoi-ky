@@ -1,0 +1,102 @@
+{
+ "paper_ref": "Hình 10, Hình 8 (bản PDF NeurIPS)",
+ "device": "cuda",
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "config": {
+  "d_model": 128,
+  "n_layers": 6,
+  "heads": 4,
+  "window": 2048,
+  "mem_batch": 16,
+  "lens": [
+   2048,
+   4096,
+   8192,
+   16384
+  ],
+  "tokens": 32768,
+  "models": [
+   "gated_deltanet"
+  ],
+  "warmup": 2,
+  "mem_impl": "fast",
+  "amp": "bf16",
+  "vocab": 32000,
+  "n_persist": 0,
+  "iters": 4,
+  "mem_saving": false,
+  "out": "/vol/results/tiny/throughput_gated_deltanet.json",
+  "smoke": false
+ },
+ "base_cfg": {
+  "vocab": 32000,
+  "arch": "lmm",
+  "d_model": 128,
+  "n_layers": 6,
+  "n_heads": 4,
+  "window": 2048,
+  "n_persist": 0,
+  "n_longterm": 16,
+  "mem": {
+   "kind": "titans",
+   "heads": 4,
+   "depth": 2,
+   "expansion": 4.0,
+   "chunk": 16,
+   "batch": 16,
+   "momentum": true,
+   "decay": true,
+   "conv": true,
+   "conv_mode": "pre",
+   "inner_lr_cap": 0.1,
+   "init_decay_bias": -5.0,
+   "impl": "fast"
+  }
+ },
+ "clip_calls": {
+  "soft": 0,
+  "hard": 0
+ },
+ "results": [
+  {
+   "status": "ok",
+   "tok_per_s": 878281.8381035804,
+   "sec_per_step": 0.037309208250000836,
+   "batch": 16,
+   "peak_gb": 14.099164962768555,
+   "params": 9791536,
+   "model": "gated_deltanet",
+   "L": 2048
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 868014.1136795153,
+   "sec_per_step": 0.03775053825000185,
+   "batch": 8,
+   "peak_gb": 14.090498447418213,
+   "params": 9791536,
+   "model": "gated_deltanet",
+   "L": 4096
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 846364.7210760593,
+   "sec_per_step": 0.0387161694999989,
+   "batch": 4,
+   "peak_gb": 14.090498447418213,
+   "params": 9791536,
+   "model": "gated_deltanet",
+   "L": 8192
+  },
+  {
+   "status": "ok",
+   "tok_per_s": 793907.7177011364,
+   "sec_per_step": 0.04127431849999397,
+   "batch": 2,
+   "peak_gb": 14.090498447418213,
+   "params": 9791536,
+   "model": "gated_deltanet",
+   "L": 16384
+  }
+ ]
+}

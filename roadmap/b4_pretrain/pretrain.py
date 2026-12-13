@@ -2,6 +2,7 @@
 
 Nhóm A (Bảng 1), khoảng 25M tham số với từ vựng 16K (d 384, 6 lớp):
   --model mal | mac | mag | ttt_mal | swa | transformer
+  --model mamba2 | deltanet | gated_deltanet (GPU dùng fla-core và --amp bf16)
 Nhóm B (Hình 3), chỉ có bộ nhớ, độ sâu 1–4 (paper so với Mamba; ở đây dùng TTT-Linear vì mamba-ssm khó cài trên Kaggle):
   --model lmm_d1 | lmm_d2 | lmm_d3 | lmm_d4 | ttt_lmm
 
@@ -28,7 +29,7 @@ import torch
 import torch.nn.functional as F
 
 from roadmap.common.env import DEVICE, default_out, dump_json
-from roadmap.common.models import LMCfg, MemCfg, build_model, count_params, set_memory_saving, variant_cfg
+from roadmap.common.models import LMCfg, MemCfg, adamw_params, build_model, count_params, set_memory_saving, variant_cfg
 from roadmap.common.models import lm_loss as model_lm_loss
 from roadmap.common.titans_patch import CALLS
 from roadmap.common.train_utils import MicroStepper, cosine_lambda
@@ -115,6 +116,8 @@ def get_args():
     ap.add_argument("--out", default=None)
     ap.add_argument("--smoke", action="store_true")
     a = ap.parse_args()
+    if not math.isfinite(a.inner_lr_cap) or a.inner_lr_cap <= 0:
+        ap.error("--inner_lr_cap phải là số dương hữu hạn")
     if a.smoke:
         a.data = a.data or str(default_out("b4_pretrain") / "data_smoke")
         a.d_model, a.n_layers, a.heads, a.window, a.n_persist, a.n_longterm = 32, 2, 2, 32, 4, 4
@@ -135,7 +138,7 @@ def main():
     model = set_memory_saving(build_model(cfg).to(DEVICE), a.mem_saving)
     steps = max(1, a.tokens // a.batch_tokens)
     B = max(1, a.batch_tokens // a.seq_len)
-    opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=a.wd, betas=(0.9, 0.95))
+    opt = torch.optim.AdamW(adamw_params(model), lr=a.lr, weight_decay=a.wd, betas=(0.9, 0.95))
     sched = torch.optim.lr_scheduler.LambdaLR(opt, cosine_lambda(int(a.warmup_frac * steps), steps, min_ratio=0.1))
     scaler = torch.amp.GradScaler("cuda") if a.amp == "fp16" and DEVICE == "cuda" else None
     stepper = MicroStepper(model, opt, sched, scaler=scaler, max_micro=256)
@@ -147,6 +150,10 @@ def main():
     start, log = 0, dict(train=[], val=[], oom=[], sessions=[])
     if a.resume:
         ck = torch.load(a.resume, map_location=DEVICE, weights_only=False)
+        saved_cap = ck.get("cfg", {}).get("mem", {}).get("inner_lr_cap", MemCfg.inner_lr_cap)
+        if cfg.arch in ("mac_lm", "mal") and cfg.mem.kind == "titans" and saved_cap != cfg.mem.inner_lr_cap:
+            raise ValueError(f"Checkpoint {a.model} dùng inner_lr_cap={saved_cap}, lần chạy này dùng "
+                             f"{cfg.mem.inner_lr_cap}. Hãy dùng thư mục output mới để train từ đầu.")
         model.load_state_dict(ck["model"])
         opt.load_state_dict(ck["opt"])
         sched.load_state_dict(ck["sched"])
@@ -187,9 +194,11 @@ def main():
         if log["val"] and log["val"][-1]["step"] == at and best_path.is_file():
             return
         v = val_loss(model, val, 2 if a.smoke else 16, max(1, B // 4), dtype)
+        if not math.isfinite(v):
+            raise RuntimeError(f"Validation loss không hữu hạn ở bước {at}. Dừng train trước khi lưu checkpoint.")
         log["val"].append(dict(step=at, loss=v, ppl=math.exp(min(20, v))))
         print(f"  [val] bước {at}: loss={v:.3f} ppl={math.exp(min(20, v)):.2f}", flush=True)
-        if math.isfinite(v) and (not best_path.is_file() or v < log.get("best_val", {}).get("loss", float("inf"))):
+        if not best_path.is_file() or v < log.get("best_val", {}).get("loss", float("inf")):
             save_best(at, v)
             print(f"  [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước {at})", flush=True)
 
