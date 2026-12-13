@@ -88,6 +88,13 @@ def get_args():
     ap.add_argument("--seq_len", type=int, default=2048)
     ap.add_argument("--mem_impl", choices=["lib", "fast"], default="lib", help="fast: bộ nhớ Titans song song theo chunk")
     ap.add_argument("--mem_depth", type=int, default=2, help="L_M của bộ nhớ (paper: 2)")
+    ap.add_argument("--mem_token_read", action=argparse.BooleanOptionalAction, default=True,
+                    help="bộ nhớ fast: token đọc bằng M_t cộng dồn trong chunk (paper mục 3.2; mặc định). "
+                         "--no-mem_token_read: đọc bằng trọng số đầu chunk như titans-pytorch (kết quả trước 13/12)")
+    ap.add_argument("--mem_grad_clip", type=float, default=0.0,
+                    help="chặn norm grad của trạng thái bộ nhớ ở mỗi chunk (clip theo thời gian; 0: tắt); chống grad inf với bộ nhớ sâu")
+    ap.add_argument("--mem_w_cap", type=float, default=0.0,
+                    help="chặn norm trọng số bộ nhớ ở N lần lúc khởi tạo (0: tắt); chống forward ra NaN với bộ nhớ sâu")
     ap.add_argument("--inner_lr_cap", type=float, default=0.1,
                     help="trần lr θ của bộ nhớ; 0,1 làm grad qua vòng cập nhật bộ nhớ nổ ra NaN, 0,01 = mặc định titans-pytorch")
     ap.add_argument("--mem_saving", action="store_true",
@@ -121,7 +128,8 @@ def main():
     base = LMCfg(vocab=meta["vocab"], arch="mal", d_model=a.d_model, n_layers=a.n_layers, n_heads=a.heads,
                  window=a.window, n_persist=a.n_persist, n_longterm=a.n_longterm,
                  mem=MemCfg(heads=a.heads, depth=a.mem_depth, expansion=4.0, chunk=16, batch=a.mem_batch, conv=a.conv,
-                            conv_mode=a.conv_mode, impl=a.mem_impl, inner_lr_cap=a.inner_lr_cap))
+                            conv_mode=a.conv_mode, impl=a.mem_impl, inner_lr_cap=a.inner_lr_cap, w_cap=a.mem_w_cap,
+                            state_grad_clip=a.mem_grad_clip, token_read=a.mem_token_read))
     cfg = variant_cfg(base, a.model)
     torch.manual_seed(a.seed)
     model = set_memory_saving(build_model(cfg).to(DEVICE), a.mem_saving)
@@ -193,7 +201,7 @@ def main():
         tok_seen += B * a.seq_len
         out_of_time = (time.time() - t0) / 60 > a.max_minutes
         if info is None:
-            print("  loss không hữu hạn, bỏ batch")
+            pass                                  # MicroStepper đã in lý do (và nạp lại trạng thái tốt nếu hỏng liên tiếp)
         elif step % 20 == 0:
             el = time.time() - t0
             log["train"].append(dict(step=step, loss=info["loss"], lr=sched.get_last_lr()[0], tok_per_s=tok_seen / el))
@@ -210,6 +218,8 @@ def main():
     if not (out / "ckpt_best.pt").exists() and step >= start:   # vd. vòng lặp thoát do mọi batch không hữu hạn
         eval_and_select(step + 1)
     log["oom"] += stepper.oom_events
+    log.setdefault("skipped_steps", []).extend(stepper.skipped)
+    log.setdefault("rollbacks", []).extend(stepper.rollbacks)
     session.update(end_step=step + 1, minutes=(time.time() - t0) / 60)
     log["sessions"].append(session)
     save(step + 1, step + 1 >= steps)

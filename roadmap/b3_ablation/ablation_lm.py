@@ -158,6 +158,13 @@ def main():
     ap.add_argument("--mem_batch", type=int, default=16)
     ap.add_argument("--mem_impl", choices=["lib", "fast"], default="lib")
     ap.add_argument("--conv_mode", choices=["pre", "qkv"], default="qkv")
+    ap.add_argument("--mem_grad_clip", type=float, default=0.0,
+                    help="chặn norm grad của trạng thái bộ nhớ ở mỗi chunk (clip theo thời gian; 0: tắt); chống grad inf với bộ nhớ sâu")
+    ap.add_argument("--mem_token_read", action=argparse.BooleanOptionalAction, default=True,
+                    help="bộ nhớ fast: token đọc bằng M_t cộng dồn trong chunk (paper mục 3.2; mặc định). "
+                         "--no-mem_token_read: đọc bằng trọng số đầu chunk như titans-pytorch (kết quả trước 13/12)")
+    ap.add_argument("--mem_w_cap", type=float, default=0.0,
+                    help="chặn norm trọng số bộ nhớ ở N lần lúc khởi tạo (0: tắt); chống forward ra NaN với bộ nhớ sâu")
     ap.add_argument("--inner_lr_cap", type=float, default=0.1,
                     help="trần lr θ của bộ nhớ; 0,1 làm grad lan ngược qua vòng cập nhật bộ nhớ nổ ra NaN (MAC, 12/12), "
                          "0,01 = mặc định titans-pytorch")
@@ -204,7 +211,8 @@ def main():
     base = LMCfg(vocab=meta["vocab"], arch="lmm", d_model=a.d_model, n_layers=a.n_layers, n_heads=a.heads,
                  window=a.window, n_persist=a.n_persist, n_longterm=a.n_longterm,
                  mem=MemCfg(heads=a.heads, depth=2, expansion=4.0, chunk=16, batch=a.mem_batch,
-                            conv=True, conv_mode=a.conv_mode, impl=a.mem_impl, inner_lr_cap=a.inner_lr_cap))
+                            conv=True, conv_mode=a.conv_mode, impl=a.mem_impl, inner_lr_cap=a.inner_lr_cap, w_cap=a.mem_w_cap,
+                            state_grad_clip=a.mem_grad_clip, token_read=a.mem_token_read))
 
     steps = max(1, a.tokens // a.batch_tokens)
     B = max(1, a.batch_tokens // a.seq_len)
@@ -271,7 +279,7 @@ def main():
                 cfg=cfg.to_dict(), params=count_params(model), steps=steps, selected_step=best["step"],
                 selected_val_loss=best["loss"], eval_split=a.eval_split,
                 minutes=el / 60, tok_per_s=tok_seen / max(el, 1e-6),
-                oom_events=stepper.oom_events, skipped_steps=stepper.skipped, log=log)
+                oom_events=stepper.oom_events, skipped_steps=stepper.skipped, rollbacks=stepper.rollbacks, log=log)
 
             del model, opt, sched
             if torch.cuda.is_available():

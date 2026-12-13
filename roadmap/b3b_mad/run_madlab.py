@@ -41,7 +41,7 @@ def train_eval(a, model_name, data: MadlabTask, lr, wd, seed):
     base = LMCfg(vocab=data.vocab, arch="lmm", d_model=a.d_model, n_layers=a.n_layers, n_heads=a.heads,
                  window=min(a.window, seq_len), n_persist=a.n_persist, n_longterm=16,
                  mem=MemCfg(heads=a.heads, depth=2, expansion=4.0, chunk=chunk, batch=chunk, conv=True,
-                            conv_mode="qkv", impl=a.mem_impl))
+                            conv_mode="qkv", impl=a.mem_impl, token_read=a.mem_token_read))
     model = WithHidden(build_model(variant_cfg(base, model_name))).to(DEVICE)
     params = list(model.parameters())
     comp = data.task == "compression"
@@ -120,6 +120,9 @@ def main():
     ap.add_argument("--chunk", type=int, default=16)
     ap.add_argument("--short_chunk", type=int, default=4, help="chunk cho chuỗi ≤ 4×chunk (compression: 32 token)")
     ap.add_argument("--mem_impl", choices=["lib", "fast"], default="fast")
+    ap.add_argument("--mem_token_read", action=argparse.BooleanOptionalAction, default=True,
+                    help="bộ nhớ fast: token đọc bằng M_t cộng dồn trong chunk (paper mục 3.2; mặc định). "
+                         "--no-mem_token_read: đọc bằng trọng số đầu chunk như titans-pytorch (kết quả trước 13/12)")
     ap.add_argument("--out", default=None)
     ap.add_argument("--smoke", action="store_true")
     a = ap.parse_args()

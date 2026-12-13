@@ -51,7 +51,7 @@ def naive(mem: FastNeuralMemory, x):
 def test_matches_naive(depth, momentum, decay, clip, T):
     torch.manual_seed(0)
     mem = FastNeuralMemory(32, heads=2, depth=depth, chunk=8, momentum=momentum, decay=decay, max_grad_norm=clip,
-                           use_checkpoint=False).double()
+                           use_checkpoint=False, token_read=False).double()  # bản tham chiếu đọc đầu chunk
     with torch.no_grad():  # cổng khác 0 để mọi hệ số đều có tác dụng
         mem.to_gates.weight.normal_(0, 0.5)
         mem.to_gates.bias[4:] = -1.0

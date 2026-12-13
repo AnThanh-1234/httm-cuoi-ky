@@ -1,0 +1,105 @@
+{
+ "paper_ref": "Bảng 10 (bản PDF NeurIPS), dữ liệu mad-lab chính thức",
+ "config": {
+  "models": [
+   "lmm"
+  ],
+  "tasks": [
+   "compression",
+   "in_context_recall",
+   "memorization"
+  ],
+  "levels": "baseline",
+  "lrs": [
+   0.001
+  ],
+  "wds": [
+   0.0,
+   0.1
+  ],
+  "epochs": 200,
+  "batch": 128,
+  "n_val_checks": 10,
+  "seed": 0,
+  "d_model": 128,
+  "n_layers": 2,
+  "heads": 4,
+  "window": 32,
+  "n_persist": 16,
+  "chunk": 16,
+  "short_chunk": 4,
+  "mem_impl": "fast",
+  "mem_token_read": true,
+  "out": "/kaggle/working/paper_table10_lmm_tr_a.json",
+  "smoke": false
+ },
+ "selection": "epoch và (lr, wd) chọn theo val; summary là độ chính xác test",
+ "madlab_commit": "0f49a452b84ca0d13f8eb9c1ffa649032376fb1b",
+ "eval_split": "test",
+ "summary": {
+  "compression": {
+   "lmm": 85.7666015625
+  },
+  "in_context_recall": {
+   "lmm": 99.99441987640026
+  },
+  "memorization": {
+   "lmm": 99.9853515625
+  }
+ },
+ "runs": [
+  {
+   "task": "compression",
+   "level": 0,
+   "cfg": {
+    "vocab_size": 16,
+    "seq_len": 32,
+    "num_train_examples": 12800
+   },
+   "model": "lmm",
+   "val_acc": 0.8610595703125,
+   "acc": 0.857666015625,
+   "epoch": 160,
+   "lr": 0.001,
+   "wd": 0.1,
+   "params": 474584,
+   "chunk": 4
+  },
+  {
+   "task": "in_context_recall",
+   "level": 0,
+   "cfg": {
+    "vocab_size": 16,
+    "seq_len": 128,
+    "num_train_examples": 12800,
+    "multi_query": true,
+    "noise_vocab_size": 0
+   },
+   "model": "lmm",
+   "val_acc": 1.0,
+   "acc": 0.9999441987640026,
+   "epoch": 20,
+   "lr": 0.001,
+   "wd": 0.0,
+   "params": 474584,
+   "chunk": 16
+  },
+  {
+   "task": "memorization",
+   "level": 0,
+   "cfg": {
+    "vocab_size": 256,
+    "seq_len": 32,
+    "num_train_examples": 256
+   },
+   "model": "lmm",
+   "val_acc": 0.999951171875,
+   "acc": 0.999853515625,
+   "epoch": 100,
+   "lr": 0.001,
+   "wd": 0.0,
+   "params": 536280,
+   "chunk": 4
+  }
+ ]
+}

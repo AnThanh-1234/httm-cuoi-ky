@@ -1,0 +1,61 @@
+{
+ "paper_ref": "Bảng 10 (bản PDF NeurIPS), dữ liệu mad-lab chính thức",
+ "config": {
+  "models": [
+   "lmm"
+  ],
+  "tasks": [
+   "selective_copy"
+  ],
+  "levels": "baseline",
+  "lrs": [
+   0.001
+  ],
+  "wds": [
+   0.0,
+   0.1
+  ],
+  "epochs": 200,
+  "batch": 128,
+  "n_val_checks": 10,
+  "seed": 0,
+  "d_model": 128,
+  "n_layers": 2,
+  "heads": 4,
+  "window": 32,
+  "n_persist": 16,
+  "chunk": 16,
+  "short_chunk": 4,
+  "mem_impl": "fast",
+  "out": "/kaggle/working/paper_table10_lmm200c.json",
+  "smoke": false
+ },
+ "selection": "epoch và (lr, wd) chọn theo val; summary là độ chính xác test",
+ "madlab_commit": "0f49a452b84ca0d13f8eb9c1ffa649032376fb1b",
+ "eval_split": "test",
+ "summary": {
+  "selective_copy": {
+   "lmm": 52.79296875
+  }
+ },
+ "runs": [
+  {
+   "task": "selective_copy",
+   "level": 0,
+   "cfg": {
+    "vocab_size": 16,
+    "seq_len": 256,
+    "num_tokens_to_copy": 16,
+    "num_train_examples": 12800
+   },
+   "model": "lmm",
+   "val_acc": 0.526220703125,
+   "acc": 0.5279296875,
+   "epoch": 140,
+   "lr": 0.001,
+   "wd": 0.0,
+   "params": 474584,
+   "chunk": 16
+  }
+ ]
+}

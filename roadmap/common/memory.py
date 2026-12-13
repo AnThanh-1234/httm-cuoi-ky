@@ -37,6 +37,10 @@ class MemCfg:
     conv_mode: str = "pre"        # "pre" (trước bộ nhớ, tương thích cũ) | "qkv" (sau chiếu q, k, v như mục 3.3 paper)
     inner_lr_cap: float = 0.1     # θ_t = cap·sigmoid(·)
     init_decay_bias: float = -5.0 # α_t ban đầu ≈ 0,0067
+    w_cap: float = 0.0            # chỉ impl fast: chặn norm trọng số bộ nhớ ở w_cap lần lúc khởi tạo (0: tắt)
+    state_grad_clip: float = 0.0  # chỉ impl fast: chặn norm grad của trạng thái bộ nhớ ở mỗi ranh giới chunk (0: tắt)
+    token_read: bool = True       # chỉ impl fast: token đọc bằng M_t cộng dồn trong chunk (paper mục 3.2; mặc định từ 13/12).
+                                  # False: đọc bằng trọng số đầu chunk như titans-pytorch (các kết quả trước 13/12)
     impl: str = "lib"             # lib: NeuralMemory của titans-pytorch | fast: FastNeuralMemory (song song theo chunk)
 
     def to_dict(self):
@@ -77,7 +81,9 @@ class MemoryMixer(nn.Module):
         if fast:  # conv luôn đặt sau phép chiếu q, k, v (mục 3.3); batch = chunk như paper
             self.mem = FastNeuralMemory(d, cfg.heads, depth=cfg.depth, expansion=cfg.expansion, chunk=cfg.chunk,
                                         momentum=cfg.momentum, decay=cfg.decay, conv=cfg.conv,
-                                        lr_cap=cfg.inner_lr_cap, init_decay_bias=cfg.init_decay_bias)
+                                        lr_cap=cfg.inner_lr_cap, init_decay_bias=cfg.init_decay_bias,
+                                        w_cap=cfg.w_cap, state_grad_clip=cfg.state_grad_clip,
+                                        token_read=cfg.token_read)
         elif cfg.kind == "titans":
             self.mem = make_neural_memory(d, cfg)
         elif cfg.kind in ("ttt_linear", "ttt_mlp"):

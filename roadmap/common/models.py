@@ -51,7 +51,8 @@ class LMCfg:
     @staticmethod
     def from_dict(d):
         d = dict(d)
-        d["mem"] = MemCfg(**d["mem"])
+        # checkpoint trước 13/12 không có token_read: khi đó bộ nhớ đọc bằng trọng số đầu chunk
+        d["mem"] = MemCfg(**{"token_read": False, **d["mem"]})
         return LMCfg(**d)
 
 
