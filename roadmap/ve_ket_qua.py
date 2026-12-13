@@ -21,9 +21,6 @@ ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
 CHARTS = RES / "charts"
 
-# Bảng màu phân loại, gán theo thứ tự cố định (đã kiểm tra mù màu và độ tách màu)
-C1, C2, C3, C4, C5, C6 = "#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"
-RAMP = ["#84b9f3", "#2370cd", "#0e3d7e"]          # thứ bậc 1K → 4K → 8K: một sắc xanh, nhạt → đậm
 INK, INK2, GRID = "#1f1f1f", "#6b6b6b", "#e6e6e6"
 
 plt.rcParams.update({
@@ -40,11 +37,6 @@ def load(path: Path):
 
 def vn(x, nd=1):
     return f"{x:,.{nd}f}".replace(",", " ").replace(".", ",")
-
-
-def title(ax, text, sub):
-    ax.set_title(text, loc="left", fontsize=12, fontweight="bold", color=INK, pad=10 + 13 * (sub.count("\n") + 1))
-    ax.text(0, 1.02, sub, transform=ax.transAxes, fontsize=9, color=INK2, va="bottom", linespacing=1.3)
 
 
 # ================= TN1: Bảng 10 (MAD) =================
@@ -79,31 +71,41 @@ def t10_ours():
     return {m: [out[m][t] for t in T10_TASKS] for m in order}
 
 
-def grouped(ax, groups, series, colors):
+# Style của ảnh TN1 (charts.py của nhóm): chữ Segoe UI, tiêu đề trái đậm, phụ đề xám, chú giải dưới trục
+TN1_RC = {"font.family": ["Segoe UI", "DejaVu Sans"], "text.color": "#191919", "axes.edgecolor": "#c2c2c2",
+          "axes.labelcolor": "#666666", "axes.titlesize": 11.5, "axes.titleweight": "bold", "axes.titlelocation": "left",
+          "xtick.color": "#666666", "ytick.color": "#666666", "grid.color": "#e7e7e7", "savefig.dpi": 140}
+TN1_COLOR = {"Transformer": "#257de0", "Titans LMM": "#f47230", "Titans (LMM)": "#f47230", "MAL": "#00b894",
+             "SWA": "#f2a600", "TTT-LMM": "#ee7fac", "Gated DeltaNet": "#6a4ce2"}
+
+
+def grouped(ax, tasks, series, head, sub):
     n = len(series)
-    w = 0.8 / n
-    for i, ((name, vals), c) in enumerate(zip(series, colors)):
-        xs = [g + (i - (n - 1) / 2) * w for g in range(len(groups))]
-        ax.bar(xs, vals, width=w - 0.02, color=c, label=name, edgecolor="white", linewidth=1)
-    ax.set_xticks(range(len(groups)), groups)
+    width = 0.8 / n
+    for i, (name, vals) in enumerate(series):
+        xs = [t + (i - (n - 1) / 2) * width for t in range(len(tasks))]
+        ax.bar(xs, vals, width=width, color=TN1_COLOR[name], edgecolor="white", linewidth=1.2, label=name)
+    ax.set_xticks(range(len(tasks)), tasks)
     ax.set_ylim(0, 105)
     ax.set_ylabel("Độ chính xác (%)")
     ax.grid(axis="x", visible=False)
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=n, fontsize=9)
+    ax.legend(loc="upper left", bbox_to_anchor=(0, -0.12), ncol=n, fontsize=9, handlelength=1, columnspacing=1.2)
+    ax.set_title(head, pad=18)
+    ax.text(0, 1.02, sub, transform=ax.transAxes, color="#666666", fontsize=9, va="bottom")
 
 
 def chart_tn1(ours):
-    fig, (a, b) = plt.subplots(1, 2, figsize=(14, 4.8), gridspec_kw={"width_ratios": [6, 5]})
-    grouped(a, T10_NAMES, list(ours.items()), [C1, C2, C3, C4, C5])
-    title(a, "Của nhóm", "Mức baseline, d_model 128 × 2 lớp; bản tốt nhất mỗi mô hình\n"
-                         "(LMM/MAL đọc theo token; LMM/TTT-LMM 200 epoch)")
-    p5 = [0, 1, 3, 4, 5]
-    grouped(b, [T10_NAMES[i] if i != 1 else "(Noisy)\nICR" for i in p5],
-            [(m, [v[i] for i in p5]) for m, v in T10_PAPER.items()], [C1, C2, C6])
-    title(b, "Paper (Bảng 10)", "Trung bình mọi mức khó\nICR và Noisy ICR chung một cột")
-    fig.tight_layout(w_pad=3)
-    fig.savefig(CHARTS / "tn1_mad.png")
-    plt.close(fig)
+    tasks6 = ["Compression", "ICR", "Noisy ICR", "Fuzzy ICR", "Selective\nCopy", "Memorization"]
+    tasks5 = ["Compression", "(Noisy) ICR", "Fuzzy ICR", "Selective\nCopy", "Memorization"]
+    with plt.rc_context(TN1_RC):
+        fig, (a, b) = plt.subplots(1, 2, figsize=(14, 4.4), gridspec_kw={"width_ratios": [6, 5]})
+        grouped(a, tasks6, list(ours.items()), "Của mình",
+                "Bản tốt nhất mỗi mô hình (LMM/MAL đọc theo token; LMM/TTT-LMM 200 epoch)")
+        grouped(b, tasks5, [(m, [v[i] for i in (0, 1, 3, 4, 5)]) for m, v in T10_PAPER.items()],
+                "Paper (Table 10)", "Trung bình mọi mức khó")
+        fig.tight_layout(w_pad=3)
+        fig.savefig(CHARTS / "tn1_mad.png")
+        plt.close(fig)
 
 
 # ================= TN3: Bảng 4 (ablation LM) =================
@@ -117,33 +119,51 @@ def t4_ours():
     return {v: [rows[v]["by_len"][L]["ppl_all"] for L in T4_LENS] for v, _ in T4_VARIANTS}
 
 
+TN3_LEN_COLOR = ["#173a6e", "#2560ae", "#138a7a"]                 # 1K, 4K, 8K
+TN3_PAPER_COLOR = {"mag": "#138a7a", "mal": "#2560ae", "mac_lm": "#6d2bd9", "lmm": "#64748b"}
+TN3_BG, TN3_EDGE, TN3_TITLE = "#f6f8fc", "#d5dce8", "#173a6e"
+
+
+def tn3_axes(ax):
+    ax.set_facecolor(TN3_BG)
+    for sp in ax.spines.values():
+        sp.set_visible(True)
+        sp.set_color(TN3_EDGE)
+    ax.grid(axis="y", color="#dfe4ee", lw=0.8)
+    ax.grid(axis="x", visible=False)
+    ax.tick_params(axis="x", length=0, labelsize=11)
+    for t in ax.get_xticklabels():
+        t.set_fontweight("bold")
+        t.set_color(TN3_TITLE)
+
+
 def chart_tn3(ours):
-    """Biểu đồ chấm: chênh lệch giữa các biến thể chỉ vài %, cột từ 0 sẽ che mất nên dùng chấm trên trục không từ 0."""
-    fig, (a, b) = plt.subplots(1, 2, figsize=(13, 3.8), gridspec_kw={"width_ratios": [3, 2]})
-    ys = list(range(len(T4_VARIANTS)))[::-1]
-    for y, (v, _) in zip(ys, T4_VARIANTS):
-        a.plot([min(ours[v]), max(ours[v])], [y, y], color=GRID, lw=2, zorder=1)
-    for j, (L, c) in enumerate(zip(("1K", "4K", "8K"), RAMP)):
-        a.scatter([ours[v][j] for v, _ in T4_VARIANTS], ys, s=70, color=c, edgecolor="white", linewidth=2,
-                  zorder=3, label=L)
-    for y, (v, _) in zip(ys, T4_VARIANTS):
-        a.text(ours[v][2] + 2, y, vn(ours[v][2]), va="center", fontsize=8.5, color=INK2)
-    a.set_yticks(ys, [n for _, n in T4_VARIANTS])
-    a.set_xlabel("Perplexity ↓ (thấp hơn là tốt hơn)")
-    a.grid(axis="y", visible=False)
-    a.set_xlim(None, max(max(v) for v in ours.values()) + 10)
-    a.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3, title="Độ dài ngữ cảnh", fontsize=9,
-             title_fontsize=9)
-    title(a, "Của nhóm", "~4,6M tham số, 15M token Wikipedia tiếng Việt + 20% tiếng Anh, tập val (tài liệu dài)")
-    b.scatter([T4_PAPER[v] for v, _ in T4_VARIANTS], ys, s=70, color=C1, edgecolor="white", linewidth=2, zorder=3)
-    for y, (v, _) in zip(ys, T4_VARIANTS):
-        b.text(T4_PAPER[v] + 0.06, y, vn(T4_PAPER[v], 2), va="center", fontsize=8.5, color=INK2)
-    b.set_yticks(ys, [n for _, n in T4_VARIANTS])
-    b.set_xlim(25.3, 27.4)
-    b.set_xlabel("Perplexity ↓")
-    b.grid(axis="y", visible=False)
-    title(b, "Paper (Bảng 4)", "≥170M tham số, 15B token FineWeb-Edu")
-    fig.tight_layout(w_pad=3)
+    names = [n for _, n in T4_VARIANTS]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(13, 4.6), gridspec_kw={"width_ratios": [1.45, 1]})
+    w = 0.25
+    for j, (L, c) in enumerate(zip(("1K", "4K", "8K"), TN3_LEN_COLOR)):
+        xs = [g + (j - 1) * (w + 0.02) for g in range(len(T4_VARIANTS))]
+        vals = [ours[v][j] for v, _ in T4_VARIANTS]
+        a.bar(xs, vals, width=w, color=c, label=L, zorder=3)
+        for x, y in zip(xs, vals):                          # như ảnh: làm tròn từ số 2 chữ số của báo cáo
+            a.text(x, y + 1.2, f"{round(y, 2):.1f}", ha="center", va="bottom", fontsize=8.5, fontweight="bold",
+                   color="#1f1f1f")
+    a.set_xticks(range(len(names)), names)
+    a.set_ylim(160, 272)
+    a.set_yticks(range(160, 261, 20))
+    tn3_axes(a)
+    a.set_title("Kết quả tái hiện (PPL ↓)", loc="center", fontsize=11, fontweight="bold", color=TN3_TITLE, pad=24)
+    a.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, fontsize=9, handlelength=1.2, frameon=False)
+    pv = [T4_PAPER[v] for v, _ in T4_VARIANTS]
+    b.bar(range(len(names)), pv, width=0.62, color=[TN3_PAPER_COLOR[v] for v, _ in T4_VARIANTS], zorder=3)
+    for x, y in enumerate(pv):
+        b.text(x, y + 0.04, f"{y:.2f}", ha="center", va="bottom", fontsize=9, fontweight="bold", color="#1f1f1f")
+    b.set_xticks(range(len(names)), names)
+    b.set_ylim(24, 27.6)
+    b.set_yticks([24, 24.5, 25, 25.5, 26, 26.5, 27, 27.5], ["24", "24.5", "25", "25.5", "26", "26.5", "27", "27.5"])
+    tn3_axes(b)
+    b.set_title("Paper Bảng 4 (PPL ↓)", loc="center", fontsize=11, fontweight="bold", color=TN3_TITLE, pad=24)
+    fig.subplots_adjust(left=0.05, right=0.99, top=0.84, bottom=0.08, wspace=0.12)   # hai panel cùng chiều cao
     fig.savefig(CHARTS / "tn3_ablation.png")
     plt.close(fig)
 
@@ -232,7 +252,7 @@ def write_md(t10, t4, ppl, t1):
           "Perplexity ↓ trên tài liệu dài của tập val. Dữ liệu: Wikipedia tiếng Việt + 20% tiếng Anh "
           "(dataset Kaggle `titans-b4-wiki-vi-en`), không phải FineWeb-Edu như paper.", ""]
     L += md_table(["Biến thể", "1K", "4K", "8K", "Paper"],
-                  [[n, *[vn(x) for x in t4[v]], vn(T4_PAPER[v], 2)] for v, n in T4_VARIANTS])
+                  [[n, *[vn(round(x, 2)) for x in t4[v]], vn(T4_PAPER[v], 2)] for v, n in T4_VARIANTS])
     L += ["", "## TN5. Bảng 1: pretrain mô hình ngôn ngữ (Modal H100)", "", "![TN5](charts/tn5_ppl_do_dai.png)", "",
           "Perplexity ↓ trên tập test FineWeb-Edu theo độ dài ngữ cảnh:", ""]
     L += md_table(["Mô hình", "1K", "2K", "4K", "8K", "16K"],
