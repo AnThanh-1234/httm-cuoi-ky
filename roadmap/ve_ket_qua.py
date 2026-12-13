@@ -1,8 +1,8 @@
 """Vẽ đồ thị và bảng số cho 3 thí nghiệm của nhóm, đọc từ results/tn*/.
 
-- TN1: Bảng 10 (MAD). Mỗi mô hình lấy bản tốt nhất (LMM/MAL đọc theo token; LMM/TTT-LMM 200 epoch).
+- TN1: Bảng 1 (pretrain LM trên Modal). Transformer++ và Titans (MAG): PPL test theo độ dài 1K–16K, tác vụ suy luận zero-shot.
 - TN2: Bảng 4 (ablation LM). MAG, MAL, MAC và LMM (bộ nhớ đơn thuần) ở 1K/2K/4K, FineWeb-Edu + tokenizer Llama 2.
-- TN3: Bảng 1 (pretrain LM trên Modal). PPL test theo độ dài 1K–16K và 9 tác vụ suy luận zero-shot.
+- TN3: Bảng 10 (MAD). Mỗi mô hình lấy bản tốt nhất (LMM/MAL đọc theo token; LMM/TTT-LMM 200 epoch).
 
 Chạy: python -m roadmap.ve_ket_qua
 Kết quả: results/charts/*.png và results/KET_QUA.md
@@ -39,17 +39,17 @@ def vn(x, nd=1):
     return f"{x:,.{nd}f}".replace(",", " ").replace(".", ",")
 
 
-# ================= TN1: Bảng 10 (MAD) =================
+# ================= TN3: Bảng 10 (MAD) =================
 T10_TASKS = ["compression", "in_context_recall", "noisy_recall", "fuzzy_recall", "selective_copy", "memorization"]
 T10_NAMES = ["Compres-\nsion", "ICR", "Noisy\nICR", "Fuzzy\nICR", "Selective\nCopy", "Memori-\nzation"]
 # Paper, Bảng 10: trung bình mọi mức khó. ICR và Noisy ICR chung một cột (100).
 T10_PAPER = {"Transformer": [49.4, 100, 100, 48.2, 95.9, 83.8], "Titans (LMM)": [49.6, 100, 100, 49.7, 99.4, 83.5]}
 # Gated DeltaNet của Bảng 10 nhóm không chạy nên không đưa vào
-TN1 = RES / "tn1_mad"
+TN3 = RES / "tn3_mad"
 
 
 def t10_one(name):
-    d = load(TN1 / name / f"{name}.json")
+    d = load(TN3 / name / f"{name}.json")
     m = next(iter(next(iter(d["summary"].values()))))
     return {t: v[m] for t, v in d["summary"].items()}
 
@@ -64,18 +64,18 @@ def t10_ours():
     # Fuzzy ICR: chọn theo val trên cả lưới lr (1e-3 ở phần b, thêm 1e-4 và 5e-4)
     runs = []
     for name in ("paper_table10_lmm_tr_b", "paper_table10_fuzzy_lr1e4", "paper_table10_fuzzy_lr5e4"):
-        runs += [r for r in load(TN1 / name / f"{name}.json")["runs"] if r["task"] == "fuzzy_recall"]
+        runs += [r for r in load(TN3 / name / f"{name}.json")["runs"] if r["task"] == "fuzzy_recall"]
     lmm["fuzzy_recall"] = 100 * max(runs, key=lambda r: r["val_acc"])["acc"]
     out["Titans LMM"] = lmm
     order = ["Transformer", "Titans LMM", "MAL", "SWA", "TTT-LMM"]
     return {m: [out[m][t] for t in T10_TASKS] for m in order}
 
 
-# Style của ảnh TN1 (charts.py của nhóm): chữ Segoe UI, tiêu đề trái đậm, phụ đề xám, chú giải dưới trục
-TN1_RC = {"font.family": ["Segoe UI", "DejaVu Sans"], "text.color": "#191919", "axes.edgecolor": "#c2c2c2",
+# Style của ảnh MAD (charts.py của nhóm): chữ Segoe UI, tiêu đề trái đậm, phụ đề xám, chú giải dưới trục
+TN3_RC = {"font.family": ["Segoe UI", "DejaVu Sans"], "text.color": "#191919", "axes.edgecolor": "#c2c2c2",
           "axes.labelcolor": "#666666", "axes.titlesize": 11.5, "axes.titleweight": "bold", "axes.titlelocation": "left",
           "xtick.color": "#666666", "ytick.color": "#666666", "grid.color": "#e7e7e7", "savefig.dpi": 140}
-TN1_COLOR = {"Transformer": "#257de0", "Titans LMM": "#f47230", "Titans (LMM)": "#f47230", "MAL": "#00b894",
+TN3_COLOR = {"Transformer": "#257de0", "Titans LMM": "#f47230", "Titans (LMM)": "#f47230", "MAL": "#00b894",
              "SWA": "#f2a600", "TTT-LMM": "#ee7fac"}
 
 
@@ -84,7 +84,7 @@ def grouped(ax, tasks, series, head, sub):
     width = 0.8 / n
     for i, (name, vals) in enumerate(series):
         xs = [t + (i - (n - 1) / 2) * width for t in range(len(tasks))]
-        ax.bar(xs, vals, width=width, color=TN1_COLOR[name], edgecolor="white", linewidth=1.2, label=name)
+        ax.bar(xs, vals, width=width, color=TN3_COLOR[name], edgecolor="white", linewidth=1.2, label=name)
     ax.set_xticks(range(len(tasks)), tasks)
     ax.set_ylim(0, 105)
     ax.set_ylabel("Độ chính xác (%)")
@@ -94,14 +94,14 @@ def grouped(ax, tasks, series, head, sub):
     ax.text(0, 1.02, sub, transform=ax.transAxes, color="#666666", fontsize=9, va="bottom")
 
 
-def chart_tn1(ours):
+def chart_tn3(ours):
     """Trên: Transformer và Titans LMM của Bảng 10 — paper (trái), của nhóm (phải). Dưới: mọi mô hình nhóm đã chạy.
     Gated DeltaNet của Bảng 10 nhóm không chạy nên không vẽ."""
     tasks5 = ["Compression", "(Noisy) ICR", "Fuzzy ICR", "Selective\nCopy", "Memorization"]
     tasks6 = ["Compression", "ICR", "Noisy ICR", "Fuzzy ICR", "Selective\nCopy", "Memorization"]
     to5 = lambda v: [v[0], (v[1] + v[2]) / 2, v[3], v[4], v[5]]   # paper gộp ICR + Noisy ICR thành một cột
     paper = [("Transformer", T10_PAPER["Transformer"]), ("Titans LMM", T10_PAPER["Titans (LMM)"])]
-    with plt.rc_context(TN1_RC):
+    with plt.rc_context(TN3_RC):
         fig = plt.figure(figsize=(14, 9.6))
         gs = fig.add_gridspec(2, 2, hspace=0.62, wspace=0.16)
         grouped(fig.add_subplot(gs[0, 0]), tasks5, [(m, to5(v)) for m, v in paper],
@@ -112,11 +112,11 @@ def chart_tn1(ours):
         grouped(fig.add_subplot(gs[1, :]), tasks6, [(m, ours[m]) for m in ("Transformer", "Titans LMM", "MAL", "SWA", "TTT-LMM")],
                 "(c) Của nhóm — tất cả mô hình đã chạy",
                 "Cùng giao thức; MAL, SWA, TTT-LMM là mô hình nhóm chạy thêm (không có trong Bảng 10)")
-        fig.savefig(CHARTS / "tn1_mad.png")
+        fig.savefig(CHARTS / "tn3_mad.png")
         plt.close(fig)
 
 
-# ================= TN3: Bảng 4 (ablation LM) =================
+# ================= TN2: Bảng 4 (ablation LM) =================
 T4_VARIANTS = [("mag", "MAG"), ("mal", "MAL"), ("mac_lm", "MAC"), ("lmm", "LMM")]
 T4_PAPER = {"mag": 25.70, "mal": 25.91, "mac_lm": 26.67, "lmm": 27.01}
 T4_LENS = ["1024", "2048", "4096"]
@@ -179,41 +179,42 @@ def chart_tn2(ours):
     plt.close(fig)
 
 
-# ================= TN3: Bảng 1 (pretrain LM) =================
-TN3 = RES / "tn3_pretrain"
-# Thứ tự, màu và kiểu đường theo hình TN3 của nhóm: Titans và Transformer++ nổi bật, các đối chứng còn lại màu nhạt
-TN3_MODELS = [("transformer", "Transformer++", "#d62728"), ("mag", "Titans (MAG)", "#1f77b4"),
-              ("lmm", "Titans (LMM)", "#009e73"), ("mamba2", "Mamba-2", "#9a9a9a"),
-              ("deltanet", "DeltaNet", "#b0b0b0"), ("gated_deltanet", "Gated DeltaNet", "#bcbd22")]
-TN3_STYLE = {"transformer": dict(ls="-", marker="s", lw=2.2), "mag": dict(ls="-", marker="o", lw=2.2),
-             "lmm": dict(ls="--", marker="^", lw=2.2), "mamba2": dict(ls=":", marker="d", lw=1.4),
-             "deltanet": dict(ls="-.", marker="v", lw=1.4), "gated_deltanet": dict(ls=":", marker="x", lw=1.4)}
-TN3_LABEL = {"lmm": "Titans LMM", "mag": "Titans MAG", "transformer": "Transformer++"}   # nhãn cuối đường ở panel (b)
-TN3_LENS = ["1024", "2048", "4096", "8192", "16384"]
-TABLE1_COLS = ["Wiki. ppl", "LMB. ppl", "LMB. acc", "PIQA", "Hella.", "Wino.", "ARC-e", "ARC-c", "SIQA", "BoolQ", "Avg."]
+# ================= TN1: Bảng 1 (pretrain LM) =================
+TN1 = RES / "tn1_pretrain"
+# Transformer++ và Titans (MAG), preset tiny trên Modal (kết quả gốc của Tùng, res/ trên nhánh paper-repro-results)
+TN1_MODELS = [("transformer", "Transformer++", "#d62728"), ("mag", "Titans (MAG)", "#1f77b4")]
+TN1_STYLE = {"transformer": dict(ls="-", marker="s", lw=2.2), "mag": dict(ls="-", marker="o", lw=2.2)}
+TN1_LABEL = {"mag": "Titans MAG", "transformer": "Transformer++"}   # nhãn cuối đường ở panel (b)
+TN1_LENS = ["1024", "2048", "4096", "8192", "16384"]
+# Cột như bảng "Kết quả 9 bài benchmark" của nhóm: (khoá trong table1_*.json, tiêu đề, khoá trong TN1_PAPER)
+TN1_COLS = [("PIQA", "PIQA acc ↑"), ("Hella.", "Hella. acc_norm ↑"), ("Wino.", "Wino. acc ↑"), ("ARC-e", "ARC-e acc ↑"),
+            ("ARC-c", "ARC-c acc_norm ↑"), ("SIQA", "SIQA acc ↑")]
+# Paper, Bảng 1, dòng 760M tham số / 30B token (cùng số với web/frontend/src/PaperResults.tsx)
+TN1_PAPER = {"transformer": {"PIQA": 66.92, "Hella.": 42.19, "Wino.": 51.95, "ARC-e": 60.38, "ARC-c": 32.46, "SIQA": 39.51},
+             "mag": {"PIQA": 70.25, "Hella.": 48.94, "Wino.": 52.89, "ARC-e": 68.23, "ARC-c": 36.19, "SIQA": 40.38}}
 
 
-def tn3_ppl():
+def tn1_ppl():
     out = {}
-    for m, *_ in TN3_MODELS:
-        r = next(iter(load(TN3 / f"test_ppl_{m}.json")["results"].values()))
-        out[m] = [r["by_len"][L]["ppl_all"] for L in TN3_LENS]
+    for m, *_ in TN1_MODELS:
+        r = next(iter(load(TN1 / f"test_ppl_{m}.json")["results"].values()))
+        out[m] = [r["by_len"][L]["ppl_all"] for L in TN1_LENS]
     return out
 
 
-def tn3_table1():
-    return {m: load(TN3 / f"table1_{m}.json")["table1"] for m, *_ in TN3_MODELS}
+def tn1_table1():
+    return {m: load(TN1 / f"table1_{m}.json")["table1"] for m, *_ in TN1_MODELS}
 
 
-def chart_tn3(ppl):
-    xs = list(range(len(TN3_LENS)))
+def chart_tn1(ppl):
+    xs = list(range(len(TN1_LENS)))
     labels = ["1K", "2K", "4K", "8K", "16K"]
     fig, (a, b) = plt.subplots(1, 2, figsize=(14, 5))
     for ax in (a, b):
         ax.grid(True, ls="--", color="#d9d9d9", lw=0.8)
         ax.spines[["top", "right"]].set_visible(True)
-    for m, name, c in TN3_MODELS:
-        a.plot(xs, ppl[m], color=c, ms=6, label=name, **TN3_STYLE[m])
+    for m, name, c in TN1_MODELS:
+        a.plot(xs, ppl[m], color=c, ms=6, label=name, **TN1_STYLE[m])
     a.axvline(1, color="#9a9a9a", ls="--", lw=1)
     a.text(1.08, a.get_ylim()[0] + 0.07 * (a.get_ylim()[1] - a.get_ylim()[0]), "Mốc 2K\n(đáy PPL)", fontsize=8.5,
            color=INK2, va="bottom")
@@ -222,11 +223,11 @@ def chart_tn3(ppl):
     a.set_ylabel("Perplexity (thấp hơn là tốt hơn ↓)")
     a.set_title("(a) FineWeb Test PPL gốc theo độ dài ngữ cảnh", fontsize=11, fontweight="bold", color=INK)
     k = 1                                                   # chuẩn hoá tại 2K
-    for m, name, c in TN3_MODELS:
+    for m, name, c in TN1_MODELS:
         rel = [100 * (ppl[m][k] - p) / ppl[m][k] for p in ppl[m][k:]]   # âm = PPL tăng so với 2K
-        b.plot(xs[k:], rel, color=c, ms=6, label=name, **TN3_STYLE[m])
-        if m in TN3_LABEL:
-            b.text(xs[-1] + 0.08, rel[-1], f"{TN3_LABEL[m]} ({vn(rel[-1])}%)", va="center", fontsize=9,
+        b.plot(xs[k:], rel, color=c, ms=6, label=name, **TN1_STYLE[m])
+        if m in TN1_LABEL:
+            b.text(xs[-1] + 0.08, rel[-1], f"{TN1_LABEL[m]} ({vn(rel[-1])}%)", va="center", fontsize=9,
                    fontweight="bold", color=c)
     b.axhline(0, color="#9a9a9a", ls="--", lw=1)
     b.set_xticks(xs[k:], labels[k:])
@@ -236,9 +237,9 @@ def chart_tn3(ppl):
     b.set_title("(b) Độ dốc suy thoái khi kéo dài ngữ cảnh (chuẩn hóa tại 2K)", fontsize=11, fontweight="bold",
                 color=INK)
     handles, names = a.get_legend_handles_labels()
-    fig.legend(handles, names, loc="lower center", ncol=6, bbox_to_anchor=(0.5, -0.04), fontsize=9.5)
+    fig.legend(handles, names, loc="lower center", ncol=2, bbox_to_anchor=(0.5, -0.04), fontsize=9.5)
     fig.tight_layout(w_pad=3, rect=(0, 0.04, 1, 1))
-    fig.savefig(CHARTS / "tn3_ppl_do_dai.png")
+    fig.savefig(CHARTS / "tn1_ppl_do_dai.png")
     plt.close(fig)
 
 
@@ -248,10 +249,37 @@ def md_table(header, rows):
     return out + ["| " + " | ".join(str(c) for c in r) + " |" for r in rows]
 
 
+def bold_best(vals, higher=True):
+    """In đậm giá trị tốt nhất của một hàng/cột (như bảng của nhóm); hoà thì in đậm cả hai."""
+    best = max(vals) if higher else min(vals)
+    return [f"**{vn(v, 2)}**" if round(v, 2) == round(best, 2) else vn(v, 2) for v in vals]
+
+
 def write_md(t10, t4, ppl, t1):
     L = ["# Kết quả 3 thí nghiệm", "",
          "File này được tạo bởi `python -m roadmap.ve_ket_qua` từ số liệu trong `results/tn*/`. Đừng sửa tay.", ""]
-    L += ["## TN1. Bảng 10: MAD (Kaggle T4)", "", "![TN1](charts/tn1_mad.png)", "",
+    names = [n for _, n, _ in TN1_MODELS]
+    L += ["## TN1. Bảng 1: pretrain mô hình ngôn ngữ và suy luận (Modal H100)", "", "![TN1](charts/tn1_ppl_do_dai.png)", "",
+          "Transformer++ và Titans (MAG), preset `tiny` (d_model 128, 6 lớp, khoảng 10M tham số), FineWeb-Edu sample-10BT, "
+          "tokenizer Llama 2 32K, 3.050 bước. Zero-shot bằng lm-evaluation-harness, độ chính xác theo %:", ""]
+    cols = [list(zip(*[[t1[m][k] for k, _ in TN1_COLS] for m, *_ in TN1_MODELS]))][0]
+    cells = [bold_best(list(c)) for c in cols]                   # so theo từng cột
+    L += md_table(["Mô hình", *[h for _, h in TN1_COLS]], [[n, *[c[i] for c in cells]] for i, n in enumerate(names)])
+    L += ["", "Paper (Bảng 1, 760M tham số / 30B token):", ""]
+    cols = list(zip(*[[TN1_PAPER[m][k] for k, _ in TN1_COLS] for m, *_ in TN1_MODELS]))
+    cells = [bold_best(list(c)) for c in cols]
+    L += md_table(["Mô hình", *[h for _, h in TN1_COLS]], [[n, *[c[i] for c in cells]] for i, n in enumerate(names)])
+    L += ["", "Perplexity ↓ trên tập test FineWeb-Edu theo độ dài ngữ cảnh:", ""]
+    L += md_table(["Context length", *names],
+                  [[f"{int(Lx):,}".replace(",", "."), *bold_best([ppl[m][i] for m, *_ in TN1_MODELS], higher=False)]
+                   for i, Lx in enumerate(TN1_LENS)])
+    L += ["", "## TN2. Bảng 4: ablation trên mô hình ngôn ngữ (Kaggle T4)", "", "![TN2](charts/tn2_ablation.png)", "",
+          "Perplexity ↓ trên tập test (checkpoint chọn theo val). Dữ liệu như paper: FineWeb-Edu sample-10BT, tokenizer "
+          "Llama 2 32K, 30M token train. Mô hình d_model 256 × 4 lớp, chuỗi train 1024; bộ nhớ θ ≤ 0,01, clip grad trạng "
+          "thái bộ nhớ, đọc bộ nhớ theo token. Notebook `paper_table4_p1t` (LMM) và `paper_table4_p2t` (MAG, MAL, MAC).", ""]
+    L += md_table(["Biến thể", "1K", "2K", "4K", "Paper"],
+                  [[n, *[vn(round(x, 2)) for x in t4[v]], vn(T4_PAPER[v], 2)] for v, n in T4_VARIANTS])
+    L += ["", "## TN3. Bảng 10: MAD (Kaggle T4)", "", "![TN3](charts/tn3_mad.png)", "",
           "Độ chính xác (%) trên tập test, mức baseline của mỗi tác vụ (paper lấy trung bình mọi mức khó). "
           "Dữ liệu sinh bằng code chính thức mad-lab.", ""]
     L += md_table(["Mô hình", *[n.replace("-\n", "").replace("\n", " ") for n in T10_NAMES]],
@@ -259,29 +287,15 @@ def write_md(t10, t4, ppl, t1):
     L += ["", "Paper (Bảng 10):", ""]
     L += md_table(["Mô hình", "Compression", "(Noisy) ICR", "Fuzzy ICR", "Selective Copy", "Memorization"],
                   [[m, *[vn(v[i]) for i in (0, 1, 3, 4, 5)]] for m, v in T10_PAPER.items()])
-    L += ["", "## TN2. Bảng 4: ablation trên mô hình ngôn ngữ (Kaggle T4)", "", "![TN2](charts/tn2_ablation.png)", "",
-          "Perplexity ↓ trên tập test (checkpoint chọn theo val). Dữ liệu như paper: FineWeb-Edu sample-10BT, tokenizer "
-          "Llama 2 32K, 30M token train. Mô hình d_model 256 × 4 lớp, chuỗi train 1024; bộ nhớ θ ≤ 0,01, clip grad trạng "
-          "thái bộ nhớ, đọc bộ nhớ theo token. Notebook `paper_table4_p1t` (LMM) và `paper_table4_p2t` (MAG, MAL, MAC).", ""]
-    L += md_table(["Biến thể", "1K", "2K", "4K", "Paper"],
-                  [[n, *[vn(round(x, 2)) for x in t4[v]], vn(T4_PAPER[v], 2)] for v, n in T4_VARIANTS])
-    L += ["", "## TN3. Bảng 1: pretrain mô hình ngôn ngữ (Modal H100)", "", "![TN3](charts/tn3_ppl_do_dai.png)", "",
-          "Perplexity ↓ trên tập test FineWeb-Edu theo độ dài ngữ cảnh:", ""]
-    L += md_table(["Mô hình", "1K", "2K", "4K", "8K", "16K"],
-                  [[n, *[vn(x, 2) for x in ppl[m]]] for m, n, _ in TN3_MODELS])
-    L += ["", "Zero-shot trên 9 tác vụ (lm-evaluation-harness). Cột accuracy và Avg. tính theo %, Avg. là trung bình "
-          "8 cột accuracy:", ""]
-    L += md_table(["Mô hình", *TABLE1_COLS],
-                  [[n, *[vn(t1[m][c], 2) for c in TABLE1_COLS]] for m, n, _ in TN3_MODELS])
     (RES / "KET_QUA.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
 def main():
     CHARTS.mkdir(parents=True, exist_ok=True)
-    t10, t4, ppl, t1 = t10_ours(), t4_ours(), tn3_ppl(), tn3_table1()
-    chart_tn1(t10)
+    t10, t4, ppl, t1 = t10_ours(), t4_ours(), tn1_ppl(), tn1_table1()
+    chart_tn1(ppl)
     chart_tn2(t4)
-    chart_tn3(ppl)
+    chart_tn3(t10)
     write_md(t10, t4, ppl, t1)
     print("đã ghi", ", ".join(str(p.relative_to(ROOT)) for p in sorted(CHARTS.glob("*.png"))), "và results/KET_QUA.md")
 

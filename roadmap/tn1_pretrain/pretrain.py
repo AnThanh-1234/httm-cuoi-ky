@@ -1,4 +1,4 @@
-"""TN3 (Bảng 1): pretrain mô hình ngôn ngữ nhỏ, chạy trên Modal qua roadmap/modal_app.py; TN2 dùng lại phần dữ liệu và đánh giá.
+"""TN1 (Bảng 1): pretrain mô hình ngôn ngữ nhỏ, chạy trên Modal qua roadmap/modal_app.py; TN2 dùng lại phần dữ liệu và đánh giá.
 
 Nhóm A (Bảng 1), khoảng 25M tham số với từ vựng 16K (d 384, 6 lớp):
   --model mal | mac | mag | ttt_mal | swa | transformer
@@ -12,9 +12,9 @@ Thiết lập thu nhỏ theo paper (Phụ lục E.1): chunk 16, cập nhật b�
 Kaggle giới hạn 12 giờ mỗi phiên: --max_minutes dừng và lưu checkpoint; chạy lại với --resume để tiếp tục.
 
 Chạy:
-  python -m roadmap.tn3_pretrain.pretrain --data data/wiki_vi --model mal --tokens 200000000
-  python -m roadmap.tn3_pretrain.pretrain --data data/wiki_vi --model mal --resume out/mal/ckpt.pt
-  python -m roadmap.tn3_pretrain.pretrain --smoke
+  python -m roadmap.tn1_pretrain.pretrain --data data/wiki_vi --model mal --tokens 200000000
+  python -m roadmap.tn1_pretrain.pretrain --data data/wiki_vi --model mal --resume out/mal/ckpt.pt
+  python -m roadmap.tn1_pretrain.pretrain --smoke
 """
 from __future__ import annotations
 
@@ -119,7 +119,7 @@ def get_args():
     if not math.isfinite(a.inner_lr_cap) or a.inner_lr_cap <= 0:
         ap.error("--inner_lr_cap phải là số dương hữu hạn")
     if a.smoke:
-        a.data = a.data or str(default_out("tn3_pretrain") / "data_smoke")
+        a.data = a.data or str(default_out("tn1_pretrain") / "data_smoke")
         a.d_model, a.n_layers, a.heads, a.window, a.n_persist, a.n_longterm = 32, 2, 2, 32, 4, 4
         a.seq_len, a.batch_tokens, a.tokens, a.eval_every, a.ckpt_every = 128, 512, 512 * 6, 3, 4
     return a
@@ -144,7 +144,7 @@ def main():
     stepper = MicroStepper(model, opt, sched, scaler=scaler, max_micro=256)
     if a.micro_bsz:
         stepper.n_micro = max(1, B // a.micro_bsz)
-    out = Path(a.out) if a.out else default_out("tn3_pretrain") / f"run_{a.model}{'_smoke' if a.smoke else ''}"
+    out = Path(a.out) if a.out else default_out("tn1_pretrain") / f"run_{a.model}{'_smoke' if a.smoke else ''}"
     out.mkdir(parents=True, exist_ok=True)
 
     start, log = 0, dict(train=[], val=[], oom=[], sessions=[])

@@ -22,8 +22,8 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from roadmap.tn3_pretrain.eval_ppl_length import windows_for
-from roadmap.tn3_pretrain.pretrain import Windows, lm_loss
+from roadmap.tn1_pretrain.eval_ppl_length import windows_for
+from roadmap.tn1_pretrain.pretrain import Windows, lm_loss
 from roadmap.common.env import DEVICE, default_out, dump_json
 from roadmap.common.models import LMCfg, MemCfg, build_model, count_params, variant_cfg
 from roadmap.common.stats import paired_diff
@@ -192,7 +192,7 @@ def main():
         return
 
     if a.smoke:
-        root = default_out("tn3_pretrain")
+        root = default_out("tn1_pretrain")
         a.data = a.data or str(root / "data_smoke")
         a.d_model, a.heads, a.window, a.n_persist, a.n_longterm = 32, 2, 16, 4, 4
         a.seq_len, a.batch_tokens, a.tokens = 128, 512, 512 * 4

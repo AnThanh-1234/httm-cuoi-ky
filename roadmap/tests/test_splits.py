@@ -1,5 +1,5 @@
 """Chia train / val / test: ổn định, không trùng, đúng tỉ lệ xấp xỉ."""
-from roadmap.tn3_pretrain.prepare_data import which_split
+from roadmap.tn1_pretrain.prepare_data import which_split
 
 
 def test_split_stable_disjoint_and_sized():

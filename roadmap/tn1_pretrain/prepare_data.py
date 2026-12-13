@@ -17,9 +17,9 @@ Nguồn (--source):
   meta.json
 
 Chạy:
-  python -m roadmap.tn3_pretrain.prepare_data --source wiki_vi --max_tokens 300000000 --out data/wiki_vi
-  python -m roadmap.tn3_pretrain.prepare_data --source wiki_vi --mix_en_frac 0.2 --out data/wiki_vi_en
-  python -m roadmap.tn3_pretrain.prepare_data --smoke
+  python -m roadmap.tn1_pretrain.prepare_data --source wiki_vi --max_tokens 300000000 --out data/wiki_vi
+  python -m roadmap.tn1_pretrain.prepare_data --source wiki_vi --mix_en_frac 0.2 --out data/wiki_vi_en
+  python -m roadmap.tn1_pretrain.prepare_data --smoke
 """
 from __future__ import annotations
 
@@ -144,7 +144,7 @@ def main():
         a.source, a.max_tokens, a.vocab, a.tok_train_docs, a.val_frac, a.long_min = "synthetic", 400_000, 512, 200, 0.1, 1024
         a.test_frac = 0.1
         a.mix_en_frac = a.mix_en_frac or 0.0
-    out = Path(a.out) if a.out else default_out("tn3_pretrain") / ("data_smoke" if a.smoke else f"data_{a.source}")
+    out = Path(a.out) if a.out else default_out("tn1_pretrain") / ("data_smoke" if a.smoke else f"data_{a.source}")
     out.mkdir(parents=True, exist_ok=True)
 
     tok_name = None

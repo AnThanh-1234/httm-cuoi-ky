@@ -1,4 +1,4 @@
-"""TN3: tái hiện Bảng 1 của paper Titans trên Modal (GPU H100, hoặc A100 qua TITANS_GPU), trong ngân sách nhỏ (mặc định 30 USD).
+"""TN1: tái hiện Bảng 1 của paper Titans trên Modal (GPU H100, hoặc A100 qua TITANS_GPU), trong ngân sách nhỏ (mặc định 30 USD).
 
 Khớp paper (mục 4.1, Phụ lục E.1, Bảng 5 dòng 170M):
 - Dữ liệu FineWeb-Edu (sample-10BT), tokenizer Llama 2 32K, độ dài train 4K.
@@ -170,7 +170,7 @@ PREP_TOKENS = 800_000_000   # đủ cho ngân sách train tới ~60 USD trên H1
 
 
 def prepare_fineweb(out: Path, max_tokens: int, log: str):
-    sh(["roadmap.tn3_pretrain.prepare_data", "--source", "fineweb_edu", "--hf_tokenizer", "llama2",
+    sh(["roadmap.tn1_pretrain.prepare_data", "--source", "fineweb_edu", "--hf_tokenizer", "llama2",
         "--max_tokens", str(max_tokens), "--val_frac", "0.002", "--test_frac", "0.002", "--long_min", "16384",
         "--out", str(out)], log=log)
 
@@ -260,7 +260,7 @@ def probe(models: list[str], micro_list: tuple | None = None, preset: str = DEFA
         for mb in micro_list:
             f = str(Path(gettempdir()) / f"probe_{preset}_{m}_{mb}.json")
             try:
-                sh(["roadmap.tn3_pretrain.throughput_bench", "--models", m, *cfg.arch_args(),
+                sh(["roadmap.tn1_pretrain.throughput_bench", "--models", m, *cfg.arch_args(),
                     "--window", str(WINDOW.get(m, 2048)), "--n_persist", str(PERSIST.get(m, 128)),
                     "--lens", str(cfg.seq_len), "--tokens", str(mb * cfg.seq_len), "--warmup", "2", "--iters", "4",
                     "--mem_impl", "fast", "--amp", "bf16", "--vocab", "32000", "--mem_saving", "--out", f], log=log)
@@ -299,9 +299,9 @@ def train(model: str, tokens: int, max_minutes: float, lr: float | None = None, 
     out.mkdir(parents=True, exist_ok=True)
     resume = ["--resume", str(out / "ckpt.pt")] if (out / "ckpt.pt").exists() else []
     try:
-        sh(["roadmap.tn3_pretrain.pretrain", "--data", data, *model_args(model), *cfg.arch_args(),
+        sh(["roadmap.tn1_pretrain.pretrain", "--data", data, *model_args(model), *cfg.arch_args(),
             "--seq_len", str(cfg.seq_len), "--n_longterm", "256", "--mem_impl", "fast", *memory_args,
-            "--no-mem_token_read",   # TN5 (res/) chạy trước khi có token_read: giữ cách đọc trọng số đầu chunk để tái lập
+            "--no-mem_token_read",   # TN1 (res/) chạy trước khi có token_read: giữ cách đọc trọng số đầu chunk để tái lập
             "--amp", "bf16", "--tokens", str(tokens), "--batch_tokens", str(cfg.batch_tokens), "--micro_bsz", str(micro_bsz),
             "--mem_saving", "--lr", str(lr), "--warmup_frac", str(cfg.warmup_frac), "--wd", "0.1", "--eval_every", "25",
             "--ckpt_every", "25",
@@ -324,7 +324,7 @@ def evaluate(model: str, preset: str = DEFAULT_PRESET, table1_only: bool = False
     res.mkdir(parents=True, exist_ok=True)
     log = str(training_dir(LOGS, preset) / f"eval_{run_name}.log")
     if not table1_only:
-        sh(["roadmap.tn3_pretrain.eval_ppl_length", "--data", data, "--ckpts", ck, "--split", "test",
+        sh(["roadmap.tn1_pretrain.eval_ppl_length", "--data", data, "--ckpts", ck, "--split", "test",
             "--lens", "1024", "2048", "4096", "8192", "16384", "--n_windows", "32", "--eval_tokens", "65536",
             "--amp", "bf16", "--out", str(res / f"test_ppl_{model}.json")], log=log)
         vol.commit()

@@ -24,16 +24,16 @@ Số liệu và đồ thị đầy đủ: [results/KET_QUA.md](results/KET_QUA.m
 
 | | Thí nghiệm | Đối chiếu paper | Chạy trên | Code | Kết quả |
 |---|---|---|---|---|---|
-| **TN1** | Benchmark tổng hợp MAD: Titans LMM, MAL so với Transformer, SWA, TTT-LMM | Bảng 10 | Kaggle T4 | [roadmap/tn1_mad/](roadmap/tn1_mad/), notebook `roadmap/kaggle/paper_table10_*.ipynb` | [results/tn1_mad/](results/tn1_mad/) |
+| **TN1** | Pretrain mô hình ngôn ngữ trên FineWeb-Edu: Transformer++ so với Titans (MAG), PPL theo độ dài 1K–16K và tác vụ suy luận zero-shot | Bảng 1 | Modal H100 | [roadmap/modal_app.py](roadmap/modal_app.py), [roadmap/tn1_pretrain/](roadmap/tn1_pretrain/), [roadmap/paper_eval/lm_harness.py](roadmap/paper_eval/lm_harness.py) | [results/tn1_pretrain/](results/tn1_pretrain/) |
 | **TN2** | Ablation trên mô hình ngôn ngữ: MAG, MAL, MAC và LMM, PPL ở 1K/2K/4K | Bảng 4 | Kaggle T4 | [roadmap/tn2_ablation/ablation_lm.py](roadmap/tn2_ablation/ablation_lm.py), notebook `roadmap/kaggle/paper_table4_p1t.ipynb` (LMM), `paper_table4_p2t.ipynb` (MAG, MAL, MAC) | [results/tn2_ablation/](results/tn2_ablation/) |
-| **TN3** | Pretrain mô hình ngôn ngữ trên FineWeb-Edu, PPL theo độ dài 1K–16K và 9 tác vụ suy luận zero-shot; đối chứng Transformer++, Mamba-2, DeltaNet, Gated DeltaNet | Bảng 1 | Modal H100 | [roadmap/modal_app.py](roadmap/modal_app.py), [roadmap/tn3_pretrain/](roadmap/tn3_pretrain/), [roadmap/paper_eval/lm_harness.py](roadmap/paper_eval/lm_harness.py) | [results/tn3_pretrain/](results/tn3_pretrain/) |
+| **TN3** | Benchmark tổng hợp MAD: Titans LMM, MAL so với Transformer, SWA, TTT-LMM | Bảng 10 | Kaggle T4 | [roadmap/tn3_mad/](roadmap/tn3_mad/), notebook `roadmap/kaggle/paper_table10_*.ipynb` | [results/tn3_mad/](results/tn3_mad/) |
 
 ## Cấu trúc thư mục
 
 | Thư mục | Nội dung |
 |---|---|
-| [roadmap/common/](roadmap/common/) | Mô hình dùng chung: bộ nhớ Titans song song theo chunk (`fast_memory.py`), MAC/MAG/MAL/LMM, Mamba-2, DeltaNet (`recurrent.py`) |
-| [roadmap/kaggle/](roadmap/kaggle/) | Notebook Kaggle của TN1, TN2 và script tạo chúng (`build_notebooks.py`) |
+| [roadmap/common/](roadmap/common/) | Mô hình dùng chung: bộ nhớ Titans song song theo chunk (`fast_memory.py`), MAC/MAG/MAL/LMM |
+| [roadmap/kaggle/](roadmap/kaggle/) | Notebook Kaggle của TN2, TN3 và script tạo chúng (`build_notebooks.py`) |
 | [roadmap/tests/](roadmap/tests/) | Test (`pytest roadmap/tests`) |
 | [roadmap/ve_ket_qua.py](roadmap/ve_ket_qua.py) | Vẽ đồ thị và bảng số của 3 thí nghiệm |
 | [results/](results/) | Kết quả gốc (JSON, log) của từng thí nghiệm, đồ thị trong `results/charts/` |
@@ -45,11 +45,11 @@ Repo không chứa file dữ liệu (dung lượng lớn); mọi tập đều t�
 
 | | Dữ liệu | Nguồn | Cách có dữ liệu |
 |---|---|---|---|
-| **TN1** | 6 tác vụ tổng hợp MAD (Compression, ICR, Noisy ICR, Fuzzy ICR, Selective Copy, Memorization), mức baseline: train 12.800 mẫu (Memorization 256), val 1.280, test 1.280 | Code chính thức [mad-lab](https://github.com/athms/mad-lab), commit `0f49a45` | Sinh tự động khi chạy, chỉ cần clone mad-lab (xem [roadmap/tn1_mad/madlab_suite.py](roadmap/tn1_mad/madlab_suite.py)) |
+| **TN1** | FineWeb-Edu `sample-10BT`, tokenizer Llama 2 32K, tập train 100M token, train 3.050 bước; đánh giá zero-shot bằng lm-evaluation-harness (WikiText, LAMBADA, PIQA, HellaSwag, WinoGrande, ARC-e, ARC-c, SIQA, BoolQ) | HF `HuggingFaceFW/fineweb-edu`, [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) | `modal_app.py` tự tải và token hóa vào Modal Volume ở bước train |
 | **TN2** | FineWeb-Edu `sample-10BT` như paper, tokenizer Llama 2 32K: tải 40M token, train 30M token | HF [`HuggingFaceFW/fineweb-edu`](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu) | Notebook tự tải và token hóa ở bước đầu; chạy ngoài Kaggle thì dùng lệnh ở mục *Hướng dẫn sử dụng* |
-| **TN3** | FineWeb-Edu `sample-10BT`, tokenizer Llama 2 32K, 100M token train; đánh giá zero-shot bằng lm-evaluation-harness (WikiText, LAMBADA, PIQA, HellaSwag, WinoGrande, ARC-e, ARC-c, SIQA, BoolQ) | HF `HuggingFaceFW/fineweb-edu`, [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) | `modal_app.py` tự tải và token hóa vào Modal Volume ở bước train |
+| **TN3** | 6 tác vụ tổng hợp MAD (Compression, ICR, Noisy ICR, Fuzzy ICR, Selective Copy, Memorization), mức baseline: train 12.800 mẫu (Memorization 256), val 1.280, test 1.280 | Code chính thức [mad-lab](https://github.com/athms/mad-lab), commit `0f49a45` | Sinh tự động khi chạy, chỉ cần clone mad-lab (xem [roadmap/tn3_mad/madlab_suite.py](roadmap/tn3_mad/madlab_suite.py)) |
 
-Ở cả 3 thí nghiệm, tập val dùng để chọn checkpoint và siêu tham số, tập test chỉ dùng để báo cáo. TN2 và TN3 tách train / val / test theo hash tài liệu.
+Ở cả 3 thí nghiệm, tập val dùng để chọn checkpoint và siêu tham số, tập test chỉ dùng để báo cáo. TN1 và TN2 tách train / val / test theo hash tài liệu.
 
 ## Hướng dẫn sử dụng
 
@@ -62,35 +62,35 @@ pytest roadmap/tests                       # kiểm tra code (test cần GPU t�
 python -m roadmap.ve_ket_qua               # vẽ lại results/charts/*.png và results/KET_QUA.md từ results/tn*/
 ```
 
-**TN1** (Kaggle T4, hoặc máy có GPU):
+**TN1** chạy trên Modal (cần `pip install modal` rồi `modal setup`), preset `tiny`; chi tiết ở đầu file `roadmap/modal_app.py`:
 
 ```bash
-git clone https://github.com/athms/mad-lab && export MADLAB_DIR=mad-lab
-python -m roadmap.tn1_mad.run_madlab --smoke                                  # chạy thử vài giây
-python -m roadmap.tn1_mad.run_madlab --models lmm transformer --epochs 200    # chạy thật
+modal run --detach roadmap/modal_app.py --stage probe --preset tiny --models transformer,mag
+modal run --detach roadmap/modal_app.py --stage train --preset tiny --steps 3050 --models transformer,mag
+modal run --detach roadmap/modal_app.py --stage eval  --preset tiny --models transformer,mag
 ```
+
+Tải kết quả về máy: `modal volume get titans-paper results <thư mục>`, rồi chép JSON vào `results/tn1_pretrain/`.
 
 **TN2** (Kaggle T4): tạo dữ liệu, rồi train và đánh giá 4 biến thể.
 
 ```bash
-python -m roadmap.tn3_pretrain.prepare_data --source fineweb_edu --hf_tokenizer llama2 --max_tokens 40000000 \
+python -m roadmap.tn1_pretrain.prepare_data --source fineweb_edu --hf_tokenizer llama2 --max_tokens 40000000 \
     --val_frac 0.005 --test_frac 0.005 --long_min 8192 --out /tmp/data
 python -m roadmap.tn2_ablation.ablation_lm --smoke --variants mag mal        # chạy thử trên CPU
 # chạy thật: lệnh đầy đủ (cấu hình, biến thể) nằm trong notebook paper_table4_p1t / p2t
 ```
 
-Trên Kaggle: `python roadmap/kaggle/build_notebooks.py` tạo lại notebook TN1, TN2 trong [roadmap/kaggle/](roadmap/kaggle/).
-Tải notebook lên Kaggle, chọn GPU T4, bật Internet (TN2 mỗi notebook khoảng 6–8 giờ). Mỗi notebook ghi file JSON và log vào Output; tải về `results/tn1_mad/` hoặc `results/tn2_ablation/`.
+Trên Kaggle: `python roadmap/kaggle/build_notebooks.py` tạo lại notebook TN2, TN3 trong [roadmap/kaggle/](roadmap/kaggle/).
+Tải notebook lên Kaggle, chọn GPU T4, bật Internet (TN2 mỗi notebook khoảng 6–8 giờ). Mỗi notebook ghi file JSON và log vào Output; tải về `results/tn2_ablation/` hoặc `results/tn3_mad/`.
 
-**TN3** chạy trên Modal (cần `pip install modal` rồi `modal setup`), preset `tiny`; chi tiết ở đầu file `roadmap/modal_app.py`:
+**TN3** (Kaggle T4, hoặc máy có GPU):
 
 ```bash
-modal run --detach roadmap/modal_app.py --stage probe --preset tiny --models transformer,lmm,mag,mamba2,deltanet,gated_deltanet
-modal run --detach roadmap/modal_app.py --stage train --preset tiny --tokens 100000000 --models transformer,lmm,mag,mamba2,deltanet,gated_deltanet
-modal run --detach roadmap/modal_app.py --stage eval  --preset tiny --models transformer,lmm,mag,mamba2,deltanet,gated_deltanet
+git clone https://github.com/athms/mad-lab && export MADLAB_DIR=mad-lab
+python -m roadmap.tn3_mad.run_madlab --smoke                                  # chạy thử vài giây
+python -m roadmap.tn3_mad.run_madlab --models lmm transformer --epochs 200    # chạy thật
 ```
-
-Tải kết quả về máy: `modal volume get titans-paper results <thư mục>`, rồi chép JSON vào `results/tn3_pretrain/`.
 
 **Web Demo**: hướng dẫn cài đặt và chạy ở [web/README.md](web/README.md) (chạy thử không cần mô hình: `cd web && MOCK=1 make dev`).
 

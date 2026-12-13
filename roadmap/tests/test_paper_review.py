@@ -1,4 +1,4 @@
-from roadmap.tn3_pretrain.eval_ppl_length import unique_names
+from roadmap.tn1_pretrain.eval_ppl_length import unique_names
 from roadmap.common.tokenization import encode_pair
 
 

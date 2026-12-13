@@ -7,8 +7,8 @@ MAL, TTT-Linear và SWA làm đối chứng (Gated DeltaNet cần thư viện fl
 
 Chạy:
   git clone https://github.com/athms/mad-lab && export MADLAB_DIR=mad-lab
-  python -m roadmap.tn1_mad.run_madlab --models lmm transformer --epochs 200      # đúng mad-lab (rất lâu)
-  python -m roadmap.tn1_mad.run_madlab --smoke
+  python -m roadmap.tn3_mad.run_madlab --models lmm transformer --epochs 200      # đúng mad-lab (rất lâu)
+  python -m roadmap.tn3_mad.run_madlab --smoke
 """
 from __future__ import annotations
 
@@ -20,8 +20,8 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from roadmap.tn1_mad.madlab_suite import CONFIGS, LRS, WDS, MadlabTask, levels
-from roadmap.tn1_mad.run_mad import CompressionDecoder, WithHidden
+from roadmap.tn3_mad.madlab_suite import CONFIGS, LRS, WDS, MadlabTask, levels
+from roadmap.tn3_mad.run_mad import CompressionDecoder, WithHidden
 from roadmap.common.env import DEVICE, default_out, dump_json
 from roadmap.common.models import LMCfg, MemCfg, build_model, count_params, variant_cfg
 from roadmap.common.train_utils import cosine_lambda
@@ -131,7 +131,7 @@ def main():
     if a.smoke:
         a.d_model, a.heads, a.n_persist, a.epochs, a.batch = 32, 2, 4, 1, 64
         a.lrs, a.wds, a.tasks, a.models = [1e-3], [0.0], ["compression", "in_context_recall", "memorization"], ["lmm", "transformer"]
-    out = a.out or default_out("tn1_mad") / ("madlab_smoke.json" if a.smoke else "madlab.json")
+    out = a.out or default_out("tn3_mad") / ("madlab_smoke.json" if a.smoke else "madlab.json")
 
     rows, t0 = [], time.time()
     for task in a.tasks:

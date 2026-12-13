@@ -131,10 +131,10 @@ def main():
     a = ap.parse_args()
     import lm_eval
     from tokenizers import Tokenizer
-    from roadmap.tn3_pretrain.eval_ppl_length import load_model
+    from roadmap.tn1_pretrain.eval_ppl_length import load_model
 
     if a.smoke:
-        from roadmap.tn3_pretrain.prepare_data import load_hf_tokenizer
+        from roadmap.tn1_pretrain.prepare_data import load_hf_tokenizer
         from roadmap.common.models import LMCfg, MemCfg, build_model
         tok, _ = load_hf_tokenizer("llama2")
         model = build_model(LMCfg(vocab=tok.get_vocab_size(), arch="mal", d_model=32, n_layers=1, n_heads=2, window=16,

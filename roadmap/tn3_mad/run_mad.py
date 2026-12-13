@@ -7,9 +7,9 @@ và MAC. Mô hình nhỏ 2 lớp, d_model 128 (MAD vốn thiết kế cho quy m�
 Lưu ý: bộ sinh dữ liệu là bản tự cài (xem mad_tasks.py), nên chỉ so thứ hạng, không so số tuyệt đối với Bảng 10.
 
 Chạy:
-  python -m roadmap.tn1_mad.run_mad                               # mặc định: 4 mô hình × 6 tác vụ × 3 seed
-  python -m roadmap.tn1_mad.run_mad --models lmm transformer --tasks in_context_recall
-  python -m roadmap.tn1_mad.run_mad --smoke
+  python -m roadmap.tn3_mad.run_mad                               # mặc định: 4 mô hình × 6 tác vụ × 3 seed
+  python -m roadmap.tn3_mad.run_mad --models lmm transformer --tasks in_context_recall
+  python -m roadmap.tn3_mad.run_mad --smoke
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from roadmap.tn1_mad.mad_tasks import TASKS, TASKS_V2, VOCAB, VOCAB_V2, to_torch
+from roadmap.tn3_mad.mad_tasks import TASKS, TASKS_V2, VOCAB, VOCAB_V2, to_torch
 from roadmap.common.env import DEVICE, default_out, dump_json
 from roadmap.common.models import LMCfg, MemCfg, build_model, count_params, variant_cfg
 from roadmap.common.stats import boot_ci
@@ -146,7 +146,7 @@ def main():
 
     tasks_map = TASKS_V2 if a.suite == "v2" else TASKS
     vocab = VOCAB_V2 if a.suite == "v2" else VOCAB
-    out = a.out or default_out("tn1_mad") / ("mad_smoke.json" if a.smoke else f"mad{'_v2' if a.suite == 'v2' else ''}.json")
+    out = a.out or default_out("tn3_mad") / ("mad_smoke.json" if a.smoke else f"mad{'_v2' if a.suite == 'v2' else ''}.json")
 
     rows = []
     for task in a.tasks:
