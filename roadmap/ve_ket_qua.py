@@ -79,17 +79,18 @@ TN1_COLOR = {"Transformer": "#257de0", "Titans LMM": "#f47230", "Titans (LMM)": 
              "SWA": "#f2a600", "TTT-LMM": "#ee7fac", "Gated DeltaNet": "#6a4ce2"}
 
 
-# Màu nhạt cùng sắc cho cột paper, để mỗi panel phía trên đọc là "cùng một mô hình: của nhóm vs paper"
-TN1_LIGHT = {"Transformer": "#a8cdf5", "Titans LMM": "#f9bb9a"}
-
-
-def grouped(ax, tasks, series, head, sub, colors=None):
+def grouped(ax, tasks, series, head, sub):
+    """Cột nhóm; giá trị None = mô hình nhóm không chạy (để trống, ghi chú trên trục)."""
     n = len(series)
     width = 0.8 / n
     for i, (name, vals) in enumerate(series):
         xs = [t + (i - (n - 1) / 2) * width for t in range(len(tasks))]
-        ax.bar(xs, vals, width=width, color=(colors or [TN1_COLOR[m] for m, _ in series])[i], edgecolor="white",
-               linewidth=1.2, label=name)
+        miss = vals is None
+        ax.bar(xs, [0] * len(tasks) if miss else vals, width=width, color=TN1_COLOR[name], edgecolor="white",
+               linewidth=1.2, label=f"{name} (nhóm không chạy)" if miss else name)
+        if miss:
+            for x in xs:
+                ax.text(x, 2, "không chạy", rotation=90, ha="center", va="bottom", fontsize=7.5, color="#999999")
     ax.set_xticks(range(len(tasks)), tasks)
     ax.set_ylim(0, 105)
     ax.set_ylabel("Độ chính xác (%)")
@@ -100,25 +101,24 @@ def grouped(ax, tasks, series, head, sub, colors=None):
 
 
 def chart_tn1(ours):
-    """Trên: từng mô hình có trong Bảng 10, của nhóm so với paper. Dưới: Titans LMM so với các mô hình nhóm chạy thêm."""
+    """Trên: 3 mô hình của Bảng 10 — paper (trái) và của nhóm (phải). Dưới: mọi mô hình nhóm đã chạy."""
+    tasks5 = ["Compression", "(Noisy) ICR", "Fuzzy ICR", "Selective\nCopy", "Memorization"]
     tasks6 = ["Compression", "ICR", "Noisy ICR", "Fuzzy ICR", "Selective\nCopy", "Memorization"]
-    paper = {"Transformer": T10_PAPER["Transformer"], "Titans LMM": T10_PAPER["Titans (LMM)"]}
+    to5 = lambda v: [v[0], (v[1] + v[2]) / 2, v[3], v[4], v[5]]   # paper gộp ICR + Noisy ICR thành một cột
+    paper = [("Transformer", T10_PAPER["Transformer"]), ("Titans LMM", T10_PAPER["Titans (LMM)"]),
+             ("Gated DeltaNet", T10_PAPER["Gated DeltaNet"])]
     with plt.rc_context(TN1_RC):
         fig = plt.figure(figsize=(14, 9.6))
         gs = fig.add_gridspec(2, 2, hspace=0.62, wspace=0.16)
-        for k, m in enumerate(("Transformer", "Titans LMM")):
-            ax = fig.add_subplot(gs[0, k])
-            grouped(ax, tasks6, [(f"{m} (của nhóm)", ours[m]), (f"{m} (paper)", paper[m])],
-                    f"{'(a)' if k == 0 else '(b)'} {m}: của nhóm vs paper",
-                    "Paper gộp ICR và Noisy ICR thành một cột (100%)", colors=[TN1_COLOR[m], TN1_LIGHT[m]])
-        ax = fig.add_subplot(gs[1, :])
-        extra = ["Titans LMM", "MAL", "SWA", "TTT-LMM"]
-        grouped(ax, tasks6, [(m, ours[m]) for m in extra],
-                "(c) Titans LMM so với các mô hình nhóm chạy thêm (không có trong Bảng 10)",
-                "Cùng giao thức của nhóm; LMM/MAL đọc theo token, LMM/TTT-LMM 200 epoch")
-        fig.suptitle("Của nhóm: mức baseline của mỗi tác vụ (d_model 128 × 2 lớp). "
-                     "Paper: trung bình mọi mức khó. Gated DeltaNet trong Bảng 10 nhóm không chạy.",
-                     x=0.125, y=0.955, ha="left", fontsize=9, color="#666666")
+        grouped(fig.add_subplot(gs[0, 0]), tasks5, [(m, to5(v)) for m, v in paper],
+                "(a) Paper (Table 10)", "Trung bình mọi mức khó")
+        grouped(fig.add_subplot(gs[0, 1]), tasks5,
+                [("Transformer", to5(ours["Transformer"])), ("Titans LMM", to5(ours["Titans LMM"])),
+                 ("Gated DeltaNet", None)],
+                "(b) Của nhóm — cùng 3 mô hình", "Mức baseline mỗi tác vụ (d_model 128 × 2 lớp); (Noisy) ICR = TB hai tác vụ")
+        grouped(fig.add_subplot(gs[1, :]), tasks6, [(m, ours[m]) for m in ("Transformer", "Titans LMM", "MAL", "SWA", "TTT-LMM")],
+                "(c) Của nhóm — tất cả mô hình đã chạy",
+                "Cùng giao thức; MAL, SWA, TTT-LMM là mô hình nhóm chạy thêm (không có trong Bảng 10)")
         fig.savefig(CHARTS / "tn1_mad.png")
         plt.close(fig)
 
