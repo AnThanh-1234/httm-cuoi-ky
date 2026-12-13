@@ -48,7 +48,7 @@ Thiết lập `DEVICE=cuda` hoặc `DEVICE=cpu`, `MODELS_DIR`, `BACKBONE` và `O
 ## Chạy lại FactMix trên một tài khoản Kaggle khác
 
 1. Tải [notebook train và xuất báo cáo](reference/notebooks/titans_factmix_retrieval_run.ipynb).
-2. Tạo một dataset Kaggle riêng tư bằng hai tệp có sẵn trong repo, [`data_vi.pt`](../result/titans/data_vi.pt) và [`titans_vi_memory.pt`](../result/titans/ckpt_titans/titans_vi_memory.pt). Giữ nguyên tên hai tệp.
+2. Tạo một dataset Kaggle riêng tư bằng hai tệp [`data_vi.pt`](https://github.com/AnThanh-1234/httm-cuoi-ky/raw/fad3bef2ef5dd10d5f5f430206ae17461f813f04/result/titans/data_vi.pt) (99 MB) và [`titans_vi_memory.pt`](https://github.com/AnThanh-1234/httm-cuoi-ky/raw/fad3bef2ef5dd10d5f5f430206ae17461f813f04/result/titans/ckpt_titans/titans_vi_memory.pt) (7,6 MB). Hai tệp nằm trong lịch sử repo (commit `fad3bef`), không còn trên nhánh main; bấm link để tải. Giữ nguyên tên hai tệp.
 3. Import notebook vào Kaggle, bấm **Add Input** để gắn dataset vừa tạo, bật **Internet**, rồi chọn **Save Version → Save & Run All** với GPU T4 hoặc GPU tương đương có sẵn.
 4. Khi Kaggle báo **Complete**, tải Output. Các tệp chính gồm `titans_factmix_candidate.pt`, `eval_factmix_candidate.json`, `factmix_ab_summary.csv` và `web_case_731.csv`. Báo cáo A/B so sánh với checkpoint Titans gốc ở năm khoảng cách.
 
