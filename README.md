@@ -46,7 +46,7 @@ pip install torch numpy matplotlib pytest titans-pytorch==0.6.0
 pytest roadmap/tests                       # kiểm tra code
 python -m roadmap.ve_ket_qua               # vẽ lại đồ thị và results/KET_QUA.md từ results/tn*/
 
-python roadmap/kaggle/build_notebooks.py   # tạo lại notebook TN1, TN3 rồi tải lên Kaggle (GPU T4, bật Internet)
+python roadmap/kaggle/build_notebooks.py   # tạo lại notebook TN1, TN2 rồi tải lên Kaggle (GPU T4, bật Internet)
 ```
 
 TN3 chạy trên Modal (cần `pip install modal` rồi `modal setup`), preset `tiny`; chi tiết ở đầu file `roadmap/modal_app.py`:

@@ -24,9 +24,9 @@ Paper (Bảng 10):
 | Titans (LMM) | 49,6 | 100,0 | 49,7 | 99,4 | 83,5 |
 | Gated DeltaNet | 44,8 | 100,0 | 32,5 | 96,2 | 81,7 |
 
-## TN3. Bảng 4: ablation trên mô hình ngôn ngữ (Kaggle T4)
+## TN2. Bảng 4: ablation trên mô hình ngôn ngữ (Kaggle T4)
 
-![TN3](charts/tn3_ablation.png)
+![TN2](charts/tn3_ablation.png)
 
 Perplexity ↓ trên tài liệu dài của tập val. Dữ liệu: Wikipedia tiếng Việt + 20% tiếng Anh (dataset Kaggle `titans-b4-wiki-vi-en`), không phải FineWeb-Edu như paper.
 
@@ -37,9 +37,9 @@ Perplexity ↓ trên tài liệu dài của tập val. Dữ liệu: Wikipedia ti
 | MAC | 197,2 | 196,3 | 234,3 | 26,67 |
 | LMM | 215,0 | 215,3 | 259,1 | 27,01 |
 
-## TN5. Bảng 1: pretrain mô hình ngôn ngữ (Modal H100)
+## TN3. Bảng 1: pretrain mô hình ngôn ngữ (Modal H100)
 
-![TN5](charts/tn5_ppl_do_dai.png)
+![TN3](charts/tn5_ppl_do_dai.png)
 
 Perplexity ↓ trên tập test FineWeb-Edu theo độ dài ngữ cảnh:
 

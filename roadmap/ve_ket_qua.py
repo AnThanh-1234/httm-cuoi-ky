@@ -1,8 +1,8 @@
 """Vẽ đồ thị và bảng số cho 3 thí nghiệm của nhóm, đọc từ results/tn*/.
 
 - TN1: Bảng 10 (MAD). Mỗi mô hình lấy bản tốt nhất (LMM/MAL đọc theo token; LMM/TTT-LMM 200 epoch).
-- TN3: Bảng 4 (ablation LM). MAG, MAL, MAC và LMM (bộ nhớ đơn thuần) ở 1K/4K/8K.
-- TN5: Bảng 1 (pretrain LM trên Modal). PPL test theo độ dài 1K–16K và 9 tác vụ suy luận zero-shot.
+- TN2: Bảng 4 (ablation LM). MAG, MAL, MAC và LMM (bộ nhớ đơn thuần) ở 1K/4K/8K.
+- TN3: Bảng 1 (pretrain LM trên Modal). PPL test theo độ dài 1K–16K và 9 tác vụ suy luận zero-shot.
 
 Chạy: python -m roadmap.ve_ket_qua
 Kết quả: results/charts/*.png và results/KET_QUA.md
@@ -248,12 +248,12 @@ def write_md(t10, t4, ppl, t1):
     L += ["", "Paper (Bảng 10):", ""]
     L += md_table(["Mô hình", "Compression", "(Noisy) ICR", "Fuzzy ICR", "Selective Copy", "Memorization"],
                   [[m, *[vn(v[i]) for i in (0, 1, 3, 4, 5)]] for m, v in T10_PAPER.items()])
-    L += ["", "## TN3. Bảng 4: ablation trên mô hình ngôn ngữ (Kaggle T4)", "", "![TN3](charts/tn3_ablation.png)", "",
+    L += ["", "## TN2. Bảng 4: ablation trên mô hình ngôn ngữ (Kaggle T4)", "", "![TN2](charts/tn3_ablation.png)", "",
           "Perplexity ↓ trên tài liệu dài của tập val. Dữ liệu: Wikipedia tiếng Việt + 20% tiếng Anh "
           "(dataset Kaggle `titans-b4-wiki-vi-en`), không phải FineWeb-Edu như paper.", ""]
     L += md_table(["Biến thể", "1K", "4K", "8K", "Paper"],
                   [[n, *[vn(round(x, 2)) for x in t4[v]], vn(T4_PAPER[v], 2)] for v, n in T4_VARIANTS])
-    L += ["", "## TN5. Bảng 1: pretrain mô hình ngôn ngữ (Modal H100)", "", "![TN5](charts/tn5_ppl_do_dai.png)", "",
+    L += ["", "## TN3. Bảng 1: pretrain mô hình ngôn ngữ (Modal H100)", "", "![TN3](charts/tn5_ppl_do_dai.png)", "",
           "Perplexity ↓ trên tập test FineWeb-Edu theo độ dài ngữ cảnh:", ""]
     L += md_table(["Mô hình", "1K", "2K", "4K", "8K", "16K"],
                   [[n, *[vn(x, 2) for x in ppl[m]]] for m, n, _ in TN5_MODELS])
