@@ -120,7 +120,7 @@ def t4_ours():
 
 
 TN2_LEN_COLOR = ["#173a6e", "#2560ae", "#138a7a"]                 # 1K, 4K, 8K
-TN2_PAPER_COLOR = {"mag": "#138a7a", "mal": "#2560ae", "mac_lm": "#6d2bd9", "lmm": "#64748b"}
+TN2_PAPER_COLOR = "#e8772e"   # một màu cam cho cả panel paper: không trùng màu 1K/4K/8K bên trái
 TN2_BG, TN2_EDGE, TN2_TITLE = "#f6f8fc", "#d5dce8", "#173a6e"
 
 
@@ -155,7 +155,7 @@ def chart_tn2(ours):
     a.set_title("Kết quả tái hiện (PPL ↓)", loc="center", fontsize=11, fontweight="bold", color=TN2_TITLE, pad=24)
     a.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, fontsize=9, handlelength=1.2, frameon=False)
     pv = [T4_PAPER[v] for v, _ in T4_VARIANTS]
-    b.bar(range(len(names)), pv, width=0.62, color=[TN2_PAPER_COLOR[v] for v, _ in T4_VARIANTS], zorder=3)
+    b.bar(range(len(names)), pv, width=0.62, color=TN2_PAPER_COLOR, zorder=3)
     for x, y in enumerate(pv):
         b.text(x, y + 0.04, f"{y:.2f}", ha="center", va="bottom", fontsize=9, fontweight="bold", color="#1f1f1f")
     b.set_xticks(range(len(names)), names)
