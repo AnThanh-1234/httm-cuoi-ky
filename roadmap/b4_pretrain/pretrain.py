@@ -88,6 +88,8 @@ def get_args():
     ap.add_argument("--seq_len", type=int, default=2048)
     ap.add_argument("--mem_impl", choices=["lib", "fast"], default="lib", help="fast: bộ nhớ Titans song song theo chunk")
     ap.add_argument("--mem_depth", type=int, default=2, help="L_M của bộ nhớ (paper: 2)")
+    ap.add_argument("--inner_lr_cap", type=float, default=0.1,
+                    help="trần lr θ của bộ nhớ; 0,1 làm grad qua vòng cập nhật bộ nhớ nổ ra NaN, 0,01 = mặc định titans-pytorch")
     ap.add_argument("--mem_saving", action="store_true",
                     help="checkpoint từng block + loss chia đoạn: micro-batch lớn hơn (bộ nhớ Titans nhanh hơn trên GPU lớn)")
     ap.add_argument("--micro_bsz", type=int, default=0, help="số chuỗi mỗi micro-batch (0: để MicroStepper tự dò)")
@@ -119,7 +121,7 @@ def main():
     base = LMCfg(vocab=meta["vocab"], arch="mal", d_model=a.d_model, n_layers=a.n_layers, n_heads=a.heads,
                  window=a.window, n_persist=a.n_persist, n_longterm=a.n_longterm,
                  mem=MemCfg(heads=a.heads, depth=a.mem_depth, expansion=4.0, chunk=16, batch=a.mem_batch, conv=a.conv,
-                            conv_mode=a.conv_mode, impl=a.mem_impl))
+                            conv_mode=a.conv_mode, impl=a.mem_impl, inner_lr_cap=a.inner_lr_cap))
     cfg = variant_cfg(base, a.model)
     torch.manual_seed(a.seed)
     model = set_memory_saving(build_model(cfg).to(DEVICE), a.mem_saving)
