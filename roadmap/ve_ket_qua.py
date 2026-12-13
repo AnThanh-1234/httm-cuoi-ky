@@ -150,8 +150,14 @@ def chart_tn3(ours):
 
 # ================= TN5: Bảng 1 (pretrain LM) =================
 TN5 = RES / "tn5_pretrain"
-TN5_MODELS = [("transformer", "Transformer++", C1), ("lmm", "Titans (LMM)", C2), ("mag", "Titans (MAG)", C3),
-              ("mamba2", "Mamba-2", C4), ("deltanet", "DeltaNet", C5), ("gated_deltanet", "Gated DeltaNet", C6)]
+# Thứ tự, màu và kiểu đường theo hình TN5 của nhóm: Titans và Transformer++ nổi bật, các đối chứng còn lại màu nhạt
+TN5_MODELS = [("transformer", "Transformer++", "#d62728"), ("mag", "Titans (MAG)", "#1f77b4"),
+              ("lmm", "Titans (LMM)", "#009e73"), ("mamba2", "Mamba-2", "#9a9a9a"),
+              ("deltanet", "DeltaNet", "#b0b0b0"), ("gated_deltanet", "Gated DeltaNet", "#bcbd22")]
+TN5_STYLE = {"transformer": dict(ls="-", marker="s", lw=2.2), "mag": dict(ls="-", marker="o", lw=2.2),
+             "lmm": dict(ls="--", marker="^", lw=2.2), "mamba2": dict(ls=":", marker="d", lw=1.4),
+             "deltanet": dict(ls="-.", marker="v", lw=1.4), "gated_deltanet": dict(ls=":", marker="x", lw=1.4)}
+TN5_LABEL = {"lmm": "Titans LMM", "mag": "Titans MAG", "transformer": "Transformer++"}   # nhãn cuối đường ở panel (b)
 TN5_LENS = ["1024", "2048", "4096", "8192", "16384"]
 TABLE1_COLS = ["Wiki. ppl", "LMB. ppl", "LMB. acc", "PIQA", "Hella.", "Wino.", "ARC-e", "ARC-c", "SIQA", "BoolQ", "Avg."]
 
@@ -169,31 +175,38 @@ def tn5_table1():
 
 
 def chart_tn5(ppl):
-    xs = range(len(TN5_LENS))
+    xs = list(range(len(TN5_LENS)))
     labels = ["1K", "2K", "4K", "8K", "16K"]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(14, 4.8))
+    fig, (a, b) = plt.subplots(1, 2, figsize=(14, 5))
+    for ax in (a, b):
+        ax.grid(True, ls="--", color="#d9d9d9", lw=0.8)
+        ax.spines[["top", "right"]].set_visible(True)
     for m, name, c in TN5_MODELS:
-        a.plot(xs, ppl[m], color=c, lw=2, marker="o", ms=6, mec="white", mew=1.5, label=name)
+        a.plot(xs, ppl[m], color=c, ms=6, label=name, **TN5_STYLE[m])
+    a.axvline(1, color="#9a9a9a", ls="--", lw=1)
+    a.text(1.08, a.get_ylim()[0] + 0.07 * (a.get_ylim()[1] - a.get_ylim()[0]), "Mốc 2K\n(đáy PPL)", fontsize=8.5,
+           color=INK2, va="bottom")
     a.set_xticks(xs, labels)
-    a.set_xlabel("Độ dài ngữ cảnh (token)")
-    a.set_ylabel("Perplexity ↓")
-    title(a, "(a) PPL test FineWeb-Edu theo độ dài", "Preset tiny (d_model 128 × 6 lớp), 100M token FineWeb-Edu, 3.050 bước, train ở 4K")
+    a.set_xlabel("Độ dài ngữ cảnh (tokens)")
+    a.set_ylabel("Perplexity (thấp hơn là tốt hơn ↓)")
+    a.set_title("(a) FineWeb Test PPL gốc theo độ dài ngữ cảnh", fontsize=11, fontweight="bold", color=INK)
     k = 1                                                   # chuẩn hoá tại 2K
     for m, name, c in TN5_MODELS:
-        rel = [100 * (ppl[m][k] - p) / ppl[m][k] for p in ppl[m][k:]]
-        b.plot(list(xs)[k:], rel, color=c, lw=2, marker="o", ms=6, mec="white", mew=1.5, label=name)
-        if m in ("transformer", "lmm", "mag"):            # nhãn chọn lọc; số của mọi mô hình có trong KET_QUA.md
-            b.text(len(TN5_LENS) - 1 + 0.08, rel[-1], f"{name} ({vn(rel[-1])}%)", va="center", fontsize=8.5,
-                   color=INK)
-    b.axhline(0, color="#9c9c9c", lw=1, ls="--")
-    b.set_xticks(list(xs)[k:], labels[k:])
-    b.set_xlim(k - 0.2, len(TN5_LENS) + 0.2)
-    b.set_xlabel("Độ dài ngữ cảnh ngoại suy (token)")
-    b.set_ylabel("Thay đổi PPL so với 2K (%)")
-    title(b, "(b) Mức suy giảm khi kéo dài ngữ cảnh", "(PPL@2K − PPL@L) / PPL@2K; âm là PPL tăng")
+        rel = [100 * (ppl[m][k] - p) / ppl[m][k] for p in ppl[m][k:]]   # âm = PPL tăng so với 2K
+        b.plot(xs[k:], rel, color=c, ms=6, label=name, **TN5_STYLE[m])
+        if m in TN5_LABEL:
+            b.text(xs[-1] + 0.08, rel[-1], f"{TN5_LABEL[m]} ({vn(rel[-1])}%)", va="center", fontsize=9,
+                   fontweight="bold", color=c)
+    b.axhline(0, color="#9a9a9a", ls="--", lw=1)
+    b.set_xticks(xs[k:], labels[k:])
+    b.set_xlim(k - 0.15, xs[-1] + 1.05)
+    b.set_xlabel("Độ dài ngữ cảnh ngoại suy (tokens)")
+    b.set_ylabel("Suy giảm PPL tương đối so với mốc 2K (%)")
+    b.set_title("(b) Độ dốc suy thoái khi kéo dài ngữ cảnh (chuẩn hóa tại 2K)", fontsize=11, fontweight="bold",
+                color=INK)
     handles, names = a.get_legend_handles_labels()
-    fig.legend(handles, names, loc="lower center", ncol=6, bbox_to_anchor=(0.5, -0.06), fontsize=9)
-    fig.tight_layout(w_pad=3)
+    fig.legend(handles, names, loc="lower center", ncol=6, bbox_to_anchor=(0.5, -0.04), fontsize=9.5)
+    fig.tight_layout(w_pad=3, rect=(0, 0.04, 1, 1))
     fig.savefig(CHARTS / "tn5_ppl_do_dai.png")
     plt.close(fig)
 
