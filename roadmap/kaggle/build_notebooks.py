@@ -254,9 +254,58 @@ def build_paper_t10_tr():
                       pre=("Tải mad-lab (code chính thức của benchmark)", MADLAB_CLONE))
 
 
+# ---------------- Cải tiến: bộ nhớ quên về M_0 (roadmap/cai_tien, mô tả và kết quả trong roadmap/cai_tien/README.md) -------
+CAITIEN_ANCHOR_INTRO = """
+# Cải tiến: bộ nhớ Titans quên về M_0 (anchored forgetting), seed {seed}
+
+**Vấn đề.** Paper: M_t = (1 − α_t)·M_{{t−1}} + S_t (quên về 0, như cổng quên LSTM). M_0 là trọng số học được (kiến thức nền) nhưng
+bị co cùng phần ghi từ ngữ cảnh: một α phải vừa dọn ngữ cảnh cũ (chuỗi dài) vừa giữ M_0 (chuỗi ngắn).
+
+**Đề xuất.** M_t = M_0 + (1 − α_t)·(M_{{t−1}} − M_0) + S_t: chỉ xoá phần ghi từ ngữ cảnh. Không thêm tham số. Code:
+roadmap/cai_tien/anchored_memory.py, test khớp cập nhật tuần tự từng token: roadmap/tests/test_anchored_memory.py.
+
+**Thí nghiệm.** Cùng thiết lập TN2 (Bảng 4, p1t: FineWeb-Edu, 30M token, d256 × 4 lớp, θ ≤ 0,01, clip grad trạng thái bộ nhớ,
+đọc theo token), 3 biến thể trong cùng notebook: LMM gốc, LMM + quên về M_0 (`lmm_anchor`), −Decay. Đo PPL test ở
+1K/2K/4K/8K và α trung bình theo khối × vị trí token.
+
+**Tiêu chí (ghi trước khi chạy):** cải tiến có ích nếu lmm_anchor có PPL thấp hơn LMM ở mọi độ dài, và không cao hơn −Decay ở
+1K–4K, ở cả 2 seed.
+
+**Cài đặt:** GPU T4, bật Internet. Ước tính khoảng 3 giờ.
+"""
+
+
+def build_caitien_anchor():
+    files = ["roadmap/tn1_pretrain/prepare_data.py", "roadmap/tn1_pretrain/pretrain.py",
+             "roadmap/tn1_pretrain/eval_ppl_length.py", "roadmap/tn2_ablation/ablation_lm.py",
+             "roadmap/cai_tien/__init__.py", "roadmap/cai_tien/anchored_memory.py", "roadmap/cai_tien/run_ablation.py",
+             "roadmap/tests/test_anchored_memory.py"]
+    variants = ["lmm", "lmm_anchor", "lmm_nodecay"]
+    prep = ("Tải và token hoá FineWeb-Edu bằng tokenizer Llama 2 32K (60M token)",
+            ["roadmap.tn1_pretrain.prepare_data", "--source", "fineweb_edu", "--hf_tokenizer", "llama2",
+             "--max_tokens", "60000000", "--val_frac", "0.005", "--test_frac", "0.005", "--long_min", "8192",
+             "--out", "/tmp/data"])
+    for seed in (0, 1):
+        name = f"caitien_anchor_s{seed}"
+        common = ["--data", "/tmp/data", "--seeds", str(seed), "--d_model", "256", "--n_layers", "4", "--heads", "8",
+                  "--window", "256", "--n_persist", "32", "--n_longterm", "32", "--conv_mode", "qkv", "--seq_len", "1024",
+                  "--batch_tokens", "16384", "--tokens", "30000000", "--lr", "1e-3", "--warmup_frac", "0.05",
+                  "--eval_lens", "1024", "2048", "4096", "8192", "--n_windows", "32", "--eval_tokens", "8192", *MEM_ARGS]
+        runs = [("Kiểm tra cài đặt (test khớp cập nhật tuần tự)",
+                 "import subprocess, sys\nsubprocess.check_call([sys.executable, '-m', 'pip', 'install', '-q', 'pytest'])\n"
+                 "run('pytest', '-q', 'roadmap/tests/test_anchored_memory.py')"),
+                ("Tạo dữ liệu giả cho smoke", ["roadmap.tn1_pretrain.prepare_data", "--smoke"]),
+                ("Chạy thử (bắt lỗi trước)", ["roadmap.cai_tien.run_ablation", "--smoke", *MEM_ARGS, "--variants", *variants]),
+                prep,
+                ("Cải tiến: LMM, LMM + quên về M_0, −Decay", ["roadmap.cai_tien.run_ablation", *common, "--variants", *variants,
+                                                              "--out", f"/kaggle/working/{name}.json"])]
+        build_generic(name, CAITIEN_ANCHOR_INTRO.format(seed=seed), files, runs)
+
+
 if __name__ == "__main__":
     build_paper_t4()        # TN2: Bảng 4 (p1t: LMM, p2t: MAG/MAL/MAC)
     build_paper_t10()       # TN3: Transformer, SWA (50 epoch)
     build_paper_t10_200()   # TN3: TTT-LMM 200 epoch
     build_paper_t10_tr()    # TN3: LMM (200 epoch), MAL (50 epoch) đọc theo token
     build_paper_fuzzy_lr()  # TN3: Fuzzy ICR của LMM, quét thêm lr 1e-4 / 5e-4
+    build_caitien_anchor()  # Cải tiến: quên về M_0, seed 0 và 1
