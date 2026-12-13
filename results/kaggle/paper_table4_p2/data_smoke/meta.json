@@ -1,0 +1,20 @@
+{
+ "source": "synthetic",
+ "mix_en_frac": 0.0,
+ "vocab": 340,
+ "eos": 1,
+ "pad": 0,
+ "tokenizer": null,
+ "docs": 512,
+ "train_tokens": 640615,
+ "val_tokens": 79459,
+ "test_tokens": 77728,
+ "val_frac": 0.1,
+ "test_frac": 0.1,
+ "long_val_docs": 32,
+ "long_val_tokens": 68178,
+ "long_test_docs": 35,
+ "long_test_tokens": 67536,
+ "long_min": 1024,
+ "split": "hash md5 200 k\u00fd t\u1ef1 \u0111\u1ea7u: val | test | train, kh\u00f4ng tr\u00f9ng nhau"
+}

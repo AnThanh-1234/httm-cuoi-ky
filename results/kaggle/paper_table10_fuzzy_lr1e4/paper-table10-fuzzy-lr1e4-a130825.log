@@ -1,0 +1,127 @@
+[{"stream_name":"stderr","time":6.296754163,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.296822631,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.29682869,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.296832829,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":6.847037395,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.847062777,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.847066142,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.84706867,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":25.379877044,"data":"torch 2.11.0+cu130 | GPU: Tesla T4\n"}
+,{"stream_name":"stdout","time":25.417282217,"data":"Writing /kaggle/working/code/roadmap/__init__.py\n"}
+,{"stream_name":"stdout","time":25.431475185,"data":"Writing /kaggle/working/code/roadmap/common/__init__.py\n"}
+,{"stream_name":"stdout","time":25.44598865,"data":"Writing /kaggle/working/code/roadmap/common/env.py\n"}
+,{"stream_name":"stdout","time":25.460970213,"data":"Writing /kaggle/working/code/roadmap/common/titans_patch.py\n"}
+,{"stream_name":"stdout","time":25.475746384,"data":"Writing /kaggle/working/code/roadmap/common/stats.py\n"}
+,{"stream_name":"stdout","time":25.49241177,"data":"Writing /kaggle/working/code/roadmap/common/layers.py\n"}
+,{"stream_name":"stdout","time":25.51440848,"data":"Writing /kaggle/working/code/roadmap/common/fast_memory.py\n"}
+,{"stream_name":"stdout","time":25.530675587,"data":"Writing /kaggle/working/code/roadmap/common/memory.py\n"}
+,{"stream_name":"stdout","time":25.549787679,"data":"Writing /kaggle/working/code/roadmap/common/models.py\n"}
+,{"stream_name":"stdout","time":25.566152755,"data":"Writing /kaggle/working/code/roadmap/common/train_utils.py\n"}
+,{"stream_name":"stdout","time":25.676160172,"data":"Writing /kaggle/working/code/web/reference/ttt_core.py\n"}
+,{"stream_name":"stdout","time":25.693841035,"data":"Writing /kaggle/working/code/roadmap/b3b_mad/mad_tasks.py\n"}
+,{"stream_name":"stdout","time":25.711515488,"data":"Writing /kaggle/working/code/roadmap/b3b_mad/run_mad.py\n"}
+,{"stream_name":"stdout","time":25.728795851,"data":"Writing /kaggle/working/code/roadmap/b3b_mad/madlab_suite.py\n"}
+,{"stream_name":"stdout","time":25.748969239,"data":"Writing /kaggle/working/code/roadmap/b3b_mad/run_madlab.py\n"}
+,{"stream_name":"stderr","time":25.806972644,"data":"Cloning into '/kaggle/working/mad-lab'...\n"}
+,{"stream_name":"stderr","time":26.009476343,"data":"Cloning into '/kaggle/working/mad-lab'...\n"}
+,{"stream_name":"stderr","time":26.009498743,"data":"\n"}
+,{"stream_name":"stderr","time":26.009502873,"data":"Cloning into '/kaggle/working/mad-lab'...\n"}
+,{"stream_name":"stderr","time":27.002387926,"data":"Note: switching to '0f49a452b84ca0d13f8eb9c1ffa649032376fb1b'.\n"}
+,{"stream_name":"stderr","time":27.002416726,"data":"\n"}
+,{"stream_name":"stderr","time":27.002421969,"data":"You are in 'detached HEAD' state. You can look around, make experimental\n"}
+,{"stream_name":"stderr","time":27.00242618,"data":"changes and commit them, and you can discard any commits you make in this\n"}
+,{"stream_name":"stderr","time":27.002430234,"data":"state without impacting any branches by switching back to a branch.\n"}
+,{"stream_name":"stderr","time":27.002449325,"data":"\n"}
+,{"stream_name":"stderr","time":27.002452367,"data":"If you want to create a new branch to retain commits you create, you may\n"}
+,{"stream_name":"stderr","time":27.002455112,"data":"do so (now or later) by using -c with the switch command. Example:\n"}
+,{"stream_name":"stderr","time":27.002457801,"data":"\n"}
+,{"stream_name":"stderr","time":27.002460408,"data":"  git switch -c \u003cnew-branch-name\u003e\n"}
+,{"stream_name":"stderr","time":27.002463463,"data":"\n"}
+,{"stream_name":"stderr","time":27.002465963,"data":"Or undo this operation with:\n"}
+,{"stream_name":"stderr","time":27.002468577,"data":"\n"}
+,{"stream_name":"stderr","time":27.002471123,"data":"  git switch -\n"}
+,{"stream_name":"stderr","time":27.002473702,"data":"\n"}
+,{"stream_name":"stderr","time":27.002476214,"data":"Turn off this advice by setting config variable advice.detachedHead to false\n"}
+,{"stream_name":"stderr","time":27.002478896,"data":"\n"}
+,{"stream_name":"stderr","time":27.002481482,"data":"HEAD is now at 0f49a45 Merge pull request #4 from Niccolo-Ajroldi/fix_mamba_init\n"}
+,{"stream_name":"stderr","time":27.00570691,"data":"Note: switching to '0f49a452b84ca0d13f8eb9c1ffa649032376fb1b'.\n"}
+,{"stream_name":"stderr","time":27.00572819,"data":"\n"}
+,{"stream_name":"stderr","time":27.005732508,"data":"You are in 'detached HEAD' state. You can look around, make experimental\n"}
+,{"stream_name":"stderr","time":27.005736872,"data":"changes and commit them, and you can discard any commits you make in this\n"}
+,{"stream_name":"stderr","time":27.005740405,"data":"state without impacting any branches by switching back to a branch.\n"}
+,{"stream_name":"stderr","time":27.005743899,"data":"\n"}
+,{"stream_name":"stderr","time":27.00574697,"data":"If you want to create a new branch to retain commits you create, you may\n"}
+,{"stream_name":"stderr","time":27.005750379,"data":"do so (now or later) by using -c with the switch command. Example:\n"}
+,{"stream_name":"stderr","time":27.005753765,"data":"\n"}
+,{"stream_name":"stderr","time":27.005756914,"data":"  git switch -c \u003cnew-branch-name\u003e\n"}
+,{"stream_name":"stderr","time":27.005760445,"data":"\n"}
+,{"stream_name":"stderr","time":27.005763644,"data":"Or undo this operation with:\n"}
+,{"stream_name":"stderr","time":27.005766844,"data":"\n"}
+,{"stream_name":"stderr","time":27.005769945,"data":"  git switch -\n"}
+,{"stream_name":"stderr","time":27.005773041,"data":"\n"}
+,{"stream_name":"stderr","time":27.005776227,"data":"Turn off this advice by setting config variable advice.detachedHead to false\n"}
+,{"stream_name":"stderr","time":27.005779509,"data":"\n"}
+,{"stream_name":"stderr","time":27.005782567,"data":"HEAD is now at 0f49a45 Merge pull request #4 from Niccolo-Ajroldi/fix_mamba_init\n"}
+,{"stream_name":"stderr","time":27.005785565,"data":"\n"}
+,{"stream_name":"stderr","time":27.005788604,"data":"Note: switching to '0f49a452b84ca0d13f8eb9c1ffa649032376fb1b'.\n"}
+,{"stream_name":"stderr","time":27.00579195,"data":"\n"}
+,{"stream_name":"stderr","time":27.005795101,"data":"You are in 'detached HEAD' state. You can look around, make experimental\n"}
+,{"stream_name":"stderr","time":27.00579906,"data":"changes and commit them, and you can discard any commits you make in this\n"}
+,{"stream_name":"stderr","time":27.005802768,"data":"state without impacting any branches by switching back to a branch.\n"}
+,{"stream_name":"stderr","time":27.005813638,"data":"\n"}
+,{"stream_name":"stderr","time":27.005827069,"data":"If you want to create a new branch to retain commits you create, you may\n"}
+,{"stream_name":"stderr","time":27.005830778,"data":"do so (now or later) by using -c with the switch command. Example:\n"}
+,{"stream_name":"stderr","time":27.005834222,"data":"\n"}
+,{"stream_name":"stderr","time":27.00583733,"data":"  git switch -c \u003cnew-branch-name\u003e\n"}
+,{"stream_name":"stderr","time":27.005841407,"data":"\n"}
+,{"stream_name":"stderr","time":27.00584472,"data":"Or undo this operation with:\n"}
+,{"stream_name":"stderr","time":27.005848004,"data":"\n"}
+,{"stream_name":"stderr","time":27.005851839,"data":"  git switch -\n"}
+,{"stream_name":"stderr","time":27.005855627,"data":"\n"}
+,{"stream_name":"stderr","time":27.005858818,"data":"Turn off this advice by setting config variable advice.detachedHead to false\n"}
+,{"stream_name":"stderr","time":27.00586228,"data":"\n"}
+,{"stream_name":"stderr","time":27.005865302,"data":"HEAD is now at 0f49a45 Merge pull request #4 from Niccolo-Ajroldi/fix_mamba_init\n"}
+,{"stream_name":"stdout","time":27.029746581,"data":"\u003e\u003e\u003e roadmap.b3b_mad.run_madlab --smoke --mem_token_read\n"}
+,{"stream_name":"stdout","time":40.772645045,"data":"W1213 01:26:12.394000 73 torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode\n"}
+,{"stream_name":"stdout","time":80.957802138,"data":"compression        lvl0 lmm          lr=0.001 wd=0 val= 18.0% (epoch 1) (0.8 phút)\n"}
+,{"stream_name":"stdout","time":80.958687683,"data":"compression        lvl0 lmm          → chọn lr=0.001 wd=0 epoch 1 theo val; TEST =  17.6%\n"}
+,{"stream_name":"stdout","time":82.755756524,"data":"compression        lvl0 transformer  lr=0.001 wd=0 val= 16.8% (epoch 1) (0.9 phút)\n"}
+,{"stream_name":"stdout","time":82.757673587,"data":"compression        lvl0 transformer  → chọn lr=0.001 wd=0 epoch 1 theo val; TEST =  16.7%\n"}
+,{"stream_name":"stdout","time":82.758574023,"data":"đã ghi /kaggle/working/madlab_smoke.json\n"}
+,{"stream_name":"stdout","time":135.435979707,"data":"in_context_recall  lvl0 lmm          lr=0.001 wd=0 val= 34.4% (epoch 1) (1.7 phút)\n"}
+,{"stream_name":"stdout","time":135.436999407,"data":"in_context_recall  lvl0 lmm          → chọn lr=0.001 wd=0 epoch 1 theo val; TEST =  34.9%\n"}
+,{"stream_name":"stdout","time":137.148184882,"data":"in_context_recall  lvl0 transformer  lr=0.001 wd=0 val= 30.8% (epoch 1) (1.8 phút)\n"}
+,{"stream_name":"stdout","time":137.149135619,"data":"in_context_recall  lvl0 transformer  → chọn lr=0.001 wd=0 epoch 1 theo val; TEST =  31.3%\n"}
+,{"stream_name":"stdout","time":137.150036049,"data":"đã ghi /kaggle/working/madlab_smoke.json\n"}
+,{"stream_name":"stdout","time":140.449832685,"data":"memorization       lvl0 lmm          lr=0.001 wd=0 val=  0.0% (epoch 1) (1.8 phút)\n"}
+,{"stream_name":"stdout","time":140.45081246,"data":"memorization       lvl0 lmm          → chọn lr=0.001 wd=0 epoch 1 theo val; TEST =   0.0%\n"}
+,{"stream_name":"stdout","time":140.611833042,"data":"memorization       lvl0 transformer  lr=0.001 wd=0 val=  0.0% (epoch 1) (1.8 phút)\n"}
+,{"stream_name":"stdout","time":140.613116498,"data":"memorization       lvl0 transformer  → chọn lr=0.001 wd=0 epoch 1 theo val; TEST =   0.0%\n"}
+,{"stream_name":"stdout","time":140.613986413,"data":"đã ghi /kaggle/working/madlab_smoke.json\n"}
+,{"stream_name":"stdout","time":140.615018212,"data":"\n"}
+,{"stream_name":"stdout","time":140.615999294,"data":"tác vụ                      lmm  transformer\n"}
+,{"stream_name":"stdout","time":140.616998571,"data":"compression                17.6         16.7\n"}
+,{"stream_name":"stdout","time":140.617958733,"data":"in_context_recall          34.9         31.3\n"}
+,{"stream_name":"stdout","time":140.618835772,"data":"memorization                0.0          0.0\n"}
+,{"stream_name":"stdout","time":144.556101509,"data":"mã thoát 0 | 2.0 phút\n"}
+,{"stream_name":"stdout","time":144.556140442,"data":"\n"}
+,{"stream_name":"stdout","time":144.586425424,"data":"\u003e\u003e\u003e roadmap.b3b_mad.run_madlab --models lmm --tasks fuzzy_recall --epochs 200 --lrs 1e-4 --wds 0.0 0.1 --mem_token_read --out /kaggle/working/paper_table10_fuzzy_lr1e4.json\n"}
+,{"stream_name":"stdout","time":212.264374054,"data":"W1213 01:29:03.877000 359 torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode\n"}
+,{"stream_name":"stdout","time":4812.12782419,"data":"fuzzy_recall       lvl0 lmm          lr=0.0001 wd=0 val= 34.2% (epoch 160) (77.7 phút)\n"}
+,{"stream_name":"stdout","time":9391.256551783,"data":"fuzzy_recall       lvl0 lmm          lr=0.0001 wd=0.1 val= 34.1% (epoch 180) (154.0 phút)\n"}
+,{"stream_name":"stdout","time":9391.257413326,"data":"fuzzy_recall       lvl0 lmm          → chọn lr=0.0001 wd=0 epoch 160 theo val; TEST =  34.2%\n"}
+,{"stream_name":"stdout","time":9391.258107045,"data":"đã ghi /kaggle/working/paper_table10_fuzzy_lr1e4.json\n"}
+,{"stream_name":"stdout","time":9391.258858169,"data":"\n"}
+,{"stream_name":"stdout","time":9391.259579477,"data":"tác vụ                      lmm\n"}
+,{"stream_name":"stdout","time":9391.26029725,"data":"fuzzy_recall               34.2\n"}
+,{"stream_name":"stdout","time":9393.552798708,"data":"mã thoát 0 | 154.1 phút\n"}
+,{"stream_name":"stdout","time":9393.552831663,"data":"\n"}
+,{"stream_name":"stderr","time":9397.966811133,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":9397.96684577,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":9398.100050204,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":9398.10008109,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":9398.859457783,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":9398.952682509,"data":"[NbConvertApp] Writing 136107 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":9401.407463906,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":9402.242771943,"data":"[NbConvertApp] Writing 803571 bytes to __results__.html\n"}
+]

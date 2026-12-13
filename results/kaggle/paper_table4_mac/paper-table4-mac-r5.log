@@ -1,0 +1,84 @@
+[{"stream_name":"stderr","time":6.617294047,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.617345275,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.617351278,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.617355412,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.189428769,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.189458661,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.189463781,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.189467793,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":27.187323626,"data":"torch 2.11.0+cu130 | GPU: Tesla T4\n"}
+,{"stream_name":"stdout","time":27.319092887,"data":"Writing /kaggle/working/code/roadmap/__init__.py\n"}
+,{"stream_name":"stdout","time":27.333529737,"data":"Writing /kaggle/working/code/roadmap/common/__init__.py\n"}
+,{"stream_name":"stdout","time":27.348003205,"data":"Writing /kaggle/working/code/roadmap/common/env.py\n"}
+,{"stream_name":"stdout","time":27.362495585,"data":"Writing /kaggle/working/code/roadmap/common/titans_patch.py\n"}
+,{"stream_name":"stdout","time":27.377307637,"data":"Writing /kaggle/working/code/roadmap/common/stats.py\n"}
+,{"stream_name":"stdout","time":27.395365773,"data":"Writing /kaggle/working/code/roadmap/common/layers.py\n"}
+,{"stream_name":"stdout","time":27.417167232,"data":"Writing /kaggle/working/code/roadmap/common/fast_memory.py\n"}
+,{"stream_name":"stdout","time":27.433534864,"data":"Writing /kaggle/working/code/roadmap/common/memory.py\n"}
+,{"stream_name":"stdout","time":27.453333599,"data":"Writing /kaggle/working/code/roadmap/common/models.py\n"}
+,{"stream_name":"stdout","time":27.469192901,"data":"Writing /kaggle/working/code/roadmap/common/train_utils.py\n"}
+,{"stream_name":"stdout","time":27.487562243,"data":"Writing /kaggle/working/code/web/reference/ttt_core.py\n"}
+,{"stream_name":"stdout","time":27.506891596,"data":"Writing /kaggle/working/code/roadmap/b4_pretrain/prepare_data.py\n"}
+,{"stream_name":"stdout","time":27.526516405,"data":"Writing /kaggle/working/code/roadmap/b4_pretrain/pretrain.py\n"}
+,{"stream_name":"stdout","time":27.543536117,"data":"Writing /kaggle/working/code/roadmap/b4_pretrain/eval_ppl_length.py\n"}
+,{"stream_name":"stdout","time":27.566473046,"data":"Writing /kaggle/working/code/roadmap/b3_ablation/ablation_lm.py\n"}
+,{"stream_name":"stdout","time":27.614942054,"data":"\u003e\u003e\u003e roadmap.b4_pretrain.prepare_data --smoke\n"}
+,{"stream_name":"stdout","time":31.401013671,"data":"train tokenizer trên 200 tài liệu đầu…\n"}
+,{"stream_name":"stdout","time":31.773831159,"data":"\n"}
+,{"stream_name":"stdout","time":31.775209105,"data":"\n"}
+,{"stream_name":"stdout","time":31.777249834,"data":"\n"}
+,{"stream_name":"stdout","time":32.784033235,"data":"{\"source\": \"synthetic\", \"mix_en_frac\": 0.0, \"vocab\": 340, \"eos\": 1, \"pad\": 0, \"tokenizer\": null, \"docs\": 512, \"train_tokens\": 640615, \"val_tokens\": 79459, \"test_tokens\": 77728, \"val_frac\": 0.1, \"test_frac\": 0.1, \"long_val_docs\": 32, \"long_val_tokens\": 68178, \"long_test_docs\": 35, \"long_test_tokens\": 67536, \"long_min\": 1024, \"split\": \"hash md5 200 ký tự đầu: val | test | train, không trùng nhau\"}\n"}
+,{"stream_name":"stdout","time":32.831352819,"data":"mã thoát 0 | 0.1 phút\n"}
+,{"stream_name":"stdout","time":32.831384513,"data":"\n"}
+,{"stream_name":"stdout","time":32.86100837,"data":"\u003e\u003e\u003e roadmap.b3_ablation.ablation_lm --smoke --mem_impl fast --inner_lr_cap 0.01 --variants mac_lm\n"}
+,{"stream_name":"stdout","time":42.413719778,"data":"W1212 09:22:24.164000 71 torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode\n"}
+,{"stream_name":"stdout","time":46.873999918,"data":"  [causal OK] mac_lm         max_diff=0.00e+00\n"}
+,{"stream_name":"stdout","time":60.98848578,"data":"  [mac_lm         s0] bước    0/4 loss=6.015 ppl=409.7 | 36 tok/s\n"}
+,{"stream_name":"stdout","time":61.31748796,"data":"  [mac_lm         s0] bước    1/4 loss=6.049 ppl=423.5 | 71 tok/s\n"}
+,{"stream_name":"stdout","time":61.643733103,"data":"  [mac_lm         s0] bước    2/4 loss=5.932 ppl=376.8 | 104 tok/s\n"}
+,{"stream_name":"stdout","time":61.97693441,"data":"  [mac_lm         s0] bước    3/4 loss=5.984 ppl=397.1 | 136 tok/s\n"}
+,{"stream_name":"stdout","time":61.978497218,"data":"    [chọn] mac_lm         s0: checkpoint bước 4 (val loss 5.9416); báo cáo trên test\n"}
+,{"stream_name":"stdout","time":64.678678515,"data":"    [eval] mac_lm         s0 L=  128 ppl= 385.08 ppl_tail= 432.22 (long_docs)\n"}
+,{"stream_name":"stdout","time":64.781302103,"data":"    [eval] mac_lm         s0 L=  256 ppl= 397.17 ppl_tail= 402.10 (long_docs)\n"}
+,{"stream_name":"stdout","time":64.783647294,"data":"đã ghi /kaggle/working/ablation_lm_smoke.json\n"}
+,{"stream_name":"stdout","time":64.784601883,"data":"\n"}
+,{"stream_name":"stdout","time":64.787647742,"data":"biến thể             PPL@128     PPL@256  so với lmm@128\n"}
+,{"stream_name":"stdout","time":64.787670202,"data":"mac_lm                385.08      397.17  \n"}
+,{"stream_name":"stdout","time":68.062715531,"data":"mã thoát 0 | 0.6 phút\n"}
+,{"stream_name":"stdout","time":68.062822281,"data":"\n"}
+,{"stream_name":"stdout","time":68.092263924,"data":"\u003e\u003e\u003e roadmap.b4_pretrain.prepare_data --source fineweb_edu --hf_tokenizer llama2 --max_tokens 40000000 --val_frac 0.005 --test_frac 0.005 --long_min 8192 --out /tmp/data\n"}
+,{"stream_name":"stdout","time":72.608563579,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":72.765113519,"data":"dùng tokenizer NousResearch/Llama-2-7b-hf vocab 32000\n"}
+,{"stream_name":"stdout","time":114.192615542,"data":"  25600 tài liệu, 31.1M token train\n"}
+,{"stream_name":"stdout","time":123.725169772,"data":"{\"source\": \"fineweb_edu\", \"mix_en_frac\": 0.0, \"vocab\": 32000, \"eos\": 2, \"pad\": 0, \"tokenizer\": \"NousResearch/Llama-2-7b-hf\", \"docs\": 33536, \"train_tokens\": 40291962, \"val_tokens\": 201934, \"test_tokens\": 198165, \"val_frac\": 0.005, \"test_frac\": 0.005, \"long_val_docs\": 3, \"long_val_tokens\": 30912, \"long_test_docs\": 1, \"long_test_tokens\": 9632, \"long_min\": 8192, \"split\": \"hash md5 200 ký tự đầu: val | test | train, không trùng nhau\"}\n"}
+,{"stream_name":"stdout","time":123.949007913,"data":"mã thoát 0 | 0.9 phút\n"}
+,{"stream_name":"stdout","time":123.949041351,"data":"\n"}
+,{"stream_name":"stdout","time":123.983001663,"data":"\u003e\u003e\u003e roadmap.b3_ablation.ablation_lm --data /tmp/data --seeds 0 --d_model 256 --n_layers 4 --heads 8 --window 256 --n_persist 32 --n_longterm 32 --conv_mode qkv --seq_len 1024 --batch_tokens 16384 --tokens 30000000 --lr 1e-3 --warmup_frac 0.05 --eval_lens 1024 2048 4096 --n_windows 32 --eval_tokens 8192 --mem_impl fast --inner_lr_cap 0.01 --variants mac_lm --out /kaggle/working/paper_table4_mac.json\n"}
+,{"stream_name":"stdout","time":132.024290513,"data":"W1212 09:23:53.775000 240 torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode\n"}
+,{"stream_name":"stdout","time":146.616544105,"data":"  [mac_lm         s0] bước    0/1831 loss=10.536 ppl=37648.2 | 895 tok/s\n"}
+,{"stream_name":"stdout","time":659.336451294,"data":"  [mac_lm         s0] bước  366/1831 loss=5.400 ppl=221.5 | 11323 tok/s\n"}
+,{"stream_name":"stdout","time":1172.288827847,"data":"  [mac_lm         s0] bước  732/1831 loss=4.970 ppl=144.1 | 11504 tok/s\n"}
+,{"stream_name":"stdout","time":1686.095987285,"data":"  [mac_lm         s0] bước 1098/1831 loss=4.717 ppl=111.8 | 11559 tok/s\n"}
+,{"stream_name":"stdout","time":2199.31350503,"data":"  [mac_lm         s0] bước 1464/1831 loss=4.830 ppl=125.2 | 11590 tok/s\n"}
+,{"stream_name":"stdout","time":2714.05245624,"data":"  [mac_lm         s0] bước 1830/1831 loss=4.760 ppl=116.8 | 11602 tok/s\n"}
+,{"stream_name":"stdout","time":2714.069376141,"data":"    [chọn] mac_lm         s0: checkpoint bước 1831 (val loss 4.6325); báo cáo trên test\n"}
+,{"stream_name":"stdout","time":2715.350033155,"data":"    [eval] mac_lm         s0 L= 1024 ppl= 117.94 ppl_tail= 104.58 (concatenated_test)\n"}
+,{"stream_name":"stdout","time":2722.164396582,"data":"    [eval] mac_lm         s0 L= 2048 ppl= 122.47 ppl_tail= 134.45 (concatenated_test)\n"}
+,{"stream_name":"stdout","time":2734.41860862,"data":"    [eval] mac_lm         s0 L= 4096 ppl= 118.54 ppl_tail= 125.70 (concatenated_test)\n"}
+,{"stream_name":"stdout","time":2734.560004942,"data":"đã ghi /kaggle/working/paper_table4_mac.json\n"}
+,{"stream_name":"stdout","time":2734.56133404,"data":"\n"}
+,{"stream_name":"stdout","time":2734.562066166,"data":"biến thể            PPL@1024    PPL@2048    PPL@4096  so với lmm@1024\n"}
+,{"stream_name":"stdout","time":2734.56280744,"data":"mac_lm                117.94      122.47      118.54  \n"}
+,{"stream_name":"stdout","time":2736.50936169,"data":"mã thoát 0 | 43.5 phút\n"}
+,{"stream_name":"stdout","time":2736.509397025,"data":"\n"}
+,{"stream_name":"stdout","time":2736.548208661,"data":"/kaggle/working/ablation_lm_smoke.json | clip_calls: {'soft': 0, 'hard': 0} | hợp lệ: False\n"}
+,{"stream_name":"stdout","time":2736.548233999,"data":"/kaggle/working/paper_table4_mac.json | clip_calls: {'soft': 0, 'hard': 0} | hợp lệ: False\n"}
+,{"stream_name":"stderr","time":2741.13267384,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2741.132706476,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2741.264712231,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2741.264737773,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2741.984715948,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":2742.084053922,"data":"[NbConvertApp] Writing 147561 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":2744.683875342,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2745.532651373,"data":"[NbConvertApp] Writing 854329 bytes to __results__.html\n"}
+]

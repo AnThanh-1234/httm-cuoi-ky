@@ -1,0 +1,136 @@
+[{"stream_name":"stderr","time":6.779147202,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.779189969,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.779194485,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.779197053,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.3308740310000005,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.330905427,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.330909848,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.33091327,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":27.297091816,"data":"torch 2.11.0+cu130 | GPU: Tesla T4\n"}
+,{"stream_name":"stdout","time":27.420404048,"data":"Writing /kaggle/working/code/roadmap/__init__.py\n"}
+,{"stream_name":"stdout","time":27.434093205,"data":"Writing /kaggle/working/code/roadmap/common/__init__.py\n"}
+,{"stream_name":"stdout","time":27.448810189,"data":"Writing /kaggle/working/code/roadmap/common/env.py\n"}
+,{"stream_name":"stdout","time":27.464570111,"data":"Writing /kaggle/working/code/roadmap/common/titans_patch.py\n"}
+,{"stream_name":"stdout","time":27.478894584,"data":"Writing /kaggle/working/code/roadmap/common/stats.py\n"}
+,{"stream_name":"stdout","time":27.496772958,"data":"Writing /kaggle/working/code/roadmap/common/layers.py\n"}
+,{"stream_name":"stdout","time":27.519606398,"data":"Writing /kaggle/working/code/roadmap/common/fast_memory.py\n"}
+,{"stream_name":"stdout","time":27.537414556999998,"data":"Writing /kaggle/working/code/roadmap/common/memory.py\n"}
+,{"stream_name":"stdout","time":27.557832589,"data":"Writing /kaggle/working/code/roadmap/common/models.py\n"}
+,{"stream_name":"stdout","time":27.575297039,"data":"Writing /kaggle/working/code/roadmap/common/train_utils.py\n"}
+,{"stream_name":"stdout","time":27.592778283,"data":"Writing /kaggle/working/code/web/reference/ttt_core.py\n"}
+,{"stream_name":"stdout","time":27.612236629,"data":"Writing /kaggle/working/code/roadmap/b4_pretrain/prepare_data.py\n"}
+,{"stream_name":"stdout","time":27.632077791,"data":"Writing /kaggle/working/code/roadmap/b4_pretrain/pretrain.py\n"}
+,{"stream_name":"stdout","time":27.650749991,"data":"Writing /kaggle/working/code/roadmap/b4_pretrain/eval_ppl_length.py\n"}
+,{"stream_name":"stdout","time":27.672331513,"data":"Writing /kaggle/working/code/roadmap/b3_ablation/ablation_lm.py\n"}
+,{"stream_name":"stdout","time":27.720556436,"data":"\u003e\u003e\u003e roadmap.b4_pretrain.prepare_data --smoke\n"}
+,{"stream_name":"stdout","time":31.411445407,"data":"train tokenizer trên 200 tài liệu đầu…\n"}
+,{"stream_name":"stdout","time":31.769206715,"data":"\n"}
+,{"stream_name":"stdout","time":31.770350684,"data":"\n"}
+,{"stream_name":"stdout","time":31.771778699,"data":"\n"}
+,{"stream_name":"stdout","time":32.741577699,"data":"{\"source\": \"synthetic\", \"mix_en_frac\": 0.0, \"vocab\": 340, \"eos\": 1, \"pad\": 0, \"tokenizer\": null, \"docs\": 512, \"train_tokens\": 640615, \"val_tokens\": 79459, \"test_tokens\": 77728, \"val_frac\": 0.1, \"test_frac\": 0.1, \"long_val_docs\": 32, \"long_val_tokens\": 68178, \"long_test_docs\": 35, \"long_test_tokens\": 67536, \"long_min\": 1024, \"split\": \"hash md5 200 ký tự đầu: val | test | train, không trùng nhau\"}\n"}
+,{"stream_name":"stdout","time":32.789371138,"data":"mã thoát 0 | 0.1 phút\n"}
+,{"stream_name":"stdout","time":32.789394958,"data":"\n"}
+,{"stream_name":"stdout","time":32.817445442,"data":"\u003e\u003e\u003e roadmap.b3_ablation.ablation_lm --smoke --mem_impl fast --inner_lr_cap 0.01 --mem_grad_clip 1.0 --mem_token_read --variants lmm lmm_linear lmm_nodecay\n"}
+,{"stream_name":"stdout","time":42.302315417,"data":"W1212 18:37:04.421000 71 torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode\n"}
+,{"stream_name":"stdout","time":48.031921545,"data":"  [causal OK] lmm            max_diff=0.00e+00\n"}
+,{"stream_name":"stdout","time":69.228183701,"data":"  [lmm            s0] bước    0/4 loss=6.013 ppl=408.7 | 24 tok/s\n"}
+,{"stream_name":"stdout","time":69.374708775,"data":"  [lmm            s0] bước    1/4 loss=5.987 ppl=398.0 | 48 tok/s\n"}
+,{"stream_name":"stdout","time":69.525866288,"data":"  [lmm            s0] bước    2/4 loss=5.973 ppl=392.6 | 71 tok/s\n"}
+,{"stream_name":"stdout","time":69.675150948,"data":"  [lmm            s0] bước    3/4 loss=5.964 ppl=389.1 | 95 tok/s\n"}
+,{"stream_name":"stdout","time":69.676861693,"data":"    [chọn] lmm            s0: checkpoint bước 4 (val loss 5.9674); báo cáo trên test\n"}
+,{"stream_name":"stdout","time":73.628559023,"data":"    [eval] lmm            s0 L=  128 ppl= 394.16 ppl_tail= 376.55 (long_docs)\n"}
+,{"stream_name":"stdout","time":77.521571459,"data":"    [eval] lmm            s0 L=  256 ppl= 371.21 ppl_tail= 345.29 (long_docs)\n"}
+,{"stream_name":"stdout","time":77.523097482,"data":"đã ghi /kaggle/working/ablation_lm_smoke.json\n"}
+,{"stream_name":"stdout","time":79.908878064,"data":"  [causal OK] lmm_linear     max_diff=0.00e+00\n"}
+,{"stream_name":"stdout","time":90.168965751,"data":"  [lmm_linear     s0] bước    0/4 loss=5.966 ppl=390.1 | 50 tok/s\n"}
+,{"stream_name":"stdout","time":90.282301327,"data":"  [lmm_linear     s0] bước    1/4 loss=5.916 ppl=370.8 | 99 tok/s\n"}
+,{"stream_name":"stdout","time":90.39134354,"data":"  [lmm_linear     s0] bước    2/4 loss=5.952 ppl=384.4 | 147 tok/s\n"}
+,{"stream_name":"stdout","time":90.501851789,"data":"  [lmm_linear     s0] bước    3/4 loss=5.933 ppl=377.4 | 193 tok/s\n"}
+,{"stream_name":"stdout","time":90.501881423,"data":"    [chọn] lmm_linear     s0: checkpoint bước 4 (val loss 5.9540); báo cáo trên test\n"}
+,{"stream_name":"stdout","time":92.657413397,"data":"    [eval] lmm_linear     s0 L=  128 ppl= 389.28 ppl_tail= 382.43 (long_docs)\n"}
+,{"stream_name":"stdout","time":94.959193379,"data":"    [eval] lmm_linear     s0 L=  256 ppl= 390.54 ppl_tail= 384.36 (long_docs)\n"}
+,{"stream_name":"stdout","time":95.013437478,"data":"đã ghi /kaggle/working/ablation_lm_smoke.json\n"}
+,{"stream_name":"stdout","time":95.040069849,"data":"  [causal OK] lmm_nodecay    max_diff=0.00e+00\n"}
+,{"stream_name":"stdout","time":106.96015954800001,"data":"  [lmm_nodecay    s0] bước    0/4 loss=6.018 ppl=410.7 | 43 tok/s\n"}
+,{"stream_name":"stdout","time":107.116538448,"data":"  [lmm_nodecay    s0] bước    1/4 loss=5.984 ppl=397.1 | 85 tok/s\n"}
+,{"stream_name":"stdout","time":107.274655785,"data":"  [lmm_nodecay    s0] bước    2/4 loss=5.971 ppl=392.1 | 126 tok/s\n"}
+,{"stream_name":"stdout","time":107.421294019,"data":"  [lmm_nodecay    s0] bước    3/4 loss=5.965 ppl=389.5 | 165 tok/s\n"}
+,{"stream_name":"stdout","time":107.422218601,"data":"    [chọn] lmm_nodecay    s0: checkpoint bước 4 (val loss 5.9690); báo cáo trên test\n"}
+,{"stream_name":"stdout","time":107.443994772,"data":"    [eval] lmm_nodecay    s0 L=  128 ppl= 395.65 ppl_tail= 378.76 (long_docs)\n"}
+,{"stream_name":"stdout","time":107.479021142,"data":"    [eval] lmm_nodecay    s0 L=  256 ppl= 371.55 ppl_tail= 347.16 (long_docs)\n"}
+,{"stream_name":"stdout","time":107.488392143,"data":"đã ghi /kaggle/working/ablation_lm_smoke.json\n"}
+,{"stream_name":"stdout","time":107.48842024,"data":"\n"}
+,{"stream_name":"stdout","time":107.488425128,"data":"biến thể             PPL@128     PPL@256  so với lmm@128\n"}
+,{"stream_name":"stdout","time":107.492577014,"data":"lmm                   394.16      371.21  \n"}
+,{"stream_name":"stdout","time":107.493759045,"data":"lmm_linear            389.28      390.54  Δppl=-4.88 (ngang)\n"}
+,{"stream_name":"stdout","time":107.498340878,"data":"lmm_nodecay           395.65      371.55  Δppl=+1.49 (ngang)\n"}
+,{"stream_name":"stdout","time":111.349628471,"data":"mã thoát 0 | 1.3 phút\n"}
+,{"stream_name":"stdout","time":111.349664678,"data":"\n"}
+,{"stream_name":"stdout","time":111.38096345700001,"data":"\u003e\u003e\u003e roadmap.b4_pretrain.prepare_data --source fineweb_edu --hf_tokenizer llama2 --max_tokens 110000000 --val_frac 0.005 --test_frac 0.005 --long_min 8192 --out /tmp/data\n"}
+,{"stream_name":"stdout","time":115.738613052,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":115.840921093,"data":"dùng tokenizer NousResearch/Llama-2-7b-hf vocab 32000\n"}
+,{"stream_name":"stdout","time":155.195186183,"data":"  25600 tài liệu, 31.1M token train\n"}
+,{"stream_name":"stdout","time":184.955583735,"data":"  51200 tài liệu, 61.3M token train\n"}
+,{"stream_name":"stdout","time":215.498116498,"data":"  76800 tài liệu, 92.2M token train\n"}
+,{"stream_name":"stdout","time":233.50645264,"data":"{\"source\": \"fineweb_edu\", \"mix_en_frac\": 0.0, \"vocab\": 32000, \"eos\": 2, \"pad\": 0, \"tokenizer\": \"NousResearch/Llama-2-7b-hf\", \"docs\": 92928, \"train_tokens\": 110310841, \"val_tokens\": 520905, \"test_tokens\": 515806, \"val_frac\": 0.005, \"test_frac\": 0.005, \"long_val_docs\": 6, \"long_val_tokens\": 66841, \"long_test_docs\": 5, \"long_test_tokens\": 72587, \"long_min\": 8192, \"split\": \"hash md5 200 ký tự đầu: val | test | train, không trùng nhau\"}\n"}
+,{"stream_name":"stdout","time":233.726747864,"data":"mã thoát 0 | 2.0 phút\n"}
+,{"stream_name":"stdout","time":233.726781087,"data":"\n"}
+,{"stream_name":"stdout","time":233.761045776,"data":"\u003e\u003e\u003e roadmap.b3_ablation.ablation_lm --data /tmp/data --seeds 0 --d_model 256 --n_layers 4 --heads 8 --window 256 --n_persist 32 --n_longterm 32 --conv_mode qkv --seq_len 1024 --batch_tokens 16384 --tokens 90000000 --lr 1e-3 --warmup_frac 0.05 --eval_lens 1024 2048 4096 8192 --n_windows 32 --eval_tokens 8192 --mem_impl fast --inner_lr_cap 0.01 --mem_grad_clip 1.0 --mem_token_read --variants lmm lmm_linear lmm_nodecay --out /kaggle/working/paper_table4_scale_t.json\n"}
+,{"stream_name":"stdout","time":241.94212175,"data":"W1212 18:40:24.061000 523 torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode\n"}
+,{"stream_name":"stdout","time":262.169399662,"data":"  [lmm            s0] bước    0/5493 loss=10.541 ppl=37850.8 | 675 tok/s\n"}
+,{"stream_name":"stdout","time":2148.632725363,"data":"  [lmm            s0] bước 1098/5493 loss=4.957 ppl=142.2 | 9424 tok/s\n"}
+,{"stream_name":"stdout","time":4033.674272046,"data":"  [lmm            s0] bước 2196/5493 loss=4.666 ppl=106.3 | 9483 tok/s\n"}
+,{"stream_name":"stdout","time":5898.700170919,"data":"  [lmm            s0] bước 3294/5493 loss=4.431 ppl=84.0 | 9537 tok/s\n"}
+,{"stream_name":"stdout","time":7768.789311469,"data":"  [lmm            s0] bước 4392/5493 loss=4.157 ppl=63.9 | 9557 tok/s\n"}
+,{"stream_name":"stdout","time":9649.668709219,"data":"  [lmm            s0] bước 5490/5493 loss=4.346 ppl=77.2 | 9559 tok/s\n"}
+,{"stream_name":"stdout","time":9653.878722744,"data":"  [lmm            s0] bước 5492/5493 loss=4.163 ppl=64.3 | 9558 tok/s\n"}
+,{"stream_name":"stdout","time":9653.897345146,"data":"    [chọn] lmm            s0: checkpoint bước 5493 (val loss 4.1206); báo cáo trên test\n"}
+,{"stream_name":"stdout","time":9655.261695242,"data":"    [eval] lmm            s0 L= 1024 ppl=  85.28 ppl_tail=  81.83 (concatenated_test)\n"}
+,{"stream_name":"stdout","time":9662.036799845,"data":"    [eval] lmm            s0 L= 2048 ppl= 107.33 ppl_tail= 117.12 (long_docs)\n"}
+,{"stream_name":"stdout","time":9674.140859959,"data":"    [eval] lmm            s0 L= 4096 ppl= 102.49 ppl_tail=  99.85 (long_docs)\n"}
+,{"stream_name":"stdout","time":9706.719279951,"data":"    [eval] lmm            s0 L= 8192 ppl= 102.58 ppl_tail= 107.44 (long_docs)\n"}
+,{"stream_name":"stdout","time":9706.922662388,"data":"đã ghi /kaggle/working/paper_table4_scale_t.json\n"}
+,{"stream_name":"stdout","time":9717.39796667,"data":"  [lmm_linear     s0] bước    0/5493 loss=10.525 ppl=37237.9 | 1586 tok/s\n"}
+,{"stream_name":"stdout","time":10995.812012507,"data":"  [lmm_linear     s0] bước 1098/5493 loss=4.851 ppl=127.8 | 13972 tok/s\n"}
+,{"stream_name":"stdout","time":12260.056521837,"data":"  [lmm_linear     s0] bước 2196/5493 loss=4.579 ppl=97.4 | 14099 tok/s\n"}
+,{"stream_name":"stdout","time":13521.42283017,"data":"  [lmm_linear     s0] bước 3294/5493 loss=4.354 ppl=77.8 | 14153 tok/s\n"}
+,{"stream_name":"stdout","time":14782.984461104,"data":"  [lmm_linear     s0] bước 4392/5493 loss=4.068 ppl=58.5 | 14180 tok/s\n"}
+,{"stream_name":"stdout","time":16042.503304113,"data":"  [lmm_linear     s0] bước 5490/5493 loss=4.280 ppl=72.2 | 14200 tok/s\n"}
+,{"stream_name":"stdout","time":16045.215179667,"data":"  [lmm_linear     s0] bước 5492/5493 loss=4.099 ppl=60.3 | 14199 tok/s\n"}
+,{"stream_name":"stdout","time":16045.234302015,"data":"    [chọn] lmm_linear     s0: checkpoint bước 5490 (val loss 4.0468); báo cáo trên test\n"}
+,{"stream_name":"stdout","time":16046.255177074,"data":"    [eval] lmm_linear     s0 L= 1024 ppl=  78.99 ppl_tail=  74.59 (concatenated_test)\n"}
+,{"stream_name":"stdout","time":16050.140831152,"data":"    [eval] lmm_linear     s0 L= 2048 ppl= 100.36 ppl_tail= 109.47 (long_docs)\n"}
+,{"stream_name":"stdout","time":16057.623984149,"data":"    [eval] lmm_linear     s0 L= 4096 ppl=  95.13 ppl_tail=  95.96 (long_docs)\n"}
+,{"stream_name":"stdout","time":16076.55761951,"data":"    [eval] lmm_linear     s0 L= 8192 ppl=  95.44 ppl_tail= 102.38 (long_docs)\n"}
+,{"stream_name":"stdout","time":16076.667166784,"data":"đã ghi /kaggle/working/paper_table4_scale_t.json\n"}
+,{"stream_name":"stdout","time":16091.263155955,"data":"  [lmm_nodecay    s0] bước    0/5493 loss=10.542 ppl=37872.5 | 1134 tok/s\n"}
+,{"stream_name":"stdout","time":17939.665868698,"data":"  [lmm_nodecay    s0] bước 1098/5493 loss=4.949 ppl=141.1 | 9666 tok/s\n"}
+,{"stream_name":"stdout","time":19786.355937449,"data":"  [lmm_nodecay    s0] bước 2196/5493 loss=4.654 ppl=105.0 | 9704 tok/s\n"}
+,{"stream_name":"stdout","time":21634.255527784,"data":"  [lmm_nodecay    s0] bước 3294/5493 loss=4.420 ppl=83.1 | 9714 tok/s\n"}
+,{"stream_name":"stdout","time":23483.035611552,"data":"  [lmm_nodecay    s0] bước 4392/5493 loss=4.139 ppl=62.7 | 9718 tok/s\n"}
+,{"stream_name":"stdout","time":25357.086314828,"data":"  [lmm_nodecay    s0] bước 5490/5493 loss=4.343 ppl=76.9 | 9694 tok/s\n"}
+,{"stream_name":"stdout","time":25361.020002161,"data":"  [lmm_nodecay    s0] bước 5492/5493 loss=4.150 ppl=63.4 | 9694 tok/s\n"}
+,{"stream_name":"stdout","time":25361.039717412,"data":"    [chọn] lmm_nodecay    s0: checkpoint bước 5493 (val loss 4.1118); báo cáo trên test\n"}
+,{"stream_name":"stdout","time":25362.430055726,"data":"    [eval] lmm_nodecay    s0 L= 1024 ppl=  83.53 ppl_tail=  80.40 (concatenated_test)\n"}
+,{"stream_name":"stdout","time":25364.685737757,"data":"    [eval] lmm_nodecay    s0 L= 2048 ppl= 102.40 ppl_tail= 109.53 (long_docs)\n"}
+,{"stream_name":"stdout","time":25372.691034905,"data":"    [eval] lmm_nodecay    s0 L= 4096 ppl=  96.64 ppl_tail=  94.97 (long_docs)\n"}
+,{"stream_name":"stdout","time":25399.867756029,"data":"    [eval] lmm_nodecay    s0 L= 8192 ppl= 103.31 ppl_tail= 123.26 (long_docs)\n"}
+,{"stream_name":"stdout","time":25400.067589183,"data":"đã ghi /kaggle/working/paper_table4_scale_t.json\n"}
+,{"stream_name":"stdout","time":25400.0683814,"data":"\n"}
+,{"stream_name":"stdout","time":25400.069112915,"data":"biến thể            PPL@1024    PPL@2048    PPL@4096    PPL@8192  so với lmm@1024\n"}
+,{"stream_name":"stdout","time":25400.079199289,"data":"lmm                    85.28      107.33      102.49      102.58  \n"}
+,{"stream_name":"stdout","time":25400.080028379,"data":"lmm_linear             78.99      100.36       95.13       95.44  Δppl=-6.30 (hơn)\n"}
+,{"stream_name":"stdout","time":25400.080879984,"data":"lmm_nodecay            83.53      102.40       96.64      103.31  Δppl=-1.75 (hơn)\n"}
+,{"stream_name":"stdout","time":25402.208207288,"data":"mã thoát 0 | 419.5 phút\n"}
+,{"stream_name":"stdout","time":25402.208241502,"data":"\n"}
+,{"stream_name":"stdout","time":25402.250766063,"data":"/kaggle/working/ablation_lm_smoke.json | clip_calls: {'soft': 0, 'hard': 0} | hợp lệ: False\n"}
+,{"stream_name":"stdout","time":25402.250810319,"data":"/kaggle/working/paper_table4_scale_t.json | clip_calls: {'soft': 0, 'hard': 0} | hợp lệ: False\n"}
+,{"stream_name":"stderr","time":25405.7291763,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":25405.729214258,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":25405.867316331,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":25405.867337933,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":25406.595038405,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":25406.701854842,"data":"[NbConvertApp] Writing 163029 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":25409.171946552,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":25410.013218479,"data":"[NbConvertApp] Writing 901182 bytes to __results__.html\n"}
+]

@@ -1,0 +1,180 @@
+{
+ "paper_ref": "Bảng 4 Cột 1 — Language Modeling PPL ↓ (bản PDF NeurIPS)",
+ "config": {
+  "data": "/kaggle/working/data_smoke",
+  "variants": [
+   "mac_lm"
+  ],
+  "seeds": [
+   0
+  ],
+  "d_model": 32,
+  "n_layers": 2,
+  "heads": 2,
+  "window": 16,
+  "n_persist": 4,
+  "n_longterm": 4,
+  "mem_batch": 16,
+  "mem_impl": "fast",
+  "conv_mode": "qkv",
+  "inner_lr_cap": 0.01,
+  "seq_len": 128,
+  "batch_tokens": 512,
+  "tokens": 2048,
+  "lr": 0.0005,
+  "warmup_frac": 0.1,
+  "wd": 0.1,
+  "eval_lens": [
+   128,
+   256
+  ],
+  "n_windows": 4,
+  "eval_split": "test",
+  "val_every": 0,
+  "val_windows": 16,
+  "eval_tokens": 1024,
+  "out": null,
+  "merge": null,
+  "smoke": true
+ },
+ "clip_calls": {
+  "soft": 0,
+  "hard": 0
+ },
+ "summary": [
+  {
+   "variant": "mac_lm",
+   "params": 71180,
+   "minutes": 0.25169764359792074,
+   "tok_per_s": 135.61244692405737,
+   "by_len": {
+    "128": {
+     "nll_all": 5.953453421592712,
+     "ppl_all": 385.08089210930245,
+     "nll_tail": 6.068931937217712,
+     "ppl_tail": 432.21879814602966
+    },
+    "256": {
+     "nll_all": 5.9843666553497314,
+     "ppl_all": 397.1708955129403,
+     "nll_tail": 5.996688961982727,
+     "ppl_tail": 402.0952343710074
+    }
+   }
+  }
+ ],
+ "raw": {
+  "mac_lm": {
+   "0": {
+    "128": {
+     "nll_all": [
+      5.971036911010742,
+      5.945887088775635,
+      5.917951583862305,
+      5.978938102722168
+     ],
+     "nll_tail": [
+      5.997742652893066,
+      6.067807197570801,
+      6.012989044189453,
+      6.197188854217529
+     ],
+     "source": "long_docs"
+    },
+    "256": {
+     "nll_all": [
+      5.971687316894531,
+      5.968273162841797,
+      5.9841814041137695,
+      6.013324737548828
+     ],
+     "nll_tail": [
+      6.086047172546387,
+      5.948862552642822,
+      5.993052005767822,
+      5.958794116973877
+     ],
+     "source": "long_docs"
+    }
+   }
+  }
+ },
+ "train_info": {
+  "mac_lm": {
+   "0": {
+    "cfg": {
+     "vocab": 340,
+     "arch": "mac_lm",
+     "d_model": 32,
+     "n_layers": 2,
+     "n_heads": 2,
+     "window": 16,
+     "n_persist": 4,
+     "n_longterm": 4,
+     "mem": {
+      "kind": "titans",
+      "heads": 2,
+      "depth": 2,
+      "expansion": 4.0,
+      "chunk": 16,
+      "batch": 16,
+      "momentum": true,
+      "decay": true,
+      "conv": true,
+      "conv_mode": "qkv",
+      "inner_lr_cap": 0.01,
+      "init_decay_bias": -5.0,
+      "impl": "fast"
+     }
+    },
+    "params": 71180,
+    "steps": 4,
+    "selected_step": 4,
+    "selected_val_loss": 5.941632866859436,
+    "eval_split": "test",
+    "minutes": 0.25169764359792074,
+    "tok_per_s": 135.61244692405737,
+    "oom_events": [],
+    "skipped_steps": [],
+    "log": [
+     {
+      "step": 1,
+      "val_loss": 5.974087446928024
+     },
+     {
+      "step": 0,
+      "loss": 6.015435218811035,
+      "tok_per_s": 36.27750054817874
+     },
+     {
+      "step": 2,
+      "val_loss": 5.95681095123291
+     },
+     {
+      "step": 1,
+      "loss": 6.04860258102417,
+      "tok_per_s": 70.901379919741
+     },
+     {
+      "step": 3,
+      "val_loss": 5.9461197555065155
+     },
+     {
+      "step": 2,
+      "loss": 5.931753158569336,
+      "tok_per_s": 104.00228950454337
+     },
+     {
+      "step": 4,
+      "val_loss": 5.941632866859436
+     },
+     {
+      "step": 3,
+      "loss": 5.984087944030762,
+      "tok_per_s": 135.61339965947357
+     }
+    ]
+   }
+  }
+ }
+}

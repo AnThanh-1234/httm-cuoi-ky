@@ -1,0 +1,175 @@
+{
+ "paper_ref": "Bảng 10 (bản PDF NeurIPS), dữ liệu mad-lab chính thức",
+ "config": {
+  "models": [
+   "lmm"
+  ],
+  "tasks": [
+   "compression",
+   "in_context_recall",
+   "noisy_recall",
+   "fuzzy_recall",
+   "selective_copy",
+   "memorization"
+  ],
+  "levels": "baseline",
+  "lrs": [
+   0.0005,
+   0.001
+  ],
+  "wds": [
+   0.0,
+   0.1
+  ],
+  "epochs": 50,
+  "batch": 128,
+  "n_val_checks": 10,
+  "seed": 0,
+  "d_model": 128,
+  "n_layers": 2,
+  "heads": 4,
+  "window": 32,
+  "n_persist": 16,
+  "chunk": 16,
+  "short_chunk": 4,
+  "mem_impl": "fast",
+  "out": "/kaggle/working/paper_table10_lmm.json",
+  "smoke": false
+ },
+ "selection": "epoch và (lr, wd) chọn theo val; summary là độ chính xác test",
+ "madlab_commit": "0f49a452b84ca0d13f8eb9c1ffa649032376fb1b",
+ "eval_split": "test",
+ "summary": {
+  "compression": {
+   "lmm": 58.583984375
+  },
+  "in_context_recall": {
+   "lmm": 97.85862756860064
+  },
+  "noisy_recall": {
+   "lmm": 97.2667514463291
+  },
+  "fuzzy_recall": {
+   "lmm": 55.9978386167147
+  },
+  "selective_copy": {
+   "lmm": 52.77832031250001
+  },
+  "memorization": {
+   "lmm": 9.6533203125
+  }
+ },
+ "runs": [
+  {
+   "task": "compression",
+   "level": 0,
+   "cfg": {
+    "vocab_size": 16,
+    "seq_len": 32,
+    "num_train_examples": 12800
+   },
+   "model": "lmm",
+   "val_acc": 0.589111328125,
+   "acc": 0.58583984375,
+   "epoch": 50,
+   "lr": 0.001,
+   "wd": 0.1,
+   "params": 474584,
+   "chunk": 4
+  },
+  {
+   "task": "in_context_recall",
+   "level": 0,
+   "cfg": {
+    "vocab_size": 16,
+    "seq_len": 128,
+    "num_train_examples": 12800,
+    "multi_query": true,
+    "noise_vocab_size": 0
+   },
+   "model": "lmm",
+   "val_acc": 0.9797302010239527,
+   "acc": 0.9785862756860064,
+   "epoch": 25,
+   "lr": 0.001,
+   "wd": 0.0,
+   "params": 474584,
+   "chunk": 16
+  },
+  {
+   "task": "noisy_recall",
+   "level": 0,
+   "cfg": {
+    "vocab_size": 32,
+    "noise_vocab_size": 16,
+    "seq_len": 128,
+    "num_train_examples": 12800,
+    "multi_query": true,
+    "frac_noise": 0.2
+   },
+   "model": "lmm",
+   "val_acc": 0.9732570611369324,
+   "acc": 0.972667514463291,
+   "epoch": 30,
+   "lr": 0.001,
+   "wd": 0.1,
+   "params": 478680,
+   "chunk": 16
+  },
+  {
+   "task": "fuzzy_recall",
+   "level": 0,
+   "cfg": {
+    "vocab_size": 16,
+    "seq_len": 128,
+    "num_train_examples": 12800,
+    "multi_query": true,
+    "k_motif_size": 3,
+    "v_motif_size": 3
+   },
+   "model": "lmm",
+   "val_acc": 0.5714027476500362,
+   "acc": 0.559978386167147,
+   "epoch": 45,
+   "lr": 0.001,
+   "wd": 0.1,
+   "params": 474584,
+   "chunk": 16
+  },
+  {
+   "task": "selective_copy",
+   "level": 0,
+   "cfg": {
+    "vocab_size": 16,
+    "seq_len": 256,
+    "num_tokens_to_copy": 16,
+    "num_train_examples": 12800
+   },
+   "model": "lmm",
+   "val_acc": 0.525927734375,
+   "acc": 0.527783203125,
+   "epoch": 45,
+   "lr": 0.001,
+   "wd": 0.1,
+   "params": 474584,
+   "chunk": 16
+  },
+  {
+   "task": "memorization",
+   "level": 0,
+   "cfg": {
+    "vocab_size": 256,
+    "seq_len": 32,
+    "num_train_examples": 256
+   },
+   "model": "lmm",
+   "val_acc": 0.093310546875,
+   "acc": 0.096533203125,
+   "epoch": 50,
+   "lr": 0.001,
+   "wd": 0.1,
+   "params": 536280,
+   "chunk": 4
+  }
+ ]
+}

@@ -1,0 +1,1776 @@
+[{"stream_name":"stderr","time":7.200619566,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.200669265,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.2006754,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.200679882,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.781586416,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.781617681,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.781620973,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.781623488,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":27.513190052,"data":"torch 2.11.0+cu130 | GPU: Tesla T4\n"}
+,{"stream_name":"stdout","time":27.634843956,"data":"Writing /kaggle/working/code/roadmap/__init__.py\n"}
+,{"stream_name":"stdout","time":27.648438649,"data":"Writing /kaggle/working/code/roadmap/common/__init__.py\n"}
+,{"stream_name":"stdout","time":27.663875765,"data":"Writing /kaggle/working/code/roadmap/common/env.py\n"}
+,{"stream_name":"stdout","time":27.679224653,"data":"Writing /kaggle/working/code/roadmap/common/titans_patch.py\n"}
+,{"stream_name":"stdout","time":27.694294759,"data":"Writing /kaggle/working/code/roadmap/common/stats.py\n"}
+,{"stream_name":"stdout","time":27.714454285,"data":"Writing /kaggle/working/code/roadmap/common/layers.py\n"}
+,{"stream_name":"stdout","time":27.73433023,"data":"Writing /kaggle/working/code/roadmap/common/fast_memory.py\n"}
+,{"stream_name":"stdout","time":27.751588988,"data":"Writing /kaggle/working/code/roadmap/common/memory.py\n"}
+,{"stream_name":"stdout","time":27.772150742,"data":"Writing /kaggle/working/code/roadmap/common/models.py\n"}
+,{"stream_name":"stdout","time":27.788571013,"data":"Writing /kaggle/working/code/roadmap/common/train_utils.py\n"}
+,{"stream_name":"stdout","time":27.806681263,"data":"Writing /kaggle/working/code/web/reference/ttt_core.py\n"}
+,{"stream_name":"stdout","time":27.826488058,"data":"Writing /kaggle/working/code/roadmap/b4_pretrain/prepare_data.py\n"}
+,{"stream_name":"stdout","time":27.847274286,"data":"Writing /kaggle/working/code/roadmap/b4_pretrain/pretrain.py\n"}
+,{"stream_name":"stdout","time":27.864893201,"data":"Writing /kaggle/working/code/roadmap/b4_pretrain/eval_ppl_length.py\n"}
+,{"stream_name":"stdout","time":27.913135571,"data":"\u003e\u003e\u003e roadmap.b4_pretrain.prepare_data --smoke\n"}
+,{"stream_name":"stdout","time":31.715228721,"data":"train tokenizer trên 200 tài liệu đầu…\n"}
+,{"stream_name":"stdout","time":32.093510222,"data":"\n"}
+,{"stream_name":"stdout","time":32.095696488,"data":"\n"}
+,{"stream_name":"stdout","time":32.097151598,"data":"\n"}
+,{"stream_name":"stdout","time":33.129233458,"data":"{\"source\": \"synthetic\", \"mix_en_frac\": 0.0, \"vocab\": 340, \"eos\": 1, \"pad\": 0, \"tokenizer\": null, \"docs\": 512, \"train_tokens\": 640615, \"val_tokens\": 79459, \"test_tokens\": 77728, \"val_frac\": 0.1, \"test_frac\": 0.1, \"long_val_docs\": 32, \"long_val_tokens\": 68178, \"long_test_docs\": 35, \"long_test_tokens\": 67536, \"long_min\": 1024, \"split\": \"hash md5 200 ký tự đầu: val | test | train, không trùng nhau\"}\n"}
+,{"stream_name":"stdout","time":33.183643235,"data":"mã thoát 0 | 0.1 phút\n"}
+,{"stream_name":"stdout","time":33.183687267,"data":"\n"}
+,{"stream_name":"stdout","time":33.210713037,"data":"\u003e\u003e\u003e roadmap.b4_pretrain.pretrain --smoke --model lmm --mem_impl fast --inner_lr_cap 0.01\n"}
+,{"stream_name":"stdout","time":37.326037182,"data":"lmm: 0.06M tham số, 6 bước × 4×128 token\n"}
+,{"stream_name":"stdout","time":43.661770068,"data":"W1212 09:32:56.694000 71 torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode\n"}
+,{"stream_name":"stdout","time":55.00261378,"data":"  bước      0/6 loss=6.021 ppl=411.8 | 29 tok/s | 0.3 phút\n"}
+,{"stream_name":"stdout","time":59.155256808,"data":"  [val] bước 3: loss=5.923 ppl=373.43\n"}
+,{"stream_name":"stdout","time":59.212919089,"data":"  [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 3)\n"}
+,{"stream_name":"stdout","time":59.292670025,"data":"đã ghi /kaggle/working/run_lmm_smoke/log.json\n"}
+,{"stream_name":"stdout","time":59.463291568,"data":"  [val] bước 6: loss=5.886 ppl=360.08\n"}
+,{"stream_name":"stdout","time":59.467333841,"data":"  [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 6)\n"}
+,{"stream_name":"stdout","time":59.479800777,"data":"đã ghi /kaggle/working/run_lmm_smoke/log.json\n"}
+,{"stream_name":"stdout","time":63.146510099,"data":"mã thoát 0 | 0.5 phút\n"}
+,{"stream_name":"stdout","time":63.146558828,"data":"\n"}
+,{"stream_name":"stdout","time":63.176185569,"data":"\u003e\u003e\u003e roadmap.b4_pretrain.prepare_data --source pile_unc --hf_tokenizer llama2 --max_tokens 110000000 --val_frac 0.005 --test_frac 0.005 --long_min 8192 --out /tmp/data\n"}
+,{"stream_name":"stdout","time":67.516163035,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":67.617894118,"data":"dùng tokenizer NousResearch/Llama-2-7b-hf vocab 32000\n"}
+,{"stream_name":"stdout","time":111.011734763,"data":"  25600 tài liệu, 41.0M token train\n"}
+,{"stream_name":"stdout","time":150.014280542,"data":"  51200 tài liệu, 81.9M token train\n"}
+,{"stream_name":"stdout","time":176.848652045,"data":"{\"source\": \"pile_unc\", \"mix_en_frac\": 0.0, \"vocab\": 32000, \"eos\": 2, \"pad\": 0, \"tokenizer\": \"NousResearch/Llama-2-7b-hf\", \"docs\": 68352, \"train_tokens\": 110198026, \"val_tokens\": 546151, \"test_tokens\": 505675, \"val_frac\": 0.005, \"test_frac\": 0.005, \"long_val_docs\": 13, \"long_val_tokens\": 235698, \"long_test_docs\": 9, \"long_test_tokens\": 185990, \"long_min\": 8192, \"split\": \"hash md5 200 ký tự đầu: val | test | train, không trùng nhau\"}\n"}
+,{"stream_name":"stdout","time":176.937251709,"data":"mã thoát 0 | 1.9 phút\n"}
+,{"stream_name":"stdout","time":176.937285363,"data":"\n"}
+,{"stream_name":"stdout","time":176.970316828,"data":"\u003e\u003e\u003e roadmap.b4_pretrain.pretrain --data /tmp/data --model lmm --mem_depth 1 --d_model 256 --n_layers 4 --heads 8 --n_persist 32 --seq_len 2048 --batch_tokens 16384 --tokens 25000000 --lr 1e-3 --warmup_frac 0.05 --eval_every 500 --ckpt_every 500 --mem_impl fast --inner_lr_cap 0.01 --out /kaggle/working/run_lmm_d1\n"}
+,{"stream_name":"stdout","time":181.237253394,"data":"lmm: 19.63M tham số, 1525 bước × 8×2048 token\n"}
+,{"stream_name":"stdout","time":184.032770016,"data":"W1212 09:35:17.065000 260 torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode\n"}
+,{"stream_name":"stdout","time":193.431041288,"data":"  bước      0/1525 loss=10.528 ppl=37352.3 | 1344 tok/s | 0.2 phút\n"}
+,{"stream_name":"stdout","time":220.57322519,"data":"  bước     20/1525 loss=9.554 ppl=14097.8 | 8748 tok/s | 0.7 phút\n"}
+,{"stream_name":"stdout","time":247.831932909,"data":"  bước     40/1525 loss=7.498 ppl=1805.2 | 10087 tok/s | 1.1 phút\n"}
+,{"stream_name":"stdout","time":275.479304061,"data":"  bước     60/1525 loss=6.732 ppl=838.7 | 10606 tok/s | 1.6 phút\n"}
+,{"stream_name":"stdout","time":303.077901909,"data":"  bước     80/1525 loss=6.365 ppl=581.3 | 10892 tok/s | 2.0 phút\n"}
+,{"stream_name":"stdout","time":330.631108535,"data":"  bước    100/1525 loss=6.568 ppl=712.1 | 11077 tok/s | 2.5 phút\n"}
+,{"stream_name":"stdout","time":358.605114356,"data":"  bước    120/1525 loss=6.347 ppl=570.8 | 11177 tok/s | 3.0 phút\n"}
+,{"stream_name":"stdout","time":386.21447952,"data":"  bước    140/1525 loss=6.476 ppl=649.6 | 11271 tok/s | 3.4 phút\n"}
+,{"stream_name":"stdout","time":413.665903695,"data":"  bước    160/1525 loss=5.577 ppl=264.1 | 11349 tok/s | 3.9 phút\n"}
+,{"stream_name":"stdout","time":441.40635381,"data":"  bước    180/1525 loss=6.256 ppl=521.4 | 11399 tok/s | 4.3 phút\n"}
+,{"stream_name":"stdout","time":468.771778716,"data":"  bước    200/1525 loss=6.242 ppl=514.0 | 11453 tok/s | 4.8 phút\n"}
+,{"stream_name":"stdout","time":496.134498117,"data":"  bước    220/1525 loss=5.660 ppl=287.2 | 11499 tok/s | 5.2 phút\n"}
+,{"stream_name":"stdout","time":523.814985864,"data":"  bước    240/1525 loss=5.640 ppl=281.4 | 11526 tok/s | 5.7 phút\n"}
+,{"stream_name":"stdout","time":551.557230015,"data":"  bước    260/1525 loss=5.990 ppl=399.4 | 11548 tok/s | 6.2 phút\n"}
+,{"stream_name":"stdout","time":579.005494467,"data":"  bước    280/1525 loss=5.185 ppl=178.5 | 11574 tok/s | 6.6 phút\n"}
+,{"stream_name":"stdout","time":606.714111461,"data":"  bước    300/1525 loss=5.843 ppl=344.9 | 11591 tok/s | 7.1 phút\n"}
+,{"stream_name":"stdout","time":634.235274013,"data":"  bước    320/1525 loss=5.472 ppl=237.9 | 11610 tok/s | 7.5 phút\n"}
+,{"stream_name":"stdout","time":661.781011416,"data":"  bước    340/1525 loss=5.435 ppl=229.2 | 11626 tok/s | 8.0 phút\n"}
+,{"stream_name":"stdout","time":689.445829325,"data":"  bước    360/1525 loss=5.972 ppl=392.4 | 11638 tok/s | 8.5 phút\n"}
+,{"stream_name":"stdout","time":717.16993127,"data":"  bước    380/1525 loss=5.661 ppl=287.4 | 11648 tok/s | 8.9 phút\n"}
+,{"stream_name":"stdout","time":745.068721809,"data":"  bước    400/1525 loss=5.294 ppl=199.1 | 11652 tok/s | 9.4 phút\n"}
+,{"stream_name":"stdout","time":772.491084626,"data":"  bước    420/1525 loss=5.347 ppl=209.9 | 11666 tok/s | 9.9 phút\n"}
+,{"stream_name":"stdout","time":799.971507664,"data":"  bước    440/1525 loss=5.023 ppl=151.9 | 11678 tok/s | 10.3 phút\n"}
+,{"stream_name":"stdout","time":827.520091886,"data":"  bước    460/1525 loss=5.278 ppl=195.9 | 11687 tok/s | 10.8 phút\n"}
+,{"stream_name":"stdout","time":855.61645377,"data":"  bước    480/1525 loss=4.841 ppl=126.6 | 11686 tok/s | 11.2 phút\n"}
+,{"stream_name":"stdout","time":888.472697893,"data":"  [val] bước 500: loss=5.184 ppl=178.42\n"}
+,{"stream_name":"stdout","time":888.557692628,"data":"  [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 500)\n"}
+,{"stream_name":"stdout","time":888.764153505,"data":"đã ghi /kaggle/working/run_lmm_d1/log.json\n"}
+,{"stream_name":"stdout","time":890.181664325,"data":"  bước    500/1525 loss=5.363 ppl=213.4 | 11578 tok/s | 11.8 phút\n"}
+,{"stream_name":"stdout","time":917.986946828,"data":"  bước    520/1525 loss=5.245 ppl=189.6 | 11586 tok/s | 12.3 phút\n"}
+,{"stream_name":"stdout","time":946.015893601,"data":"  bước    540/1525 loss=5.611 ppl=273.4 | 11590 tok/s | 12.7 phút\n"}
+,{"stream_name":"stdout","time":973.444220393,"data":"  bước    560/1525 loss=5.149 ppl=172.2 | 11602 tok/s | 13.2 phút\n"}
+,{"stream_name":"stdout","time":1000.933125233,"data":"  bước    580/1525 loss=5.432 ppl=228.7 | 11613 tok/s | 13.7 phút\n"}
+,{"stream_name":"stdout","time":1028.611453208,"data":"  bước    600/1525 loss=5.027 ppl=152.4 | 11620 tok/s | 14.1 phút\n"}
+,{"stream_name":"stdout","time":1056.051841032,"data":"  bước    620/1525 loss=5.143 ppl=171.2 | 11631 tok/s | 14.6 phút\n"}
+,{"stream_name":"stdout","time":1083.443560349,"data":"  bước    640/1525 loss=5.611 ppl=273.4 | 11641 tok/s | 15.0 phút\n"}
+,{"stream_name":"stdout","time":1110.861088642,"data":"  bước    660/1525 loss=5.131 ppl=169.1 | 11650 tok/s | 15.5 phút\n"}
+,{"stream_name":"stdout","time":1138.527220377,"data":"  bước    680/1525 loss=5.123 ppl=167.9 | 11655 tok/s | 16.0 phút\n"}
+,{"stream_name":"stdout","time":1165.919282278,"data":"  bước    700/1525 loss=5.220 ppl=184.9 | 11664 tok/s | 16.4 phút\n"}
+,{"stream_name":"stdout","time":1193.460423194,"data":"  bước    720/1525 loss=4.985 ppl=146.3 | 11670 tok/s | 16.9 phút\n"}
+,{"stream_name":"stdout","time":1221.013268817,"data":"  bước    740/1525 loss=5.559 ppl=259.7 | 11676 tok/s | 17.3 phút\n"}
+,{"stream_name":"stdout","time":1248.368332011,"data":"  bước    760/1525 loss=4.924 ppl=137.6 | 11684 tok/s | 17.8 phút\n"}
+,{"stream_name":"stdout","time":1276.001599349,"data":"  bước    780/1525 loss=5.303 ppl=200.9 | 11688 tok/s | 18.2 phút\n"}
+,{"stream_name":"stdout","time":1303.897335579,"data":"  bước    800/1525 loss=5.280 ppl=196.4 | 11690 tok/s | 18.7 phút\n"}
+,{"stream_name":"stdout","time":1331.647080254,"data":"  bước    820/1525 loss=5.076 ppl=160.1 | 11693 tok/s | 19.2 phút\n"}
+,{"stream_name":"stdout","time":1359.314508768,"data":"  bước    840/1525 loss=5.201 ppl=181.5 | 11696 tok/s | 19.6 phút\n"}
+,{"stream_name":"stdout","time":1387.437989747,"data":"  bước    860/1525 loss=5.167 ppl=175.5 | 11695 tok/s | 20.1 phút\n"}
+,{"stream_name":"stdout","time":1415.788528213,"data":"  bước    880/1525 loss=5.842 ppl=344.5 | 11692 tok/s | 20.6 phút\n"}
+,{"stream_name":"stdout","time":1444.232135945,"data":"  bước    900/1525 loss=5.123 ppl=167.8 | 11688 tok/s | 21.0 phút\n"}
+,{"stream_name":"stdout","time":1473.405412144,"data":"  bước    920/1525 loss=4.995 ppl=147.7 | 11678 tok/s | 21.5 phút\n"}
+,{"stream_name":"stdout","time":1501.638861873,"data":"  bước    940/1525 loss=5.056 ppl=157.0 | 11676 tok/s | 22.0 phút\n"}
+,{"stream_name":"stdout","time":1529.534495487,"data":"  bước    960/1525 loss=5.419 ppl=225.8 | 11678 tok/s | 22.5 phút\n"}
+,{"stream_name":"stdout","time":1557.157924813,"data":"  bước    980/1525 loss=4.651 ppl=104.7 | 11681 tok/s | 22.9 phút\n"}
+,{"stream_name":"stdout","time":1587.892903931,"data":"  [val] bước 1000: loss=4.789 ppl=120.16\n"}
+,{"stream_name":"stdout","time":1587.9860686,"data":"  [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 1000)\n"}
+,{"stream_name":"stdout","time":1588.276062607,"data":"đã ghi /kaggle/working/run_lmm_d1/log.json\n"}
+,{"stream_name":"stdout","time":1589.662062909,"data":"  bước   1000/1525 loss=4.882 ppl=131.9 | 11644 tok/s | 23.5 phút\n"}
+,{"stream_name":"stdout","time":1617.862456814,"data":"  bước   1020/1525 loss=5.024 ppl=152.0 | 11644 tok/s | 23.9 phút\n"}
+,{"stream_name":"stdout","time":1645.55499159,"data":"  bước   1040/1525 loss=4.908 ppl=135.4 | 11648 tok/s | 24.4 phút\n"}
+,{"stream_name":"stdout","time":1673.436055447,"data":"  bước   1060/1525 loss=4.162 ppl=64.2 | 11650 tok/s | 24.9 phút\n"}
+,{"stream_name":"stdout","time":1701.177294501,"data":"  bước   1080/1525 loss=4.819 ppl=123.9 | 11653 tok/s | 25.3 phút\n"}
+,{"stream_name":"stdout","time":1728.753935546,"data":"  bước   1100/1525 loss=5.079 ppl=160.6 | 11657 tok/s | 25.8 phút\n"}
+,{"stream_name":"stdout","time":1756.700836851,"data":"  bước   1120/1525 loss=5.352 ppl=211.0 | 11658 tok/s | 26.3 phút\n"}
+,{"stream_name":"stdout","time":1784.725129367,"data":"  bước   1140/1525 loss=4.628 ppl=102.3 | 11658 tok/s | 26.7 phút\n"}
+,{"stream_name":"stdout","time":1812.621962983,"data":"  bước   1160/1525 loss=5.032 ppl=153.2 | 11660 tok/s | 27.2 phút\n"}
+,{"stream_name":"stdout","time":1840.151037796,"data":"  bước   1180/1525 loss=4.664 ppl=106.0 | 11664 tok/s | 27.6 phút\n"}
+,{"stream_name":"stdout","time":1867.96679674,"data":"  bước   1200/1525 loss=4.794 ppl=120.8 | 11666 tok/s | 28.1 phút\n"}
+,{"stream_name":"stdout","time":1895.714451396,"data":"  bước   1220/1525 loss=4.823 ppl=124.4 | 11668 tok/s | 28.6 phút\n"}
+,{"stream_name":"stdout","time":1923.431984291,"data":"  bước   1240/1525 loss=4.632 ppl=102.8 | 11671 tok/s | 29.0 phút\n"}
+,{"stream_name":"stdout","time":1951.123115154,"data":"  bước   1260/1525 loss=4.306 ppl=74.1 | 11673 tok/s | 29.5 phút\n"}
+,{"stream_name":"stdout","time":1978.765747801,"data":"  bước   1280/1525 loss=4.813 ppl=123.0 | 11676 tok/s | 30.0 phút\n"}
+,{"stream_name":"stdout","time":2006.297150942,"data":"  bước   1300/1525 loss=5.025 ppl=152.2 | 11679 tok/s | 30.4 phút\n"}
+,{"stream_name":"stdout","time":2033.809616888,"data":"  bước   1320/1525 loss=5.117 ppl=166.9 | 11683 tok/s | 30.9 phút\n"}
+,{"stream_name":"stdout","time":2061.693784459,"data":"  bước   1340/1525 loss=4.913 ppl=136.1 | 11684 tok/s | 31.3 phút\n"}
+,{"stream_name":"stdout","time":2089.551398867,"data":"  bước   1360/1525 loss=5.042 ppl=154.8 | 11685 tok/s | 31.8 phút\n"}
+,{"stream_name":"stdout","time":2117.334986732,"data":"  bước   1380/1525 loss=4.713 ppl=111.3 | 11687 tok/s | 32.3 phút\n"}
+,{"stream_name":"stdout","time":2145.058160275,"data":"  bước   1400/1525 loss=4.073 ppl=58.8 | 11688 tok/s | 32.7 phút\n"}
+,{"stream_name":"stdout","time":2172.582902794,"data":"  bước   1420/1525 loss=5.018 ppl=151.1 | 11691 tok/s | 33.2 phút\n"}
+,{"stream_name":"stdout","time":2200.012593474,"data":"  bước   1440/1525 loss=4.781 ppl=119.3 | 11695 tok/s | 33.6 phút\n"}
+,{"stream_name":"stdout","time":2227.746479114,"data":"  bước   1460/1525 loss=5.047 ppl=155.6 | 11697 tok/s | 34.1 phút\n"}
+,{"stream_name":"stdout","time":2255.57065194,"data":"  bước   1480/1525 loss=5.092 ppl=162.8 | 11698 tok/s | 34.6 phút\n"}
+,{"stream_name":"stdout","time":2285.542500163,"data":"  [val] bước 1500: loss=4.650 ppl=104.57\n"}
+,{"stream_name":"stdout","time":2285.647170811,"data":"  [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 1500)\n"}
+,{"stream_name":"stdout","time":2285.922413827,"data":"đã ghi /kaggle/working/run_lmm_d1/log.json\n"}
+,{"stream_name":"stdout","time":2287.473574091,"data":"  bước   1500/1525 loss=4.403 ppl=81.7 | 11676 tok/s | 35.1 phút\n"}
+,{"stream_name":"stdout","time":2315.346348965,"data":"  bước   1520/1525 loss=4.852 ppl=128.0 | 11677 tok/s | 35.6 phút\n"}
+,{"stream_name":"stdout","time":2324.812925016,"data":"  [val] bước 1525: loss=4.648 ppl=104.43\n"}
+,{"stream_name":"stdout","time":2324.900790331,"data":"  [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 1525)\n"}
+,{"stream_name":"stdout","time":2325.181760307,"data":"đã ghi /kaggle/working/run_lmm_d1/log.json\n"}
+,{"stream_name":"stdout","time":2327.239632726,"data":"mã thoát 0 | 35.8 phút\n"}
+,{"stream_name":"stdout","time":2327.239684023,"data":"\n"}
+,{"stream_name":"stdout","time":2327.285332967,"data":"\u003e\u003e\u003e roadmap.b4_pretrain.pretrain --data /tmp/data --model lmm --mem_depth 2 --d_model 256 --n_layers 4 --heads 8 --n_persist 32 --seq_len 2048 --batch_tokens 16384 --tokens 25000000 --lr 1e-3 --warmup_frac 0.05 --eval_every 500 --ckpt_every 500 --mem_impl fast --inner_lr_cap 0.01 --out /kaggle/working/run_lmm_d2\n"}
+,{"stream_name":"stdout","time":2331.663294153,"data":"lmm: 19.86M tham số, 1525 bước × 8×2048 token\n"}
+,{"stream_name":"stdout","time":2335.320892218,"data":"W1212 10:11:08.353000 389 torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode\n"}
+,{"stream_name":"stdout","time":2349.93718774,"data":"  bước      0/1525 loss=10.516 ppl=36897.3 | 897 tok/s | 0.3 phút\n"}
+,{"stream_name":"stdout","time":2389.672675652,"data":"  bước     20/1525 loss=9.966 ppl=21289.4 | 5932 tok/s | 1.0 phút\n"}
+,{"stream_name":"stdout","time":2429.421033749,"data":"  bước     40/1525 loss=7.666 ppl=2134.4 | 6873 tok/s | 1.6 phút\n"}
+,{"stream_name":"stdout","time":2469.000871717,"data":"  bước     60/1525 loss=6.747 ppl=851.9 | 7278 tok/s | 2.3 phút\n"}
+,{"stream_name":"stdout","time":2509.435565083,"data":"  bước     80/1525 loss=6.376 ppl=587.6 | 7466 tok/s | 3.0 phút\n"}
+,{"stream_name":"stdout","time":2549.589222629,"data":"  bước    100/1525 loss=6.551 ppl=699.8 | 7594 tok/s | 3.6 phút\n"}
+,{"stream_name":"stdout","time":2589.141519169,"data":"  bước    120/1525 loss=6.408 ppl=606.5 | 7700 tok/s | 4.3 phút\n"}
+,{"stream_name":"stdout","time":2629.128146047,"data":"  bước    140/1525 loss=6.514 ppl=674.8 | 7766 tok/s | 5.0 phút\n"}
+,{"stream_name":"stdout","time":2668.724252931,"data":"  bước    160/1525 loss=5.684 ppl=294.0 | 7826 tok/s | 5.6 phút\n"}
+,{"stream_name":"stdout","time":2708.597101627,"data":"  bước    180/1525 loss=6.325 ppl=558.3 | 7868 tok/s | 6.3 phút\n"}
+,{"stream_name":"stdout","time":2748.609110224,"data":"  bước    200/1525 loss=6.288 ppl=538.1 | 7899 tok/s | 6.9 phút\n"}
+,{"stream_name":"stdout","time":2788.004401393,"data":"  bước    220/1525 loss=5.712 ppl=302.6 | 7935 tok/s | 7.6 phút\n"}
+,{"stream_name":"stdout","time":2827.242292882,"data":"  bước    240/1525 loss=5.760 ppl=317.2 | 7968 tok/s | 8.3 phút\n"}
+,{"stream_name":"stdout","time":2866.731175284,"data":"  bước    260/1525 loss=6.060 ppl=428.4 | 7992 tok/s | 8.9 phút\n"}
+,{"stream_name":"stdout","time":2906.251135464,"data":"  bước    280/1525 loss=5.270 ppl=194.4 | 8013 tok/s | 9.6 phút\n"}
+,{"stream_name":"stdout","time":2945.855304902,"data":"  bước    300/1525 loss=5.881 ppl=358.2 | 8029 tok/s | 10.2 phút\n"}
+,{"stream_name":"stdout","time":2984.825600075,"data":"  bước    320/1525 loss=5.532 ppl=252.7 | 8052 tok/s | 10.9 phút\n"}
+,{"stream_name":"stdout","time":3023.493089064,"data":"  bước    340/1525 loss=5.478 ppl=239.3 | 8076 tok/s | 11.5 phút\n"}
+,{"stream_name":"stdout","time":3062.002635882,"data":"  bước    360/1525 loss=6.043 ppl=421.3 | 8099 tok/s | 12.2 phút\n"}
+,{"stream_name":"stdout","time":3100.230826269,"data":"  bước    380/1525 loss=5.706 ppl=300.8 | 8122 tok/s | 12.8 phút\n"}
+,{"stream_name":"stdout","time":3138.85822287,"data":"  bước    400/1525 loss=5.374 ppl=215.8 | 8139 tok/s | 13.5 phút\n"}
+,{"stream_name":"stdout","time":3177.436752916,"data":"  bước    420/1525 loss=5.404 ppl=222.2 | 8156 tok/s | 14.1 phút\n"}
+,{"stream_name":"stdout","time":3215.856230159,"data":"  bước    440/1525 loss=5.088 ppl=162.0 | 8172 tok/s | 14.7 phút\n"}
+,{"stream_name":"stdout","time":3254.30006912,"data":"  bước    460/1525 loss=5.416 ppl=225.0 | 8186 tok/s | 15.4 phút\n"}
+,{"stream_name":"stdout","time":3292.711386838,"data":"  bước    480/1525 loss=4.919 ppl=136.9 | 8200 tok/s | 16.0 phút\n"}
+,{"stream_name":"stdout","time":3339.420584498,"data":"  [val] bước 500: loss=5.303 ppl=200.95\n"}
+,{"stream_name":"stdout","time":3339.50195563,"data":"  [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 500)\n"}
+,{"stream_name":"stdout","time":3339.703739628,"data":"đã ghi /kaggle/working/run_lmm_d2/log.json\n"}
+,{"stream_name":"stdout","time":3341.8421206,"data":"  bước    500/1525 loss=5.406 ppl=222.7 | 8126 tok/s | 16.8 phút\n"}
+,{"stream_name":"stdout","time":3380.744278817,"data":"  bước    520/1525 loss=5.311 ppl=202.5 | 8137 tok/s | 17.5 phút\n"}
+,{"stream_name":"stdout","time":3419.245088953,"data":"  bước    540/1525 loss=5.720 ppl=304.8 | 8150 tok/s | 18.1 phút\n"}
+,{"stream_name":"stdout","time":3458.350435524,"data":"  bước    560/1525 loss=5.239 ppl=188.5 | 8158 tok/s | 18.8 phút\n"}
+,{"stream_name":"stdout","time":3497.136130153,"data":"  bước    580/1525 loss=5.500 ppl=244.8 | 8168 tok/s | 19.4 phút\n"}
+,{"stream_name":"stdout","time":3535.606795255,"data":"  bước    600/1525 loss=5.083 ppl=161.3 | 8179 tok/s | 20.1 phút\n"}
+,{"stream_name":"stdout","time":3573.974380755,"data":"  bước    620/1525 loss=5.247 ppl=190.0 | 8190 tok/s | 20.7 phút\n"}
+,{"stream_name":"stdout","time":3612.233185893,"data":"  bước    640/1525 loss=5.719 ppl=304.7 | 8201 tok/s | 21.3 phút\n"}
+,{"stream_name":"stdout","time":3650.36449008,"data":"  bước    660/1525 loss=5.250 ppl=190.6 | 8213 tok/s | 22.0 phút\n"}
+,{"stream_name":"stdout","time":3688.568316979,"data":"  bước    680/1525 loss=5.220 ppl=185.0 | 8223 tok/s | 22.6 phút\n"}
+,{"stream_name":"stdout","time":3726.773403,"data":"  bước    700/1525 loss=5.326 ppl=205.6 | 8233 tok/s | 23.3 phút\n"}
+,{"stream_name":"stdout","time":3765.452323824,"data":"  bước    720/1525 loss=5.105 ppl=164.9 | 8239 tok/s | 23.9 phút\n"}
+,{"stream_name":"stdout","time":3804.007022195,"data":"  bước    740/1525 loss=5.712 ppl=302.5 | 8246 tok/s | 24.5 phút\n"}
+,{"stream_name":"stdout","time":3842.472325089,"data":"  bước    760/1525 loss=5.032 ppl=153.2 | 8253 tok/s | 25.2 phút\n"}
+,{"stream_name":"stdout","time":3880.411177014,"data":"  bước    780/1525 loss=5.392 ppl=219.6 | 8262 tok/s | 25.8 phút\n"}
+,{"stream_name":"stdout","time":3919.19925023,"data":"  bước    800/1525 loss=5.414 ppl=224.5 | 8267 tok/s | 26.5 phút\n"}
+,{"stream_name":"stdout","time":3958.786367876,"data":"  bước    820/1525 loss=5.167 ppl=175.4 | 8267 tok/s | 27.1 phút\n"}
+,{"stream_name":"stdout","time":3998.603816103,"data":"  bước    840/1525 loss=5.347 ppl=210.0 | 8266 tok/s | 27.8 phút\n"}
+,{"stream_name":"stdout","time":4038.919071884,"data":"  bước    860/1525 loss=5.284 ppl=197.1 | 8263 tok/s | 28.5 phút\n"}
+,{"stream_name":"stdout","time":4079.101942206,"data":"  bước    880/1525 loss=5.949 ppl=383.2 | 8260 tok/s | 29.1 phút\n"}
+,{"stream_name":"stdout","time":4119.257841266,"data":"  bước    900/1525 loss=5.229 ppl=186.6 | 8258 tok/s | 29.8 phút\n"}
+,{"stream_name":"stdout","time":4158.875552923,"data":"  bước    920/1525 loss=5.129 ppl=168.8 | 8258 tok/s | 30.5 phút\n"}
+,{"stream_name":"stdout","time":4198.86446949,"data":"  bước    940/1525 loss=5.188 ppl=179.1 | 8257 tok/s | 31.1 phút\n"}
+,{"stream_name":"stdout","time":4238.920811885,"data":"  bước    960/1525 loss=5.493 ppl=242.9 | 8255 tok/s | 31.8 phút\n"}
+,{"stream_name":"stdout","time":4278.55304747,"data":"  bước    980/1525 loss=4.803 ppl=121.8 | 8256 tok/s | 32.4 phút\n"}
+,{"stream_name":"stdout","time":4322.192608541,"data":"  [val] bước 1000: loss=4.890 ppl=132.99\n"}
+,{"stream_name":"stdout","time":4322.28160646,"data":"  [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 1000)\n"}
+,{"stream_name":"stdout","time":4322.589250929,"data":"đã ghi /kaggle/working/run_lmm_d2/log.json\n"}
+,{"stream_name":"stdout","time":4324.469597608,"data":"  bước   1000/1525 loss=4.994 ppl=147.5 | 8230 tok/s | 33.2 phút\n"}
+,{"stream_name":"stdout","time":4364.352431629,"data":"  bước   1020/1525 loss=5.152 ppl=172.7 | 8230 tok/s | 33.9 phút\n"}
+,{"stream_name":"stdout","time":4403.791074054,"data":"  bước   1040/1525 loss=5.006 ppl=149.3 | 8231 tok/s | 34.5 phút\n"}
+,{"stream_name":"stdout","time":4443.509701049,"data":"  bước   1060/1525 loss=4.385 ppl=80.2 | 8231 tok/s | 35.2 phút\n"}
+,{"stream_name":"stdout","time":4482.916086569,"data":"  bước   1080/1525 loss=4.914 ppl=136.2 | 8233 tok/s | 35.9 phút\n"}
+,{"stream_name":"stdout","time":4521.891806793,"data":"  bước   1100/1525 loss=5.162 ppl=174.6 | 8236 tok/s | 36.5 phút\n"}
+,{"stream_name":"stdout","time":4560.963758165,"data":"  bước   1120/1525 loss=5.691 ppl=296.1 | 8239 tok/s | 37.2 phút\n"}
+,{"stream_name":"stdout","time":4599.587652412,"data":"  bước   1140/1525 loss=4.745 ppl=115.0 | 8243 tok/s | 37.8 phút\n"}
+,{"stream_name":"stdout","time":4638.063043129,"data":"  bước   1160/1525 loss=5.104 ppl=164.7 | 8247 tok/s | 38.4 phút\n"}
+,{"stream_name":"stdout","time":4676.909182997,"data":"  bước   1180/1525 loss=4.794 ppl=120.7 | 8251 tok/s | 39.1 phút\n"}
+,{"stream_name":"stdout","time":4715.382515355,"data":"  bước   1200/1525 loss=4.910 ppl=135.6 | 8255 tok/s | 39.7 phút\n"}
+,{"stream_name":"stdout","time":4753.620146324,"data":"  bước   1220/1525 loss=4.935 ppl=139.1 | 8260 tok/s | 40.4 phút\n"}
+,{"stream_name":"stdout","time":4791.738276699,"data":"  bước   1240/1525 loss=4.734 ppl=113.8 | 8265 tok/s | 41.0 phút\n"}
+,{"stream_name":"stdout","time":4829.825046905,"data":"  bước   1260/1525 loss=4.428 ppl=83.7 | 8270 tok/s | 41.6 phút\n"}
+,{"stream_name":"stdout","time":4868.118437994,"data":"  bước   1280/1525 loss=4.910 ppl=135.6 | 8275 tok/s | 42.3 phút\n"}
+,{"stream_name":"stdout","time":4906.26931287,"data":"  bước   1300/1525 loss=5.125 ppl=168.1 | 8279 tok/s | 42.9 phút\n"}
+,{"stream_name":"stdout","time":4944.283482114,"data":"  bước   1320/1525 loss=5.207 ppl=182.6 | 8284 tok/s | 43.5 phút\n"}
+,{"stream_name":"stdout","time":4982.375043366,"data":"  bước   1340/1525 loss=5.033 ppl=153.3 | 8289 tok/s | 44.2 phút\n"}
+,{"stream_name":"stdout","time":5020.429426253,"data":"  bước   1360/1525 loss=5.117 ppl=166.9 | 8293 tok/s | 44.8 phút\n"}
+,{"stream_name":"stdout","time":5058.530755976,"data":"  bước   1380/1525 loss=4.797 ppl=121.2 | 8298 tok/s | 45.4 phút\n"}
+,{"stream_name":"stdout","time":5096.526573235,"data":"  bước   1400/1525 loss=4.195 ppl=66.4 | 8302 tok/s | 46.1 phút\n"}
+,{"stream_name":"stdout","time":5134.417815579,"data":"  bước   1420/1525 loss=5.118 ppl=167.0 | 8307 tok/s | 46.7 phút\n"}
+,{"stream_name":"stdout","time":5172.397716922,"data":"  bước   1440/1525 loss=4.894 ppl=133.5 | 8311 tok/s | 47.3 phút\n"}
+,{"stream_name":"stdout","time":5210.454684881,"data":"  bước   1460/1525 loss=5.127 ppl=168.5 | 8315 tok/s | 48.0 phút\n"}
+,{"stream_name":"stdout","time":5248.606094908,"data":"  bước   1480/1525 loss=5.190 ppl=179.5 | 8319 tok/s | 48.6 phút\n"}
+,{"stream_name":"stdout","time":5290.219305967,"data":"  [val] bước 1500: loss=4.760 ppl=116.75\n"}
+,{"stream_name":"stdout","time":5290.305424901,"data":"  [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 1500)\n"}
+,{"stream_name":"stdout","time":5290.5882196,"data":"đã ghi /kaggle/working/run_lmm_d2/log.json\n"}
+,{"stream_name":"stdout","time":5292.407310109,"data":"  bước   1500/1525 loss=4.516 ppl=91.5 | 8306 tok/s | 49.3 phút\n"}
+,{"stream_name":"stdout","time":5330.830403578,"data":"  bước   1520/1525 loss=4.983 ppl=145.9 | 8309 tok/s | 50.0 phút\n"}
+,{"stream_name":"stdout","time":5344.216006861,"data":"  [val] bước 1525: loss=4.759 ppl=116.61\n"}
+,{"stream_name":"stdout","time":5344.31479409,"data":"  [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 1525)\n"}
+,{"stream_name":"stdout","time":5344.603412283,"data":"đã ghi /kaggle/working/run_lmm_d2/log.json\n"}
+,{"stream_name":"stdout","time":5346.651433499,"data":"mã thoát 0 | 50.3 phút\n"}
+,{"stream_name":"stdout","time":5346.65146885,"data":"\n"}
+,{"stream_name":"stdout","time":5346.703303978,"data":"\u003e\u003e\u003e roadmap.b4_pretrain.pretrain --data /tmp/data --model lmm --mem_depth 3 --d_model 256 --n_layers 4 --heads 8 --n_persist 32 --seq_len 2048 --batch_tokens 16384 --tokens 25000000 --lr 1e-3 --warmup_frac 0.05 --eval_every 500 --ckpt_every 500 --mem_impl fast --inner_lr_cap 0.01 --out /kaggle/working/run_lmm_d3\n"}
+,{"stream_name":"stdout","time":5350.982332164,"data":"lmm: 20.38M tham số, 1525 bước × 8×2048 token\n"}
+,{"stream_name":"stdout","time":5355.085182463,"data":"W1212 11:01:28.118000 553 torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode\n"}
+,{"stream_name":"stdout","time":5377.815070756,"data":"  bước      0/1525 loss=10.518 ppl=36977.6 | 611 tok/s | 0.4 phút\n"}
+,{"stream_name":"stdout","time":5428.788543889,"data":"  bước     20/1525 loss=10.116 ppl=24731.3 | 4423 tok/s | 1.3 phút\n"}
+,{"stream_name":"stdout","time":5479.226195357,"data":"  bước     40/1525 loss=8.048 ppl=3126.2 | 5238 tok/s | 2.1 phút\n"}
+,{"stream_name":"stdout","time":5522.055526861,"data":"  bỏ bước 57: grad không hữu hạn (đã bỏ 1 bước)\n"}
+,{"stream_name":"stdout","time":5522.056505852,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":5524.682671613,"data":"  bỏ bước 58: grad không hữu hạn (đã bỏ 2 bước)\n"}
+,{"stream_name":"stdout","time":5524.687424771,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":5529.628112018,"data":"  bỏ bước 60: grad không hữu hạn (đã bỏ 3 bước)\n"}
+,{"stream_name":"stdout","time":5529.632279359,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":5579.964565747,"data":"  bước     80/1525 loss=7.243 ppl=1398.0 | 5796 tok/s | 3.8 phút\n"}
+,{"stream_name":"stdout","time":5630.790742082,"data":"  bước    100/1525 loss=7.762 ppl=2349.6 | 5914 tok/s | 4.7 phút\n"}
+,{"stream_name":"stdout","time":5681.241602176,"data":"  bước    120/1525 loss=7.523 ppl=1850.9 | 6003 tok/s | 5.5 phút\n"}
+,{"stream_name":"stdout","time":5731.834949775,"data":"  bước    140/1525 loss=7.600 ppl=1998.1 | 6066 tok/s | 6.3 phút\n"}
+,{"stream_name":"stdout","time":5782.057600593,"data":"  bước    160/1525 loss=7.234 ppl=1385.8 | 6119 tok/s | 7.2 phút\n"}
+,{"stream_name":"stdout","time":5832.452846924,"data":"  bước    180/1525 loss=7.753 ppl=2328.3 | 6159 tok/s | 8.0 phút\n"}
+,{"stream_name":"stdout","time":5882.652286458,"data":"  bước    200/1525 loss=7.882 ppl=2648.5 | 6194 tok/s | 8.9 phút\n"}
+,{"stream_name":"stdout","time":5933.030943069,"data":"  bước    220/1525 loss=7.198 ppl=1336.7 | 6221 tok/s | 9.7 phút\n"}
+,{"stream_name":"stdout","time":5983.745477677,"data":"  bước    240/1525 loss=7.316 ppl=1504.8 | 6240 tok/s | 10.5 phút\n"}
+,{"stream_name":"stdout","time":6034.09422663,"data":"  bước    260/1525 loss=7.531 ppl=1865.4 | 6260 tok/s | 11.4 phút\n"}
+,{"stream_name":"stdout","time":6084.591431499,"data":"  bước    280/1525 loss=6.935 ppl=1028.0 | 6276 tok/s | 12.2 phút\n"}
+,{"stream_name":"stdout","time":6134.664012627,"data":"  bước    300/1525 loss=7.662 ppl=2126.0 | 6293 tok/s | 13.1 phút\n"}
+,{"stream_name":"stdout","time":6185.091011943,"data":"  bước    320/1525 loss=7.419 ppl=1666.8 | 6305 tok/s | 13.9 phút\n"}
+,{"stream_name":"stdout","time":6235.255379771,"data":"  bước    340/1525 loss=7.357 ppl=1567.1 | 6318 tok/s | 14.7 phút\n"}
+,{"stream_name":"stdout","time":6285.448924203,"data":"  bước    360/1525 loss=7.560 ppl=1919.4 | 6329 tok/s | 15.6 phút\n"}
+,{"stream_name":"stdout","time":6335.956231152,"data":"  bước    380/1525 loss=7.574 ppl=1947.4 | 6338 tok/s | 16.4 phút\n"}
+,{"stream_name":"stdout","time":6353.531281768,"data":"  bỏ bước 387: grad không hữu hạn (đã bỏ 4 bước)\n"}
+,{"stream_name":"stdout","time":6353.536148883,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":6381.114442172,"data":"  bỏ bước 398: grad không hữu hạn (đã bỏ 5 bước)\n"}
+,{"stream_name":"stdout","time":6381.116063442,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":6386.126198183,"data":"  bước    400/1525 loss=7.443 ppl=1708.4 | 6347 tok/s | 17.3 phút\n"}
+,{"stream_name":"stdout","time":6436.545958574,"data":"  bước    420/1525 loss=7.579 ppl=1956.1 | 6354 tok/s | 18.1 phút\n"}
+,{"stream_name":"stdout","time":6486.708111433,"data":"  bước    440/1525 loss=6.996 ppl=1091.7 | 6362 tok/s | 18.9 phút\n"}
+,{"stream_name":"stdout","time":6537.11309478,"data":"  bước    460/1525 loss=7.381 ppl=1605.7 | 6368 tok/s | 19.8 phút\n"}
+,{"stream_name":"stdout","time":6587.2494825,"data":"  bước    480/1525 loss=6.589 ppl=727.1 | 6375 tok/s | 20.6 phút\n"}
+,{"stream_name":"stdout","time":6645.771963552,"data":"  [val] bước 500: loss=7.000 ppl=1097.00\n"}
+,{"stream_name":"stdout","time":6645.850670823,"data":"  [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 500)\n"}
+,{"stream_name":"stdout","time":6646.057075756,"data":"đã ghi /kaggle/working/run_lmm_d3/log.json\n"}
+,{"stream_name":"stdout","time":6648.660411143,"data":"  bước    500/1525 loss=6.923 ppl=1015.3 | 6325 tok/s | 21.6 phút\n"}
+,{"stream_name":"stdout","time":6699.375947179,"data":"  bước    520/1525 loss=7.064 ppl=1169.1 | 6331 tok/s | 22.5 phút\n"}
+,{"stream_name":"stdout","time":6750.200842854,"data":"  bước    540/1525 loss=7.036 ppl=1137.3 | 6335 tok/s | 23.3 phút\n"}
+,{"stream_name":"stdout","time":6800.778007004,"data":"  bước    560/1525 loss=6.515 ppl=675.2 | 6340 tok/s | 24.2 phút\n"}
+,{"stream_name":"stdout","time":6851.473903452,"data":"  bước    580/1525 loss=6.765 ppl=867.0 | 6344 tok/s | 25.0 phút\n"}
+,{"stream_name":"stdout","time":6901.991686914,"data":"  bước    600/1525 loss=6.229 ppl=507.2 | 6349 tok/s | 25.8 phút\n"}
+,{"stream_name":"stdout","time":6952.248827207,"data":"  bước    620/1525 loss=6.338 ppl=565.4 | 6354 tok/s | 26.7 phút\n"}
+,{"stream_name":"stdout","time":7002.863521912,"data":"  bước    640/1525 loss=6.618 ppl=748.2 | 6358 tok/s | 27.5 phút\n"}
+,{"stream_name":"stdout","time":7053.128739209,"data":"  bước    660/1525 loss=6.206 ppl=495.8 | 6362 tok/s | 28.4 phút\n"}
+,{"stream_name":"stdout","time":7103.804055575,"data":"  bước    680/1525 loss=6.235 ppl=510.1 | 6366 tok/s | 29.2 phút\n"}
+,{"stream_name":"stdout","time":7154.169382594,"data":"  bước    700/1525 loss=6.156 ppl=471.6 | 6369 tok/s | 30.1 phút\n"}
+,{"stream_name":"stdout","time":7204.982439873,"data":"  bước    720/1525 loss=5.883 ppl=359.0 | 6372 tok/s | 30.9 phút\n"}
+,{"stream_name":"stdout","time":7255.126369466,"data":"  bước    740/1525 loss=6.503 ppl=667.4 | 6376 tok/s | 31.7 phút\n"}
+,{"stream_name":"stdout","time":7305.469080126,"data":"  bước    760/1525 loss=5.791 ppl=327.5 | 6379 tok/s | 32.6 phút\n"}
+,{"stream_name":"stdout","time":7356.888201841,"data":"  bước    780/1525 loss=6.093 ppl=442.5 | 6379 tok/s | 33.4 phút\n"}
+,{"stream_name":"stdout","time":7408.425660475,"data":"  bước    800/1525 loss=6.164 ppl=475.5 | 6379 tok/s | 34.3 phút\n"}
+,{"stream_name":"stdout","time":7461.358290775,"data":"  bước    820/1525 loss=5.861 ppl=351.1 | 6374 tok/s | 35.2 phút\n"}
+,{"stream_name":"stdout","time":7513.76250117,"data":"  bước    840/1525 loss=6.059 ppl=427.8 | 6371 tok/s | 36.0 phút\n"}
+,{"stream_name":"stdout","time":7566.761541144,"data":"  bước    860/1525 loss=5.852 ppl=347.9 | 6367 tok/s | 36.9 phút\n"}
+,{"stream_name":"stdout","time":7618.655651476,"data":"  bước    880/1525 loss=6.562 ppl=707.4 | 6365 tok/s | 37.8 phút\n"}
+,{"stream_name":"stdout","time":7670.403879506,"data":"  bước    900/1525 loss=5.826 ppl=339.2 | 6365 tok/s | 38.7 phút\n"}
+,{"stream_name":"stdout","time":7722.102583379,"data":"  bước    920/1525 loss=5.698 ppl=298.3 | 6364 tok/s | 39.5 phút\n"}
+,{"stream_name":"stdout","time":7773.474109847,"data":"  bước    940/1525 loss=5.773 ppl=321.6 | 6364 tok/s | 40.4 phút\n"}
+,{"stream_name":"stdout","time":7826.490930914,"data":"  bước    960/1525 loss=6.097 ppl=444.4 | 6360 tok/s | 41.3 phút\n"}
+,{"stream_name":"stdout","time":7878.550188377,"data":"  bước    980/1525 loss=5.396 ppl=220.6 | 6359 tok/s | 42.1 phút\n"}
+,{"stream_name":"stdout","time":7935.867039066,"data":"  [val] bước 1000: loss=5.493 ppl=243.02\n"}
+,{"stream_name":"stdout","time":7935.960956992,"data":"  [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 1000)\n"}
+,{"stream_name":"stdout","time":7936.27324742,"data":"đã ghi /kaggle/working/run_lmm_d3/log.json\n"}
+,{"stream_name":"stdout","time":7938.970505898,"data":"  bước   1000/1525 loss=5.568 ppl=261.9 | 6337 tok/s | 43.1 phút\n"}
+,{"stream_name":"stdout","time":7991.464764548,"data":"  bước   1020/1525 loss=5.707 ppl=301.1 | 6335 tok/s | 44.0 phút\n"}
+,{"stream_name":"stdout","time":8043.713713294,"data":"  bước   1040/1525 loss=5.544 ppl=255.8 | 6334 tok/s | 44.9 phút\n"}
+,{"stream_name":"stdout","time":8096.137187103,"data":"  bước   1060/1525 loss=5.128 ppl=168.7 | 6332 tok/s | 45.8 phút\n"}
+,{"stream_name":"stdout","time":8148.487674353,"data":"  bước   1080/1525 loss=5.460 ppl=235.1 | 6331 tok/s | 46.6 phút\n"}
+,{"stream_name":"stdout","time":8200.736529015,"data":"  bước   1100/1525 loss=5.656 ppl=286.1 | 6330 tok/s | 47.5 phút\n"}
+,{"stream_name":"stdout","time":8252.742601336,"data":"  bước   1120/1525 loss=6.291 ppl=539.9 | 6329 tok/s | 48.4 phút\n"}
+,{"stream_name":"stdout","time":8304.991175568,"data":"  bước   1140/1525 loss=5.285 ppl=197.3 | 6328 tok/s | 49.2 phút\n"}
+,{"stream_name":"stdout","time":8357.172894828,"data":"  bước   1160/1525 loss=5.618 ppl=275.3 | 6328 tok/s | 50.1 phút\n"}
+,{"stream_name":"stdout","time":8409.217910114,"data":"  bước   1180/1525 loss=5.345 ppl=209.5 | 6327 tok/s | 51.0 phút\n"}
+,{"stream_name":"stdout","time":8461.569764713,"data":"  bước   1200/1525 loss=5.478 ppl=239.3 | 6326 tok/s | 51.8 phút\n"}
+,{"stream_name":"stdout","time":8513.766738033,"data":"  bước   1220/1525 loss=5.456 ppl=234.1 | 6325 tok/s | 52.7 phút\n"}
+,{"stream_name":"stdout","time":8566.231487427,"data":"  bước   1240/1525 loss=5.250 ppl=190.5 | 6324 tok/s | 53.6 phút\n"}
+,{"stream_name":"stdout","time":8618.371617265,"data":"  bước   1260/1525 loss=4.987 ppl=146.5 | 6323 tok/s | 54.5 phút\n"}
+,{"stream_name":"stdout","time":8670.787871647,"data":"  bước   1280/1525 loss=5.392 ppl=219.6 | 6322 tok/s | 55.3 phút\n"}
+,{"stream_name":"stdout","time":8722.770773437,"data":"  bước   1300/1525 loss=5.626 ppl=277.7 | 6322 tok/s | 56.2 phút\n"}
+,{"stream_name":"stdout","time":8774.994677347,"data":"  bước   1320/1525 loss=5.725 ppl=306.4 | 6321 tok/s | 57.1 phút\n"}
+,{"stream_name":"stdout","time":8827.30564098,"data":"  bước   1340/1525 loss=5.481 ppl=240.0 | 6320 tok/s | 57.9 phút\n"}
+,{"stream_name":"stdout","time":8879.261119793,"data":"  bước   1360/1525 loss=5.563 ppl=260.6 | 6320 tok/s | 58.8 phút\n"}
+,{"stream_name":"stdout","time":8931.462005565,"data":"  bước   1380/1525 loss=5.321 ppl=204.7 | 6319 tok/s | 59.7 phút\n"}
+,{"stream_name":"stdout","time":8983.402809384,"data":"  bước   1400/1525 loss=4.684 ppl=108.2 | 6319 tok/s | 60.5 phút\n"}
+,{"stream_name":"stdout","time":9035.657677587,"data":"  bước   1420/1525 loss=5.576 ppl=264.1 | 6319 tok/s | 61.4 phút\n"}
+,{"stream_name":"stdout","time":9087.730466745,"data":"  bước   1440/1525 loss=5.379 ppl=216.9 | 6318 tok/s | 62.3 phút\n"}
+,{"stream_name":"stdout","time":9139.923807216,"data":"  bước   1460/1525 loss=5.626 ppl=277.7 | 6318 tok/s | 63.1 phút\n"}
+,{"stream_name":"stdout","time":9192.127454552,"data":"  bước   1480/1525 loss=5.672 ppl=290.5 | 6317 tok/s | 64.0 phút\n"}
+,{"stream_name":"stdout","time":9248.996594247,"data":"  [val] bước 1500: loss=5.278 ppl=195.97\n"}
+,{"stream_name":"stdout","time":9249.087918627,"data":"  [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 1500)\n"}
+,{"stream_name":"stdout","time":9249.392968249,"data":"đã ghi /kaggle/working/run_lmm_d3/log.json\n"}
+,{"stream_name":"stdout","time":9251.859498164,"data":"  bước   1500/1525 loss=4.993 ppl=147.4 | 6304 tok/s | 65.0 phút\n"}
+,{"stream_name":"stdout","time":9304.314780654,"data":"  bước   1520/1525 loss=5.550 ppl=257.2 | 6304 tok/s | 65.9 phút\n"}
+,{"stream_name":"stdout","time":9322.086458206,"data":"  [val] bước 1525: loss=5.277 ppl=195.85\n"}
+,{"stream_name":"stdout","time":9322.195243991,"data":"  [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 1525)\n"}
+,{"stream_name":"stdout","time":9322.495863864,"data":"đã ghi /kaggle/working/run_lmm_d3/log.json\n"}
+,{"stream_name":"stdout","time":9324.867352774,"data":"mã thoát 0 | 66.3 phút\n"}
+,{"stream_name":"stdout","time":9324.86740451,"data":"\n"}
+,{"stream_name":"stdout","time":9324.934816304,"data":"\u003e\u003e\u003e roadmap.b4_pretrain.pretrain --data /tmp/data --model lmm --mem_depth 4 --d_model 256 --n_layers 4 --heads 8 --n_persist 32 --seq_len 2048 --batch_tokens 16384 --tokens 25000000 --lr 1e-3 --warmup_frac 0.05 --eval_every 500 --ckpt_every 500 --mem_impl fast --inner_lr_cap 0.01 --out /kaggle/working/run_lmm_d4\n"}
+,{"stream_name":"stdout","time":9329.491818171,"data":"lmm: 20.91M tham số, 1525 bước × 8×2048 token\n"}
+,{"stream_name":"stdout","time":9334.155191221,"data":"W1212 12:07:47.187000 762 torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode\n"}
+,{"stream_name":"stdout","time":9355.794556654,"data":"  bước      0/1525 loss=10.547 ppl=38080.3 | 623 tok/s | 0.4 phút\n"}
+,{"stream_name":"stdout","time":9421.488234826,"data":"  bước     20/1525 loss=10.149 ppl=25555.8 | 3741 tok/s | 1.5 phút\n"}
+,{"stream_name":"stdout","time":9487.125064848,"data":"  bước     40/1525 loss=8.125 ppl=3377.8 | 4262 tok/s | 2.6 phút\n"}
+,{"stream_name":"stdout","time":9539.215914924,"data":"  bỏ bước 56: grad không hữu hạn (đã bỏ 1 bước)\n"}
+,{"stream_name":"stdout","time":9539.216915118,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":9552.407370133,"data":"  bước     60/1525 loss=7.638 ppl=2075.7 | 4483 tok/s | 3.7 phút\n"}
+,{"stream_name":"stdout","time":9578.588527833,"data":"  bỏ bước 68: grad không hữu hạn (đã bỏ 2 bước)\n"}
+,{"stream_name":"stdout","time":9578.589477525,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":9581.916415141,"data":"  bỏ bước 69: grad không hữu hạn (đã bỏ 3 bước)\n"}
+,{"stream_name":"stdout","time":9581.922108354,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":9617.78445045,"data":"  bước     80/1525 loss=7.410 ppl=1653.1 | 4604 tok/s | 4.8 phút\n"}
+,{"stream_name":"stdout","time":9683.373229013,"data":"  bước    100/1525 loss=7.799 ppl=2437.6 | 4676 tok/s | 5.9 phút\n"}
+,{"stream_name":"stdout","time":9712.723897048,"data":"  bỏ bước 109: grad không hữu hạn (đã bỏ 4 bước)\n"}
+,{"stream_name":"stdout","time":9712.728175879,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":9719.378650307,"data":"  bỏ bước 111: grad không hữu hạn (đã bỏ 5 bước)\n"}
+,{"stream_name":"stdout","time":9719.379694405,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":9725.739601639,"data":"  bỏ bước 113: grad không hữu hạn (đã bỏ 6 bước)\n"}
+,{"stream_name":"stdout","time":9725.744532012,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":9745.433557604,"data":"  bỏ bước 119: grad không hữu hạn (đã bỏ 7 bước)\n"}
+,{"stream_name":"stdout","time":9745.438580781,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":9748.756138545,"data":"  bước    120/1525 loss=7.764 ppl=2355.1 | 4728 tok/s | 7.0 phút\n"}
+,{"stream_name":"stdout","time":9813.888522977,"data":"  bước    140/1525 loss=8.179 ppl=3563.7 | 4769 tok/s | 8.1 phút\n"}
+,{"stream_name":"stdout","time":9839.82387527,"data":"  bỏ bước 148: grad không hữu hạn (đã bỏ 8 bước)\n"}
+,{"stream_name":"stdout","time":9839.829066094,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":9849.602094024,"data":"  bỏ bước 151: grad không hữu hạn (đã bỏ 9 bước)\n"}
+,{"stream_name":"stdout","time":9849.603035905,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":9856.206751405,"data":"  bỏ bước 153: grad không hữu hạn (đã bỏ 10 bước)\n"}
+,{"stream_name":"stdout","time":9856.211529687,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":9879.06966465,"data":"  bước    160/1525 loss=8.270 ppl=3906.7 | 4800 tok/s | 9.2 phút\n"}
+,{"stream_name":"stdout","time":9944.544158388,"data":"  bước    180/1525 loss=8.407 ppl=4478.6 | 4822 tok/s | 10.3 phút\n"}
+,{"stream_name":"stdout","time":9986.931577761,"data":"  bỏ bước 193: grad không hữu hạn (đã bỏ 11 bước)\n"}
+,{"stream_name":"stdout","time":9986.932667632,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":9990.255353813,"data":"  bỏ bước 194: grad không hữu hạn (đã bỏ 12 bước)\n"}
+,{"stream_name":"stdout","time":9990.261820826,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":9993.632829762,"data":"  bỏ bước 195: grad không hữu hạn (đã bỏ 13 bước)\n"}
+,{"stream_name":"stdout","time":9993.639791405,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10000.018737566,"data":"  bỏ bước 197: grad không hữu hạn (đã bỏ 14 bước)\n"}
+,{"stream_name":"stdout","time":10000.024340802,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10006.746348774,"data":"  bỏ bước 199: grad không hữu hạn (đã bỏ 15 bước)\n"}
+,{"stream_name":"stdout","time":10006.751221623,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10009.799027333,"data":"  bỏ bước 200: grad không hữu hạn (đã bỏ 16 bước)\n"}
+,{"stream_name":"stdout","time":10009.804263138,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10013.153610706,"data":"  bỏ bước 201: grad không hữu hạn (đã bỏ 17 bước)\n"}
+,{"stream_name":"stdout","time":10013.160267719,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10016.485823914,"data":"  bỏ bước 202: grad không hữu hạn (đã bỏ 18 bước)\n"}
+,{"stream_name":"stdout","time":10016.491699947,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10019.828933358,"data":"  bỏ bước 203: grad không hữu hạn (đã bỏ 19 bước)\n"}
+,{"stream_name":"stdout","time":10019.829956961,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10022.892283598,"data":"  bỏ bước 204: grad không hữu hạn (đã bỏ 20 bước)\n"}
+,{"stream_name":"stdout","time":10022.898545759,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10026.256997708,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10029.646217588,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10032.997257806,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10036.033792378,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10039.357064743,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10042.703501083,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10046.025046908,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10049.114984111,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10052.493268576,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10055.813980115,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10059.138323638,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10062.224097202,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10065.538915228,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10068.91728243,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10072.010964557,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10075.347916183,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10078.674782923,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10082.067972318,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10085.176301927,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10088.479036601,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10091.83665863,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10095.150400958,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10098.208712455,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10101.580030314,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10104.91716904,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10108.251689318,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10111.301640379,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10114.63822681,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10118.038224444,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10121.332862511,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10124.395693618,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10127.743853059,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10131.086925909,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10134.173613592,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10137.502655489,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10140.828700985,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10144.183825073,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10147.255942252,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10150.595341478,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10153.979126835,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10157.295994294,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10160.367798395,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10163.768828298,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10167.141989187,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10170.479573565,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10173.578108391,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10176.922953471,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10180.266062791,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10183.639794971,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10186.662054214,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10189.978830358,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10193.351320554,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10196.418935769,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10199.760434233,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10203.103426977,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10206.416680969,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10209.506961674,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10212.825360312,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10216.149966911,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10219.444527911,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10222.534715538,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10225.852397606,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10229.179817363,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10232.512304704,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10235.568190326,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10238.871400453,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10242.219921378,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10245.567572559,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10248.652496826,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10251.951840578,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10255.300871803,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10258.356144658,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10261.738156794,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10265.038750217,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10268.3880343,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10271.499737454,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10274.797608321,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10278.13767975,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10281.569543918,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10284.621318249,"data":"  bỏ bước 284: grad không hữu hạn (đã bỏ 100 bước)\n"}
+,{"stream_name":"stdout","time":10284.627184404,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10287.946480356,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10291.277207868,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10294.621948417,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10297.677035848,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10300.99552987,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10304.350161452,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10307.687676447,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10310.729181255,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10314.090666911,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10317.418666162,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10320.515569915,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10323.874948585,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10327.202452877,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10330.555103594,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10333.633292218,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10336.917024937,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10340.231325946,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10343.533328392,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10346.601196602,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10349.884776369,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10353.240567236,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10356.553142733,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10359.621034945,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10362.951022264,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10366.28558549,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10369.638369835,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10372.720352789,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10376.033080058,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10379.387333237,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10382.486123019,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10385.794559421,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10389.162319439,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10392.551519744,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10395.610439342,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10398.945166128,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10402.293015469,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10405.631796363,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10408.672955581,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10412.054365885,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10415.362372562,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10418.716579692,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10421.782587565,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10425.104564551,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10428.470751393,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10431.797197855,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10434.847925634,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10438.200627363,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10441.600659848,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10444.674291025,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10447.980937828,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10451.370697196,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10454.739914403,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10457.800816799,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10461.130889867,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10464.4830443,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10467.830675831,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10470.879089077,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10474.215663962,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10477.583173105,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10480.910904278,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10484.017724338,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10487.361141221,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10490.754123139,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10494.159771038,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10497.256064812,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10500.656075302,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10504.113333488,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10507.221575943,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10510.601814275,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10513.982373518,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10517.350054647,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10520.438426124,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10523.851782664,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10527.265574152,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10530.647299517,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10533.822010411,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10537.211551808,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10540.64348576,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10544.041309288,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10547.137294478,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10550.53718257,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10553.984020714,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10557.371812532,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10560.477972416,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10563.883647843,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10567.299428227,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10570.407620569,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10573.811783864,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10577.146680136,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10580.513357115,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10583.634677473,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10586.958993301,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10590.334016017,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10593.691859335,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10596.767342372,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10600.122906666,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10603.494306183,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10606.885821897,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10609.949640305,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10613.300482723,"data":"  bỏ bước 384: grad không hữu hạn (đã bỏ 200 bước)\n"}
+,{"stream_name":"stdout","time":10613.306231901,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10616.637066263,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10619.985029043,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10623.071805232,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10626.434914311,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10629.791601519,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10632.881737066,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10636.205880379,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10639.580159571,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10642.978370008,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10646.069160273,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10649.415539775,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10652.822545809,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10656.215464054,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10659.31409908,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10662.665812245,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10666.049923456,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10669.429965306,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10672.567270313,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10675.851159067,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10679.220977231,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10682.587303389,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10685.649624284,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10689.021659435,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10692.406282033,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10695.459487645,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10698.743516722,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10702.076885221,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10705.389161547,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10708.410714711,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10711.733334587,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10715.095239936,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10718.476297541,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10721.612351943,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10724.933245363,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10728.291117123,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10731.678239282,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10734.771058406,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10738.134844979,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10741.465345017,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10744.81630278,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10747.918661785,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10751.3190602,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10754.694546486,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10757.756407902,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10761.074527556,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10764.470968087,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10767.802503344,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10770.904528362,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10774.254620762,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10777.611231583,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10780.986046561,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10784.082674703,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10787.381350269,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10790.743661831,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10794.166054528,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10797.224877238,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10800.537467924,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10803.986978874,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10807.330594383,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10810.408060435,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10813.745106646,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10817.112856316,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10820.202601248,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10823.614255907,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10826.949806031,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10830.314518932,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10833.401413003,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10836.76270352,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10840.089363783,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10843.454721831,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10846.530036846,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10849.877271042,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10853.260252312,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10856.618719407,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10859.693945045,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10863.077048761,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10866.469638742,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10869.838373782,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10872.892277219,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10876.258677952,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10879.638790223,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10882.741926882,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10886.096683773,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10889.484375296,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10892.867354912,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10895.937348087,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10899.271334057,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10902.693164194,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10906.019267177,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10909.113954222,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10912.464689441,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10915.83096314,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10919.210108024,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10922.289054795,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10925.611491786,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10928.909709756,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10932.26488367,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10935.322943174,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10938.610909148,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10941.969581023,"data":"  bỏ bước 484: grad không hữu hạn (đã bỏ 300 bước)\n"}
+,{"stream_name":"stdout","time":10941.974996694,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10945.031260652,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10948.342721388,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10951.693197251,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10955.06132772,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10958.130541617,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10961.478013659,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10964.808057975,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10968.162479295,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10971.207969096,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10974.511050428,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10977.835738487,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10981.219345154,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10984.280142244,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10987.617129029,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":10990.936724136,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11002.207626267,"data":"  [val] bước 500: loss=8.082 ppl=3236.85\n"}
+,{"stream_name":"stdout","time":11002.277519541,"data":"  [val] tốt nhất tới giờ → lưu ckpt_best.pt (bước 500)\n"}
+,{"stream_name":"stdout","time":11002.504892524,"data":"đã ghi /kaggle/working/run_lmm_d4/log.json\n"}
+,{"stream_name":"stdout","time":11005.863563339,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11009.2465531,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11012.317986395,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11015.710286848,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11019.11955719,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11022.225617073,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11025.610327283,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11029.0031859,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11032.434995767,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11035.5333789,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11038.942659538,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11042.362235524,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11045.745092979,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11048.817804388,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11052.196080678,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11055.550427053,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11058.582395158,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11061.894421847,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11065.228328149,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11068.525965955,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11071.609330576,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11074.920335088,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11078.231378514,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11081.597088835,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11084.670646731,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11088.003797116,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11091.224315922,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11094.288029987,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11097.661733603,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11101.007161376,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11104.430256965,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11107.537057837,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11110.932304692,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11114.396762795,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11117.702622321,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11120.726287869,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11124.00219767,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11127.270279261,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11130.542944895,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11133.549016911,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11136.772176306,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11140.00800551,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11143.014358671,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11146.241305808,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11149.480615954,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11152.756587474,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11155.728766643,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11158.957473942,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11162.249755738,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11165.212515188,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11168.439948679,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11171.703761605,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11174.967573161,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11177.969184653,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11181.225166717,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11184.518004335,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11187.776890915,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11190.771250631,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11194.10132476,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11197.344361291,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11200.318224448,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11203.581837612,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11206.80825951,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11210.039702826,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11213.057175914,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11216.303338991,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11219.564172692,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11222.832352843,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11225.857587464,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11229.07848726,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11232.343944006,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11235.334094842,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11238.567763252,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11241.82731969,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11245.053138334,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11248.051261182,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11251.319554325,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11254.591150907,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11257.859653907,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11260.833909095,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11264.12680576,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11267.387019787,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11270.382884991,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11273.672113659,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11277.001470187,"data":"  bỏ bước 584: grad không hữu hạn (đã bỏ 400 bước)\n"}
+,{"stream_name":"stdout","time":11277.007131913,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11280.27689212,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11283.281705159,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11286.528511998,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11289.819635771,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11293.072375911,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11296.057508529,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11299.302707243,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11302.426357095,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11305.41424339,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11308.659270326,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11311.917473444,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11315.191659624,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11318.179030373,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11321.443790265,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11324.677300488,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11327.920845119,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11330.913672743,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11334.203417865,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11337.463638906,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11340.724377217,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11343.763130452,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11347.03213101,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11350.327859334,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11353.377282695,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11356.564811978,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11359.817316423,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11363.080742819,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11366.068472941,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11369.32031936,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11372.607621473,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11375.594774263,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11378.823294689,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11382.120543366,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11385.411944451,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11388.364351091,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11391.627151886,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11394.876787489,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11398.127063356,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11401.1567763,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11404.42173691,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11407.721831513,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11410.732940537,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11414.04334729,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11417.332621027,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11420.575005039,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11423.614900966,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11426.867614786,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11430.140827364,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11433.410064592,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11436.428161843,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11439.679720504,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11442.99245441,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11446.007077952,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11449.283816314,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11452.55501438,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11455.819347227,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11458.825972981,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11462.127090615,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11465.428936966,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11468.706846022,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11471.727803593,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11475.004260473,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11478.290304922,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11481.349969562,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11484.597371455,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11487.869806452,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11491.198157785,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11494.223341735,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11497.482660279,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11500.786018699,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11504.089732196,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11507.098341024,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11510.404481415,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11513.634164764,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11516.629552783,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11519.870230941,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11523.153856499,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11526.465359187,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11529.475178062,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11532.74246079,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11536.044006598,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11539.254985377,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11542.280626283,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11545.54349678,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11548.777340587,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11551.997387021,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11554.984268841,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11558.218067051,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11561.511910591,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11564.501882734,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11567.728376803,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11570.994488711,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11574.301273034,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11577.327968694,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11580.540215523,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11583.845674314,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11586.83611659,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11590.061155114,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11593.308933088,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11596.549836963,"data":"  bỏ bước 684: grad không hữu hạn (đã bỏ 500 bước)\n"}
+,{"stream_name":"stdout","time":11596.555535988,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11599.54647253,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11602.783145184,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11606.014789516,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11609.27896374,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11612.260473849,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11615.494636141,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11618.765579956,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11621.745606176,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11624.974661058,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11628.232170819,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11631.517708486,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11634.505797084,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11637.757017794,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11641.037964988,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11644.289328814,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11647.307313447,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11650.557526279,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11653.873724086,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11656.861431067,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11660.099264134,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11663.354137074,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11666.62269763,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11669.618744505,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11672.891748836,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11676.111008385,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11679.342482139,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11682.337770345,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11685.565593672,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11688.839572365,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11691.825931741,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11695.044514637,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11698.301875675,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11701.598425113,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11704.608500497,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11707.823364002,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11711.079713827,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11714.356056231,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11717.341278872,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11720.59012823,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11723.746019769,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11726.736521248,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11729.973532676,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11733.223866667,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11736.520772145,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11739.482004087,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11742.722909338,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11745.983666538,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11749.210560735,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11752.206309962,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11755.438707355,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11758.700243964,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11761.975438048,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11764.962896367,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11768.253668403,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11771.532493403,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11774.530782227,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11777.771772302,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11781.031672605,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11784.332828169,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11787.328088816,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11790.565687055,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11793.880079294,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11796.871812667,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11800.134447597,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11803.357146449,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11806.619479359,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11809.6019503,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11812.852273677,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11816.089771389,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11819.341650989,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11822.330720095,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11825.571818793,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11828.836614042,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11831.866030097,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11835.0484238,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11838.318361147,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11841.617673458,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11844.62289886,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11847.871479892,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11851.124016128,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11854.385417749,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11857.376356579,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11860.607048769,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11863.925930018,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11866.880110056,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11870.11070395,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11873.349384329,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11876.593813594,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11879.583460103,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11882.82043689,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11886.072745124,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11889.312194445,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11892.304717227,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11895.566312605,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11898.799642204,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11901.796600598,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11905.036092435,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11908.290964753,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11911.577323698,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11914.571340817,"data":"  bỏ bước 784: grad không hữu hạn (đã bỏ 600 bước)\n"}
+,{"stream_name":"stdout","time":11914.577249868,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11917.824612924,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11921.084402588,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11924.367662706,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11927.386618895,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11930.608086852,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11933.764027234,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11936.753714606,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11939.977939198,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11943.248971879,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11946.505222136,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11949.490071163,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11952.738125429,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11955.96015566,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11959.206740222,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11962.179655009,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11965.412689876,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11968.666978231,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11971.932249211,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11974.92791992,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11978.187289997,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11981.473152045,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11984.461435581,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11987.698310411,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11991.00193753,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11994.250024335,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":11997.241448819,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12000.491198141,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12003.81600968,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12006.836674025,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12010.082184272,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12013.391064813,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12016.660960764,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12019.669609642,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12022.972311729,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12026.210386542,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12029.479333028,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12032.547940935,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12035.81434156,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12039.131654794,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12042.156225196,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12045.412822252,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12048.675896618,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12051.978595704,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12055.016195727,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12058.23365065,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12061.555182845,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12064.825574233,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12067.818316,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12071.075790636,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12074.401083794,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12077.404931411,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12080.629727379,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12083.912001887,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12087.190663373,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12090.158268256,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12093.439102506,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12096.699281602,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12099.943117474,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12102.940178988,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12106.196883653,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12109.464668607,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12112.467284552,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12115.690923692,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12118.986263809,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12122.239277661,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12125.249056909,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12128.487612427,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12131.753998782,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12134.985537432,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12137.974105418,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12141.236987853,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12144.338066761,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12147.322246742,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12150.631663058,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12153.978685586,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12157.329022574,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12160.373993833,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12163.767126107,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12167.093181111,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12170.359282285,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12173.441268495,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12176.784985617,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12180.045808944,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12183.33146527,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12186.271290493,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12189.494322884,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12192.737370645,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12195.723330277,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12198.965482176,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12202.226580341,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12205.478306492,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12208.465719014,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12211.723870422,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12215.011056154,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12217.994368592,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12221.204104264,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12224.44012918,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12227.680782123,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12230.655030992,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12233.903578163,"data":"  bỏ bước 884: grad không hữu hạn (đã bỏ 700 bước)\n"}
+,{"stream_name":"stdout","time":12233.908926593,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12237.136447046,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12240.35758525,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12243.355577294,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12246.618823427,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12249.826337566,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12252.811341672,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12256.050934843,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12259.284368609,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12262.510311708,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12265.47581384,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12268.724470189,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12272.028322691,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12275.258058056,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12278.254250787,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12281.430505342,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12284.664007416,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12287.665928306,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12290.910418418,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12294.181444842,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12297.444235055,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12300.43105915,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12303.736341589,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12306.997799391,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12310.299295917,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12313.232832515,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12316.430888081,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12319.661568927,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12322.640147525,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12325.833638113,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12329.046987309,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12332.279879879,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12335.231139278,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12338.443414937,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12341.724704775,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12344.887942672,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12347.840825261,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12351.054234719,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12354.149734461,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12357.096773948,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12360.278174004,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12363.511167393,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12366.736989848,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12369.689753033,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12372.933253885,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12376.109508056,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12379.293511567,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12382.253613914,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12385.442286553,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12388.654537504,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12391.877242672,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12394.85808963,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12398.067766641,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12401.295632582,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12404.285871029,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12407.447219998,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12410.65301816,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12413.89699146,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12416.85214293,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12420.046852787,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12423.26649319,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12426.226858782,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12429.410199944,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12432.634165457,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12435.890406477,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12438.820064816,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12442.047312774,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12445.279136996,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12448.501004773,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12451.50349173,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12454.730343553,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12458.130593926,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12461.110954649,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12464.33870815,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12467.638983644,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12470.909332751,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12473.943401565,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12477.16026317,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12480.446599073,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12483.770401654,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12486.793719583,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12490.092473096,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12493.437959688,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12496.49109737,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12499.817466853,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12503.105926667,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12506.401958004,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12509.438233346,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12512.725456159,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12515.976337562,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12519.237881596,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12522.259645359,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12525.509682291,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12528.778912485,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12531.83324967,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12535.041468247,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12538.316977804,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12541.620513995,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12544.622274694,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12547.919242416,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12551.264318447,"data":"  bỏ bước 984: grad không hữu hạn (đã bỏ 800 bước)\n"}
+,{"stream_name":"stdout","time":12551.27032705,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12554.563456171,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12557.591286145,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12560.931658338,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12564.189813142,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12567.218341683,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12570.527229843,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12573.888005483,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12577.18775338,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12580.210266443,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12583.495722323,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12586.781785372,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12590.023832961,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12593.050918496,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12596.345938054,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12599.577640619,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12607.957322118,"data":"  [val] bước 1000: loss=8.082 ppl=3236.85\n"}
+,{"stream_name":"stdout","time":12608.262078422,"data":"đã ghi /kaggle/working/run_lmm_d4/log.json\n"}
+,{"stream_name":"stdout","time":12611.563953111,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12614.637095159,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12617.970657305,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12621.338731321,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12624.407318226,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12627.765959984,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12631.100864197,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12634.515153269,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12637.610729679,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12640.940113276,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12644.312370798,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12647.62217398,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12650.678955189,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12653.990011607,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12657.277120293,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12660.368283006,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12663.656025989,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12666.965189689,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12670.259056011,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12673.288481886,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12676.538447891,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12679.865889825,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12683.126932633,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12686.133578012,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12689.425025099,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12692.674175419,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12695.693607484,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12699.014012383,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12702.378030594,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12705.767018503,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12708.800975438,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12712.12243835,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12715.452903006,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12718.774046129,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12721.849303432,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12725.204018384,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12728.440517542,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12731.750026655,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12734.771157087,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12738.052391484,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12741.363848451,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12744.381645872,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12747.647357436,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12750.948652408,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12754.240251492,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12757.286301776,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12760.539011008,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12763.907895653,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12766.969129952,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12770.260794529,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12773.600291784,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12776.93710515,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12780.003363042,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12783.321217642,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12786.624589544,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12789.951039328,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12792.95030222,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12796.241328434,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12799.561571268,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12802.601259255,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12805.841731587,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12809.119312679,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12812.422146277,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12815.413714364,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12818.648943359,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12821.942338443,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12825.142994665,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12828.130155281,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12831.36190678,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12834.634889998,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12837.639034466,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12840.914983465,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12844.213459004,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12847.512565114,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12850.537354327,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12853.915987002,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12857.184773166,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12860.445341226,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12863.469352054,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12866.738908573,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12870.099083132,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12873.187487384,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12876.455599529,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12879.751475049,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12883.064399247,"data":"  bỏ bước 1084: grad không hữu hạn (đã bỏ 900 bước)\n"}
+,{"stream_name":"stdout","time":12883.071143135,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12886.110958314,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12889.327885007,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12892.634045947,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12895.896597963,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12898.891434967,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12902.161370762,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12905.268345287,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12908.257512151,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12911.526373661,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12914.814566393,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12918.133386992,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12921.105948187,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12924.390219784,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12927.662029132,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12930.90581932,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12933.96182852,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12937.251239714,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12940.529234598,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12943.839836753,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12946.821800097,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12950.141271856,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12953.421067994,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12956.426274764,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12959.661601183,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12962.950147887,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12966.227434274,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12969.229403963,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12972.507275686,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12975.795678416,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12978.78223973,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12982.109028618,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12985.309094979,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12988.558722212,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12991.586710861,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12994.82239086,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":12998.071427832,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13001.325515609,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13004.308291581,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13007.554446692,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13010.825524406,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13013.909057481,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13017.158094904,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13020.465097278,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13023.775982085,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13026.795552898,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13030.06170177,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13033.366068891,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13036.639833236,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13039.642334974,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13042.925867728,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13046.250845681,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13049.224333961,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13052.555513372,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13055.830150992,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13059.074599211,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13062.087591022,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13065.335152297,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13068.601689779,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13071.888773882,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13074.892504034,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13078.203909714,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13081.511782486,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13084.516780758,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13087.807574868,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13091.149032539,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13094.426774315,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13097.410051938,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13100.628332777,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13103.904747549,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13107.119759621,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13110.124287713,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13113.305109918,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13116.386270139,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13119.35801093,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13122.593942762,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13125.812963007,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13129.075717792,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13132.089387403,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13135.316531528,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13138.560064695,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13141.831555933,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13144.739831339,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13147.947626068,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13151.169317563,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13154.381630099,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13157.357447186,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13160.570541385,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13163.856572003,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13166.834161061,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13170.039735277,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13173.321728502,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13176.510167956,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13179.483606739,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13182.701895627,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13185.928822175,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13188.909766419,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13192.133166463,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13195.361448225,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13198.586916737,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13201.573260419,"data":"  bỏ bước 1184: grad không hữu hạn (đã bỏ 1000 bước)\n"}
+,{"stream_name":"stdout","time":13201.579142302,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13204.8294109,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13208.0183148,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13211.240725211,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13214.235731007,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13217.462146655,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13220.707257375,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13223.724445926,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13226.957531756,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13230.213367436,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13233.436257791,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13236.458554159,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13239.646030732,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13242.892510646,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13246.11498158,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13249.073039539,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13252.278299674,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13255.505361947,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13258.482274173,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13261.739312683,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13264.989094691,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13268.295482547,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13271.237283707,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13274.462157826,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13277.696192287,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13280.901269617,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13283.902910363,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13287.122233456,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13290.372620633,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13293.363399768,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13296.582340925,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13299.872934245,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13303.080813184,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13306.061181143,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13309.297669682,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13312.570051704,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13315.799552262,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13318.799942989,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13322.074763293,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13325.189820289,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13328.183888479,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13331.437773621,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13334.635052478,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13337.881174865,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13340.841794271,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13344.071616533,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13347.310586019,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13350.498793211,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13353.493460309,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13356.689867892,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13359.928983434,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13363.198320259,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13366.121875856,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13369.352651784,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13372.621926183,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13375.571000005,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13378.787650918,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13382.039468838,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13385.258523215,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13388.236313199,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13391.515685719,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13394.80289401,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13397.719121272,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13400.964624138,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13404.227076795,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13407.460268033,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13410.44612147,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13413.687883919,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13416.912599831,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13420.122583873,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13423.109667608,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13426.378530815,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13429.580372951,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13432.576868912,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13435.754524934,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13438.977290955,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13442.215072145,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13445.169301712,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13448.39796466,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13451.651447683,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13454.883577986,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13457.903143906,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13461.08698173,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13464.375048293,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13467.351703273,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13470.57103,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13473.836256172,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13477.057843813,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13480.023322511,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13483.245372899,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13486.481694999,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13489.741091736,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13492.68464814,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13495.929615963,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13499.16229083,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13502.156589563,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13505.374317585,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13508.616369494,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13511.845749627,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13514.827654953,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13518.032015859,"data":"  bỏ bước 1284: grad không hữu hạn (đã bỏ 1100 bước)\n"}
+,{"stream_name":"stdout","time":13518.038283838,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13521.308489188,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13524.461848711,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13527.453496873,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13530.685869267,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13533.801680945,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13536.759302776,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13539.952369676,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13543.163329757,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13546.413518363,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13549.369600827,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13552.630155556,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13555.7963099,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13559.01159806,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13562.012123485,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13565.229164646,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13568.459817533,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13571.701961584,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13574.666613631,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13577.889423538,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13581.121466721,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13584.150808534,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13587.320857775,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13590.556916556,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13593.81980487,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13596.799913059,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13600.02778916,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13603.359933424,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13606.409158509,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13609.678852651,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13612.926400641,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13616.199041401,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13619.126518254,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13622.307242729,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13625.572465141,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13628.784684972,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13631.730086543,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13634.953487175,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13638.17565942,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13641.136102689,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13644.351671342,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13647.610021326,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13650.773316728,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13653.767522684,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13656.963532885,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13660.175150005,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13663.4080228,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13666.40249562,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13669.630349293,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13672.858974677,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13675.81199586,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13679.06787922,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13682.282947414,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13685.525565318,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13688.528392173,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13691.749248241,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13694.994853563,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13698.229299893,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13701.206942687,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13704.418248933,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13707.673586374,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13710.688802231,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13713.889041339,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13717.128349411,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13720.341300441,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13723.331688039,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13726.533182352,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13729.748001101,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13732.953254727,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13735.909464479,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13739.119323145,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13742.25594502,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13745.174839524,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13748.365105937,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13751.612872229,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13754.865509688,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13757.826319858,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13761.040417371,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13764.291274903,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13767.490665004,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13770.449030843,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13773.735695975,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13776.913731368,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13780.130290306,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13783.122571079,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13786.343124367,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13789.585085252,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13792.591123699,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13795.788307575,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13799.00878359,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13802.239587327,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13805.255620923,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13808.422859552,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13811.660109257,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13814.63560431,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13817.828336502,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13821.045255629,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13824.302347638,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13827.267617398,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13830.455984806,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13833.689103289,"data":"  bỏ bước 1384: grad không hữu hạn (đã bỏ 1200 bước)\n"}
+,{"stream_name":"stdout","time":13833.694942761,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13836.938635396,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13839.84503166,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13843.084959502,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13846.321460164,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13849.28492164,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13852.516107766,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13855.72580071,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13858.942997544,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13861.919865479,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13865.119874059,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13868.403181215,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13871.603651668,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13874.588716993,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13877.788950829,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13881.021840345,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13884.006800544,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13887.211554502,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13890.438855439,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13893.681815398,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13896.651554062,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13899.904289504,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13903.098506961,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13906.304344975,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13909.269687254,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13912.494494687,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13915.713709008,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13918.679730952,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13921.887841064,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13925.100920223,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13928.329610141,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13931.359394142,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13934.513426843,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13937.746811381,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13940.965609559,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13943.954510319,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13947.162666806,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13950.233265404,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13953.214086508,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13956.409183659,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13959.619135921,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13962.904196002,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13965.825664446,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13969.028744112,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13972.246296743,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13975.42857501,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13978.394776451,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13981.628927613,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13984.850926633,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13988.079124626,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13991.033869851,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13994.31087994,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":13997.486173891,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14000.442616042,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14003.675522812,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14006.88845416,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14010.076182051,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14013.07430024,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14016.2862685,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14019.561010714,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14022.61494911,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14025.884217927,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14029.059516904,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14032.29909329,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14035.389943336,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14038.620165298,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14041.843577609,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14045.10164844,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14048.106255163,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14051.36413526,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14054.637530163,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14057.673645977,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14060.863920865,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14064.141063445,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14067.387559421,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14070.364015858,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14073.647383044,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14076.907482158,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14080.154091827,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14083.16354937,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14086.43741233,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14089.805129492,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14092.754689436,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14095.998189396,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14099.293929319,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14102.638389548,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14105.725020919,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14109.015787326,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14112.383019758,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14115.742880974,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14118.823700715,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14122.287175482,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14125.586426707,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14128.64554133,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14131.974405069,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14135.292115056,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14138.575278197,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14141.622827383,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14144.913801419,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14148.244913492,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14151.588188505,"data":"  bỏ bước 1484: grad không hữu hạn (đã bỏ 1300 bước)\n"}
+,{"stream_name":"stdout","time":14151.594327144,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14154.682719527,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14157.939778529,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14161.170508518,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14164.228444102,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14167.501635256,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14170.787745441,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14174.083390608,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14177.070917174,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14180.355953487,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14183.737788363,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14187.172527696,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14190.214657432,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14193.654825089,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14197.049088817,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14200.437705175,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14209.508217756,"data":"  [val] bước 1500: loss=8.082 ppl=3236.85\n"}
+,{"stream_name":"stdout","time":14209.833620817,"data":"đã ghi /kaggle/working/run_lmm_d4/log.json\n"}
+,{"stream_name":"stdout","time":14212.914703507,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14216.272809533,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14219.756316024,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14222.805244988,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14226.197065243,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14229.599640702,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14233.003259799,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14236.154040278,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14239.541787362,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14242.91776196,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14246.298632424,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14249.396360629,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14252.851666776,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14256.14967634,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14259.230806039,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14262.593782848,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14265.940350701,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14269.305993319,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14272.395146681,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14275.699660554,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14279.051700871,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14282.381094755,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14285.501473643,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14288.799339161,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14292.03664515,"data":"  loss không hữu hạn, bỏ batch\n"}
+,{"stream_name":"stdout","time":14300.884111473,"data":"  [val] bước 1525: loss=8.082 ppl=3236.85\n"}
+,{"stream_name":"stdout","time":14301.228331125,"data":"đã ghi /kaggle/working/run_lmm_d4/log.json\n"}
+,{"stream_name":"stdout","time":14303.393427392,"data":"mã thoát 0 | 83.0 phút\n"}
+,{"stream_name":"stdout","time":14303.393463501,"data":"\n"}
+,{"stream_name":"stdout","time":14303.640237576,"data":"thiếu checkpoint: không\n"}
+,{"stream_name":"stdout","time":14303.64027825,"data":"\u003e\u003e\u003e roadmap.b4_pretrain.eval_ppl_length --data /tmp/data --ckpts /kaggle/working/run_lmm_d1/ckpt_best.pt /kaggle/working/run_lmm_d2/ckpt_best.pt /kaggle/working/run_lmm_d3/ckpt_best.pt /kaggle/working/run_lmm_d4/ckpt_best.pt --split test --lens 1024 2048 4096 8192 --n_windows 32 --out /kaggle/working/paper_fig3_ppl.json\n"}
+,{"stream_name":"stdout","time":14310.940143516,"data":"W1212 13:30:43.972000 884 torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode\n"}
+,{"stream_name":"stdout","time":14313.930684369,"data":"run_lmm_d1   L=  1024 ppl=   80.72  ppl_25%_cuối=   69.48  (long_docs)\n"}
+,{"stream_name":"stdout","time":14317.047054572,"data":"run_lmm_d1   L=  2048 ppl=   85.91  ppl_25%_cuối=   79.48  (long_docs)\n"}
+,{"stream_name":"stdout","time":14322.045807141,"data":"run_lmm_d1   L=  4096 ppl=   77.81  ppl_25%_cuối=   77.36  (long_docs)\n"}
+,{"stream_name":"stdout","time":14333.568935374,"data":"run_lmm_d1   L=  8192 ppl=   90.92  ppl_25%_cuối=   99.49  (long_docs)\n"}
+,{"stream_name":"stdout","time":14336.97707623,"data":"run_lmm_d2   L=  1024 ppl=   87.37  ppl_25%_cuối=   76.05  (long_docs)\n"}
+,{"stream_name":"stdout","time":14342.567354318,"data":"run_lmm_d2   L=  2048 ppl=   95.06  ppl_25%_cuối=   87.88  (long_docs)\n"}
+,{"stream_name":"stdout","time":14351.188430279,"data":"run_lmm_d2   L=  4096 ppl=   86.95  ppl_25%_cuối=   87.41  (long_docs)\n"}
+,{"stream_name":"stdout","time":14368.93909536,"data":"run_lmm_d2   L=  8192 ppl=  100.87  ppl_25%_cuối=  112.12  (long_docs)\n"}
+,{"stream_name":"stdout","time":14373.671927936,"data":"run_lmm_d3   L=  1024 ppl=  134.78  ppl_25%_cuối=  118.17  (long_docs)\n"}
+,{"stream_name":"stdout","time":14379.09406665,"data":"run_lmm_d3   L=  2048 ppl=  153.25  ppl_25%_cuối=  141.65  (long_docs)\n"}
+,{"stream_name":"stdout","time":14387.294024647,"data":"run_lmm_d3   L=  4096 ppl=  141.37  ppl_25%_cuối=  144.87  (long_docs)\n"}
+,{"stream_name":"stdout","time":14407.568115304,"data":"run_lmm_d3   L=  8192 ppl=  161.04  ppl_25%_cuối=  181.24  (long_docs)\n"}
+,{"stream_name":"stdout","time":14411.372222918,"data":"run_lmm_d4   L=  1024 ppl= 3629.65  ppl_25%_cuối= 3516.44  (long_docs)\n"}
+,{"stream_name":"stdout","time":14416.074538941,"data":"run_lmm_d4   L=  2048 ppl= 3149.74  ppl_25%_cuối= 3111.51  (long_docs)\n"}
+,{"stream_name":"stdout","time":14423.701059737,"data":"run_lmm_d4   L=  4096 ppl= 3226.01  ppl_25%_cuối= 2994.11  (long_docs)\n"}
+,{"stream_name":"stdout","time":14444.72454516,"data":"run_lmm_d4   L=  8192 ppl= 3478.92  ppl_25%_cuối= 3406.00  (long_docs)\n"}
+,{"stream_name":"stdout","time":14444.745927981,"data":"đã ghi /kaggle/working/paper_fig3_ppl.json\n"}
+,{"stream_name":"stdout","time":14446.799320543,"data":"mã thoát 0 | 2.4 phút\n"}
+,{"stream_name":"stdout","time":14446.79940016,"data":"\n"}
+,{"stream_name":"stdout","time":14447.018057511,"data":"/kaggle/working/paper_fig3_ppl.json | clip_calls: {'soft': 0, 'hard': 0} | hợp lệ: False\n"}
+,{"stream_name":"stdout","time":14447.01809527,"data":"/kaggle/working/run_lmm_d1/log.json | clip_calls: {'soft': 0, 'hard': 0} | hợp lệ: False\n"}
+,{"stream_name":"stdout","time":14447.018101553,"data":"/kaggle/working/run_lmm_d2/log.json | clip_calls: {'soft': 0, 'hard': 0} | hợp lệ: False\n"}
+,{"stream_name":"stdout","time":14447.018106011,"data":"/kaggle/working/run_lmm_d3/log.json | clip_calls: {'soft': 0, 'hard': 0} | hợp lệ: False\n"}
+,{"stream_name":"stdout","time":14447.018110133,"data":"/kaggle/working/run_lmm_d4/log.json | clip_calls: {'soft': 0, 'hard': 0} | hợp lệ: False\n"}
+,{"stream_name":"stdout","time":14447.018114548,"data":"/kaggle/working/run_lmm_smoke/log.json | clip_calls: {'soft': 0, 'hard': 0} | hợp lệ: False\n"}
+,{"stream_name":"stderr","time":14450.789608181,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":14450.789662435,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":14450.943490881,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":14450.943537728,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":14451.705487296,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":14452.003736873,"data":"[NbConvertApp] Writing 217593 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":14454.536435362,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":14455.33296507,"data":"[NbConvertApp] Writing 837731 bytes to __results__.html\n"}
+]

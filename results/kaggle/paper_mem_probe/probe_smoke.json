@@ -1,0 +1,31 @@
+{
+ "task": "memorization (định dạng mad-lab, tự sinh)",
+ "results": [
+  {
+   "run": "lmm:1:1e-3",
+   "model": "lmm",
+   "epochs": 1,
+   "lr": 0.001,
+   "patch": null,
+   "params": 536280,
+   "minutes": 0.45,
+   "val": 0.011669921875,
+   "test": 0.0111328125,
+   "epoch": 1,
+   "chunk": 4
+  },
+  {
+   "run": "lmm:1:1e-3:conv_rand",
+   "model": "lmm",
+   "epochs": 1,
+   "lr": 0.001,
+   "patch": "conv_rand",
+   "params": 536280,
+   "minutes": 0.01,
+   "val": 0.01630859375,
+   "test": 0.016845703125,
+   "epoch": 1,
+   "chunk": 4
+  }
+ ]
+}
