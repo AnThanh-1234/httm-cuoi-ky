@@ -28,22 +28,12 @@ Số liệu và đồ thị đầy đủ: [results/KET_QUA.md](results/KET_QUA.m
 | **TN2** | Ablation trên mô hình ngôn ngữ: MAG, MAL, MAC và LMM, PPL ở 1K/2K/4K | Bảng 4 | Kaggle T4 | [roadmap/tn2_ablation/ablation_lm.py](roadmap/tn2_ablation/ablation_lm.py), notebook `roadmap/kaggle/paper_table4_p1t.ipynb` (LMM), `paper_table4_p2t.ipynb` (MAG, MAL, MAC) | [results/tn2_ablation/](results/tn2_ablation/) |
 | **TN3** | Benchmark tổng hợp MAD: Titans LMM, MAL so với Transformer, SWA, TTT-LMM | Bảng 10 | Kaggle T4 | [roadmap/tn3_mad/](roadmap/tn3_mad/), notebook `roadmap/kaggle/paper_table10_*.ipynb` | [results/tn3_mad/](results/tn3_mad/) |
 
-## Cải tiến: bộ nhớ quên về M₀
-
-Nhóm đề xuất đổi cổng quên của bộ nhớ Titans từ quên về 0 (`M_t = (1 − α_t)·M_{t−1} + S_t`) sang quên về trạng thái khởi đầu
-học được (`M_t = M₀ + (1 − α_t)·(M_{t−1} − M₀) + S_t`). Cải tiến không thêm tham số. Cùng thiết lập TN2 (seed 0), PPL test giảm
-5,2% ở 1K và 14,4% ở 8K so với LMM gốc, và thấp hơn cả bản bỏ cổng quên ở mọi độ dài.
-
-Mô tả, kết quả, biểu đồ và kết luận: [roadmap/cai_tien/README.md](roadmap/cai_tien/README.md). Kết quả gốc:
-[results/cai_tien/](results/cai_tien/). Notebook: `roadmap/kaggle/caitien_anchor_s0.ipynb`, `caitien_anchor_s1.ipynb`.
-
 ## Cấu trúc thư mục
 
 | Thư mục | Nội dung |
 |---|---|
 | [roadmap/common/](roadmap/common/) | Mô hình dùng chung: bộ nhớ Titans song song theo chunk (`fast_memory.py`), MAC/MAG/MAL/LMM |
-| [roadmap/cai_tien/](roadmap/cai_tien/) | Cải tiến của nhóm: bộ nhớ quên về M₀ (code, mô tả, kết quả) |
-| [roadmap/kaggle/](roadmap/kaggle/) | Notebook Kaggle của TN2, TN3, cải tiến và script tạo chúng (`build_notebooks.py`) |
+| [roadmap/kaggle/](roadmap/kaggle/) | Notebook Kaggle của TN2, TN3 và script tạo chúng (`build_notebooks.py`) |
 | [roadmap/tests/](roadmap/tests/) | Test (`pytest roadmap/tests`) |
 | [roadmap/ve_ket_qua.py](roadmap/ve_ket_qua.py) | Vẽ đồ thị và bảng số của 3 thí nghiệm |
 | [results/](results/) | Kết quả gốc (JSON, log) của từng thí nghiệm, đồ thị trong `results/charts/` |
